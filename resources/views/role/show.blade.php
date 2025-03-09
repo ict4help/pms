@@ -4,7 +4,7 @@
 
 <?php use App\Models\Role;?>
 
-@if(Role::isUser())
+@if(Auth::user()->role_id == 1)
 
 <title>{{ __('Role') }}</title>
 
@@ -28,7 +28,7 @@
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    Forbiden access on this page. Please contact the Admin!
+    Forbiden access on this page. Please contact the SuperAdmin!
     </div>
 @endif
 @stop

@@ -37,7 +37,7 @@ class RegisteredUserController extends Controller
         ]);
 
         $user = User::create([
-            'role_id' => '2',
+            'role_id' => '3',
             'status' => 'Inactive',
             'name' => $request->name,
             'username' => $request->username,
@@ -47,6 +47,13 @@ class RegisteredUserController extends Controller
         ]);
 
         event(new Registered($user));
+
+        // Prevent login if the user is not active
+        if ($user->status !== 'Active') {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Your account is inactive. Please contact support.',
+            ]);
+        }
 
         Auth::login($user);
 

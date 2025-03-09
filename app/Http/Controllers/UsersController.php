@@ -151,13 +151,13 @@ class UsersController extends Controller
             return redirect()->back()->with('error', __('Delete SuperAdmin, Admin or User account is not allowed!'));
 
         }else{
-            if ($user->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            if (Auth::user()->role_id == '1') {
                 
                 $user->delete();
 
             }else{
             
-                return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+                return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
             }
         }

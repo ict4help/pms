@@ -4,7 +4,7 @@
 
 <?php use App\Models\MCV;?>
 
-@if(MCV::isAdmin() OR Auth::user()->role_id == 1)
+@if(Auth::user()->role_id == 1)
 
 <title>{{ __('MCV') }}</title>
 
@@ -55,7 +55,7 @@
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    Forbiden access on this page. Please contact the Admin!
+    Forbiden access on this page. Please contact the SuperAdmin!
     </div>
 @endif
 @stop

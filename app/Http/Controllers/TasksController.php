@@ -19,22 +19,10 @@ class TasksController extends Controller
     public function index()
     {
         //
-        if (Task::isAdmin()) {
-            $tasks = Task::orderBy('id', 'desc')->get();
+            $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
             $tasks_Not_Started  = Task::where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
             $tasks_In_Progress  = Task::where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
             $tasks_Complete  = Task::where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
-        } elseif (Task::isUser()) {
-            $tasks = Task::where('assigned_to', Auth::user()->id)->orderBy('id', 'asc')->get();
-            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
-        } else{
-            $tasks = Task::orderBy('id', 'asc')->get();
-            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
-        }
 
             $iconview = DB::table('icons')->value('icon_view');
             $iconedit = DB::table('icons')->value('icon_edit');
