@@ -20,28 +20,13 @@ class ProjectsController extends Controller
     public function index()
     {
         //
-        if (Project::isAdmin()) {
-            $projects = Project::orderBy('id', 'desc')->get();
-            $projects_Not_Started  = Project::where('stage', 'Not Started')->orderBy('id', 'asc')->count();
-            $projects_In_Progress  = Project::where('stage', 'In Progress')->orderBy('id', 'asc')->count();
-            $projects_On_Hold  = Project::where('stage', 'On Hold')->orderBy('id', 'asc')->count();
-            $projects_Cancelled  = Project::where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
-            $projects_Finished  = Project::where('stage', 'Finished')->orderBy('id', 'asc')->count();
-        } elseif (Project::isUser()) {
-            $projects = Project::where('assigned_to', Auth::user()->id)->orderBy('id', 'desc')->get();
-            $projects_Not_Started  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
-            $projects_In_Progress  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
-            $projects_On_Hold  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
-            $projects_Cancelled  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
-            $projects_Finished  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Finished')->orderBy('id', 'asc')->count();
-        } else{
-            $projects = Project::orderBy('id', 'desc')->get();
-            $projects_Not_Started  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
-            $projects_In_Progress  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
-            $projects_On_Hold  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
-            $projects_Cancelled  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
-            $projects_Finished  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Finished')->orderBy('id', 'asc')->count();
-        }
+
+        $projects = Project::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $projects_Not_Started  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
+        $projects_In_Progress  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
+        $projects_On_Hold  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
+        $projects_Cancelled  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
+        $projects_Finished  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Finished')->orderBy('id', 'asc')->count();
 
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
