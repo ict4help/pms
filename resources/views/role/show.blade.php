@@ -1,0 +1,34 @@
+@extends('layouts.app')
+
+@section('content')
+
+<?php use App\Models\Role;?>
+
+@if(Role::isUser())
+
+<title>{{ __('Role') }}</title>
+
+<div class="container shadow p-2 text-start"> 
+
+<div class="text-left fs-4"><b>{{ __('Role') }} | {{ __('View') }}</b></div><hr>
+        
+    <div class="text-start">
+        <div class="row">
+            <!-- <div class="mb-1 form-role"> -->
+
+            <div class="col-sm-12 mb-2">
+                <label class="input-role mb-1" for="roleName">{{ __('Name') }}</label>
+                <input type="text" name="rolename" value="{{ $roles->rolename }}" id="roleName" class="form-control" aria-label="roleName" disabled>
+            </div>
+
+        </div>
+    </div>
+            <a href="{{ route('role.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+
+</div>
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    Forbiden access on this page. Please contact the Admin!
+    </div>
+@endif
+@stop

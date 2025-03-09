@@ -1,0 +1,100 @@
+@extends('layouts.app')
+
+@section('content')
+
+<?php use App\Models\Application;?>
+
+@if(Auth::user()->role_id == 1)
+
+<title>{{ __('Application') }}</title>
+
+<div class="container shadow p-2 text-start"> 
+
+<div class="text-left fs-4"><b>{{ __('Application') }} | {{ __('Create') }}</b></div><hr>
+
+    <form enctype="multipart/form-data" method="POST" action="{{ route('application.store') }}">
+        @csrf
+        
+    <div class="text-start">
+        <div class="row">
+            <!-- <div class="mb-1 form-group"> -->
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appName">{{ __('Application Name') }}</label>
+                <input type="text" name="name" id="appName" class="form-control" aria-label="appName" required="true">
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="appStatus" aria-label="appStatus" required="true">
+                    <option value="" disabled selected>{{ __('Select an option...') }}</option>
+                    <option value="Enabled">{{ __('Enabled') }}</option>
+                    <option value="Disabled">{{ __('Disabled') }}</option>
+                </select>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="hasChild">{{ __('Has Submenu') }}</label>
+                <select class="form-select" name="haschild" id="hasChild" aria-label="hasChild" required="true">
+                    <option value="" disabled selected>{{ __('Select an option...') }}</option>
+                    <option value="YES">{{ __('YES') }}</option>
+                    <option value="NO">{{ __('NO') }}</option>
+                </select>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appparentId">{{ __('Parent App') }}</label>
+                    <select class="form-select" name="appparent_id" id="appparentId" aria-label="appparentId" required="true">
+                    <option value="" selected>{{ __('Select an option...') }}</option>
+                    <option value="N/A">N/A</option>
+                    @foreach($applications as $application) <option value="{{ $application->id }}">{{ $application->name }}</option>@endforeach
+                </select>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appRoute">{{ __('Application Route') }}</label>
+                <input type="text" name="approute" id="appRoute" class="form-control" aria-label="appRoute" placeholder="application.index">
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appTable">{{ __('Application Table') }}</label>
+                <input type="text" name="apptable" id="appTable" class="form-control" aria-label="appTable" placeholder="tests" required="true">
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <div class="mb-2 input-group">
+                    <label class="input-group mb-1" for="appIcon">{{ __('Application Icon') }}</label>
+                    <input type="text" name="appicon" id="appIcon" class="form-control" aria-label="appIcon" placeholder="bi bi-house" required="true"><span class="input-group-text" id="basic-addon1"><a href="https://icons.getbootstrap.com/" target="_blank" class="text-dark"><i class="bi bi-link"></i></a></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appPosition">{{ __('Position') }}</label>
+                <input type="text" name="appposition" id="appPosition" class="form-control" aria-label="appPosition" required="true" placeholder="Last position is {{$lastposition}}">
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="taskApp">{{ __('Task') }}</label>
+                <select class="form-select" name="task" id="taskApp" aria-label="taskApp" required="true">
+                    <option value="" disabled selected>{{ __('Select an option...') }}</option>
+                    <option value="YES">{{ __('YES') }}</option>
+                    <option value="NO">{{ __('NO') }}</option>
+                </select>
+            </div>
+
+        </div>
+    </div><hr>
+
+            <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
+            <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">Cancel</a> -->
+            <a href="{{ route('application.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+
+    </form>
+
+</div>
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    Forbiden access on this page. Please contact the Admin!
+    </div>
+@endif
+@stop

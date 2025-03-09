@@ -1,0 +1,119 @@
+@extends('layouts.app')
+
+@section('content')
+
+<?php use App\Models\Permission;?>
+
+@if(Permission::isAdmin() OR Auth::user()->role_id == 1)
+
+<title>{{ __('Permission | View') }}</title>
+
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+
+    <div class="text-left fs-4"><b>{{ __('Permission')}}</b>
+        <i class="bi bi-arrow-right-circle"></i>
+        <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('permission.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE PERMISSION') }}</b></a></button>
+        <button class="btn btn-sm btn-success text-white"><a href="{{route('permission.editPermission')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EDIT PERMISSION') }}</b></a></button>
+    </div><hr>
+
+    <div class="p-3">
+        <table id="examplePermission" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($permissions) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+            <thead>
+                <tr class="text-bg-secondary">
+                    <th>{{ __('User Name') }}</th>
+                    <th>{{ __('App Name') }}</th>
+                    <th>{{ __('Write') }}</th>
+                    <th>{{ __('Read') }}</th>
+                    <th>{{ __('Created By') }}</th>
+                    <th>{{ __('Updated By') }}</th>
+                    <th>{{__('Options') }}</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                @if (count($permissions) > 0)
+                    @foreach ($permissions as $permission)
+                    
+                        <tr data-entry-id="{{ $permission->id }}">
+                            <td>{!! $permission->permissionUser['name'] ?? ''!!}</td>
+                            <td>{!! $permission->permissionAppName['name'] ?? ''!!}</td>
+                            <!-- <td>{{ $permission->app_write }}</td> -->
+                            <td>
+                                <form enctype="multipart/form-data" class="row col-12" id="{{ $permission->id }}" method="POST" action="{{ route('permission.changePermissionWrite', $permission->id) }}">
+                                @csrf
+                                    <div class="col-10 text-center">
+                                        @if($permission->app_write === '1')
+                                        <input checked type="checkbox" name="app_write" id="appWrite" class="form-check-input" aria-label="appWrite" onclick="document.getElementById('{{ $permission->id }}').submit();" style="width: 20px; height: 20px;">
+                                        &nbsp;&nbsp;&nbsp;
+                                        @else
+                                        <input type="checkbox" name="app_write" id="appWrite" class="form-check-input" aria-label="appWrite" onclick="document.getElementById('{{ $permission->id }}').submit();" style="width: 20px; height: 20px;">
+                                        &nbsp;&nbsp;&nbsp;
+                                        @endif
+                                        
+                                        <button type="submit" class="bi bi-check2-circle" style="height: 30px; width: 30px" onclick="document.getElementById('{{ $permission->id }}').submit();"></button>
+                                    </div>
+                                </form>
+                            </td>
+                            <!-- <td>{{ $permission->app_read }}</td> -->
+                            <td>
+                                <form enctype="multipart/form-data" class="row col-12" id="{{ $permission->id }}" method="POST" action="{{ route('permission.changePermissionRead', $permission->id) }}">
+                                @csrf
+                                    <div class="col-10 text-center">
+                                        @if($permission->app_read === '1')
+                                        <input checked type="checkbox" name="app_read" id="appRead" class="form-check-input" aria-label="appRead" onclick="document.getElementById('{{ $permission->id }}').submit();" style="width: 20px; height: 20px;">
+                                        &nbsp;&nbsp;&nbsp;
+                                        @else
+                                        <input type="checkbox" name="app_read" id="appRead" class="form-check-input" aria-label="appRead" onclick="document.getElementById('{{ $permission->id }}').submit();" style="width: 20px; height: 20px;">
+                                        &nbsp;&nbsp;&nbsp;
+                                        @endif
+
+                                        <button type="submit" class="bi bi-check2-circle" style="height: 30px; width: 30px" onclick="document.getElementById('{{ $permission->id }}').submit();"></button>
+                                    </div>
+                                </form>
+                            </td>
+                            <td>{!! $permission->permissionUserName['name'] ?? ''!!}</td>
+                            <td>{!! $permission->permissionUpdatedUserName['name'] ?? ''!!}</td>
+                            <td>
+                                <div class="input-permission">
+                                    <!-- <a href="{{ route('permission.show',[$permission->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('permission.edit',[$permission->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a> -->
+                                    <form method="POST" action="{{ route('permission.destroy',[$permission->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>                                            
+                    @endforeach
+                @else
+                @endif
+            </tbody>
+        </table>
+    </div>
+</div>
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    Forbiden access on this page. Please contact the Admin!
+    </div>
+@endif
+@stop
+
+@section('javascript')
+
+<script type="text/javascript" >
+
+    $('#examplePermission').DataTable({
+    layout: {
+      topStart: {
+          buttons: ['copy', 'csv', 'excel', 'print']
+      }
+    },
+    scrollX: true,
+    responsive: true,
+    columnDefs: [{ width: '10%', targets: 0 }, { width: '15%', targets: 1 }, { width: '8%', targets: 2 }, { width: '8%', targets: 3 }, { width: '4%', targets: 4 }, { width: '4%', targets: 5 }, { width: '10%', targets: 6 }] //the width of an column (e.g. 0 is first one)
+
+});
+</script>
+
+@stop

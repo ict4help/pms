@@ -1,0 +1,315 @@
+<?php
+
+namespace App\Http\Controllers;
+
+//use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Invoice;
+use App\Models\InvoiceItem;
+use App\Models\Company;
+use App\Models\Supplier;
+use App\Models\Customer;
+use App\Models\Project;
+use App\Models\User;
+use App\Models\Item;
+use App\Models\Unit;
+use DB;
+use Auth;
+
+class InvoicesController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+        $invoices = Invoice::orderBy('id', 'desc')->get();
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('invoice.index', compact('invoices', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(Request $request)
+    {
+        //
+        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
+
+        return view('invoice.create', compact('companies', 'suppliers', 'customers', 'projects', 'items', 'units', 'users'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+        $validated = Request::validate([
+            'item_id' => 'required|array',
+            /*'qty' => 'required|integer|min:1',*/
+        ]);
+
+        $invid = Invoice::orderBy('id', 'desc')->max('id');
+        $invnr = '000000' + $invid + 1;
+        //dd($invnr);
+
+        $request = new Invoice;
+
+        $request->company_id = Request::get('company_id');
+        $request->supplier_id = Request::get('supplier_id');
+        $request->customer_id = Request::get('customer_id');
+        $request->project_id = Request::get('project_id');
+        $request->invoice_number = 'INV-' . $invnr;
+        $request->status = Request::get('status');
+        $request->paid = Request::get('paid');
+        $request->invoicedate = Request::get('invoicedate');
+        $request->duedate = Request::get('duedate');
+        $request->typecode = Request::get('typecode');
+        $request->descriptioncode = Request::get('descriptioncode');
+        $request->assigned_to = Request::get('assigned_to');
+        $tax_id = Request::get('tax_id');
+        $price = Request::get('price');
+        $qty = Request::get('qty');
+        $discount = Request::get('discount');
+        //$request->subtotal = array_sum($price) * array_sum($qty);/
+        $request->note = Request::get('note');
+        $request->created_by = Auth::user()->id;
+        //dd($discount);
+
+        $request->save();
+
+        $item_id = Request::get('item_id');
+        $item_code = Request::get('item_code');
+        $tax_id = Request::get('tax_id');
+        $price = Request::get('price');
+        $unit = Request::get('unit_id');
+        $qty = Request::get('qty');
+        $discount = Request::get('discount');
+        $ids = Invoice::orderBy('id', 'desc')->max('id');
+
+        //dd($request->all());
+
+        foreach ($validated['item_id'] as $key => $value) {
+            InvoiceItem::create([
+                'invoice_id' => $ids,
+                'item_id' => $item_id[$key],
+                'item_code' => $item_code[$key],
+                'tax_id' => $tax_id[$key],
+                'unit_id' => $unit_id[$key],
+                'price' => $price[$key],
+                'qty' => $qty[$key],
+                'discount' => $discount[$key],
+                'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
+                'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                'created_by' => Auth::user()->id,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Invoice created successfully.');
+        //return redirect()->route('invoice.index')->with('success', 'Invoice created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+        $invoices = Invoice::findOrFail($id);
+        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customer1 = Customer::where('id', $invoices->customer_id)->value('id');
+        $customersid = Customer::findOrFail($customer1);
+        $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+        $icondelete = DB::table('icons')->value('icon_delete');
+        $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+        $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+        $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $currency = Customer::where('id', $invoices->customer_id)->value('default_currency');
+        $amount_due = $invoices->paid - $totalbrut;
+
+        return view('invoice.show', compact('invoices', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+        $invoices = Invoice::findOrFail($id);
+        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customer1 = Customer::where('id', $invoices->customer_id)->value('id');
+        $customersid = Customer::findOrFail($customer1);
+        $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+        $icondelete = DB::table('icons')->value('icon_delete');
+        $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+        $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+        $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $currency = Customer::where('id', $invoices->customer_id)->value('default_currency');
+        $amount_due = $invoices->paid - $totalbrut;
+
+        /*$itemid = Item::all(); // Fetch all items to populate the dropdown
+
+        $selectedCode = Request::get('item_id');
+        $description = null;
+        $tax = null;
+        $price = null;
+        $unit = null;
+
+        if ($selectedCode) {
+            $item = Item::where('id', $selectedCode)->first();
+            $description = $item ? $item->item_description : 'Description not found';
+            $tax = $item ? $item->tax_id : 'Tax not found';
+            $price = $item ? $item->price : 'Price not found';
+            $unit = $item ? $item->unit : 'Unit not found';
+        }*/
+
+        return view('invoice.edit', compact('invoices','companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'units', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+
+        $request = Invoice::findOrFail($id);
+        
+        $request->company_id = Request::get('company_id');
+        $request->supplier_id = Request::get('supplier_id');
+        $request->customer_id = Request::get('customer_id');
+        $request->project_id = Request::get('project_id');
+        $request->invoice_number = Request::get('invoice_number');
+        $request->status = Request::get('status');
+        $request->paid = Request::get('paid');
+        $request->invoicedate = Request::get('invoicedate');
+        $request->duedate = Request::get('duedate');
+        $request->typecode = Request::get('typecode');
+        $request->descriptioncode = Request::get('descriptioncode');
+        $request->assigned_to = Request::get('assigned_to');
+        $tax_id = Request::get('tax_id');
+        $price = Request::get('price');
+        $qty = Request::get('qty');
+        $discount = Request::get('discount');
+        //$request->subtotal = array_sum($price) * array_sum($qty);
+        $request->note = Request::get('note');
+        $request->updated_by = Auth::user()->id;
+        //dd($request->assigned_to);
+
+        $request->save();
+
+        $item_id = Request::get('item_id');
+        //dd($item_id);
+
+        if ($item_id) {
+            $item_id = Request::get('item_id');
+            $item_code = Request::get('item_code');
+            $tax_id = Request::get('tax_id');
+            $price = Request::get('price');
+            $unit_id = Request::get('unit_id');
+            $qty = Request::get('qty');
+            $discount = Request::get('discount');
+
+            //dd($request->all());
+
+            foreach ($item_id as $key => $value) {
+                InvoiceItem::create([
+                    'invoice_id' => $id,
+                    'item_id' => $item_id[$key],
+                    'item_code' => $item_code[$key],
+                    'tax_id' => $tax_id[$key],
+                    'unit_id' => $unit_id[$key],
+                    'price' => $price[$key],
+                    'qty' => $qty[$key],
+                    'discount' => $discount[$key],
+                    'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
+                    'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                    'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                    'created_by' => Auth::user()->id,
+                ]);
+            }
+        }else{}
+
+        return redirect()->back()->with('success', 'Invoice updated successfully.');
+        //return redirect()->route('invoice.index')->with('success', 'Invoice updated successfully.');
+    }
+
+    public function generatePDF(string $id)
+    {
+        $invoices = Invoice::findOrFail($id); // Fetch the invoice data from the database
+        if (!$invoices) {
+            abort(404, 'Invoice not found');
+        }
+        $supplier = Supplier::where('id', $invoices->supplier_id)->value('id');
+        $suppliers = Supplier::findOrFail($supplier);
+        $customer = Customer::where('id', $invoices->customer_id)->value('id');
+        $customers = Customer::findOrFail($customer);
+        $items = InvoiceItem::where('invoice_id', $id)->get();
+        //dd($companies);
+        $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+        $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+        $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+
+        $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'suppliers', 'customers', 'items', 'totalnet', 'totalvat', 'totalbrut'));
+        return $pdf->download("$invoices->invoice_number.pdf");
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+        $invoices = Invoice::findOrFail($id);
+
+        //dd($invoices);
+
+        
+
+        if ($invoices->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            
+            $invoiceitems = InvoiceItem::where('invoice_id', $id)->get();
+            foreach ($invoiceitems as $invoiceitem) {
+                $invoiceitem = InvoiceItem::findOrFail($invoiceitem->id);
+                //dd($invoiceitem->id);
+                $invoiceitem->delete();                
+            }
+
+            //dd($invoiceitems);
+            $invoices->delete();
+
+        }else{
+        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+
+        }
+
+        return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));
+    }
+
+}

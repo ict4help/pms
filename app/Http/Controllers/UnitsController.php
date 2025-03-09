@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+//use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use App\Models\Unit;
+use DB;
+use Auth;
+
+class UnitsController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+        $units = Unit::orderBy('id', 'asc')->get();
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('unit.index', compact('units', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+
+        return view('unit.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+        $request = new Unit;
+
+        $request->unitname = Request::get('unitname'); 
+        $request->status = Request::get('status');
+        $request->created_by = Auth::user()->id;
+
+        $request->save();
+
+        return redirect()->route('unit.index')->with('success', 'The record was saved!');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+        $units = Unit::findOrFail($id);
+
+        return view('unit.show', compact('units'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+        $units = Unit::findOrFail($id);
+
+        return view('unit.edit', compact('units'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+        $request = Unit::findOrFail($id);
+
+        $request->unitname = Request::get('unitname');  
+        $request->status = Request::get('status');
+        $request->updated_by = Auth::user()->id;
+
+        $request->save();
+
+        return redirect()->route('unit.index')->with('success', 'The record was updated!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+        $units = Unit::findOrFail($id);
+
+        if ($units->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $units->delete();
+
+        }else{
+        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+
+        }
+
+        return redirect()->route('unit.index')->with('success', __('Deleted Successfully'));
+    }
+}

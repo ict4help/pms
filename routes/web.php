@@ -1,0 +1,327 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardsController;
+use App\Http\Controllers\PermissionsController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\ApplicationsController;
+use App\Http\Controllers\MCVsController;
+use App\Http\Controllers\ContactsController;
+use App\Http\Controllers\CountriesController;
+use App\Http\Controllers\CurrenciesController;
+use App\Http\Controllers\TaxesController;
+use App\Http\Controllers\TasksController;
+use App\Http\Controllers\CustomersController;
+use App\Http\Controllers\ContractsController;
+use App\Http\Controllers\ContractTypesController;
+use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\InvoicesController;
+use App\Http\Controllers\InvoiceItemsController;
+use App\Http\Controllers\ItemsController;
+use App\Http\Controllers\UsersController;
+use App\Http\Controllers\RolesController;
+use App\Http\Controllers\ToDosController;
+use App\Http\Controllers\GeneralsController;
+use App\Models\MCV;
+use App\Models\Task;
+use App\Models\Item;
+use App\Models\Application;
+
+/*Route::get('/', function () {
+    return view('mainpage');
+});*/
+
+Route::get('welcome', function () {
+    return view('welcome');
+})->middleware(['auth', 'verified'])->name('welcome');
+
+/*Route::get('/', function () {
+    return view('welcome');
+});*/
+
+/*Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');*/
+
+/*Route::get('/', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified']);*/
+
+Route::get('/documentation', function () { return view('documentation');});
+Route::get('/description', function () { return view('description');});
+
+Route::get('/uploadIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconDashboard')->name('uploadIconDashboard');
+Route::get('/uploadIcon/', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconLogin')->name('uploadIconLogin');
+Route::get('/getBackground/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getBackgroundIcon')->name('getBackgroundImage');
+Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIcon')->name('getIcon');
+    
+Route::get('mcvexecute', function () {
+    if (Auth::user()->role_id == 1) {
+        $mcvdbs = MCV::where('status', 'N/A')->orderBy('id', 'desc')->get();
+        //dd($mcvdbs);
+        foreach ($mcvdbs as $mcvdb) {
+            Artisan::call("make:model '$mcvdb->model'");
+            Artisan::call("make:controller '$mcvdb->controller' --resource");
+            Artisan::call("make:view '$mcvdb->view'/index ");
+            Artisan::call("make:view $mcvdb->view/create ");
+            Artisan::call("make:view $mcvdb->view/edit ");
+            Artisan::call("make:view $mcvdb->view/show ");
+            Artisan::call("make:migration '$mcvdb->table' ");
+            //Artisan::call('migrate');
+            //MCV::where('id', $mcvdb->id)->update( array('status'=>'Done') );
+        }
+            return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('mcvexecute');
+
+
+Route::get('mcvmigrate', function () {
+    if (Auth::user()->role_id == 1) {
+        $mcvdbs = MCV::where('status', 'N/A')->orderBy('id', 'desc')->get();
+        //dd($mcvdbs);
+        foreach ($mcvdbs as $mcvdb) {
+            Artisan::call('migrate');
+            MCV::where('id', $mcvdb->id)->update( array('status'=>'Done') );
+        }
+            return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('mcvmigrate');
+
+
+    /*Route::get('mcv', function () {
+    Artisan::call('make:model MCV');
+    Artisan::call('make:controller MCVsController --resource');
+    Artisan::call('make:view mcv/index ');
+    Artisan::call('make:view mcv/create ');
+    Artisan::call('make:view mcv/edit ');
+    Artisan::call('make:view mcv/show ');
+    //Artisan::call('make:migration create_mcv_table ');
+    //Artisan::call('migrate');
+        return view('welcome')->with('success','Completed with success!');
+    })->middleware(['auth', 'verified'])->name('mcv');*/
+
+//Commands
+    Route::resource('command', 'App\Http\Controllers\CommandsController');
+    Route::post('cacheclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('cache:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('cacheclear');
+    Route::post('configclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('config:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('configclear');
+    Route::post('composer-dump-autoload', function () {
+        if (Auth::user()->role_id == 1) {
+            system('composer dump-autoload');
+            exec('composer dump-autoload');
+            passthru('composer dump-autoload');
+            shell_exec('php artisan dump-autoload');
+            shell_exec('composer dump-autoload');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('composer-dump-autoload');
+    Route::post('routeclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('route:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('routeclear');
+    Route::post('keygenerate', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('key:generate');
+            Auth::guard('web')->logout();
+            //return view('auth.login')->with('success','Completed with success!');
+            return redirect('/');
+            //return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('keygenerate');
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardsController::class, 'index'])->name('dashboard');
+    
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/task_dashboard', function () {
+
+        $events = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
+        /*$events = Task::orderBy('id', 'desc')->whereYear('start_date', date('Y'))->whereMonth('start_date', date('m'))->where('status', 'Active')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();*/
+
+        foreach($events as $event) //keep event as variable otherwise will not work
+        {
+            //$appname = $event->taskAppName['appname'];
+            //$assignedto = $event->taskUserName['name'];
+            $event->title = $event->id . ' - ' .$event->subject;
+            $event->url = url('task/' . $event->id);
+        }
+        if ($events) {
+            return $events;
+        } else {}
+
+    });
+
+    //MCV
+    Route::resource('mcv', 'App\Http\Controllers\MCVsController');
+    Route::post('mcv_mass_destroy', [MCVsController::class, 'massDestroy'])->name('mcv.mass_destroy');
+
+    //Dashboard & Countdown
+    Route::get('/', [DashboardsController::class, 'index'])->name('dashboard');
+    Route::resource('dashboard', 'App\Http\Controllers\DashboardsController');
+    Route::get('/countdown/', 'App\Http\Controllers\DashboardsController@showCountdown')->name('countdown');
+
+    //Users
+    Route::resource('user', 'App\Http\Controllers\UsersController');
+    Route::post('user_mass_destroy', [UsersController::class, 'massDestroy'])->name('user.mass_destroy');
+
+    //Roles
+    Route::resource('role', 'App\Http\Controllers\RolesController');
+    Route::post('role_mass_destroy', [RolesController::class, 'massDestroy'])->name('role.mass_destroy');
+
+    //Reports
+    Route::resource('report', 'App\Http\Controllers\DashboardsController');
+
+    //Settings
+    Route::resource('setting', 'App\Http\Controllers\DashboardsController');
+
+    //Permission
+    Route::resource('permission', 'App\Http\Controllers\PermissionsController');
+    Route::get('/editPermission', [PermissionsController::class, 'editPermission'])->name('permission.editPermission');
+    Route::post('/updatePermission', [PermissionsController::class, 'updatePermission'])->name('permission.updatePermission');
+    Route::post('/changePermissionwrite{id}', [PermissionsController::class, 'changePermissionWrite'])->name('permission.changePermissionWrite');
+    Route::post('/changePermissionread{id}', [PermissionsController::class, 'changePermissionRead'])->name('permission.changePermissionRead');
+
+    //Application
+    Route::resource('application', 'App\Http\Controllers\ApplicationsController');
+    Route::post('application_mass_destroy', [ApplicationsController::class, 'massDestroy'])->name('application.mass_destroy');
+
+    Route::resource('company', 'App\Http\Controllers\CompaniesController');
+
+    //Customer
+    Route::resource('customer', 'App\Http\Controllers\CustomersController');
+    Route::post('customer_mass_destroy', [CustomersController::class, 'massDestroy'])->name('customer.mass_destroy');
+
+    //Contact
+    Route::resource('contact', 'App\Http\Controllers\ContactsController');
+    Route::post('contact_mass_destroy', [ContactsController::class, 'massDestroy'])->name('contact.mass_destroy');
+
+    //Country
+    Route::resource('country', 'App\Http\Controllers\CountriesController');
+    Route::post('country_mass_destroy', [CountriesController::class, 'massDestroy'])->name('country.mass_destroy');
+
+    //Currency
+    Route::resource('currency', 'App\Http\Controllers\CurrenciesController');
+    Route::post('currency_mass_destroy', [CurrenciesController::class, 'massDestroy'])->name('currency.mass_destroy');
+
+    //Tax
+    Route::resource('tax', 'App\Http\Controllers\TaxesController');
+    Route::post('tax_mass_destroy', [TaxesController::class, 'massDestroy'])->name('tax.mass_destroy');
+
+    /*Route::prefix('tax')->group(function () {
+    Route::get('/', [TaxesController::class, 'index'])->name('tax.index');
+    Route::get('/{id}', [TaxesController::class, 'show'])->name('tax.show');
+    });*/
+
+    //Task
+    Route::resource('task', 'App\Http\Controllers\TasksController');
+    Route::post('/changeTaskStatus{id}', [TasksController::class, 'changeTaskStatus'])->name('task.changeTaskStatus');
+    Route::get('/taskSelection', [TasksController::class, 'indexSelection'])->name('task.indexSelection');
+    Route::post('task_mass_destroy', [TasksController::class, 'massDestroy'])->name('task.mass_destroy');
+    Route::get('task-dropdown', function(Request $request){
+        $relatedapp = $request::input('related_app');
+        $apptable = App\Models\Application::where('id', $relatedapp)->orderBy('name', 'asc')->value('apptable');
+        //$item1 = App\Models\Application::where('id', $relatedapp)->where('status', 'Enabled')->orderBy('id', 'asc')->get();
+        $item1 = DB::table($apptable)->get();
+        //dd($item1);
+        return Response::json($item1);
+    });
+
+    //Contract
+    Route::resource('contract', 'App\Http\Controllers\ContractsController');
+    Route::get('/contractSelection', [ContractsController::class, 'indexSelection'])->name('contract.indexSelection');
+    Route::post('contract_mass_destroy', [ContractsController::class, 'massDestroy'])->name('contract.mass_destroy');
+
+    //ContractType
+    Route::resource('contracttype', 'App\Http\Controllers\ContractTypesController');
+    Route::post('contracttype_mass_destroy', [ContractTypesController::class, 'massDestroy'])->name('contracttype.mass_destroy');
+
+    //Project
+    Route::resource('project', 'App\Http\Controllers\ProjectsController');
+    Route::get('/projectSelection', [ProjectsController::class, 'indexSelection'])->name('project.indexSelection');
+    Route::post('project_mass_destroy', [ProjectsController::class, 'massDestroy'])->name('project.mass_destroy');
+
+    //Module
+    //Route::resource('module', 'App\Http\Controllers\ModulesController');
+    //Route::post('module_mass_destroy', [ModulesController::class, 'massDestroy'])->name('module.mass_destroy');
+
+    //Admin Menu
+    Route::get('/adminmenu/', 'App\Http\Controllers\ApplicationsController@adminIndex')->name('admin.index');
+
+    //Develop Menu
+    Route::get('/developmenu/', 'App\Http\Controllers\ApplicationsController@developIndex')->name('develop.index');
+
+    //Invoice
+    Route::resource('invoice', 'App\Http\Controllers\InvoicesController');
+    Route::post('invoice_mass_destroy', [InvoicesController::class, 'massDestroy'])->name('invoice.mass_destroy');
+    Route::get('itemid-dropdown', function(Request $request){
+        $itemid = $request::input(['item_id']);
+        $item1 = App\Models\Item::where('id', $itemid)->where('status', 'Active')->orderBy('id', 'asc')->get();
+        return Response::json($item1);
+    });
+    Route::get('/invoice/{id}/pdf', [InvoicesController::class, 'generatePDF'])->name('invoice.generatePDF');
+
+    //InvoiceItem
+    Route::resource('invoiceitem', 'App\Http\Controllers\InvoiceItemsController');
+    Route::post('/destroyItem{id}', [InvoiceItemsController::class, 'destroyItem'])->name('invoiceitem.destroyItem');
+
+    //Item
+    Route::resource('item', 'App\Http\Controllers\ItemsController');
+    Route::post('newgroup', [ItemsController::class, 'itemGroupStore'])->name('itemGroup.store');
+
+    //ItemLocation
+    Route::resource('itemlocation', 'App\Http\Controllers\ItemLocationsController');
+
+    //Group
+    Route::resource('group', 'App\Http\Controllers\GroupsController');
+
+    //Supplier
+    Route::resource('supplier', 'App\Http\Controllers\SuppliersController');
+
+    //Unit
+    Route::resource('unit', 'App\Http\Controllers\UnitsController');
+
+    //ToDo
+    Route::resource('todo', 'App\Http\Controllers\ToDosController');
+    Route::get('/todoSelection', [ToDosController::class, 'indexSelection'])->name('todo.indexSelection');
+    Route::post('/changeToDoStatus{id}', [ToDosController::class, 'changeToDoStatus'])->name('todo.changeToDoStatus');
+
+    //Module-ToDo
+    //Route::resource('todo', 'Modules\ToDo\Controllers\ToDoController@index');
+    //Route::get('/todoSelection', [ToDoController::class, 'indexSelection'])->name('todo.indexSelection');
+
+    //General
+    Route::resource('general', 'App\Http\Controllers\GeneralsController');
+
+});
+
+require __DIR__.'/auth.php';

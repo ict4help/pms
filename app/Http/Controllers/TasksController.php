@@ -1,0 +1,193 @@
+<?php
+
+namespace App\Http\Controllers;
+
+//use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use App\Models\Task;
+use App\Models\Application;
+use App\Models\Item;
+use App\Models\User;
+use DB;
+use Auth;
+
+class TasksController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+        if (Task::isAdmin()) {
+            $tasks = Task::orderBy('id', 'desc')->get();
+            $tasks_Not_Started  = Task::where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
+        } elseif (Task::isUser()) {
+            $tasks = Task::where('assigned_to', Auth::user()->id)->orderBy('id', 'asc')->get();
+            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
+        } else{
+            $tasks = Task::orderBy('id', 'asc')->get();
+            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
+        }
+
+            $iconview = DB::table('icons')->value('icon_view');
+            $iconedit = DB::table('icons')->value('icon_edit');
+            $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
+    }
+
+    /**
+     * Display a listing of the resource by selection.
+     */
+    public function indexSelection(Request $request)
+    {
+        //
+        $tasks_Selection = Request::get('selection');
+        if (Task::isAdmin()) {
+            $tasks = Task::where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
+            $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        } elseif (Task::isUser()) {
+            $tasks = Task::where('assigned_to', Auth::user()->id)->where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
+            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        } else{}
+        
+        //$tasks = Task::orderBy('id', 'asc')->get();
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
+    }
+
+    public function changeTaskStatus(Request $request, $id)
+    {
+        $request = Task::findOrFail($id);
+        $tasks = Task::orderBy('id', 'asc')->get();
+        $request->status = Request::get('status');
+        //dd($request->status);
+
+        $request->save();
+
+        return redirect()->back()->with('success', 'The record was saved!');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+        $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
+        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+
+        return view('task.create', compact('apps', 'users', 'items'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+        $request = new Task;
+
+        $request->subject = Request::get('subject');        
+        $request->start_date = Request::get('start_date') .' ' . '00:00:00'; //we use time for calendar
+        $request->end_date = Request::get('end_date') .' ' . '23:00:00';     
+        $request->priority = Request::get('priority');
+        $request->related_app = Request::get('related_app');
+        $request->related_app_content = Request::get('related_app_content');         
+        $request->assigned_to = Request::get('assigned_to');
+        $request->activity = Request::get('activity');
+        $request->status = Request::get('status');
+        $request->note = Request::get('note');
+        $request->created_by = Auth::user()->id;
+
+        $request->save();
+
+        return redirect()->route('task.index')->with('success', 'The record was saved!');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+        $tasks = Task::findOrFail($id);
+        $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
+        $users = User::orderBy('id', 'desc')->get();
+
+        return view('task.show', compact('tasks', 'apps', 'users'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+        $tasks = Task::findOrFail($id);
+        $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
+        $users = User::orderBy('id', 'desc')->get();
+
+        return view('task.edit', compact('tasks', 'apps', 'users'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+        $request = Task::findOrFail($id);
+
+        $request->subject = Request::get('subject');        
+        $request->start_date = Request::get('start_date') .' ' . '00:00:00';
+        $request->end_date = Request::get('end_date') .' ' . '23:00:00';        
+        $request->priority = Request::get('priority');
+        $request->related_app = Request::get('related_app');
+        $request->related_app_content = Request::get('related_app_content');        
+        $request->assigned_to = Request::get('assigned_to');
+        $request->activity = Request::get('activity');
+        $request->status = Request::get('status');
+        $request->note = Request::get('note');
+        $request->updated_by = Auth::user()->id;
+
+        $request->save();
+
+        return redirect()->route('task.index')->with('success', 'The record was updated!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+        $tasks = Task::findOrFail($id);
+
+        if ($tasks->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $tasks->delete();
+
+        }else{
+        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+
+        }
+
+        return redirect()->route('task.index')->with('success', __('Deleted Successfully'));
+    }
+}

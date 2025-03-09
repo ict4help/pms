@@ -1,0 +1,2 @@
+<!-- <img height="150" id="svg_2" width="250" x="10" y="10" src="myfiles/uploads/logo/logo.png" class="mx-auto d-block" alt="..."> -->
+<img height="150" id="svg_2" width="250" x="10" y="10" src="{{route('uploadIconLogin')}}/logo.png" class="mx-auto d-block" alt="...">

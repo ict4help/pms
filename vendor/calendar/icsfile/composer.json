@@ -1,0 +1,32 @@
+{
+    "name": "calendar/icsfile",
+    "description": "This simple class generate a .ics file.",
+    "keywords": ["outlook",".ics","calendar","gmail","schedule"],
+    "type": "library",
+    "license": "LGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "luc sanchez",
+            "email": "sanchezluc+composer@gmail.com"
+        }
+    ],
+    "require": {
+         "php"  : ">=8.2.1"
+    },
+
+    "autoload": {
+        "psr-4" : {
+            "Ical\\" : "src"
+        }
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^1.10",
+        "phpunit/phpunit": "^11.4",
+        "friendsofphp/php-cs-fixer": "^3.64"
+    },
+    "config": {
+        "allow-plugins": {
+            "infection/extension-installer": true
+        }
+    }
+}
