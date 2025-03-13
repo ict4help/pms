@@ -21,7 +21,7 @@
             </th>
             <th>
                 <!-- <input type="text" name="item_id" id="itemId" class="form-control" aria-label="itemId"> -->
-                <select class="form-select" name="item_id[]" id="itemId" aria-label="itemId">
+                <select class="form-select" name="item_id[]" id="itemId" aria-label="itemId" required>
                     <option value="" disabled selected>{{ __('Select...') }}</option>
                     @foreach($items as $item) <option value="{{ $item->id }}">{{ $item->item_name }}</option>@endforeach
                 </select>
@@ -30,13 +30,13 @@
                 <input type="text" name="item_code[]" id="itemCode" class="form-control item_code" aria-label="itemCode" readonly>
             </th>
             <th>
-                <input type="number" step="any" min="0" max="5" name="tax_id[]" id="taxId" class="form-control tax_id" aria-label="taxId" readonly>
+                <input type="text" name="tax_id[]" id="taxId" class="form-control tax_id" aria-label="taxId" readonly>
             </th>
             <th>
-                <input type="number" step="any" min="0" max="15" name="price[]" id="priceItem" class="form-control price" aria-label="priceItem" readonly>
+                <input type="text" name="price[]" id="priceItem" class="form-control price" aria-label="priceItem" readonly>
             </th>
             <th>
-                <select class="form-select item-select" name="unit_id[]" aria-label="unitID" required>
+                <select class="form-select item-select" name="unit_id[]" aria-label="unitID" readonly>
                     <option value="" disabled selected>{{ __("Select...") }}</option>
                     @foreach($units as $unit)
                         <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>
@@ -44,10 +44,10 @@
                 </select>
             </th>
             <th>
-                <input type="number" step="any" min="0" max="15" name="qty[]" id="qtyItem" class="form-control qty" aria-label="qtyItem">
+                <input type="number" step="any" min="0" max="15" name="qty[]" id="qtyItem" class="form-control qty" aria-label="qtyItem" required>
             </th>
             <th>
-                <input type="number" step="any" min="0" max="5" value="0" name="discount[]" id="discountItem" class="form-control discount" aria-label="discountItem">
+                <input type="number" step="any" min="0" max="5" value="0" name="discount[]" id="discountItem" class="form-control discount" aria-label="discountItem" required>
             </th>
             <th>
                 <input type="text" class="form-control subtotal" name="subtotal[]" disabled>

@@ -206,14 +206,14 @@ $(document).ready(function() {
                 <th><input type="text" name="tax_id[]" class="form-control tax_id" readonly></th>
                 <th><input type="text" name="price[]" class="form-control price" readonly></th>
                 <th>
-                    <select class="form-select item-select" name="unit[]" aria-label="unitID" required>
+                    <select class="form-select item-select" name="unit_id[]" aria-label="unitID" readonly>
                         <option value="" disabled selected>{{ __("Select...") }}</option>
                         @foreach($units as $unit)
                             <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>
                         @endforeach
                     </select>
                 </th>
-                <th><input type="number" step="any" min="0" max="15" value="0" name="qty[]" class="form-control qty" required></th>
+                <th><input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required></th>
                 <th><input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required></th>
                 <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
                 <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
@@ -248,14 +248,16 @@ $(document).ready(function() {
             row.find('[name="item_code[]"]').val(''); // Resetare celule
             row.find('[name="tax_id[]"]').val('');
             row.find('[name="price[]"]').val('');
-            row.find('[name="unit[]"]').val('');
+            row.find('[name="unit_id[]"]').val('');
+            row.find('.unit_id_hidden').val('');
+            row.find('.unit_id_display').val('');
 
             // Update values with received data
             $.each(data, function(create, pathObj){
                 row.find('[name="item_code[]"]').val(pathObj.item_code);
                 row.find('[name="tax_id[]"]').val(pathObj.tax_id);
                 row.find('[name="price[]"]').val(pathObj.price);
-                row.find('[name="unit[]"]').val(pathObj.unit);
+                row.find('[name="unit_id[]"]').val(pathObj.unit_id);
             });
 
             // Recalculate subtotals and totals after population
