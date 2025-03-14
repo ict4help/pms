@@ -11,7 +11,7 @@ class Invoice extends Model
 {
     //
     protected $table = 'invoices';
-    protected $fillable = ['company_id', 'supplier_id', 'customer_id', 'project_id', 'invoice_number', 'status', 'invoicedate', 'duedate', 'typecode', 'descriptioncode', 'assigned_to', 'note', 'created_by', 'updated_by'];
+    protected $fillable = ['company_id', 'supplier_id', 'customer_id', 'project_id', 'invoice_number', 'status', 'paid', 'invoicedate', 'duedate', 'typecode', 'descriptioncode', 'assigned_to', 'note', 'created_by', 'updated_by'];
 
     public function invoiceUserName()
     {

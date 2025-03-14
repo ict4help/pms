@@ -75,6 +75,7 @@ use Carbon\Carbon as Carbon;
                                     <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Delete"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
                                     <a href="{{ route('invoice.generatePDF',[$invoice->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Export PDF"><i class="bi bi-filetype-pdf"></i></a>
+                                    <a href="{{ route('invoice.cloneInvoice',[$invoice->id]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Clone" onclick="return confirm('{{__('Clone Confirm')}}');"><i class="bi bi-copy"></i></a>
                                 </div>
                             </td>
                         </tr>                                            

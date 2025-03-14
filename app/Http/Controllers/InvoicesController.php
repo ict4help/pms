@@ -279,6 +279,25 @@ class InvoicesController extends Controller
         return $pdf->download("$invoices->invoice_number.pdf");
     }
 
+    public function cloneInvoice(string $id)
+    {
+        //
+        $invoiceid = Invoice::findOrFail($id);
+        $createdby = Auth::user()->id;
+        $createdat = Now();
+
+        $invid = Invoice::orderBy('id', 'desc')->max('id');
+        $invnr = '000000' + $invid + 1;
+        $invoicenumber = 'INV-' . $invnr;
+        //dd($invnr);
+
+        //dd($invoiceid->paid);
+
+        DB::insert('INSERT INTO invoices (company_id, supplier_id, customer_id, project_id, invoice_number, status, paid, invoicedate, duedate, typecode, descriptioncode, assigned_to, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($invoiceid->company_id, $invoiceid->supplier_id, $invoiceid->customer_id, $invoiceid->project_id, $invoicenumber, $invoiceid->status, $invoiceid->paid, $invoiceid->invoicedate, $invoiceid->duedate, $invoiceid->typecode, $invoiceid->descriptioncode, $invoiceid->assigned_to, $invoiceid->note, $invoiceid->created_by, $createdat));
+
+        return redirect()->back()->with('success', 'Clone executed with success!');
+    }
+
     /**
      * Remove the specified resource from storage.
      */

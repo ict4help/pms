@@ -309,6 +309,7 @@ Route::middleware('auth')->group(function () {
         ]);
     });
     Route::get('/invoice/{id}/pdf', [InvoicesController::class, 'generatePDF'])->name('invoice.generatePDF');
+    Route::get('/invoice/{id}/clone', [InvoicesController::class, 'cloneInvoice'])->name('invoice.cloneInvoice');
 
     //InvoiceItem
     Route::resource('invoiceitem', 'App\Http\Controllers\InvoiceItemsController');
