@@ -211,7 +211,7 @@
                     @if($amount_due > 0)
                     <div class="col-sm-2 p-4 mb-2 text-end text-warning border-bottom">                        
                         <b>You own money = {{ $amount_due }} {{ $currency }}</b>
-                    @elseif($amount_due = 0)
+                    @elseif($amount_due == 0)
                     <div class="col-sm-2 p-4 mb-2 text-end text-success border-bottom"> 
                         <b style="text-bg-primary">{{ $amount_due }} {{ $currency }}</b>
                     </div>
