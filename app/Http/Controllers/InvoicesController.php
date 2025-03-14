@@ -94,7 +94,7 @@ class InvoicesController extends Controller
         $item_code = Request::get('item_code');
         $tax_id = Request::get('tax_id');
         $price = Request::get('price');
-        $unit = Request::get('unit_id');
+        $unit_id = Request::get('unit_id');
         $qty = Request::get('qty');
         $discount = Request::get('discount');
         $ids = Invoice::orderBy('id', 'desc')->max('id');

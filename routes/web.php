@@ -284,9 +284,29 @@ Route::middleware('auth')->group(function () {
     Route::resource('invoice', 'App\Http\Controllers\InvoicesController');
     Route::post('invoice_mass_destroy', [InvoicesController::class, 'massDestroy'])->name('invoice.mass_destroy');
     Route::get('itemid-dropdown', function(Request $request){
-        $itemid = $request::input(['item_id']);
+        /*$itemid = $request::input(['item_id']);
         $item1 = App\Models\Item::where('id', $itemid)->where('status', 'Active')->orderBy('id', 'asc')->get();
-        return Response::json($item1);
+        return Response::json($item1);*/
+
+        $itemid = $request::input('item_id');
+
+        // Fetch the item with its unit relationship
+        $item = Item::where('id', $itemid)
+                    ->where('status', 'Active')
+                    ->with('itemUnit') // Use Eloquent relationship
+                    ->first(); // Fetch a single item
+
+        if (!$item) {
+            return response()->json(['error' => 'Item not found'], 404);
+        }
+
+        return response()->json([
+            'item_code' => $item->item_code,
+            'tax_id' => $item->tax_id,
+            'price' => $item->price,
+            'unit_id' => $item->unit_id,
+            'unitname' => $item->itemUnit ? $item->itemUnit->unitname : '' // Fetch unit name
+        ]);
     });
     Route::get('/invoice/{id}/pdf', [InvoicesController::class, 'generatePDF'])->name('invoice.generatePDF');
 

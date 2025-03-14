@@ -36,12 +36,8 @@
                 <input type="text" name="price[]" id="priceItem" class="form-control price" aria-label="priceItem" readonly>
             </th>
             <th>
-                <select class="form-select item-select" name="unit_id[]" aria-label="unitID" readonly>
-                    <option value="" disabled selected>{{ __("Select...") }}</option>
-                    @foreach($units as $unit)
-                        <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>
-                    @endforeach
-                </select>
+                <input type="hidden" name="unit_id[]" id="unitItem" class="form-control unit_id" aria-label="unitItem"> <!-- Stores Unit ID -->
+                <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
             </th>
             <th>
                 <input type="number" step="any" min="0" max="15" name="qty[]" id="qtyItem" class="form-control qty" aria-label="qtyItem" required>

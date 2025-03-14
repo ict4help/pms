@@ -89,7 +89,7 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-5 mb-4">
+                    <div class="col-sm-6 mb-4">
                         <label class="input-group mb-1" for="statusInvoice">{{ __('Status') }}</label>
                         <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required="true">
                             <!-- <option value="" disabled selected>{{ __('Select an option...') }}</option> -->
@@ -101,7 +101,12 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-7 mb-4">
+                    <div class="col-sm-6 mb-4">
+                        <label class="input-group mb-1" for="paidInvoice">{{ __('Paid Amount') }}</label>
+                        <input type="number" step="any" name="paid" value="0" id="paidInvoice" class="form-control" aria-label="paidInvoice" required>
+                    </div>
+
+                    <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="assignedTo">{{ __('Assigned To') }}</label>
                         <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required="true">
                             <option value="" disabled selected>{{ __('Select an option...') }}</option>
@@ -243,7 +248,7 @@ $(document).ready(function() {
         var item_id1 = $(this).val(); // Selected ID
         var row = $(this).closest('tr'); // Find the current row
 
-        // Perform the AJAX call
+        /*// Perform the AJAX call
         $.get('{{url('itemid-dropdown')}}?item_id=' + item_id1, function(data){
             row.find('[name="item_code[]"]').val(''); // Resetare celule
             row.find('[name="tax_id[]"]').val('');
@@ -265,6 +270,33 @@ $(document).ready(function() {
                 calculateTotalNetUpdated();
                 calculateTotalVATUpdated();
                 calculateTotalBrutUpdated();
+        });*/
+
+        // Perform AJAX call
+        $.get('{{ url('itemid-dropdown') }}?item_id=' + item_id1, function(data) {
+            if (data.error) {
+                alert(data.error); // Show error if item is not found
+                return;
+            }
+
+            // Reset fields before updating
+            row.find('[name="item_code[]"]').val('');
+            row.find('[name="tax_id[]"]').val('');
+            row.find('[name="price[]"]').val('');
+            row.find('[name="unit_id[]"]').val('');
+            row.find('[name="unitname[]"]').val('');
+
+            // Update fields with received data
+            row.find('[name="item_code[]"]').val(data.item_code);
+            row.find('[name="tax_id[]"]').val(data.tax_id);
+            row.find('[name="price[]"]').val(data.price).trigger('change');
+            row.find('[name="unit_id[]"]').val(data.unit_id);
+            row.find('[name="unitname[]"]').val(data.unitname); // Correctly set unit name
+
+            // Manually trigger calculations after updating fields
+            row.find('.price, .qty, .discount').trigger('input');
+        }).fail(function(xhr) {
+            alert("Error: " + xhr.responseText); // Display error message
         });
     });
 
