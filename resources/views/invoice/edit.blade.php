@@ -338,9 +338,9 @@ $(document).ready(function(){
     $('#add').click(function(){  
         i++;
 
-        $('#exampleInvoiceItemAddRow').append(`
+        $('#exampleInvoiceItemAddRow tbody').append(`
             <tr id="row${i}">
-                <th><button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove"><i class="bi bi-x-square"></i></th>
+                <th><button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove"><i class="bi bi-x-square"></i></button></th>
                 <th>
                     <select class="form-select item-select" name="item_id[]" aria-label="itemId" required>
                         <option value="" disabled selected>{{ __("Select...") }}</option>
@@ -350,17 +350,13 @@ $(document).ready(function(){
                     </select>
                 </th>
                 <th><input type="text" name="item_code[]" class="form-control item_code" readonly></th>
-                <th><input type="number" step="any" min="0" max="5" name="tax_id[]" class="form-control tax_id" readonly></th>
-                <th><input type="number" step="any" min="0" max="15" name="price[]" class="form-control price" readonly></th>
+                <th><input type="text" name="tax_id[]" class="form-control tax_id" readonly></th>
+                <th><input type="text" name="price[]" class="form-control price" readonly></th>
                 <th>
-                    <select class="form-select item-select" name="unit_id[]" aria-label="unitID" required>
-                        <option value="" disabled selected>{{ __("Select...") }}</option>
-                        @foreach($units as $unit)
-                            <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>
-                        @endforeach
-                    </select>
+                    <input type="hidden" name="unit_id[]" id="unitItem" class="form-control unit_id" aria-label="unitItem"> <!-- Stores Unit ID -->
+                    <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
                 </th>
-                <th><input type="number" step="any" min="0" max="15" value="0" name="qty[]" class="form-control qty" required></th>
+                <th><input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required></th>
                 <th><input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required></th>
                 <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
                 <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
@@ -381,23 +377,24 @@ $(document).ready(function(){
 
     // Populate item details dynamically
     $(document).on('change', '[name="item_id[]"]', function(e){
-        const itemId = $(this).val(); // Selected item ID
-        const row = $(this).closest('tr'); // Current row
+        var item_id1 = $(this).val(); // Selected ID
+        var row = $(this).closest('tr'); // Find the current row
 
-        // Perform the AJAX call
-        $.get('{{url('itemid-dropdown')}}?item_id=' + itemId, function(data){
-            // Reset fields before populating
-            row.find('[name="item_code[]"]').val(''); // Reset cells
+        /*// Perform the AJAX call
+        $.get('{{url('itemid-dropdown')}}?item_id=' + item_id1, function(data){
+            row.find('[name="item_code[]"]').val(''); // Resetare celule
             row.find('[name="tax_id[]"]').val('');
             row.find('[name="price[]"]').val('');
-            row.find('[name="unit[]"]').val('');
+            row.find('[name="unit_id[]"]').val('');
+            row.find('.unit_id_hidden').val('');
+            row.find('.unit_id_display').val('');
 
             // Update values with received data
             $.each(data, function(create, pathObj){
                 row.find('[name="item_code[]"]').val(pathObj.item_code);
                 row.find('[name="tax_id[]"]').val(pathObj.tax_id);
                 row.find('[name="price[]"]').val(pathObj.price);
-                row.find('[name="unit[]"]').val(pathObj.unit);
+                row.find('[name="unit_id[]"]').val(pathObj.unit_id);
             });
 
             // Recalculate subtotals and totals after population
@@ -405,6 +402,33 @@ $(document).ready(function(){
                 calculateTotalNetUpdated();
                 calculateTotalVATUpdated();
                 calculateTotalBrutUpdated();
+        });*/
+
+        // Perform AJAX call
+        $.get('{{ url('itemid-dropdown') }}?item_id=' + item_id1, function(data) {
+            if (data.error) {
+                alert(data.error); // Show error if item is not found
+                return;
+            }
+
+            // Reset fields before updating
+            row.find('[name="item_code[]"]').val('');
+            row.find('[name="tax_id[]"]').val('');
+            row.find('[name="price[]"]').val('');
+            row.find('[name="unit_id[]"]').val('');
+            row.find('[name="unitname[]"]').val('');
+
+            // Update fields with received data
+            row.find('[name="item_code[]"]').val(data.item_code);
+            row.find('[name="tax_id[]"]').val(data.tax_id);
+            row.find('[name="price[]"]').val(data.price).trigger('change');
+            row.find('[name="unit_id[]"]').val(data.unit_id);
+            row.find('[name="unitname[]"]').val(data.unitname); // Correctly set unit name
+
+            // Manually trigger calculations after updating fields
+            row.find('.price, .qty, .discount').trigger('input');
+        }).fail(function(xhr) {
+            alert("Error: " + xhr.responseText); // Display error message
         });
     });
 

@@ -16,8 +16,9 @@
 	<div class="shadow p-4 mb-4">
 		<a href="{{route('invoice.index')}}" class="text-success">{{ __('Paid') }}<span class="float-end">{{ $invoicespaid }}</span></a><hr>
 		<?php
+		$invoicescount = Invoice::orderBy('id', 'desc')->count();
 		$invoicespaidcount = Invoice::where('status', 'Paid')->orderBy('id', 'desc')->count();
-		$paid = 100 - $invoicespaidcount;
+		$paid = $invoicescount - $invoicespaidcount;
 		//dd($paid);
 		?>
 		<div class="progress" style="height: 5px;">

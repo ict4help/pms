@@ -211,12 +211,8 @@ $(document).ready(function() {
                 <th><input type="text" name="tax_id[]" class="form-control tax_id" readonly></th>
                 <th><input type="text" name="price[]" class="form-control price" readonly></th>
                 <th>
-                    <select class="form-select item-select" name="unit_id[]" aria-label="unitID" readonly>
-                        <option value="" disabled selected>{{ __("Select...") }}</option>
-                        @foreach($units as $unit)
-                            <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>
-                        @endforeach
-                    </select>
+                    <input type="hidden" name="unit_id[]" id="unitItem" class="form-control unit_id" aria-label="unitItem"> <!-- Stores Unit ID -->
+                    <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
                 </th>
                 <th><input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required></th>
                 <th><input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required></th>
