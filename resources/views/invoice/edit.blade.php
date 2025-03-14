@@ -161,7 +161,7 @@
                                 Subtotal:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency }}{{ $totalnet }}
+                                {{ $currency }} {{ $totalnet }}
                                 <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
                             </div>
                         </div>
@@ -170,7 +170,7 @@
                                 VAT:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency }}{{ $totalvat }}
+                                {{ $currency }} {{ $totalvat }}
                                 <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
                             </div>
                         </div>
@@ -179,7 +179,7 @@
                                 Total:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency }}{{ $totalbrut }}
+                                {{ $currency }} {{ $totalbrut }}
                                 <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
                             </div>
                         </div>
@@ -250,14 +250,14 @@
                             </div>
                             @if($amount_due > 0)
                             <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
-                                <b>You own money ={{ $currency }}{{ $amount_due }}</b>
+                                <b>You own money ={{ $currency }} {{ $amount_due }}</b>
                             @elseif($amount_due == 0)
                             <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
-                                <b style="text-bg-primary">{{ $currency }}{{ $amount_due }}</b>
+                                <b style="text-bg-primary">{{ $currency }} {{ $amount_due }}</b>
                             </div>
                             @else
                             <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                                <b style="text-bg-primary">{{ $currency }}{{ $amount_due }}</b>
+                                <b style="text-bg-primary">{{ $currency }} {{ $amount_due }}</b>
                             </div>
                             @endif
                         </div>

@@ -20,33 +20,33 @@
             $todooverdue = include resource_path('views/todo/variable.php');
         @endphp
         @if($todooverdue > 0)
-        <a href="{{route('todo.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="ToDo"><i class="bi bi-check2-square top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $todooverdue }}</span></a>
+        <a href="{{route('todo.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="ToDo Overdue"><i class="bi bi-check2-square top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $todooverdue }}</span></a>
         @else
-        <a href="{{route('todo.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="ToDo"><i class="bi bi-check2-square top-0 position-absolute"></i></a>
+        <a href="{{route('todo.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="ToDo Overdue"><i class="bi bi-check2-square top-0 position-absolute"></i></a>
         @endif
          @php
             $taskdateoverdue = include resource_path('views/task/variable.php');
         @endphp
         @if($taskdateoverdue > 0)
-        <a href="{{route('task.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tasks"><i class="bi bi-list-task top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $taskdateoverdue }}</span></a>
+        <a href="{{route('task.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tasks Overdue"><i class="bi bi-list-task top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $taskdateoverdue }}</span></a>
         @else
-        <a href="{{route('task.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tasks"><i class="bi bi-list-task top-0 position-absolute"></i></a>
+        <a href="{{route('task.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tasks Overdue"><i class="bi bi-list-task top-0 position-absolute"></i></a>
         @endif
         @php
             $invoicedateoverdue = include resource_path('views/invoice/variable.php');
         @endphp
         @if($invoicedateoverdue > 0)
-        <a href="{{route('invoice.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Invoice"><i class="bi bi-receipt-cutoff top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $invoicedateoverdue }}</span></a>
+        <a href="{{route('invoice.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Invoice Overdue"><i class="bi bi-receipt-cutoff top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $invoicedateoverdue }}</span></a>
         @else
-        <a href="{{route('invoice.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Invoice"><i class="bi bi-receipt-cutoff top-0 position-absolute"></i></a>
+        <a href="{{route('invoice.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Invoice Overdue"><i class="bi bi-receipt-cutoff top-0 position-absolute"></i></a>
         @endif
         @php
             $projectdateoverdue = include resource_path('views/project/variable.php');
         @endphp
         @if($projectdateoverdue > 0)
-        <a href="{{route('project.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Project"><i class="bi bi-cast top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $projectdateoverdue }}</span></a>
+        <a href="{{route('project.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Project Overdue"><i class="bi bi-cast top-0 position-absolute"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="width: 15px; height: 15px;">{{ $projectdateoverdue }}</span></a>
         @else
-        <a href="{{route('project.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Project"><i class="bi bi-cast top-0 position-absolute"></i></a>
+        <a href="{{route('project.index')}}" type="button" class="btn position-relative" style="width: 20px; height: 20px;" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Project Overdue"><i class="bi bi-cast top-0 position-absolute"></i></a>
         @endif
         <span class="dropdown">
           <button class="btn btn-md text-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
