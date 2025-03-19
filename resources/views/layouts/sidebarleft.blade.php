@@ -84,7 +84,7 @@
             <a href="{{url('description')}}">Description</a>
             <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
         @else 
-            <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}} date()</p></a></div>
+            <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
         @endif
         <hr><div class="text-center">{{date(NOW())}}</div>
     </div>

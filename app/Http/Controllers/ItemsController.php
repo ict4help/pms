@@ -73,9 +73,10 @@ class ItemsController extends Controller
     {
         //
         $groupname = Request::get('group_name');
+        $status = Request::get('status');
         $createdby = Auth::user()->id;
 
-        Group::orderBy('id', 'desc')->insert(['group_name' => $groupname, 'created_by' => $createdby]);
+        Group::orderBy('id', 'desc')->insert(['group_name' => $groupname, 'status' => $status, 'created_by' => $createdby]);
 
         return back();
         /*return redirect()->route('item.create');*/

@@ -22,6 +22,9 @@ return new class extends Migration
             $table->string('showdescr', 3);
             $table->longText('googleanalytic')->nullable();
             $table->string('googleanalyticstatus', 8)->nullable();
+            $table->string('menustylesheetshowstatus', 8)->nullable();
+            $table->longText('menustylesheetshow')->nullable();
+            $table->longText('menustylesheetnotshow')->nullable();
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -31,12 +34,42 @@ return new class extends Migration
         DB::table('generals')->insert(
             array(
                 'appname' => 'Project Management System',
+                'license' => '0',
                 'imgheight' => '40',
                 'imgwidth' => '90',
                 'sitepath' => 'https://allinsidemarket.eu',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
                 'googleanalyticstatus' => 'Disabled',
+                'menustylesheetshowstatus' => 'Disabled',
+                'menustylesheetshow' => '<style type="text/css">
+                @media (min-width: 768px) {
+                #sidebar-nav {
+                    width: 240px; /* Wide sidebar */
+                    display: block !important; /* Always visible */
+                    opacity: 1;
+                }
+
+                #sidebar-nav.collapse:not(.show) {
+                    width: 240px; /* Prevent hiding on large screens */
+                    overflow: visible;
+                    opacity: 1;
+                }
+                }</style>',
+                'menustylesheetnotshow' => '<style type="text/css">\n
+                @media (min-width: 768px) {
+                    #sidebar-nav {
+                        width: 240px; /* Wide sidebar */
+                        /*display: block !important;*/ /* Always visible */
+                        opacity: 1;
+                    }
+
+                    #sidebar-nav.collapse:not(.show) {
+                        width: 240px; /* Prevent hiding on large screens */
+                        overflow: visible;
+                        opacity: 1;
+                    }
+                }</style>',
                 'created_by' => '1',
                 'created_at' => Now()
             )

@@ -73,6 +73,7 @@ class GeneralsController extends Controller
         $request->showdescr = Request::get('showdescr');
         $request->googleanalytic = Request::get('googleanalytic');
         $request->googleanalyticstatus = Request::get('googleanalyticstatus');
+        $request->menustylesheetshowstatus = Request::get('menustylesheetshowstatus');
         $request->updated_by = Auth::user()->id;
 
         //dd($request->license);

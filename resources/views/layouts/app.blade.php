@@ -16,18 +16,34 @@
             use App\Models\General;
         ?>
         
-            <?php
-                if(Schema::hasTable('generals')){                    
-                    $checkGoogleStatus = General::orderBy('id', 'desc')->value('googleanalyticstatus');
-                    $googleAnalytic = General::orderBy('id', 'desc')->value('googleanalytic');
-                    if ($checkGoogleStatus == 'Enabled') {
-                        echo($googleAnalytic);
-                    }else{}
+        <?php
+            if(Schema::hasTable('generals')){                    
+                $checkGoogleStatus = General::orderBy('id', 'desc')->value('googleanalyticstatus');
+                $googleAnalytic = General::orderBy('id', 'desc')->value('googleanalytic');
+
+                if ($checkGoogleStatus == 'Enabled') {
+                    echo($googleAnalytic);
                 }else{}
-            ?>
+            }else{}
+        ?>
 
         <!-- Scripts -->
         @include('partials.stylesheets')
+
+        <?php
+            if(Schema::hasTable('generals')){                    
+                $checkMenuStatus = General::orderBy('id', 'desc')->value('menustylesheetshowstatus');
+                $menuStylesheetShow = General::orderBy('id', 'desc')->value('menustylesheetshow');
+                $menuStylesheetNotShow = General::orderBy('id', 'desc')->value('menustylesheetnotshow');
+                //dd($menuStylesheetShow);
+
+                if ($checkMenuStatus == 'Enabled') {
+                    echo($menuStylesheetShow);
+                }else{
+                    echo($menuStylesheetNotShow);
+                }
+            }else{}
+        ?>
 
     </head>
 

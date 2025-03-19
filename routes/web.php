@@ -51,8 +51,8 @@ Route::get('welcome', function () {
 Route::get('/documentation', function () { return view('documentation');});
 Route::get('/description', function () { return view('description');});
 
-Route::get('/uploadIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconDashboard')->name('uploadIconDashboard');
-Route::get('/uploadIcon/', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconLogin')->name('uploadIconLogin');
+//Route::get('/uploadIconDashboard/', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconDashboard')->name('uploadIconDashboard');
+Route::get('/uploadIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconLogin')->name('uploadIconLogin');
 Route::get('/getBackground/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getBackgroundIcon')->name('getBackgroundImage');
 Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIcon')->name('getIcon');
     

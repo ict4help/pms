@@ -103,7 +103,7 @@
         </div>
 
         <!-- {{ __('general.Google_Analytic') }} -->
-        <div class="col-sm-12 col-md-12 mb-4">
+        <div class="col-sm-12 col-md-6 mb-4">
             <div class="card text-start p-2">
             <div class="input-group">
             <label class="input-group-text text-success" for="googleAnalyticStatus">{{ __('Google Analytic Status') }}</label>
@@ -115,10 +115,31 @@
             </div>
             <label class="input-group-text text-success" for="googleAnalytic">{{ __('Google Analytic Code') }}</label>
             @if($generals->googleanalyticstatus == 'Enabled')
-            <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic" required>{{ $generals->googleanalytic }}</textarea>
+            <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic">{{ $generals->googleanalytic }}</textarea>
             </div>
             @else
             <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic" readonly="true">{{ $generals->googleanalytic }}</textarea>
+            </div>
+            @endif
+        </div>
+
+        <!-- {{ __('general.Menu Show Stylesheet') }} -->
+        <div class="col-sm-12 col-md-6 mb-4">
+            <div class="card text-start p-2">
+            <div class="input-group">
+            <label class="input-group-text text-success" for="menuStylesheetShowStatus">{{ __('Menu Show Stylesheet Status') }}</label>
+            <select required class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="menuStylesheetShowStatus">
+                <option value="{{ $generals->menustylesheetshowstatus }}" selected require>{{ $generals->menustylesheetshowstatus }}</option>
+                <option value="{{ ('Enabled') }}">{{ __('Enabled') }}</option>
+                <option value="{{ ('Disabled') }}">{{ __('Disabled') }}</option>
+            </select>
+            </div>
+            <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('Menu Stylesheet Code') }}</label>
+            @if($generals->menustylesheetshowstatus == 'Enabled')
+            <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="10" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $generals->menustylesheetshow }}</textarea>
+            </div>
+            @else
+            <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="10" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $generals->menustylesheetnotshow }}</textarea>
             </div>
             @endif
         </div>
@@ -128,6 +149,8 @@
     <a href="{{ route('general.index') }}" class="btn btn-sm btn-danger">Cancel</a>
     </form>
 
+@elseif(General::isUser())
+    @include('general.edit_for_user')
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
     Forbiden access on this page. Please contact the Admin!
