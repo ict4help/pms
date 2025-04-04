@@ -7,7 +7,7 @@
 			if ($invoicescount - $invoicesunpaidcount == 0) {				
 				$paid = 100;
 			}else{
-				$paid = ($invoicesunpaidcount * 100) / $invoicescount;
+				$paid = ($invoicesunpaidcount * 100) / $invoicescount + 5; //we added 5 just to show a small line if is zero
 			}			
 			//dd($paid);
 		?>
@@ -43,7 +43,7 @@
 			if ($invoicescount - $invoicespaidcount == 0) {				
 				$paid = 100;
 			}else{
-				$paid = ($invoicespaidcount * 100) / $invoicescount;
+				$paid = ($invoicespaidcount * 100) / $invoicescount + 5;
 			}			
 			//dd($paid);
 		?>

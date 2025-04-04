@@ -1,6 +1,6 @@
 <div class="row">
 	<div class="col-sm-12 col-md-4">
-		<div class="card">
+		<div class="card shadow">
 			<div class="card-header bg-white">
 				{{ __('All Applications') }}
 			</div>
@@ -11,7 +11,7 @@
 	</div>
 
 	<div class="col-sm-12 col-md-4">
-		<div class="card">
+		<div class="card shadow">
 			<div class="card-header bg-white">
 				{{ __('My Tasks') }}
 			</div>
@@ -19,7 +19,7 @@
 				<canvas id="myChartTasks"></canvas>
 			</div>
 		</div>&nbsp;
-		<div class="card">
+		<div class="card shadow">
 			<div class="card-header bg-white">
 				{{ __('My ToDo') }}
 			</div>
@@ -30,7 +30,7 @@
 	</div>
 
 	<div class="col-sm-12 col-md-4">
-		<div class="card">
+		<div class="card shadow">
 			<div class="card-header bg-white">
 				{{ __('My Projects') }}
 			</div>

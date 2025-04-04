@@ -64,6 +64,11 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'id');
     }
 
+    public function createdUserName()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
     public function updatedUserName()
     {
         return $this->belongsTo(User::class, 'updated_by');

@@ -1,5 +1,5 @@
 <table id="exampleContactDashboard" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($contactall) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
-    <thead style="width: 100%">
+    <thead>
         <tr class="text-bg-secondary">
             <th>{{ __('Customer') }}</th>
             <th>{{ __('Title') }}</th>

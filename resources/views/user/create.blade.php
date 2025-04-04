@@ -20,13 +20,13 @@
             <!-- <div class="mb-1 form-group"> -->
 
             <div class="col-sm-5 mb-2">
-                <label class="input-group mb-1" for="nameUser">{{ __('Name') }}</label>
-                <input type="text" name="name" id="nameUser" class="form-control" aria-label="nameUser" required>
+                <label class="input-group mb-1" for="nameUser">{{ __('Name (max. 45 char.)') }}</label>
+                <input type="text" name="name" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="nameUser" class="form-control" aria-label="nameUser" required>
             </div>
 
             <div class="col-sm-2 mb-2">
                 <label class="input-group mb-1" for="userName">{{ __('Username (max. 10 char.)') }}</label>
-                <input type="text" name="username" id="userName" class="form-control" aria-label="userName" required>
+                <input type="text" name="username" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="userName" class="form-control" aria-label="userName" required>
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -38,13 +38,13 @@
             </div>
 
             <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="emailUser">{{ __('Email') }}</label>
-                <input type="text" name="email" id="emailUser" class="form-control" aria-label="emailUser" required>
+                <label class="input-group mb-1" for="emailUser">{{ __('Email (max. 45 char.)') }}</label>
+                <input type="text" name="email" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="emailUser" class="form-control" aria-label="emailUser" required>
             </div>
 
             <div class="col-sm-3 mb-2">
                 <label class="input-group mb-1" for="passwordUser">{{ __('Password (min. 8 char.)') }}</label>
-                <input type="password" name="password" id="passwordUser" class="form-control" aria-label="passwordUser" required>
+                <input type="password" name="password" minlength="8" maxlength="100" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="passwordUser" class="form-control" aria-label="passwordUser" required>
             </div>
 
             <div class="col-sm-2 mb-4">

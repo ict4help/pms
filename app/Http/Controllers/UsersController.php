@@ -106,10 +106,21 @@ class UsersController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $passwordcheck = Request::get('password');
+
+        $user = User::where('id', $id)->update([
+            'role_id' => Request::get('role_id'),
+            'name' => Request::get('name'),
+            'username' => Request::get('username'),
+            'email' => Request::get('email'),
+            'password' => Hash::make(Request::get('password')),
+            'status' => Request::get('status'),
+            'updated_by' => Auth::user()->id,
+        ]);
+
+        // $passwordcheck = Request::get('password');
         //dd($passwordcheck);
 
-        if ($passwordcheck) {
+        /*if ($passwordcheck) {
                 Request::validate([
                 'name' => ['required', 'string', 'max:45'],
                 'password' => [Rules\Password::defaults()],
@@ -134,7 +145,7 @@ class UsersController extends Controller
                 'status' => Request::get('status'),
                 'updated_by' => Auth::user()->id,
             ]);
-        } 
+        } */
 
         return redirect()->route('user.index')->with('success', 'The record was saved!');
     }

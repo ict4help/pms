@@ -122,4 +122,4 @@
 });
 </script>
 
-@stop
+@endsection

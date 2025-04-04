@@ -286,14 +286,34 @@ class InvoicesController extends Controller
         $createdby = Auth::user()->id;
         $createdat = Now();
 
-        $invid = Invoice::orderBy('id', 'desc')->max('id');
-        $invnr = '000000' + $invid + 1;
+        $nextId = Invoice::orderBy('id', 'desc')->max('id');
+        $invnr = '000000' + $nextId + 1;
         $invoicenumber = 'INV-' . $invnr;
-        //dd($invnr);
 
-        //dd($invoiceid->paid);
+        //dd($nextId);
 
         DB::insert('INSERT INTO invoices (company_id, supplier_id, customer_id, project_id, invoice_number, status, paid, invoicedate, duedate, typecode, descriptioncode, assigned_to, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($invoiceid->company_id, $invoiceid->supplier_id, $invoiceid->customer_id, $invoiceid->project_id, $invoicenumber, $invoiceid->status, $invoiceid->paid, $invoiceid->invoicedate, $invoiceid->duedate, $invoiceid->typecode, $invoiceid->descriptioncode, $invoiceid->assigned_to, $invoiceid->note, $invoiceid->created_by, $createdat));
+
+        $newinvid = Invoice::orderBy('id', 'desc')->max('id');
+        $itemids = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+        //dd($itemids);
+
+        foreach ($itemids as $itemid) {
+            InvoiceItem::create([
+                'invoice_id' => $newinvid,
+                'item_id' => $itemid->item_id,
+                'item_code' => $itemid->item_code,
+                'tax_id' => $itemid->tax_id,
+                'unit_id' => $itemid->unit_id,
+                'price' => $itemid->price,
+                'qty' => $itemid->qty,
+                'discount' => $itemid->discount,
+                'totalnet' => $itemid->totalnet,
+                'totalbrut' => $itemid->totalbrut,
+                'totalvat' => $itemid->totalvat,
+                'created_by' => Auth::user()->id,
+            ]);
+        }
 
         return redirect()->back()->with('success', 'Clone executed with success!');
     }
@@ -321,6 +341,8 @@ class InvoicesController extends Controller
 
             //dd($invoiceitems);
             $invoices->delete();
+
+            DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
 
         }else{
         

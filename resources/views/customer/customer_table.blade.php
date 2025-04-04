@@ -11,7 +11,7 @@
             <th>{{ __('Address') }}</th>
             <th>{{ __('Website') }}</th>
             <th>{{ __('Status') }}</th>
-            <th>{{ __('Billing Country') }}</th>
+            <!-- <th>{{ __('Billing Country') }}</th>
             <th>{{ __('Billing County/Area') }}</th>
             <th>{{ __('Billing Address') }}</th>
             <th>{{ __('Billing City') }}</th>
@@ -20,7 +20,7 @@
             <th>{{ __('Latitude') }}</th>
             <th>{{ __('Curency') }}</th>
             <th>{{ __('Created By') }}</th>
-            <th>{{ __('Updated By') }}</th>
+            <th>{{ __('Updated By') }}</th> -->
             <th>{{__('Options') }}</th>
         </tr>
     </thead>
@@ -40,7 +40,7 @@
                     <td>{{ $customer->address }}</td>
                     <td>{{ $customer->website }}</td>
                     <td>{{ $customer->status }}</td>
-                    <td>{{ $customer->billing_country }}</td>
+                    <!-- <td>{{ $customer->billing_country }}</td>
                     <td>{{ $customer->billing_county }}</td>                            
                     <td>{{ $customer->billing_address }}</td>
                     <td>{{ $customer->billing_city }}</td>
@@ -49,7 +49,7 @@
                     <td>{{ $customer->latitude }}</td>
                     <td>{{ $customer->default_currency }}</td>
                     <td>{!! $customer->customerUserName['name'] ?? ''!!}</td>
-                    <td>{!! $customer->customerUserName['name'] ?? ''!!}</td>
+                    <td>{!! $customer->customerUserName['name'] ?? ''!!}</td> -->
                     <td>
                         <div class="input-group">
                             <a href="{{ route('customer.show',[$customer->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>

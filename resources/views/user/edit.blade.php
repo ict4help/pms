@@ -21,36 +21,36 @@
             <!-- <div class="mb-1 form-group"> -->
 
             <div class="col-sm-5 mb-2">
-                <label class="input-group mb-1" for="nameUser">{{ __('Name') }}</label>
-                <input type="text" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" placeholder="">
+                <label class="input-group mb-1" for="nameUser">{{ __('Name (max. 45 char.)') }}</label>
+                <input type="text" name="name" value="{{ $users->name }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="nameUser" class="form-control" aria-label="nameUser" required>
             </div>
 
             <div class="col-sm-2 mb-2">
-                <label class="input-group mb-1" for="userName">{{ __('Username') }}</label>
-                <input type="text" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" disabled>
+                <label class="input-group mb-1" for="userName">{{ __('Username (max. 10 char.)') }}</label>
+                <input type="text" name="username" value="{{ $users->username }}" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="userName" class="form-control" aria-label="userName" required>
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="roleId">{{ __('Role') }}</label>
-                <select class="form-select" name="role_id" id="roleId" aria-label="roleId" required="true">
+                <select class="form-select" name="role_id" id="roleId" aria-label="roleId" required>
                     <option value="{{ $users->role_id }}" selected>{!! $users->userRole['rolename'] ?? ''!!}</option>
                     @foreach($roles as $role) <option value="{{ $role->id }}">{{ $role->rolename }}</option>@endforeach
                 </select>
             </div>
 
             <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="emailUser">{{ __('Email') }}</label>
-                <input type="text" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" disabled>
+                <label class="input-group mb-1" for="emailUser">{{ __('Email (max. 45 char.)') }}</label>
+                <input type="text" name="email" value="{{ $users->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="emailUser" class="form-control" aria-label="emailUser" required>
             </div>
 
             <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="passwordUser">{{ __('Password') }}</label>
-                <input type="password" name="password" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="leave blank if you don't change it...">
+                <label class="input-group mb-1" for="passwordUser">{{ __('Password (min. 8 char.)') }}</label>
+                <input type="password" name="password" minlength="8" maxlength="100" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="Leave blank if you don't change it...">
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="unitStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required="true">
+                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required>
                     <option value="{{ $users->status }}" selected>{{ $users->status }}</option>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>

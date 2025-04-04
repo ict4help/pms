@@ -20,6 +20,7 @@
                 <tr class="text-bg-secondary">
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Username') }}</th>
+                    <th>{{ __('Email') }}</th>
                     <th>{{ __('Role') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Created By') }}</th>
@@ -35,9 +36,10 @@
                         <tr data-entry-id="{{ $user->id }}">
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->username }}</td>
+                            <td>{{ $user->email }}</td>
                             <td>{!! $user->userRole['rolename'] ?? ''!!}</td>
                             <td>{{ $user->status }}</td>
-                            <td>{!! $user->userName['name'] ?? ''!!}</td>
+                            <td>{!! $user->createdUserName['name'] ?? ''!!}</td>
                             <td>{!! $user->updatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">

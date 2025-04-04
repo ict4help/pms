@@ -33,8 +33,8 @@ use Carbon\Carbon as Carbon;
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Paid') }}</th>
                     <th>{{ __('Assigned To') }}</th>
-                    <th>{{ __('Created By') }}</th>
-                    <th>{{ __('Updated By') }}</th>
+                    <th>{{ __('Created') }}</th>
+                    <th>{{ __('Updated') }}</th>
                     <th>{{__('Options') }}</th>
                 </tr>
             </thead>

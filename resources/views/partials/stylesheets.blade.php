@@ -28,7 +28,7 @@
 }
 
 /* Full width for larger screens */
-/*@media (min-width: 768px) {
+@media (min-width: 768px) {
     #sidebar-nav {
         width: 240px; /* Wide sidebar */
         /*display: block !important;*/ /* Always visible */
@@ -40,7 +40,7 @@
         overflow: visible;
         opacity: 1;
     }
-}*/
+}
 
 /* change transition animation to width when entire sidebar is toggled */
 /*#sidebar-nav.collapse {
