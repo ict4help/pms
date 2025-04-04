@@ -51,18 +51,6 @@ class UsersController extends Controller
             'password' => ['required', Rules\Password::defaults()],
         ]);
 
-        /*$request = new User;
-
-        $request->role_id = Request::get('role_id'); 
-        $request->name = Request::get('name'); 
-        $request->username = Request::get('username');
-        $request->email = Request::get('name'); 
-        $request->password = Request::get('username');
-        $request->status = Request::get('status');
-        $request->created_by = Auth::user()->id;
-
-        $request->save();*/
-
         $user = User::create([
             'role_id' => Request::get('role_id'),
             'name' => Request::get('name'),
@@ -116,36 +104,6 @@ class UsersController extends Controller
             'status' => Request::get('status'),
             'updated_by' => Auth::user()->id,
         ]);
-
-        // $passwordcheck = Request::get('password');
-        //dd($passwordcheck);
-
-        /*if ($passwordcheck) {
-                Request::validate([
-                'name' => ['required', 'string', 'max:45'],
-                'password' => [Rules\Password::defaults()],
-            ]);
-
-            $user = User::where('id', $id)->update([
-                'role_id' => Request::get('role_id'),
-                'name' => Request::get('name'),
-                'password' => Hash::make(Request::get('password')),
-                'status' => Request::get('status'),
-                'updated_by' => Auth::user()->id,
-            ]);
-
-        }else{
-            Request::validate([
-                'name' => ['required', 'string', 'max:45'],
-            ]);
-
-            $user = User::where('id', $id)->update([
-                'role_id' => Request::get('role_id'),
-                'name' => Request::get('name'),
-                'status' => Request::get('status'),
-                'updated_by' => Auth::user()->id,
-            ]);
-        } */
 
         return redirect()->route('user.index')->with('success', 'The record was saved!');
     }
