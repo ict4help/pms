@@ -93,7 +93,7 @@
             },
             scrollX: true,
             responsive: true,
-            columnDefs: [{ width: '2%', targets: 0 }, { width: '20%', targets: 0 }] //the width of an column (e.g. 0 is first one)
+            columnDefs: [{ width: '2%', targets: 0 }] //the width of an column (e.g. 0 is first one)
         });
     </script>
 
