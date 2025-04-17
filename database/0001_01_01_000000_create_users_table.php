@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('role_id', 4);
+            $table->string('team_id', 4);
             $table->string('name', 45);
             $table->string('username', 10)->unique();
             $table->string('status', 8);
@@ -31,6 +32,7 @@ return new class extends Migration
             array(
                 [
                 'role_id' => '1',
+                'team_id' => '1',
                 'name' => 'SuperAdmin',
                 'username' => 'superadmin',
                 'status' => 'Active',
@@ -40,6 +42,7 @@ return new class extends Migration
                 ],
                 [
                 'role_id' => '2',
+                'team_id' => '1',
                 'name' => 'Admin',
                 'username' => 'admin',
                 'status' => 'Active',
@@ -49,6 +52,7 @@ return new class extends Migration
                 ],
                 [
                 'role_id' => '3',
+                'team_id' => '1',
                 'name' => 'User',
                 'username' => 'user',
                 'status' => 'Active',

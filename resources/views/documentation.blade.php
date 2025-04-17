@@ -12,11 +12,10 @@
         <p><a class="list-group-item-action" href="#list-item-1">Changelog</a></p>
         <p><a class="list-group-item-action" href="#list-item-2">Installation</a></p>
         <p><a class="list-group-item-action" href="#list-item-3">Server Requirements</a></p><hr>
-        <p><a class="list-group-item-action" href="#list-item-4">Purchase Code</a></p>
-        <p><a class="list-group-item-action" href="#list-item-5">License</a></p>
-        <p><a class="list-group-item-action" href="#list-item-6">Site & DB & Email Configuration</a></p><hr>
-        <p><a class="list-group-item-action" href="#list-item-7">Developer Guide</a></p>
-        <p><a class="list-group-item-action" href="#list-item-8">Setting</a></p>
+        <p><a class="list-group-item-action" href="#list-item-4">Purchase Code - License</a></p>
+        <p><a class="list-group-item-action" href="#list-item-5">Site & DB & Email Configuration</a></p><hr>
+        <p><a class="list-group-item-action" href="#list-item-6">Developer Guide</a></p>
+        <p><a class="list-group-item-action" href="#list-item-7">Setting</a></p>
       </div>
     </div>
     <div class="col-sm-9 col-md-9">
@@ -24,7 +23,7 @@
         <h4 id="list-item-0">Introduction</h4>
         <ul>
           <li>Manage projects, allocate resources, and monitor progress in real time with our intuitive Project Management System [PMS].</li> <li>Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0</li>
-          <li>Credentials to log in - superadmin@admin.com/superadmin123456 &  admin@admin.com/admin123456 & user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
+          <li>Credentials to log in - superadmin@admin.com/superadmin123456 &  admin@admin.com/admin123456 & user@admin.com/user123456 (Passwords must be changed after installation)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
           <li><a href="https://pmsdemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li>
           <li><a href="https://youtu.be/gxt4jAbxczo" target="_blank">Video Documentation</a></li>
         </ul>
@@ -49,14 +48,13 @@
             DOM PHP Extension<br>
             Mbstring PHP Extension<br>
         </ul>
-        <h4 id="list-item-4">Purchase Code</h4>
-        <ul>Fill up the code under Settings Menu</ul>
-        <ul><input type="text" class="form-control" value="XXXXXXXXXXXXXXXXXXXXX" disabled>
-          For more details, refer to the <a href="https://help.market.envato.com/hc/en-us/articles/202822600-Where-Is-My-Purchase-Code" target="_blank" rel="noreferrer">Where Is My Purchase Code?</a>
+        <h4 id="list-item-4">Purchase Code - License</h4>
+        <ul>Fill up the code under Settings-General Menu</ul>
+        <ul>
+          <input type="text" class="form-control" value="XXXXXXXXXXXXXXXXXXXXX" disabled>
+          <p>One license is valid for one client/domain. If you intend to use it for multiple clients/domains, you must purchase additional licenses.</p>
         </ul>
-        <h4 id="list-item-5">License</h4>
-        <ul>There are two types of licenses available:</p><ul><li><strong>Regular License:</strong><ul><li>For use in a single end product where end users are not charged to access or use.</li></ul></li><li><strong>Extended License:</strong><ul><li>For use in a single end product where end users can be charged to access or use.</li></ul></li></ul><div class="warning custom-block"><p class="custom-block-title">Warning</p><p>One license is valid for one client/domain. If you intend to use it for multiple clients/domains, you must purchase additional licenses.</p></div><p>For more details, refer to the <a href="https://codecanyon.net/licenses/standard" target="_blank" rel="noreferrer">Envato License Guide</a></ul>
-        <h4 id="list-item-6">Site & DB & Email Configuration</h4>
+        <h4 id="list-item-5">Site & DB & Email Configuration</h4>
         <ul>Update the .env file with the App name, Timezone data
           <div class="card bg-tertiar p-2">
             APP_NAME=PMS (change with any name)<br>
@@ -88,14 +86,14 @@
             MAIL_FROM_NAME="${APP_NAME}"<br>
           </div>For any help, please do not hesitate to contact us <a href="https:/helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
         </ul>
-        <h4 id="list-item-7">Developer Guide</h4>
+        <h4 id="list-item-6">Developer Guide</h4>
         <ul>We provide a guide to execute some artisan command under application user interface.
           <!-- <input type="text" class="form-control" value="Cache Clear | Config Clear | Composer Dump-Autoload | Route Clear" disabled> -->
           <div class="card bg-tertiar p-2">
             Cache Clear | Config Clear | Composer Dump-Autoload | Route Clear
           </div>For any help, please do not hesitate to contact us <a href="https:/helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
         </ul>
-        <h4 id="list-item-8">Setting</h4>
+        <h4 id="list-item-7">Setting</h4>
         <ul>Allows Admins to customize system preferences, user, roles, permissions, company details, artisan commands and notification settings.</ul>
       </div>
     </div>

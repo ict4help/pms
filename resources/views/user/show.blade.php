@@ -35,6 +35,14 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="teamId">{{ __('Team') }}</label>
+                <select class="form-select" name="team_id" id="teamId" aria-label="teamId" disabled>
+                    <option value="{{ $users->team_id }}" selected>{!! $users->userTeam['teamname'] ?? ''!!}</option>
+                    @foreach($teams as $team) <option value="{{ $team->id }}">{{ $team->teamname }}</option>@endforeach
+                </select>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="emailUser">{{ __('Email') }}</label>
                 <input type="text" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" disabled>
             </div>

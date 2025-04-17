@@ -22,6 +22,7 @@
                     <th>{{ __('Username') }}</th>
                     <th>{{ __('Email') }}</th>
                     <th>{{ __('Role') }}</th>
+                    <th>{{ __('Team') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated by') }}</th>
@@ -38,6 +39,7 @@
                             <td>{{ $user->username }}</td>
                             <td>{{ $user->email }}</td>
                             <td>{!! $user->userRole['rolename'] ?? ''!!}</td>
+                            <td>{!! $user->userTeam['teamname'] ?? ''!!}</td>
                             <td>{{ $user->status }}</td>
                             <td>{!! $user->createdUserName['name'] ?? ''!!}</td>
                             <td>{!! $user->updatedUserName['name'] ?? ''!!}</td>

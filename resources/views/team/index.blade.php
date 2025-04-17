@@ -1,0 +1,60 @@
+@extends('layouts.app')
+
+@section('content')
+
+<?php use App\Models\Team;?>
+
+@if(Auth::user()->role_id == 1)
+
+<title>{{ __('Team | View') }}</title>
+
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+
+    <div class="text-left fs-4"><b>{{ __('Team')}}</b>
+        <i class="bi bi-arrow-right-circle"></i>
+    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('team.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE TEAM') }}</b></a></button></div><hr>
+
+    <div class="p-3">
+        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($teams) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+            <thead>
+                <tr class="text-bg-secondary">
+                    <th>{{ __('Name') }}</th>
+                    <th>{{ __('Created By') }}</th>
+                    <th>{{ __('Updated By') }}</th>
+                    <th>{{__('Options') }}</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                @if (count($teams) > 0)
+                    @foreach ($teams as $team)
+                    
+                        <tr data-entry-id="{{ $team->id }}">
+                            <td>{{ $team->teamname }}</td>
+                            <td>{!! $team->teamUserName['name'] ?? ''!!}</td>
+                            <td>{!! $team->teamUpdatedUser['name'] ?? ''!!}</td>
+                            <td>
+                                <div class="input-team">
+                                    <a href="{{ route('team.show',[$team->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('team.edit',[$team->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                    <form method="POST" action="{{ route('team.destroy',[$team->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>                                            
+                    @endforeach
+                @else
+                @endif
+            </tbody>
+        </table>
+    </div>
+</div>
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    Forbiden access on this page. Please contact the SuperAdmin!
+    </div>
+@endif
+@stop

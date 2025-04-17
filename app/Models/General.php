@@ -10,7 +10,7 @@ use Auth;
 class General extends Model
 {
     protected $table = 'generals';
-    protected $fillable = ['appname', 'license', 'imgheight', 'imgwidth', 'sitepath', 'showdoc', 'showdescr', 'googleanalyticstatus', 'googleanalytic', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'created_by', 'updated_by'];
+    protected $fillable = ['appname', 'license', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'googleanalyticstatus', 'googleanalytic', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'created_by', 'updated_by'];
 
     public function generalUserName()
     {

@@ -8,10 +8,10 @@
             <th>{{ __('City') }}</th>
             <th>{{ __('ZIP') }}</th>
             <th>{{ __('County/Area') }}</th>
-            <th>{{ __('Address') }}</th>
+            <!-- <th>{{ __('Address') }}</th>
             <th>{{ __('Website') }}</th>
             <th>{{ __('Status') }}</th>
-            <!-- <th>{{ __('Billing Country') }}</th>
+            <th>{{ __('Billing Country') }}</th>
             <th>{{ __('Billing County/Area') }}</th>
             <th>{{ __('Billing Address') }}</th>
             <th>{{ __('Billing City') }}</th>
@@ -19,6 +19,8 @@
             <th>{{ __('Longitude') }}</th>
             <th>{{ __('Latitude') }}</th>
             <th>{{ __('Curency') }}</th>
+            <th>{{ __('Curency Position') }}</th>
+            <th>{{ __('License Key') }}</th>
             <th>{{ __('Created By') }}</th>
             <th>{{ __('Updated By') }}</th> -->
             <th>{{__('Options') }}</th>
@@ -37,10 +39,10 @@
                     <td>{{ $customer->city }}</td>
                     <td>{{ $customer->zip }}</td>
                     <td>{{ $customer->county }}</td>
-                    <td>{{ $customer->address }}</td>
+                    <!-- <td>{{ $customer->address }}</td>
                     <td>{{ $customer->website }}</td>
                     <td>{{ $customer->status }}</td>
-                    <!-- <td>{{ $customer->billing_country }}</td>
+                    <td>{{ $customer->billing_country }}</td>
                     <td>{{ $customer->billing_county }}</td>                            
                     <td>{{ $customer->billing_address }}</td>
                     <td>{{ $customer->billing_city }}</td>
@@ -48,6 +50,8 @@
                     <td>{{ $customer->longitude }}</td>
                     <td>{{ $customer->latitude }}</td>
                     <td>{{ $customer->default_currency }}</td>
+                    <td>{{ $customer->currency_position }}</td>
+                    <td>{{ $customer->license_key }}</td>
                     <td>{!! $customer->customerUserName['name'] ?? ''!!}</td>
                     <td>{!! $customer->customerUserName['name'] ?? ''!!}</td> -->
                     <td>

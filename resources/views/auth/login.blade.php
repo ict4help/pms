@@ -42,7 +42,13 @@
 
         <br><hr>
 
-        <x-nav-link class="w-full" href="{{ route('register') }}">{{ __('Register') }}</x-nav-link>
+        @php
+            $showregpage = include resource_path('views/auth/variable.php');
+        @endphp
+        @if($showregpage == 'YES')
+            <x-nav-link class="w-full" href="{{ route('register') }}">{{ __('Register') }}</x-nav-link>
+        @else
+        @endif
 
     </form>
 </x-guest-layout>

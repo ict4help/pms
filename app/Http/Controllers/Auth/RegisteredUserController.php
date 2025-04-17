@@ -19,7 +19,14 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        $showregpage = include resource_path('views/auth/variable.php');
+
+        if ($showregpage == 'YES') {
+            return view('auth.register');
+        }
+        else{
+            return view('auth.register_prohibited');
+        }
     }
 
     /**

@@ -16,10 +16,10 @@
     @csrf
     @method('PUT')
         
-    <div class="text-start">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-6 col-xlg-6 text-center mb-2">Customer Details<hr>
+            <div class="border p-2 align-items-start">
         <div class="row">
-            <!-- <div class="mb-1 form-group"> -->
-
             <div class="col-sm-6 col-md-6 mb-2">
                 <label class="input-group mb-1" for="customerName">{{ __('Customer Name') }}</label>
                 <input type="text" name="name" value="{{ $customers->name }}" id="customerName" class="form-control" aria-label="customerName" placeholder="">
@@ -73,7 +73,7 @@
                 <input type="text" name="county" value="{{ $customers->county }}" id="countyName" class="form-control" aria-label="countyName" placeholder="">
             </div>
 
-            <div class="col-sm-5 col-md-6 mb-2">
+            <div class="col-sm-12 col-md-12 mb-2">
                 <label class="input-group mb-1" for="addressName">{{ __('Address') }}</label>
                 <input type="text" name="address" value="{{ $customers->address }}" id="addressName" class="form-control" aria-label="addressName" placeholder="">
             </div>
@@ -102,62 +102,75 @@
                 </select>
             </div>
 
-            <div class="col-sm-3 col-md-6 mb-2">
-                <label class="input-group mb-1" for="billingCountry">{{ __('Billing Country') }}</label>
-                <select class="form-select" name="billing_country" id="billingCountry" aria-label="billingCountry" required="true">
-                    <option value="{{ $customers->billing_country }}" selected>{{ $customers->billing_country }}</option>
-                    @foreach($countries as $country) <option value="{{ $country->shortname }}">{{ $country->shortname }}</option>@endforeach
-                </select>
             </div>
+        </div>
+    </div>
 
-            <div class="col-sm-4 col-md-6 mb-2">
-                <label class="input-group mb-1" for="billingCounty">{{ __('Billing County/Area') }}</label>
-                <input type="text" name="billing_county" value="{{ $customers->billing_county }}" id="billingCounty" class="form-control" aria-label="billingCounty" placeholder="">
+        <div class="col-sm-12 col-md-12 col-lg-6 col-xlg-6 text-center">Billing Details<hr>
+            <div class="border p-2 align-items-start mb-2">
+                <div class="row">
+                    <div class="col-sm-3 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="billingCountry">{{ __('Billing Country') }}</label>
+                        <select class="form-select" name="billing_country" id="billingCountry" aria-label="billingCountry" required="true">
+                            <option value="{{ $customers->billing_country }}" selected>{{ $customers->billing_country }}</option>
+                            @foreach($countries as $country) <option value="{{ $country->shortname }}">{{ $country->shortname }}</option>@endforeach
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="billingCounty">{{ __('Billing County/Area') }}</label>
+                        <input type="text" name="billing_county" value="{{ $customers->billing_county }}" id="billingCounty" class="form-control" aria-label="billingCounty" placeholder="">
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 mb-2">
+                        <label class="input-group mb-1" for="billingAddress">{{ __('Billing Address') }}</label>
+                        <input type="text" name="billing_address" value="{{ $customers->billing_address }}" id="billingAddress" class="form-control" aria-label="billingAddress" placeholder="">
+                    </div>
+
+                    <div class="col-sm-3 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="billingCity">{{ __('Billing City') }}</label>
+                        <input type="text" name="billing_city" value="{{ $customers->billing_city }}" id="billing_city" class="form-control" aria-label="billing_city" placeholder="">
+                    </div>
+
+
+                    <div class="col-sm-4 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="billingZIP">{{ __('Billing ZIP') }}</label>
+                        <input type="text" name="billing_zip" value="{{ $customers->billing_zip }}" id="billingZIP" class="form-control" aria-label="billingZIP" placeholder="">
+                    </div>
+
+                    <div class="col-sm-3 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="longitudePosition">{{ __('Longitude') }}</label>
+                        <input type="text" name="longitude" value="{{ $customers->longitude }}" id="longitudePosition" class="form-control" aria-label="longitudePosition" placeholder="">
+                    </div>
+
+                    <div class="col-sm-3 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="latitudePosition">{{ __('Latitude') }}</label>
+                        <input type="text" name="latitude" value="{{ $customers->latitude }}" id="latitudePosition" class="form-control" aria-label="latitudePosition" placeholder="">
+                    </div>
+
+                    <div class="col-sm-3 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="defaultCurrency">{{ __('Curency') }}</label>
+                        <select class="form-select" name="default_currency" id="defaultCurrency" aria-label="defaultCurrency" required="true">
+                            <option value="{{ $customers->default_currency }}" selected>{{ $customers->default_currency }}</option>
+                            @foreach($curencies as $curency) <option value="{{ $curency->currencysymbol }}">{{ $curency->currencyname }}</option>@endforeach
+                        </select>
+                    </div>
+
+                    <div class="col-sm-3 col-md-6 mb-2">
+                        <label class="input-group mb-1" for="currencyPosition">{{ __('Currency Position') }}</label>
+                        <select class="form-select" name="currency_position" id="currencyPosition" aria-label="currencyPosition" required="true">
+                            <option value="{{ $customers->currency_position }}" selected>{{ $customers->currency_position }}</option>
+                            <option value="Before">{{ __('Before') }}</option>
+                            <option value="After">{{ __('After') }}</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 mb-2">
+                        <label class="input-group mb-1" for="licenseKey">{{ __('License Key') }}</label>
+                        <input type="text" name="license_key" value="{{ $customers->license_key }}" id="licenseKey" class="form-control" aria-label="licenseKey" placeholder="">
+                    </div>
+                </div>
             </div>
-
-            <div class="col-sm-5 col-md-6 mb-2">
-                <label class="input-group mb-1" for="billingAddress">{{ __('Billing Address') }}</label>
-                <input type="text" name="billing_address" value="{{ $customers->billing_address }}" id="billingAddress" class="form-control" aria-label="billingAddress" placeholder="">
-            </div>
-
-            <div class="col-sm-3 col-md-6 mb-2">
-                <label class="input-group mb-1" for="billingCity">{{ __('Billing City') }}</label>
-                <input type="text" name="billing_city" value="{{ $customers->billing_city }}" id="billing_city" class="form-control" aria-label="billing_city" placeholder="">
-            </div>
-
-
-            <div class="col-sm-4 col-md-6 mb-2">
-                <label class="input-group mb-1" for="billingZIP">{{ __('Billing ZIP') }}</label>
-                <input type="text" name="billing_zip" value="{{ $customers->billing_zip }}" id="billingZIP" class="form-control" aria-label="billingZIP" placeholder="">
-            </div>
-
-            <div class="col-sm-3 col-md-6 mb-2">
-                <label class="input-group mb-1" for="longitudePosition">{{ __('Longitude') }}</label>
-                <input type="text" name="longitude" value="{{ $customers->longitude }}" id="longitudePosition" class="form-control" aria-label="longitudePosition" placeholder="">
-            </div>
-
-            <div class="col-sm-3 col-md-6 mb-2">
-                <label class="input-group mb-1" for="latitudePosition">{{ __('Latitude') }}</label>
-                <input type="text" name="latitude" value="{{ $customers->latitude }}" id="latitudePosition" class="form-control" aria-label="latitudePosition" placeholder="">
-            </div>
-
-            <div class="col-sm-3 col-md-6 mb-2">
-                <label class="input-group mb-1" for="defaultCurrency">{{ __('Curency') }}</label>
-                <select class="form-select" name="default_currency" id="defaultCurrency" aria-label="defaultCurrency" required="true">
-                    <option value="{{ $customers->default_currency }}" selected>{{ $customers->default_currency }}</option>
-                    @foreach($curencies as $curency) <option value="{{ $curency->currencysymbol }}">{{ $curency->currencyname }}</option>@endforeach
-                </select>
-            </div>
-
-            <div class="col-sm-3 col-md-6 mb-2">
-                <label class="input-group mb-1" for="currencyPosition">{{ __('Currency Position') }}</label>
-                <select class="form-select" name="currency_position" id="currencyPosition" aria-label="currencyPosition" required="true">
-                    <option value="{{ $customers->currency_position }}" selected>{{ $customers->currency_position }}</option>
-                    <option value="Before">{{ __('Before') }}</option>
-                    <option value="After">{{ __('After') }}</option>
-                </select>
-            </div>
-
         </div>
     </div><!-- <hr> -->
 

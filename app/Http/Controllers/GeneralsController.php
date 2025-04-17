@@ -68,6 +68,7 @@ class GeneralsController extends Controller
         $request->license = Request::get('license');
         $request->imgheight = Request::get('imgheight'); 
         $request->imgwidth = Request::get('imgwidth');
+        $request->showregpage = Request::get('showregpage');
         $request->sitepath = Request::get('sitepath');
         $request->showdoc = Request::get('showdoc'); 
         $request->showdescr = Request::get('showdescr');

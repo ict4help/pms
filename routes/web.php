@@ -21,6 +21,7 @@ use App\Http\Controllers\InvoiceItemsController;
 use App\Http\Controllers\ItemsController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\RolesController;
+use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\GeneralsController;
 use App\Models\MCV;
@@ -198,6 +199,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('role', 'App\Http\Controllers\RolesController');
     Route::post('role_mass_destroy', [RolesController::class, 'massDestroy'])->name('role.mass_destroy');
 
+    //Teams
+    Route::resource('team', 'App\Http\Controllers\TeamsController');
+    Route::post('team_mass_destroy', [TeamsController::class, 'massDestroy'])->name('team.mass_destroy');
+
     //Reports
     Route::resource('report', 'App\Http\Controllers\DashboardsController');
 
@@ -215,6 +220,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('application', 'App\Http\Controllers\ApplicationsController');
     Route::post('application_mass_destroy', [ApplicationsController::class, 'massDestroy'])->name('application.mass_destroy');
 
+    //Company
     Route::resource('company', 'App\Http\Controllers\CompaniesController');
 
     //Customer

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use App\Models\User;
 use App\Models\Role;
+use App\Models\Team;
 use DB;
 use Auth;
 
@@ -34,8 +35,9 @@ class UsersController extends Controller
     {
         //
         $roles = Role::orderBy('id', 'desc')->get();
+        $teams = Team::orderBy('id', 'desc')->get();
 
-        return view('user.create', compact('roles'));
+        return view('user.create', compact('roles', 'teams'));
     }
 
     /**
@@ -53,6 +55,7 @@ class UsersController extends Controller
 
         $user = User::create([
             'role_id' => Request::get('role_id'),
+            'team_id' => Request::get('team_id'),
             'name' => Request::get('name'),
             'username' => Request::get('username'),
             'email' => Request::get('email'),
@@ -72,8 +75,9 @@ class UsersController extends Controller
         //
         $users = User::findOrFail($id);
         $roles = Role::orderBy('id', 'desc')->get();
+        $teams = Team::orderBy('id', 'desc')->get();
 
-        return view('user.show', compact('users', 'roles'));
+        return view('user.show', compact('users', 'roles', 'teams'));
     }
 
     /**
@@ -84,8 +88,13 @@ class UsersController extends Controller
         //
         $users = User::findOrFail($id);
         $roles = Role::orderBy('id', 'desc')->get();
+        $teams = Team::orderBy('id', 'desc')->get();
 
-        return view('user.edit', compact('users', 'roles'));
+        if (($users->name == 'SuperAdmin' AND $users->role_id == '1') OR ($users->name == 'Admin' AND $users->role_id == '2') OR ($users->name == 'User' AND $users->role_id == '3')) {
+            return redirect()->back()->with('error', __('Change SuperAdmin, Admin or User account is not allowed! Use the Profile Menu instead!'));
+        }else{
+            return view('user.edit', compact('users', 'roles', 'teams'));
+        }
     }
 
     /**
@@ -97,6 +106,7 @@ class UsersController extends Controller
 
         $user = User::where('id', $id)->update([
             'role_id' => Request::get('role_id'),
+            'team_id' => Request::get('team_id'),
             'name' => Request::get('name'),
             'username' => Request::get('username'),
             'email' => Request::get('email'),

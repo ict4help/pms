@@ -73,6 +73,7 @@ class CustomersController extends Controller
         $request->latitude = Request::get('latitude');
         $request->default_currency = Request::get('default_currency');
         $request->currency_position = Request::get('currency_position');
+        $request->license_key = Request::get('license_key');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -140,6 +141,7 @@ class CustomersController extends Controller
         $request->latitude = Request::get('latitude');
         $request->default_currency = Request::get('default_currency');
         $request->currency_position = Request::get('currency_position');
+        $request->license_key = Request::get('license_key');
         $request->updated_by = Auth::user()->id;
 
         $request->save();

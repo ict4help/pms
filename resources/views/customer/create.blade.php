@@ -19,7 +19,7 @@
         <div class="col-sm-12 col-md-12 col-lg-6 col-xlg-6 text-center mb-2">Customer Details<hr>
             <div class="border p-2 align-items-start">
                 <div class="row">
-                    <div class="col-sm-12 mb-2">
+                    <div class="col-sm-6 col-md-6 mb-2">
                         <label class="input-group mb-1" for="customerName">{{ __('Customer Name') }}</label>
                         <input type="text" name="name" id="customerName" class="form-control" aria-label="customerName" placeholder="">
                     </div>
@@ -72,7 +72,7 @@
                         <input type="text" name="county" id="countyName" class="form-control" aria-label="countyName" placeholder="">
                     </div>
 
-                    <div class="col-sm-7 col-md-6 mb-2">
+                    <div class="col-sm-12 col-md-12 mb-2">
                         <label class="input-group mb-1" for="addressName">{{ __('Address') }}</label>
                         <input type="text" name="address" id="addressName" class="form-control" aria-label="addressName" placeholder="">
                     </div>
@@ -161,6 +161,11 @@
                             <option value="Before">{{ __('Before') }}</option>
                             <option value="After">{{ __('After') }}</option>
                         </select>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 mb-2">
+                        <label class="input-group mb-1" for="licenseKey">{{ __('License Key') }}</label>
+                        <input type="text" name="license_key" id="licenseKey" class="form-control" aria-label="licenseKey" placeholder="">
                     </div>
                 </div>
             </div>

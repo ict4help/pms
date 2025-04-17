@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('license', 100)->nullable();
             $table->string('imgheight', 5);
             $table->string('imgwidth', 5);
+            $table->string('showregpage', 3);
             $table->string('sitepath', 100);
             $table->string('showdoc', 3);
             $table->string('showdescr', 3);
@@ -37,6 +38,7 @@ return new class extends Migration
                 'license' => '0',
                 'imgheight' => '40',
                 'imgwidth' => '90',
+                'showregpage' => 'NO',
                 'sitepath' => 'https://allinsidemarket.eu',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',

@@ -23,6 +23,7 @@ class User extends Authenticatable
     protected $table = 'users';
     protected $fillable = [
         'role_id',
+        'team_id',
         'status',
         'name',
         'username',
@@ -57,6 +58,11 @@ class User extends Authenticatable
     public function userRole()
     {
         return $this->belongsTo(Role::class, 'role_id');
+    }
+
+    public function userTeam()
+    {
+        return $this->belongsTo(Team::class, 'team_id');
     }
 
     public function userName()

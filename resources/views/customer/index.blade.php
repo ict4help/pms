@@ -25,7 +25,7 @@
                     <th>{{ __('Phone Number') }}</th>
                     <th>{{ __('Email') }}</th>
                     <th>{{ __('Country') }}</th>
-                    <th>{{ __('City') }}</th>
+                    <!-- <th>{{ __('City') }}</th>
                     <th>{{ __('ZIP') }}</th>
                     <th>{{ __('County/Area') }}</th>
                     <th>{{ __('Address') }}</th>
@@ -43,7 +43,7 @@
                     <th>{{ __('Currency') }}</th>
                     <th>{{ __('Currency Position') }}</th>
                     <th>{{ __('Created By') }}</th>
-                    <th>{{ __('Updated By') }}</th>
+                    <th>{{ __('Updated By') }}</th> -->
                     <th>{{__('Options') }}</th>
                 </tr>
             </thead>
@@ -60,7 +60,7 @@
                             <td>{{ $customer->phonenumber }}</td>
                             <td>{{ $customer->email }}</td>
                             <td>{{ $customer->country_id }}</td>
-                            <td>{{ $customer->city }}</td>
+                            <!-- <td>{{ $customer->city }}</td>
                             <td>{{ $customer->zip }}</td>
                             <td>{{ $customer->county }}</td>
                             <td>{{ $customer->address }}</td>
@@ -79,7 +79,7 @@
                             <td>{{ $customer->currency_position }}</td>
                             <td>{!! $customer->customerUserName['name'] ?? ''!!}</td>
                             <td>{!! $customer->customerUpdatedUserName['name'] ?? ''!!}</td>
-                            <td>
+ -->                            <td>
                                 <div class="input-group">
                                     <a href="{{ route('customer.show',[$customer->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('customer.edit',[$customer->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
@@ -117,7 +117,7 @@
     },
     scrollX: true,
     responsive: true,
-    columnDefs: [{ width: '15%', targets: 0 }, { width: '15%', targets: 1 }, { width: '8%', targets: 2 }, { width: '8%', targets: 3 }, { width: '10%', targets: 4 }, { width: '8%', targets: 5 }, { width: '10%', targets: 6 }, { width: '8%', targets: 7 }] //the width of an column (e.g. 0 is first one)
+    //columnDefs: [{ width: '15%', targets: 0 }, { width: '15%', targets: 1 }, { width: '8%', targets: 2 }, { width: '8%', targets: 3 }, { width: '10%', targets: 4 }, { width: '8%', targets: 5 }, { width: '10%', targets: 6 }, { width: '8%', targets: 7 }] //the width of an column (e.g. 0 is first one)
 
 });
 </script>

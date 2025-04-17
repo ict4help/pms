@@ -37,6 +37,7 @@ return new class extends Migration
             $table->string('latitude', 18)->nullable();
             $table->string('default_currency', 4)->nullable();
             $table->string('currency_position', 6)->nullable();
+            $table->string('license_key', 45)->nullable();
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
