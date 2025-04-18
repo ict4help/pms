@@ -155,7 +155,7 @@ const ctx2 = document.getElementById('myChartToDo');
       //labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' ],
       datasets: [{
         label: 'Year-Month based on "Due Date"',
-        data: tasks,
+        data: todos,
         borderWidth: 1
       }]
     },

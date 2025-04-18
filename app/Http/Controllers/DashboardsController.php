@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Dashboard;
 use App\Models\User;
 use App\Models\Application;
 use App\Models\Customer;
@@ -94,9 +95,9 @@ class DashboardsController extends Controller
         $todoschart = ToDo::where('status', 'Active')->where('created_by', Auth::user()->id)->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(duedate, '%Y-%m-%d') as day"))->groupBy('id')->pluck('count', 'day');
         $todoslabels = $todoschart->keys();
         $todosdaychart = ToDo::where('status', 'Active')->where('created_by', Auth::user()->id)->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DAY(duedate) as day"))->groupBy('id')->pluck('count', 'day');
-        $todosdata = $tasksdaychart->keys();
+        $todosdata = $todosdaychart->keys();
 
-        //dd($todoschart);
+        //dd($todosdata);
 
         return view('dashboard.index', compact('iconview', 'iconedit', 'icondelete', 'invoicesunpaid', 'invoicespaid', 'invoicesoverdue', 'users', 'usersactive', 'usersinactive', 'applications', 'applicationsactive', 'applicationsinactive', 'customers', 'customersactive', 'customersinactive', 'contacts', 'contactsactive', 'contactsinactive', 'countries', 'countries', 'countriesactive', 'countriesinactive', 'taxes', 'taxesactive', 'taxesinactive', 'projects', 'projectsall', 'projectsactive', 'projectsinactive', 'tasks', 'tasksall', 'tasksactive', 'tasksinactive', 'contacts', 'contactall', 'contactsactive', 'contactinactive', 'customers', 'customersall', 'customersactive', 'customersinactive', 'todos', 'todosall', 'todosactive', 'todosinactive', 'myapps', 'appslabels', 'appsdata', 'projectslabels', 'projectsdata', 'taskslabels', 'tasksdata', 'todoslabels', 'todosdata'));
     }
