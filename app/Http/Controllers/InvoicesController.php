@@ -265,17 +265,22 @@ class InvoicesController extends Controller
         if (!$invoices) {
             abort(404, 'Invoice not found');
         }
+
+        $company = Company::where('id', $invoices->company_id)->value('id');
+        $companies = Company::findOrFail($company);
         $supplier = Supplier::where('id', $invoices->supplier_id)->value('id');
         $suppliers = Supplier::findOrFail($supplier);
         $customer = Customer::where('id', $invoices->customer_id)->value('id');
         $customers = Customer::findOrFail($customer);
+        $project = Project::where('id', $invoices->project_id)->value('id');
+        $projects = Project::findOrFail($project);
         $items = InvoiceItem::where('invoice_id', $id)->get();
         //dd($companies);
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
 
-        $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'suppliers', 'customers', 'items', 'totalnet', 'totalvat', 'totalbrut'));
+        $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut'));
         return $pdf->download("$invoices->invoice_number.pdf");
     }
 

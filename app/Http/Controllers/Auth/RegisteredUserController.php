@@ -45,6 +45,7 @@ class RegisteredUserController extends Controller
 
         $user = User::create([
             'role_id' => '3',
+            'team_id' => '0',
             'status' => 'Inactive',
             'name' => $request->name,
             'username' => $request->username,

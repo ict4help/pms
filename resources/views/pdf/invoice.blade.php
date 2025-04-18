@@ -13,14 +13,14 @@ use Carbon\Carbon as Carbon;
 <title>{{ __('Invoice | View') }}</title>
 
     <div class="invoice-container">
-
+        <div class="top"><h2>INVOICE</h2></div> <div class="toptext">{{ $companies->note }}</div><br><hr>
         <table class="details-table">
             <thead>
                 <tr>
                     <th class="table_th_col1"><!-- Supplier Section -->
                         <div class="section">
                             <!-- <div class="logo">Your Company Logo</div> -->
-                            <!-- <h2>Supplier</h2> -->
+                            <h3>Bill From:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> <strong>{{ $suppliers->name }}</strong></h2></p>
                             <p><h3><!-- <strong>Address:</strong> --> {{ $suppliers->address }}</h3></p>
                             <p><h3><strong>VAT No.:</strong> {{ $suppliers->vatnr }}</h3></p>
@@ -42,7 +42,7 @@ use Carbon\Carbon as Carbon;
                     <th class="table_th_col3"><!-- Customer Section -->
                         <div class="section">
                             <!-- <div class="logo">Your Company Logo</div> -->
-                            <h2>Customer</h2>
+                            <h3>Bill To:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> {{ $customers->name }}</h2></p>
                             <p><h3><!-- <strong>Address:</strong> --> {{ $customers->address }}</h3></p>
                             <p><h3><!-- <strong>VAT No.:</strong> --> {{ $suppliers->vatnr }}</h3></p>
@@ -113,7 +113,9 @@ use Carbon\Carbon as Carbon;
     </div>
 
     <div class="footer">
-        {{ $invoices->note }}<hr>
+        <!-- {{ $companies->note }}<hr> -->
+        <!-- {{ $companies->term }}<hr> -->
+        {{ $projects->project_terms }}<hr>
         {{ $suppliers->term }}
     </div>
 

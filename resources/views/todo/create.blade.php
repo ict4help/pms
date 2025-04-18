@@ -4,7 +4,7 @@
 
 <?php use App\Models\ToDo;?>
 
-@if(ToDo::isAdmin())
+@if(ToDo::isUser())
 
 <title>{{ __('ToDo') }}</title>
 

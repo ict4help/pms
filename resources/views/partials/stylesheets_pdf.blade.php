@@ -15,6 +15,21 @@
         /*box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);*/
         padding: 10px;
     }
+
+    .top {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .toptext {
+        text-align: center;
+        font-size: 10px;
+        font-style: italic;
+        color: #333;
+    }
+
     .header {
         display: flex;
         justify-content: space-between;
@@ -34,12 +49,12 @@
         margin-bottom: 5px;
     }
     .section h2 {
-        font-size: 16px;
+        font-size: 14px;
         color: #555;
         /*line-height: 1.8;*/
     }
     .section h3 {
-        font-size: 12px;
+        font-size: 10px;
         color: #555;
         line-height: 0.2px;
     }
@@ -85,7 +100,13 @@
         left: 0;
         width: 100%;
         text-align: left;
-        font-size: 12px;
+        font-size: 10px;
         color: gray;
+    }
+    br:after {
+        /*border: 1px none black;
+        border-bottom-style: dashed;*/
+        content: "";
+        padding: 0 6px 0;
     }
 </style>
