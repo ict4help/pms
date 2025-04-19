@@ -17,6 +17,12 @@ class Team extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function teamUpdatedUserName()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
     public function roleUpdatedUser()
     {
         return $this->belongsTo(User::class, 'updated_by');

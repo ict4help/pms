@@ -32,7 +32,7 @@
                         <tr data-entry-id="{{ $team->id }}">
                             <td>{{ $team->teamname }}</td>
                             <td>{!! $team->teamUserName['name'] ?? ''!!}</td>
-                            <td>{!! $team->teamUpdatedUser['name'] ?? ''!!}</td>
+                            <td>{!! $team->teamUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-team">
                                     <a href="{{ route('team.show',[$team->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
