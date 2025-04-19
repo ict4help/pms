@@ -44,10 +44,7 @@ class DashboardsController extends Controller
         $customers = Customer::orderBy('id', 'desc')->count();
         $customersall = Customer::where('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
             $customersactive = Customer::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $customersinactive = Customer::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $contacts = Contact::orderBy('id', 'desc')->count();
-            $contactsactive = Contact::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $contactsinactive = Contact::where('status', 'Inactive')->orderBy('id', 'desc')->count();
+            $customersinactive = Customer::where('status', 'Inactive')->orderBy('id', 'desc')->count();        
         $countries = Country::orderBy('id', 'desc')->count();
             $countriesactive = Country::where('status', 'Active')->orderBy('id', 'desc')->count();
             $countriesinactive = Country::where('status', 'Inactive')->orderBy('id', 'desc')->count();
@@ -61,11 +58,11 @@ class DashboardsController extends Controller
         $tasks = Task::orderBy('id', 'desc')->count();
         $tasksall = Task::where('assigned_to', Auth::user()->id)->orderBy('id', 'desc')->get();
             $tasksactive = Task::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $tasksinactive = Task::where('status', 'Inactive')->orderBy('id', 'desc')->count();
+            $tasksinactive = Task::where('status', 'Inactive')->orderBy('id', 'desc')->count();        
         $contacts = Contact::orderBy('id', 'desc')->count();
-        $contactall = Contact::where('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $contactsall = Contact::where('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
             $contactsactive = Contact::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $contactinactive = Contact::where('status', 'Inactive')->orderBy('id', 'desc')->count();
+            $contactsinactive = Contact::where('status', 'Inactive')->orderBy('id', 'desc')->count();
         $todos = ToDo::orderBy('id', 'desc')->count();
         $todosall = ToDo::where('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
             $todosactive = ToDo::where('status', 'Active')->orderBy('id', 'desc')->count();
@@ -99,7 +96,7 @@ class DashboardsController extends Controller
 
         //dd($todosdata);
 
-        return view('dashboard.index', compact('iconview', 'iconedit', 'icondelete', 'invoicesunpaid', 'invoicespaid', 'invoicesoverdue', 'users', 'usersactive', 'usersinactive', 'applications', 'applicationsactive', 'applicationsinactive', 'customers', 'customersactive', 'customersinactive', 'contacts', 'contactsactive', 'contactsinactive', 'countries', 'countries', 'countriesactive', 'countriesinactive', 'taxes', 'taxesactive', 'taxesinactive', 'projects', 'projectsall', 'projectsactive', 'projectsinactive', 'tasks', 'tasksall', 'tasksactive', 'tasksinactive', 'contacts', 'contactall', 'contactsactive', 'contactinactive', 'customers', 'customersall', 'customersactive', 'customersinactive', 'todos', 'todosall', 'todosactive', 'todosinactive', 'myapps', 'appslabels', 'appsdata', 'projectslabels', 'projectsdata', 'taskslabels', 'tasksdata', 'todoslabels', 'todosdata'));
+        return view('dashboard.index', compact('iconview', 'iconedit', 'icondelete', 'invoicesunpaid', 'invoicespaid', 'invoicesoverdue', 'users', 'usersactive', 'usersinactive', 'applications', 'applicationsactive', 'applicationsinactive', 'customers', 'customersactive', 'customersinactive', 'countries', 'countries', 'countriesactive', 'countriesinactive', 'taxes', 'taxesactive', 'taxesinactive', 'projects', 'projectsall', 'projectsactive', 'projectsinactive', 'tasks', 'tasksall', 'tasksactive', 'tasksinactive', 'contacts', 'contactsall', 'contactsactive', 'contactsinactive', 'customers', 'customersall', 'customersactive', 'customersinactive', 'todos', 'todosall', 'todosactive', 'todosinactive', 'myapps', 'appslabels', 'appsdata', 'projectslabels', 'projectsdata', 'taskslabels', 'tasksdata', 'todoslabels', 'todosdata'));
     }
 
     /**

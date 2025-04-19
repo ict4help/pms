@@ -1,4 +1,4 @@
-<table id="exampleContactDashboard" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($contactall) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+<table id="exampleContactDashboard" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($contactsall) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
     <thead>
         <tr class="text-bg-secondary">
             <th>{{ __('Customer') }}</th>
@@ -15,8 +15,8 @@
     </thead>
     
     <tbody>
-        @if (count($contactall) > 0)
-            @foreach ($contactall as $contact)
+        @if (count($contactsall) > 0)
+            @foreach ($contactsall as $contact)
             
                 <tr data-entry-id="{{ $contact->id }}">
                     @if ($contact->customer_id === '0')

@@ -24,7 +24,7 @@
 			<div class="card shadow p-3">@include('task.task_table')</div></div>
   <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0"><div class="text-bg-dark text-light p-2">{{ __('Contacts') }}<span class="float-end">{{ $contacts }}</span></div>		
 			<div class="text-bg-success p-2">Active Contacts <span class="float-end">{{ $contactsactive }}</span></div>
-			<div class="text-bg-danger p-2">Inactive Contacts <span class="float-end">{{ $contactinactive }}</span></div>
+			<div class="text-bg-danger p-2">Inactive Contacts <span class="float-end">{{ $contactsinactive }}</span></div>
 			<div class="card shadow p-3">@include('contact.contact_table')</div></div>
   <div class="tab-pane fade" id="customer-tab-pane" role="tabpanel" aria-labelledby="customer-tab" tabindex="0"><div class="text-bg-dark text-light p-2">{{ __('Customers') }}<span class="float-end">{{ $customers }}</span></div>		
 			<div class="text-bg-success p-2">Active Customers <span class="float-end">{{ $customersactive }}</span></div>

@@ -90,7 +90,7 @@
         },
         scrollX: true,
         responsive: true,
-        columnDefs: [{ width: '4%', targets: 0 }, { width: '4%', targets: 1 }, { width: '4%', targets: 4 }, { width: '4%', targets: 5 }, { width: '4%', targets: 6 }] //the width of an column (e.g. 0 is first one)
+        //columnDefs: [{ width: '4%', targets: 0 }, { width: '4%', targets: 1 }, { width: '4%', targets: 4 }, { width: '4%', targets: 5 }, { width: '4%', targets: 6 }] //the width of an column (e.g. 0 is first one)
 
     });
     </script>

@@ -25,8 +25,8 @@
                     <th>{{ __('Phone Number') }}</th>
                     <th>{{ __('Email') }}</th>
                     <th>{{ __('Country') }}</th>
-                    <!-- <th>{{ __('City') }}</th>
-                    <th>{{ __('ZIP') }}</th>
+                    <th>{{ __('City') }}</th>
+                    <!-- <th>{{ __('ZIP') }}</th>
                     <th>{{ __('County/Area') }}</th>
                     <th>{{ __('Address') }}</th>
                     <th>{{ __('Bank Name') }}</th>
@@ -41,9 +41,9 @@
                     <th>{{ __('Longitude') }}</th>
                     <th>{{ __('Latitude') }}</th>
                     <th>{{ __('Currency') }}</th>
-                    <th>{{ __('Currency Position') }}</th>
+                    <th>{{ __('Currency Position') }}</th> -->
                     <th>{{ __('Created By') }}</th>
-                    <th>{{ __('Updated By') }}</th> -->
+                    <th>{{ __('Updated By') }}</th>
                     <th>{{__('Options') }}</th>
                 </tr>
             </thead>
@@ -60,8 +60,8 @@
                             <td>{{ $customer->phonenumber }}</td>
                             <td>{{ $customer->email }}</td>
                             <td>{{ $customer->country_id }}</td>
-                            <!-- <td>{{ $customer->city }}</td>
-                            <td>{{ $customer->zip }}</td>
+                            <td>{{ $customer->city }}</td>
+                            <!-- <td>{{ $customer->zip }}</td>
                             <td>{{ $customer->county }}</td>
                             <td>{{ $customer->address }}</td>
                             <td>{{ $customer->bank_name }}</td>
@@ -76,10 +76,10 @@
                             <td>{{ $customer->longitude }}</td>
                             <td>{{ $customer->latitude }}</td>
                             <td>{{ $customer->default_currency }}</td>
-                            <td>{{ $customer->currency_position }}</td>
+                            <td>{{ $customer->currency_position }}</td> -->
                             <td>{!! $customer->customerUserName['name'] ?? ''!!}</td>
                             <td>{!! $customer->customerUpdatedUserName['name'] ?? ''!!}</td>
- -->                            <td>
+                            <td>
                                 <div class="input-group">
                                     <a href="{{ route('customer.show',[$customer->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('customer.edit',[$customer->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>

@@ -25,7 +25,7 @@
                     <th>{{ __('Country') }}</th>
                     <th>{{ __('County/Area') }}</th>
                     <th>{{ __('City') }}</th>
-                    <th>{{ __('ZIP') }}</th>
+                    <!-- <th>{{ __('ZIP') }}</th>
                     <th>{{ __('Address') }}</th>
                     <th>{{ __('Bank Name') }}</th>
                     <th>{{ __('Bank Account') }}</th>
@@ -33,7 +33,7 @@
                     <th>{{ __('Phone') }}</th>
                     <th>{{ __('Email') }}</th>
                     <th>{{ __('Status') }}</th>
-                    <th>{{ __('Terms') }}</th>
+                    <th>{{ __('Terms') }}</th> -->
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated By') }}</th>
                     <th>{{__('Options') }}</th>
@@ -52,7 +52,7 @@
                             <td>{{ $supplier->country }}</td>
                             <td>{{ $supplier->county }}</td>
                             <td>{{ $supplier->city }}</td>
-                            <td>{{ $supplier->zip }}</td>
+                            <!-- <td>{{ $supplier->zip }}</td>
                             <td>{{ $supplier->address }}</td>
                             <td>{{ $supplier->bank_name }}</td>
                             <td>{{ $supplier->bank_account }}</td>
@@ -60,7 +60,7 @@
                             <td>{{ $supplier->phone }}</td>
                             <td>{{ $supplier->email }}</td>
                             <td>{{ $supplier->status }}</td>
-                            <td>{!! str_limit($supplier->term, 25) !!}</td>
+                            <td>{!! str_limit($supplier->term, 25) !!}</td> -->
                             <td>{!! $supplier->supplierUserName['name'] ?? ''!!}</td>
                             <td>{!! $supplier->supplierUpdatedUserName['name'] ?? ''!!}</td>
                             <td>

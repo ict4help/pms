@@ -95,7 +95,7 @@
 
             <div class="col-sm-12 mb-2">
                 <label class="input-group mb-1" for="termSupplier">{{ __('Terms') }}</label>
-                <textarea type="textarea" name="term" id="termSupplier" class="form-control" aria-label="termSupplier" placeholder="" rows="7">{{ $suppliers->term }}</textarea>
+                <textarea type="textarea" name="term" id="termSupplier" class="form-control" aria-label="termSupplier" rows="7" disabled>{{ $suppliers->term }}</textarea>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
