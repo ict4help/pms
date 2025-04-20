@@ -13,6 +13,13 @@ class Role extends Model
     protected $table = 'roles';
     protected $fillable = ['rolename', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Role::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function roleUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

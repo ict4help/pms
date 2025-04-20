@@ -13,6 +13,13 @@ class Tax extends Model
     protected $table = 'taxes';
     protected $fillable = ['taxname', 'taxrate', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Tax::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function taxUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

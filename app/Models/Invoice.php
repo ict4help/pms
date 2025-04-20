@@ -13,6 +13,13 @@ class Invoice extends Model
     protected $table = 'invoices';
     protected $fillable = ['company_id', 'supplier_id', 'customer_id', 'project_id', 'invoice_number', 'status', 'paid', 'invoicedate', 'duedate', 'typecode', 'descriptioncode', 'assigned_to', 'note', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Invoice::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function invoiceUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

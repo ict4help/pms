@@ -13,6 +13,13 @@ class Item extends Model
     protected $table = 'items';
     protected $fillable = ['item_code', 'item_name', 'item_description', 'tax_id', 'price', 'unit_id', 'group_id', 'location_id', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Item::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function itemUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

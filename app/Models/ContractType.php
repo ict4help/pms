@@ -13,6 +13,13 @@ class ContractType extends Model
     protected $table = 'contracttypes';
     protected $fillable = ['ctypename', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        ContractType::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function contracttypeUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

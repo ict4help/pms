@@ -13,6 +13,13 @@ class Task extends Model
     protected $table = 'tasks';
     protected $fillable = ['subject', 'start_date', 'end_date', 'priority', 'related_app', 'related_app_content', 'assigned_to', 'activity', 'status', 'note', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Task::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function taskUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

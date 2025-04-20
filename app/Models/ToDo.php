@@ -13,6 +13,13 @@ class ToDo extends Model
     protected $table = 'todos';
     protected $fillable = ['title', 'duedate', 'status', 'description', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        ToDo::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function todoUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

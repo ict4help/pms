@@ -13,6 +13,13 @@ class Application extends Model
     protected $table = 'applications';
     protected $fillable = ['name', 'status', 'haschild', 'appparent_id', 'approute', 'apptable', 'appicon', 'appposition', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Application::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function appParentName()
     {
         return $this->belongsTo(Application::class, 'appparent_id');

@@ -24,6 +24,7 @@ use App\Http\Controllers\RolesController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\GeneralsController;
+use App\Http\Controllers\UserActionsController;
 use App\Models\MCV;
 use App\Models\Task;
 use App\Models\Item;
@@ -348,6 +349,11 @@ Route::middleware('auth')->group(function () {
 
     //General
     Route::resource('general', 'App\Http\Controllers\GeneralsController');
+
+    //UserAction
+    Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
+    Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
+    Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
 
 });
 

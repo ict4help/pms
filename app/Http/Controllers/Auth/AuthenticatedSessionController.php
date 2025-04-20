@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use App\Models\UserAction;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -36,6 +37,16 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        // Log the 'logged out' action when the user logs out
+        UserAction::create([
+            'user_id'    => Auth::user()->id,
+            'user_name'  => Auth::user()->username, // Adjust according to your model field
+            'action'     => 'logged out',
+            'app_table'  => 'users', // If your user table is 'users'
+            'ip'         => $request->ip(),
+            'model_id'   => Auth::user()->id
+        ]);
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

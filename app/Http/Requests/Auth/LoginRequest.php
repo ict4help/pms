@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use App\Models\UserAction;
 
 class LoginRequest extends FormRequest
 {
@@ -61,6 +62,17 @@ class LoginRequest extends FormRequest
         }
 
         RateLimiter::clear($this->throttleKey());
+
+        // Log the 'logged' action directly when the user logs in
+        UserAction::create([
+            'user_id'    => $user->id,
+            'user_name'  => $user->username, // Adjust according to your model field
+            'action'     => 'logged in',
+            'app_table'  => 'users', // If your user table is 'users'
+            // 'ip'         => $request->ip(), //we get error unknown variable $request - That error is happening because $request isn’t defined in the authenticate() method — it’s actually in the store() method of your controller
+            'ip'         => request()->ip(), //we use Laravel’s global request() helper instead of $request
+            'model_id'   => $user->id
+        ]);
     }
 
     /**

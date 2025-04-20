@@ -13,6 +13,13 @@ class MCV extends Model
     protected $table = 'mcv';
     protected $fillable = ['controller', 'model', 'view', 'table', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        MCV::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function mcvUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

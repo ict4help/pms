@@ -13,6 +13,13 @@ class Permission extends Model
     protected $table = 'permissions';
     protected $fillable = ['user_id', 'app_id', 'app_write', 'app_read', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Permission::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function permissionAppName()
     {
         return $this->belongsTo(Application::class, 'app_id');

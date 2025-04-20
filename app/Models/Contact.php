@@ -13,6 +13,13 @@ class Contact extends Model
     protected $table = 'contacts';
     protected $fillable = ['customer_id', 'title', 'firstname', 'lastname', 'email', 'phonenumber', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Contact::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function customerName()
     {
         return $this->belongsTo(Customer::class, 'customer_id');

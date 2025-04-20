@@ -13,6 +13,13 @@ class Contract extends Model
     protected $table = 'contracts';
     protected $fillable = ['customer', 'subject', 'cvalue', 'ctype', 'start_date', 'end_date', 'description', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Contract::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function customerName()
     {
         return $this->belongsTo(Customer::class, 'customer');

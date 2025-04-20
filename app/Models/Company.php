@@ -13,6 +13,13 @@ class Company extends Model
     protected $table = 'companies';
     protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'phonenumber', 'country_id', 'city', 'zip', 'email', 'county', 'address', 'bank_name', 'bank_account', 'website', 'status', 'default_currency', 'note', 'term', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Company::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function countryName()
     {
         return $this->belongsTo(Country::class, 'country_id');

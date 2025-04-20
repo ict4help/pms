@@ -64,13 +64,13 @@
 
                 <!-- <div class="col-sm-12 col-md-3 col-lg-3 col-xl-2 px-0 collapse collapse-horizontal show border-end" id="sidebar" style="background-color:#212e36;"> -->
 
-                <div class="col-auto px-0 collapse collapse-horizontal show p-1" style="background-color:#212e36;">
+                <div class="col-auto px-0 collapse collapse-horizontal show" style="background-color:#212e36;">
                 
                     @include('layouts.sidebarleft')
 
                 </div>
 
-                <main class="col px-0 ps-md-4 pt-2 p-2 mt-2" id="content">
+                <main class="col px-0 ps-md-4" id="content">
                 <!-- <div class="col-sm-12 col-md-9 col-lg-9 col-xl-10 px-0 ps-md-4 pt-2 p-2 mt-2" style="background-color:#f0f3f5;"> -->
 
                     @include('partials.messagess')

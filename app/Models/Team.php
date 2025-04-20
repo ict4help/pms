@@ -13,6 +13,13 @@ class Team extends Model
     protected $table = 'teams';
     protected $fillable = ['teamname', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Team::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function teamUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

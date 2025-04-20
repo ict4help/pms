@@ -13,6 +13,13 @@ class Customer extends Model
     protected $table = 'customers';
     protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'phonenumber', 'email', 'country_id', 'city', 'zip', 'county', 'address', 'bank_name', 'bank_account', 'website', 'status', 'billing_country', 'billing_county', 'billing_address', 'billing_city', 'billing_zip', 'longitude', 'latitude', 'default_currency', 'currency_position', 'license_key', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Customer::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function countryName()
     {
         return $this->belongsTo(Country::class, 'country_id');

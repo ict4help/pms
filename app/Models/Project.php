@@ -13,6 +13,13 @@ class Project extends Model
     protected $table = 'projects';
     protected $fillable = ['name', 'customer_id', 'assigned_to', 'billingtype', 'pvalue', 'ehours', 'start_date', 'end_date', 'status', 'stage', 'description', 'project_terms', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Project::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function projectCustomerName()
     {
         return $this->belongsTo(Customer::class, 'customer_id');

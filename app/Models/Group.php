@@ -13,6 +13,13 @@ class Group extends Model
     protected $table = 'groups';
     protected $fillable = ['group_name', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Group::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function groupUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

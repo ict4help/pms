@@ -12,6 +12,13 @@ class General extends Model
     protected $table = 'generals';
     protected $fillable = ['appname', 'license', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'googleanalyticstatus', 'googleanalytic', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        General::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function generalUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

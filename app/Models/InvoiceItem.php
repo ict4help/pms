@@ -13,6 +13,13 @@ class InvoiceItem extends Model
     protected $table = 'invoiceitems';
     protected $fillable = ['invoice_id', 'item_id', 'item_code', 'tax_id', 'price', 'unit_id', 'qty', 'discount', 'totalnet', 'totalbrut', 'totalvat', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        InvoiceItem::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function invoiceItemUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

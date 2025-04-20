@@ -13,6 +13,13 @@ class Unit extends Model
     protected $table = 'units';
     protected $fillable = ['unitname', 'status', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Unit::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function unitUserName()
     {
         return $this->belongsTo(User::class, 'created_by');
