@@ -70,7 +70,7 @@
 
                 </div>
 
-                <main class="col px-0 ps-md-4" id="content">
+                <main class="col px-0 ps-md-4 ms-4" id="content">
                 <!-- <div class="col-sm-12 col-md-9 col-lg-9 col-xl-10 px-0 ps-md-4 pt-2 p-2 mt-2" style="background-color:#f0f3f5;"> -->
 
                     @include('partials.messagess')

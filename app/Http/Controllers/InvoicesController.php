@@ -26,11 +26,38 @@ class InvoicesController extends Controller
     {
         //
         $invoices = Invoice::orderBy('id', 'desc')->get();
+        $invoices_Draft  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Draft')->orderBy('id', 'asc')->count();
+        $invoices_Overdue  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Overdue')->orderBy('id', 'asc')->count();
+        $invoices_Unpaid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Unpaid')->orderBy('id', 'asc')->count();
+        $invoices_Paid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Paid')->orderBy('id', 'asc')->count();
+        $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();
+
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
 
-        return view('invoice.index', compact('invoices', 'iconview', 'iconedit', 'icondelete'));
+        return view('invoice.index', compact('invoices', 'invoices_Draft', 'invoices_Overdue', 'invoices_Unpaid', 'invoices_Paid', 'invoices_Cancelled', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Display a listing of the resource by selection.
+     */
+    public function indexSelection(Request $request)
+    {
+        //
+        $invoices_Selection = Request::get('selection');
+        $invoices = Invoice::where('assigned_to', Auth::user()->id)->where('status', $invoices_Selection)->orderBy('id', 'asc')->get();
+        $invoices_Draft  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Draft')->orderBy('id', 'asc')->count();
+        $invoices_Overdue  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Overdue')->orderBy('id', 'asc')->count();
+        $invoices_Unpaid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Unpaid')->orderBy('id', 'asc')->count();
+        $invoices_Paid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Paid')->orderBy('id', 'asc')->count();
+        $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();
+
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('invoice.index', compact('invoices', 'invoices_Draft', 'invoices_Overdue', 'invoices_Unpaid', 'invoices_Paid', 'invoices_Cancelled', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

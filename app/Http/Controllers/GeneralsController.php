@@ -52,8 +52,10 @@ class GeneralsController extends Controller
     {
         //
         $generals = General::findOrFail($id);
+        $token = getGeneralSetting('cron_secret_key', 'default_token_here');
+        $command = "* * * * * wget -q -O- \"http://localhost/pms/localhost/run-cron?token={$token}\"";
 
-        return view('general.edit', compact('generals'));
+        return view('general.edit', compact('generals', 'command'));
     }
 
     /**
@@ -66,6 +68,8 @@ class GeneralsController extends Controller
 
         $request->appname = Request::get('appname'); 
         $request->license = Request::get('license');
+        $request->cron_secret_key = Request::get('cron_secret_key');
+        $request->cron_job_status = Request::get('cron_job_status');
         $request->imgheight = Request::get('imgheight'); 
         $request->imgwidth = Request::get('imgwidth');
         $request->showregpage = Request::get('showregpage');
@@ -82,6 +86,14 @@ class GeneralsController extends Controller
         $request->save();
 
         return redirect()->route('general.index')->with('success', 'The record was updated!');
+    }
+
+    public function showCronCommand()
+    {
+        $token = getGeneralSetting('cron_secret_key', 'default_token_here');
+        $command = "* * * * * wget -q -O- \"http://localhost/pms/localhost/run-cron?token={$token}\"";
+
+        return view('general.edit', compact('command'));
     }
 
     /**

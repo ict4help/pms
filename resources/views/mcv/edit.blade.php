@@ -42,7 +42,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="statusName">{{ __('Status') }}</label>
-                <input type="text" name="status" value="{{ $mcvs->status }}" id="statusName" class="form-control" aria-label="statusName" disabled>
+                <input type="text" name="status" value="{{ $mcvs->status }}" id="statusName" class="form-control" aria-label="statusName" placeholder="N/A default..." required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

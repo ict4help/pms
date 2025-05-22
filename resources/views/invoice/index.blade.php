@@ -17,6 +17,7 @@ use Carbon\Carbon as Carbon;
     <div class="text-left fs-4"><b>{{ __('Invoice')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('invoice.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE INVOICE') }}</b></a></button></div><hr>
+    @include('invoice.index_top')
 
     <div class="p-3">
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($invoices) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
@@ -32,7 +33,7 @@ use Carbon\Carbon as Carbon;
                     <th>{{ __('Overdue') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Paid') }}</th>
-                    <th>{{ __('Assigned To') }}</th>
+                    <th>{{ __('Assigned') }}</th>
                     <th>{{ __('Created') }}</th>
                     <th>{{ __('Updated') }}</th>
                     <th>{{__('Options') }}</th>
@@ -55,10 +56,10 @@ use Carbon\Carbon as Carbon;
                             $invoiceduedate = Carbon::parse($invoice->duedate)->format('Y-m-d');
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($invoiceduedate);
                             ?>
-                            @if ($overdue < 0)
+                            @if (($invoice->status != 'Paid' && $invoice->status != 'Calcelled' && $invoice->status != 'Overdue') AND $overdue < 0)
                             <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
                             @else
-                            <td>{{ $overdue }} days <i class="bi bi-bell text-success"></i></td>
+                            <td>N/A <i class="bi bi-bell text-success"></i></td>
                             @endif
                             <td>{{ $invoice->status }}</td>
                             <td>{{ $invoice->paid }}</td>

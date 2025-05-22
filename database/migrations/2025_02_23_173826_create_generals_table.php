@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('appname', 50)->nullable();
             $table->string('license', 100)->nullable();
+            $table->string('cron_secret_key', 45);
+            $table->string('cron_job_status', 8);
             $table->string('imgheight', 5);
             $table->string('imgwidth', 5);
             $table->string('showregpage', 3);
@@ -36,6 +38,8 @@ return new class extends Migration
             array(
                 'appname' => 'Project Management System',
                 'license' => '0',
+                'cron_secret_key' => Str::random(45),
+                'license' => 'Disabled',
                 'imgheight' => '40',
                 'imgwidth' => '90',
                 'showregpage' => 'NO',

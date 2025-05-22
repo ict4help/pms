@@ -50,20 +50,7 @@ use Carbon\Carbon as Carbon;
                             @else
                             <td>{{ $overdue }} days <i class="bi bi-bell text-success"></i></td>
                             @endif
-                            <!-- <td>{{ $todo->status }}</td> -->
-                            <td><!-- This does not work in Chrome -->
-                                <!-- <form enctype="multipart/form-data" class="row col-12" id="{{ $todo->id }}" method="POST" action="{{ route('todo.changeToDoStatus', $todo->id) }}">
-                                @csrf
-                                    <div class="col-10">
-                                        <select class="form-select d-inline" name="status" id="todoStatus" aria-label="todoStatus" required="true">
-                                            <option {{ ($todo->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}" onclick="document.getElementById('{{ $todo->id }}').submit();">{{ __('Active') }}</option>
-                                            <option {{ ($todo->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}" onclick="document.getElementById('{{ $todo->id }}').submit();">{{ __('Inactive') }}</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-2">
-                                            <button type="submit" class="bi bi-check2-circle" style="height: 30px; width: 30px" onclick="document.getElementById('{{ $todo->id }}').submit();"></button>
-                                    </div>
-                                </form> -->
+                            <td>
                                 <form enctype="multipart/form-data" class="row col-12" id="todoForm_{{ $todo->id }}" action="{{ route('todo.changeToDoStatus', $todo->id) }}" method="POST">
                                     @csrf
 
@@ -80,9 +67,8 @@ use Carbon\Carbon as Carbon;
                                         document.getElementById("submitBtn_{{ $todo->id }}").click();
                                     });
                                 </script>
-
                             </td>
-                            <td>{{ $todo->description }}</td>
+                            <td>{!! str_limit($todo->description, 35) !!}</td>
                             <td>{!! $todo->todoUserName['name'] ?? ''!!}</td>
                             <td>{!! $todo->todoUpdatedUserName['name'] ?? ''!!}</td>
                             <td>

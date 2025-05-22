@@ -51,10 +51,10 @@ use Carbon\Carbon as Carbon;
                             $taskduedate = Carbon::parse($task->end_date)->format('Y-m-d');
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($taskduedate);
                             ?>
-                            @if ($overdue < 0)
+                            @if ($task->activity == 'In Progress' AND $task->status == 'Active' AND $overdue < 0)
                             <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
                             @else
-                            <td>{{ $overdue }} days <i class="bi bi-bell text-success"></i></td>
+                            <td>N/A <i class="bi bi-bell text-success"></i></td>
                             @endif
                             <td>{{ $task->priority }}</td>
                             <td>{!! $task->taskAppName['name'] ?? ''!!}</td>

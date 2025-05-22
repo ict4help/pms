@@ -19,14 +19,21 @@ class TasksController extends Controller
     public function index()
     {
         //
+        if (Auth::user()->role_id == 1) {
+            $tasks = Task::orderBy('id', 'desc')->get();
+            $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        } else {
             $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
-            $tasks_Not_Started  = Task::where('activity', 'Not Started')->where('status', 'Active')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('activity', 'In Progress')->where('status', 'Active')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('activity', 'Complete')->where('status', 'Active')->orderBy('id', 'asc')->count();
+            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        }
 
-            $iconview = DB::table('icons')->value('icon_view');
-            $iconedit = DB::table('icons')->value('icon_edit');
-            $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }

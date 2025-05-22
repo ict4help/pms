@@ -33,7 +33,7 @@ use Carbon\Carbon as Carbon;
                     <th>{{ __('End Date') }}</th>
                     <th>{{ __('Stage') }}</th>
                     <th>{{ __('Status') }}</th>
-                    <th>{{ __('Left - Overdue') }}</th>
+                    <th>{{ __('Overdue') }}</th>
                     <th>{{ __('Description') }}</th>
                     <th>{{ __('Terms') }}</th>
                     <th>{{ __('Created By') }}</th>
@@ -61,12 +61,10 @@ use Carbon\Carbon as Carbon;
                             $projectenddate = Carbon::parse($project->end_date)->format('Y-m-d');
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($projectenddate);
                             ?>
-                            @if($project->stage != 'In Progress' OR $project->status != 'Active')
-                            <td>N/A</td>
-                            @elseif ($overdue < 0)
+                            @if ($project->stage == 'In Progress' AND $project->status == 'Active' AND $overdue < 0)
                             <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
                             @else
-                            <td>{{ $overdue }} days <i class="bi bi-bell text-success"></i></td>
+                            <td>N/A <i class="bi bi-bell text-success"></i></td>
                             @endif
                             <td>{!! str_limit($project->description, 25) !!}</td>
                             <td>{!! str_limit($project->project_terms, 25) !!}</td>

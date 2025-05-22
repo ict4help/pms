@@ -25,10 +25,12 @@ use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\GeneralsController;
 use App\Http\Controllers\UserActionsController;
+use App\Http\Controllers\EmailLogsController;
 use App\Models\MCV;
 use App\Models\Task;
 use App\Models\Item;
 use App\Models\Application;
+use App\Models\CronTask;
 
 /*Route::get('/', function () {
     return view('mainpage');
@@ -289,6 +291,7 @@ Route::middleware('auth')->group(function () {
 
     //Invoice
     Route::resource('invoice', 'App\Http\Controllers\InvoicesController');
+    Route::get('/invoiceSelection', [InvoicesController::class, 'indexSelection'])->name('invoice.indexSelection');
     Route::post('invoice_mass_destroy', [InvoicesController::class, 'massDestroy'])->name('invoice.mass_destroy');
     Route::get('itemid-dropdown', function(Request $request){
         /*$itemid = $request::input(['item_id']);
@@ -354,6 +357,71 @@ Route::middleware('auth')->group(function () {
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
+
+    //Email Log
+    Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');
+    Route::get('emaillog_deleteall', [EmailLogsController::class, 'DeleteAll'])->name('emaillog.DeleteAll');
+    /*Route::get('/emaillogs', function () {
+        $emaillogs = \App\Models\EmailLog::latest()->take(10)->get();
+        return view('email.index', compact('emaillogs'));
+    })->name('email.logs');*/
+    Route::get('email_todo_alert', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('check:todo-alerts'); // Run the command
+            // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
+            return redirect()->back()->with('success', __('Completed With Success'));
+        }else{
+            return redirect()->back()->with('error', __('This Command Is Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('email_todo_alert');
+    Route::get('email_task_alert', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('check:task-alerts'); // Run the command
+            // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
+            return redirect()->back()->with('success', __('Completed With Success'));
+        }else{
+            return redirect()->back()->with('error', __('This Command Is Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('email_task_alert');
+    Route::get('email_project_alert', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('check:project-alerts'); // Run the command
+            // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
+            return redirect()->back()->with('success', __('Completed With Success'));
+        }else{
+            return redirect()->back()->with('error', __('This Command Is Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('email_project_alert');
+    Route::get('email_invoice_alert', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('check:invoice-alerts'); // Run the command
+            // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
+            return redirect()->back()->with('success', __('Completed With Success'));
+        }else{
+            return redirect()->back()->with('error', __('This Command Is Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('email_invoice_alert');
+
+    //Cron Task
+    Route::get('/run-cron', function () {
+        $token = request('token');
+        $expected = getGeneralSetting('cron_secret_key');
+
+        \Log::info('Received cron token: ' . $token);
+        \Log::info('Expected cron token: ' . $expected);
+
+        if ($token !== $expected) {
+            \Log::warning('Unauthorized access attempt to /run-cron');
+            abort(403, 'Unauthorized');
+        }
+
+        \Artisan::call('check:invoice-alerts');
+        \Artisan::call('check:project-alerts');
+        \Artisan::call('check:task-alerts');
+        \Artisan::call('check:todo-alerts');
+
+        return 'Cron executed.';
+    })->middleware(['auth', 'verified'])->name('run-cron');
 
 });
 

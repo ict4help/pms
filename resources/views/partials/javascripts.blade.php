@@ -2,10 +2,20 @@
 
 <!-- <script src="{{ url('quickadmin/js') }}/popper.min.js"></script> -->
 <script src="{{ url('quickadmin/bootstrap-5.2.3-dist/js') }}/bootstrap.bundle.min.js"></script>
+
 <script type="text/javascript">
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
 </script>
+<!-- Bootstrap 5.3 JavaScript Bundle for Popover-->
+<!-- <script src="{{ url('quickadmin/js') }}/popper.min.js"></script> -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+        var popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
+    });
+</script>
+
 <!-- <script src="{{ url('quickadmin/bootstrap-5.2.3-dist/js') }}/bootstrap.js"></script> -->
 <script src="{{ url('quickadmin/js') }}/jquery-3.7.1.js"></script>
 <script src="{{ url('quickadmin/js') }}/dataTables-2.0.2.js"></script> <!-- show the search in table and iDisplayLength (100/page)-->
