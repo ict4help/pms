@@ -52,7 +52,8 @@ class GeneralsController extends Controller
     {
         //
         $generals = General::findOrFail($id);
-        $token = getGeneralSetting('cron_secret_key', 'default_token_here');
+        // $token = getGeneralSetting('cron_secret_key', 'default_token_here');
+        $token = General::first()->cron_secret_key;
         $command = "* * * * * wget -q -O- \"http://localhost/pms/localhost/run-cron?token={$token}\"";
 
         return view('general.edit', compact('generals', 'command'));
@@ -90,7 +91,8 @@ class GeneralsController extends Controller
 
     public function showCronCommand()
     {
-        $token = getGeneralSetting('cron_secret_key', 'default_token_here');
+        // $token = getGeneralSetting('cron_secret_key', 'default_token_here');
+        $token = General::first()->cron_secret_key;
         $command = "* * * * * wget -q -O- \"http://localhost/pms/localhost/run-cron?token={$token}\"";
 
         return view('general.edit', compact('command'));

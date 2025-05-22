@@ -22,6 +22,7 @@ return (new Config())
         'yoda_style' => true,
         'declare_strict_types' => true,
         'array_syntax' => ['syntax' => 'short'],
+        'fully_qualified_strict_types' => ['leading_backslash_in_global_namespace' => true],
     ])
     ->setFinder($finder)
     ->setParallelConfig(ParallelConfigFactory::detect())

@@ -122,8 +122,8 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <div class="input-group">
-                        <label class="input-group-text text-success" for="cronSecretKey">{{ __('Cron Job Command and Secret Key') }}</label>
-                        <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Add this to your server’s crontab to trigger the scheduler') }}" data-bs-content="{{ __('For cPanel<br> [cd /home2/path/to/your/domain/folder && /usr/local/bin/(ea-php82 or ypur domain php assigned) artisan (command:cron or change this with your command cron) >> /tmp/(e.g. yourCronName).log 2>&1]<hr>for Local Server<br>') }}{{ $command }}"></i>&nbsp;
+                        <label class="input-group-text text-success" for="cronSecretKey">{{ __('Cron Job Status') }}</label>
+                        <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Add this to your server’s crontab to trigger the scheduler') }}" data-bs-content="{{ __('For cPanel<br>cd /home2/path/to/your/domain/folder && /usr/local/bin/(ea-php82 or ypur domain php assigned) artisan (command:cron or change this with your command cron) >> /tmp/(e.g. yourCronName).log 2>&1<hr>for Local Server<br>') }}{{ $command }}"></i>&nbsp;
                         <select class="form-select" name="cron_job_status" id="cronSecretKey" aria-label="cronSecretKey" required>
                             @php
                                 $status1 = ['Enabled', 'Disabled'];

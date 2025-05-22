@@ -138,6 +138,15 @@
         border-left: .35rem solid #4e73df !important;
     }
 
+    /*On small screen phone we need to put the buttons on new row - on EmailLog page*/
+    .responsive-container {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center; /* Center items horizontally */
+        row-gap: 1rem; /* increase vertical gap between rows (like 2 <br>) */
+      }
+
 </style>
 
 <!-- Moving bar -->

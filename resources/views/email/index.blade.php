@@ -29,11 +29,12 @@
         <button onclick="document.getElementById('cron-popup').style.display='none';" style="margin-top: 10px; background-color: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Close</button>
     </div>
 
-    <div class="text-left fs-4"><b>🧭 {{ __('Email | Alerts') }}</b>
+    <div class="text-left fs-4"><b>🧭 {{ __('Cron Alerts') }}</b>
         <i class="bi bi-arrow-right-circle"></i>
-        <a href="{{ route('emaillog.DeleteAll') }}" class="btn btn-sm btn-danger" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete_All')}}</a>
-        <button id="run-cron-btn" class="btn btn-sm btn-primary" id="cron-result">{{ __('Run All Cron Jobs') }}</button>
-        <div class="float-end">          
+        <a href="{{ route('emaillog.DeleteAll') }}" class="btn btn-sm btn-danger" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete All')}}</a>
+        <button id="run-cron-btn" class="btn btn-sm btn-primary" id="cron-result">{{ __('Run All') }}</button>  
+        <div class="float-end responsive-container">
+                   
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('email_todo_alert')}}"><span class="badge"><i class="bi bi-arrow-right-short"></i></span><b class="text-white">{{ __('ToDo') }}</b></a></button>
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('email_task_alert')}}"><span class="badge"><i class="bi bi-arrow-right-short"></i></span><b class="text-white">{{ __('Task') }}</b></a></button>
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('email_project_alert')}}"><span class="badge"><i class="bi bi-arrow-right-short"></i></span><b class="text-white">{{ __('Project') }}</b></a></button>
@@ -42,7 +43,7 @@
     </div><hr>
 
     <div class="p-3">
-        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($emaillogs) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+        <table id="exampleEmailLog" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($emaillogs) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
@@ -89,6 +90,21 @@
 @stop
 
 @section('javascript')
+<script type="text/javascript" >
+
+    $('#exampleEmailLog').DataTable({
+    layout: {
+      topStart: {
+          buttons: ['copy', 'csv', 'excel', 'print']
+      }
+    },
+    scrollX: true,
+    responsive: true,
+    columnDefs: [{ width: '2%', targets: 0 }] //the width of an column (e.g. 0 is first one)
+
+});
+</script>
+
 <script>
 document.getElementById('run-cron-btn').addEventListener('click', function () {
     const token = @json($cronsecretkey);

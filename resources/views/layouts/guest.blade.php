@@ -13,6 +13,23 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link rel="stylesheet" href="{{ url('quickadmin/bootstrap-5.2.3-dist/css') }}/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+
+        <script src="{{ url('quickadmin/bootstrap-5.2.3-dist/js') }}/bootstrap.bundle.min.js"></script>
+        <script type="text/javascript">
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+        </script>
+        <!-- Bootstrap 5.3 JavaScript Bundle for Popover-->
+        <!-- <script src="{{ url('quickadmin/js') }}/popper.min.js"></script> -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+                var popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
+            });
+        </script>
+        
     </head>
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">

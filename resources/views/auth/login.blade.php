@@ -40,14 +40,15 @@
             </x-primary-button>
         </div>
 
-        <br><hr>
-
         @php
             $showregpage = include resource_path('views/auth/variable.php');
         @endphp
         @if($showregpage == 'YES')
+            <br><hr>
             <x-nav-link class="w-full" href="{{ route('register') }}">{{ __('Register') }}</x-nav-link>
         @else
+            <br><hr>
+            <div class="text-center text-sm text-gray-600 dark:text-gray-400">Readme<i class="bi bi-exclamation-circle ms-2 text-sm text-gray-600 dark:text-gray-400" data-bs-toggle="popover" data-bs-placement="top" data-bs-html="true" data-bs-title="{{ __('Register') }}" data-bs-content="{{ __('The Register feature is not available. Please LOGIN as Superadmin and allow the button visibility and functionality!') }}"></i></div>
         @endif
 
     </form>
