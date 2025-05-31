@@ -40,6 +40,11 @@ class Task extends Model
         return $this->belongsTo(Application::class, 'related_app');
     }
 
+    public function taskRelatedAppName()
+    {
+        return $this->belongsTo(Application::class, 'related_app_content');
+    }
+
     public static function isAdmin() {
 
         $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 24)->where('app_write', 1)->value('user_id');

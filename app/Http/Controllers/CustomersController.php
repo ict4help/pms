@@ -74,6 +74,7 @@ class CustomersController extends Controller
         $request->default_currency = Request::get('default_currency');
         $request->currency_position = Request::get('currency_position');
         $request->license_key = Request::get('license_key');
+        $request->term = Request::get('term');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -101,12 +102,12 @@ class CustomersController extends Controller
     public function edit(string $id)
     {
         //
-        $customers = Customer::findOrFail($id);
+        $customer = Customer::findOrFail($id);
         $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
         $curencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('customer.edit', compact('customers', 'taxes', 'countries', 'curencies'));
+        return view('customer.edit', compact('customer', 'taxes', 'countries', 'curencies'));
     }
 
     /**
@@ -142,6 +143,7 @@ class CustomersController extends Controller
         $request->default_currency = Request::get('default_currency');
         $request->currency_position = Request::get('currency_position');
         $request->license_key = Request::get('license_key');
+        $request->term = Request::get('term');
         $request->updated_by = Auth::user()->id;
 
         $request->save();

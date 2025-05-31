@@ -11,7 +11,7 @@ class Application extends Model
 {
     //
     protected $table = 'applications';
-    protected $fillable = ['name', 'status', 'haschild', 'appparent_id', 'approute', 'apptable', 'appicon', 'appposition', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'status', 'haschild', 'appparent_id', 'approute', 'apptable', 'appicon', 'appposition', 'task', 'created_by', 'updated_by'];
 
     public static function boot()
     {

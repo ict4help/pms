@@ -117,7 +117,7 @@
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="noteInvoice">{{ __('Note') }}</label>
-                        <textarea type="textarea" name="note" id="noteInvoice" class="form-control" aria-label="noteInvoice" required rows="5">{{ $invoices->note }}</textarea>
+                        <textarea type="textarea" name="note" id="noteInvoice" class="form-control" aria-label="noteInvoice" placeholder="This will be visible in the Invoice footer page." required rows="5">{{ $invoices->note }}</textarea>
                     </div>
                 </div>
             </div>

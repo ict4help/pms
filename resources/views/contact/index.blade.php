@@ -18,6 +18,7 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($contacts) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Customer') }}</th>
                     <th>{{ __('Title') }}</th>
                     <th>{{ __('First Name') }}</th>
@@ -36,6 +37,7 @@
                     @foreach ($contacts as $contact)
                     
                         <tr data-entry-id="{{ $contact->id }}">
+                            <td>{{ $contact->id }}</td>
                             @if ($contact->customer_id === '0')
                             <td>N/A</td>
                             @else

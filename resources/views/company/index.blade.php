@@ -18,6 +18,7 @@
         <table id="exampleCompany" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($companies) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Company') }}</th>
                     <th>{{ __('VAT No.') }}</th>
                     <th>{{ __('CUI') }}</th>
@@ -45,6 +46,7 @@
                     @foreach ($companies as $company)
                     
                         <tr data-entry-id="{{ $company->id }}">
+                            <td>{{ $company->id }}</td>
                             <td>{{ $company->name }}</td>
                             <td>{{ $company->vatnr }}</td>
                             <td>{{ $company->cuinr }}</td>

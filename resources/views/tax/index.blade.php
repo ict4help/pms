@@ -18,6 +18,7 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($taxes) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Tax Name') }}</th>
                     <th>{{ __('Tax Rate') }}</th>
                     <th>{{ __('Created By') }}</th>
@@ -31,6 +32,7 @@
                     @foreach ($taxes as $tax)
                     
                         <tr data-entry-id="{{ $tax->id }}">
+                            <td>{{ $tax->id }}</td>
                             <td>{{ $tax->taxname }}</td>
                             <td>{{ $tax->taxrate }}</td>
                             <td>{!! $tax->taxUserName['name'] ?? ''!!}</td>

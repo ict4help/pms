@@ -18,7 +18,8 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($contracttypes) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
-                    <th>{{ __('Contract Type Name') }}</th>
+                    <th>{{ __('ID') }}</th>
+                    <th>{{ __('Type Name') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated By') }}</th>
@@ -31,6 +32,7 @@
                     @foreach ($contracttypes as $contracttype)
                     
                         <tr data-entry-id="{{ $contracttype->id }}">
+                            <td>{{ $contracttype->id }}</td>
                             <td>{{ $contracttype->ctypename }}</td>
                             <td>{{ $contracttype->status }}</td>
                             <td>{!! $contracttype->contracttypeUserName['name'] ?? ''!!}</td>

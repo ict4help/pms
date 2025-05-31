@@ -18,6 +18,7 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($users) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Username') }}</th>
                     <th>{{ __('Email') }}</th>
@@ -35,6 +36,7 @@
                     @foreach ($users as $user)
                     
                         <tr data-entry-id="{{ $user->id }}">
+                            <td>{{ $user->id }}</td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->username }}</td>
                             <td>{{ $user->email }}</td>

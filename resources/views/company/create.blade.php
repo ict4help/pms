@@ -117,12 +117,12 @@
                 <div class="row">
                     <div class="col-sm-12 mb-2">
                         <label class="input-group mb-1" for="noteCompany">{{ __('Notes') }}</label>
-                        <textarea type="textarea" name="note" id="noteCompany" class="form-control" aria-label="noteCompany" placeholder="" rows="7"></textarea>
+                        <textarea type="textarea" name="note" id="noteCompany" class="form-control" aria-label="noteCompany" placeholder="This will be visible in the Invoice footer page." rows="7"></textarea>
                     </div>
 
                     <div class="col-sm-12 mb-2">
                         <label class="input-group mb-1" for="termCompany">{{ __('Terms') }}</label>
-                        <textarea type="textarea" name="term" id="termCompany" class="form-control" aria-label="termCompany" placeholder="" rows="7"></textarea>
+                        <textarea type="textarea" name="term" id="termCompany" class="form-control" aria-label="termCompany" placeholder="This will be visible in the Invoice footer page." rows="7"></textarea>
                     </div>
                 </div>
             </div>

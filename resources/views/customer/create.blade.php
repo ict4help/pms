@@ -167,6 +167,11 @@
                         <label class="input-group mb-1" for="licenseKey">{{ __('License Key') }}</label>
                         <input type="text" name="license_key" id="licenseKey" class="form-control" aria-label="licenseKey" placeholder="">
                     </div>
+
+                    <div class="col-sm-12 mb-2">
+                        <label class="input-group mb-2" for="termCustomer">{{ __('Terms') }}</label>
+                        <textarea type="textarea" name="term" id="termCustomer" class="form-control" aria-label="termCustomer" placeholder="Add an agreement with the customer e.g. Payment 15 Days from the date of invoice. The invoice serves as a contract and failure to pay on time incurs penalties of 0.15% per day. This will be visible in the Invoice footer page." rows="7"></textarea>
+                    </div>
                 </div>
             </div>
         </div>

@@ -18,18 +18,14 @@
         @method('patch')
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
-            <!-- <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" /> -->
             <label class="input-group-text text-success" for="userName">{{ __('Name') }}</label>
-            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" class="form-control" aria-label="userName" disabled="true">
+            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" class="form-control" aria-label="userName">
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
-            <!-- <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" /> -->
             <label class="input-group-text text-success" for="userEmail">{{ __('Email') }}</label>
-            <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" class="form-control" aria-label="userEmail" disabled="true">
+            <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" class="form-control" aria-label="userEmail">
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
@@ -51,12 +47,6 @@
             @endif
         </div>
 
-        <!-- <div>
-            <x-input-label for="userstatus" :value="__('User_Status')" />
-            <x-text-input id="userstatus" class="block mt-1 w-full" type="text" name="userstatus" :value="old('userstatus', $user->userstatus)" disabled="true" required autofocus autocomplete="userstatus" />
-            <x-input-error :messages="$errors->get('userstatus')" class="mt-2" />
-        </div> -->
-
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
             <label class="input-group-text text-success" for="userStatus">{{ __('Status') }}</label>
             <input type="text" name="userstatus" id="userstatus" value="{{ $user->status }}" class="form-control" aria-label="userStatus" disabled>
@@ -68,18 +58,8 @@
 
         <div class="flex items-center gap-4">
             <!-- <x-primary-button>{{ __('Save') }}</x-primary-button> -->
-            <!-- <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Save') }}"> -->
+            <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Save') }}">
             <a href="{{ route('dashboard.index') }}" class="btn btn-sm btn-danger">Cancel</a>
-
-            <!-- @if (session('status') === 'profile-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
-                >{{ __('Saved') }}</p>
-            @endif -->
         </div>
     </form>
 </section>

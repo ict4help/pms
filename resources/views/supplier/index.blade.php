@@ -17,7 +17,8 @@
     <div class="p-3">
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($suppliers) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
-                <tr class="text-bg-secondary">                    
+                <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>                   
                     <th>{{ __('Supplier Name') }}</th>
                     <th>{{ __('VAT No.') }}</th>
                     <th>{{ __('CUI No.') }}</th>
@@ -44,7 +45,8 @@
                 @if (count($suppliers) > 0)
                     @foreach ($suppliers as $supplier)
                     
-                        <tr data-entry-id="{{ $supplier->id }}">                            
+                        <tr data-entry-id="{{ $supplier->id }}">
+                            <td>{{ $supplier->id }}</td>                           
                             <td>{{ $supplier->name }}</td>
                             <td>{{ $supplier->vatnr }}</td>
                             <td>{{ $supplier->cuinr }}</td>

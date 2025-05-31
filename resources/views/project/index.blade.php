@@ -23,6 +23,7 @@ use Carbon\Carbon as Carbon;
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($projects) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Project Name') }}</th>
                     <th>{{ __('Customer Name') }}</th>
                     <th>{{ __('Assigned To') }}</th>
@@ -47,6 +48,7 @@ use Carbon\Carbon as Carbon;
                     @foreach ($projects as $project)
                     
                         <tr data-entry-id="{{ $project->id }}">
+                            <td>{{ $project->id }}</td>
                             <td>{{ $project->name }}</td>
                             <td>{!! $project->projectCustomerName['name'] ?? ''!!}</td>
                             <td>{!! $project->projectUserAssigned['name'] ?? ''!!}</td>

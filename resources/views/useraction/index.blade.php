@@ -37,7 +37,7 @@
                         @foreach ($useractions as $useraction)
                             <tr data-entry-id="{{ $useraction->id }}">
                                 <td>{{ $useraction->id }}</td>
-                                <td>{{ $useraction->user_id }}</td>
+                                <td>{!! $useraction->userActionName['name'] ?? ''!!}</td>
                                 <td>{{ $useraction->user_name }}</td>
                                 <td>{{ $useraction->action }}</td>
                                 <td>{{ $useraction->app_table }}</td>

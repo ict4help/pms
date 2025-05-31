@@ -16,7 +16,7 @@ use Carbon\Carbon as Carbon;
 
 <div class="text-left fs-4"><b>{{ __('Task') }} | {{ __('Edit') }}</b></div><hr>
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('task.update', $tasks->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('task.update', $task->id) }}">
     @csrf
     @method('PUT')
         
@@ -26,23 +26,23 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-12 mb-2">
                 <label class="input-group mb-1" for="subjectTask">{{ __('Subject') }}</label>
-                <input type="text" name="subject" value="{{ $tasks->subject }}" id="subjectTask" class="form-control" aria-label="subjectTask" placeholder="">
+                <input type="text" name="subject" value="{{ $task->subject }}" id="subjectTask" class="form-control" aria-label="subjectTask" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-3 mb-2">
                 <label class="input-group mb-1" for="startDate">{{ __('Start Date') }}</label>
-                <input type="date" name="start_date" value="{{ Carbon::parse($tasks->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" placeholder="">
+                <input type="date" name="start_date" value="{{ Carbon::parse($task->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-3 mb-2">
                 <label class="input-group mb-1" for="endDate">{{ __('End Date') }}</label>
-                <input type="date" name="end_date" value="{{ Carbon::parse($tasks->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" placeholder="">
+                <input type="date" name="end_date" value="{{ Carbon::parse($task->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="priorityTask">{{ __('Priority') }}</label>
                 <select class="form-select" name="priority" id="priorityTask" aria-label="priorityTask" required="true">
-                    <option value="{{ $tasks->priority }}" selected>{{ $tasks->priority }}</option>
+                    <option value="{{ $task->priority }}" selected>{{ $task->priority }}</option>
                     <option value="Low">{{ __('Low') }}</option>
                     <option value="Medium">{{ __('Medium') }}</option>
                     <option value="High">{{ __('High') }}</option>
@@ -53,7 +53,7 @@ use Carbon\Carbon as Carbon;
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="relatedApp">{{ __('Related App') }}</label>
                 <select class="form-select" name="related_app" id="relatedApp" aria-label="relatedApp" required="true">
-                    <option value="{{ $tasks->related_app }}" selected>{!! $tasks->taskAppName['name'] ?? ''!!}</option>
+                    <option value="{{ $task->related_app }}" selected>{!! $task->taskAppName['name'] ?? ''!!}</option>
                     @foreach($apps as $app) <option value="{{ $app->id }}">{{ $app->name }}</option>@endforeach
                 </select>
             </div>
@@ -61,7 +61,7 @@ use Carbon\Carbon as Carbon;
             <div class="col-sm-6 col-md-3 mb-4" id="relatedAppContentDiv">
                 <label class="input-group mb-1" for="relatedAppContent">{{ __('Related App Content') }}</label>
                 <select class="form-select" name="related_app_content" id="relatedAppContent" aria-label="relatedAppContent" required="true">
-                    <option value=""></option>
+                    <option value="{{ $task->related_app_content }}">{{ $relatedAppContent }}</option>
                 </select>
                 <!-- <input type="text" name="related_app_content" id="relatedAppContent" class="form-control" aria-label="relatedAppContent" required> -->
             </div>
@@ -69,7 +69,7 @@ use Carbon\Carbon as Carbon;
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="assignedTo">{{ __('Assigned To') }}</label>
                 <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required="true">
-                    <option value="{{ $tasks->assigned_to }}" selected>{!! $tasks->taskAssigned['name'] ?? ''!!}</option>
+                    <option value="{{ $task->assigned_to }}" selected>{!! $task->taskAssigned['name'] ?? ''!!}</option>
                     @foreach($users as $user) <option value="{{ $user->id }}">{{ $user->name }}</option>@endforeach
                 </select>
             </div>
@@ -77,7 +77,7 @@ use Carbon\Carbon as Carbon;
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="activityTask">{{ __('Activity') }}</label>
                 <select class="form-select" name="activity" id="activityTask" aria-label="activityTask" required="true">
-                    <option  value="{{ $tasks->activity }}" selected>{{ $tasks->activity }}</option>
+                    <option  value="{{ $task->activity }}" selected>{{ $task->activity }}</option>
                     <option value="Not Started">{{ __('Not Started') }}</option>
                     <option value="In Progress">{{ __('In Progress') }}</option>
                     <option value="Complete">{{ __('Complete') }}</option>
@@ -85,9 +85,9 @@ use Carbon\Carbon as Carbon;
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taskStatus" aria-label="taskStatus" required="true">
-                    <option value="{{ $tasks->status }}" selected>{{ $tasks->status }}</option>
+                <label class="input-group mb-1" for="tasktatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="tasktatus" aria-label="tasktatus" required="true">
+                    <option value="{{ $task->status }}" selected>{{ $task->status }}</option>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>
@@ -95,7 +95,7 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-12 mb-4">
                 <label class="input-group mb-1" for="noteTask">{{ __('Note') }}</label>
-                <textarea type="textarea" name="note" id="noteTask" class="form-control" aria-label="noteTask" required rows="10">{{ $tasks->note }}</textarea>
+                <textarea type="textarea" name="note" id="noteTask" class="form-control" aria-label="noteTask" required rows="10">{{ $task->note }}</textarea>
             </div>
 
         </div>

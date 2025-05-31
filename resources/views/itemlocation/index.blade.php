@@ -18,6 +18,7 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($itemlocations) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Created By') }}</th>
@@ -31,6 +32,7 @@
                     @foreach ($itemlocations as $itemlocation)
                     
                         <tr data-entry-id="{{ $itemlocation->id }}">
+                            <td>{{ $itemlocation->id }}</td>
                             <td>{{ $itemlocation->itemlocation_name }}</td>
                             <td>{{ $itemlocation->status }}</td>
                             <td>{!! $itemlocation->itemlocationUserName['name'] ?? ''!!}</td>

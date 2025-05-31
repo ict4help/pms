@@ -308,7 +308,8 @@ class InvoicesController extends Controller
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
 
         $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut'));
-        return $pdf->download("$invoices->invoice_number.pdf");
+        // return $pdf->download("$invoices->invoice_number.pdf");
+        return $pdf->stream("$invoices->invoice_number.pdf");
     }
 
     public function cloneInvoice(string $id)

@@ -8,7 +8,7 @@
 
 <title>{{ __('general.General') }}</title>
 
-<div class="container shadow p-2 text-start"> 
+<div class="container-fluid shadow p-2 text-start"> 
 
 <div class="text-left fs-4"><b>{{ __('GENERAL') }} | {{ __('Edit') }}</b></div><hr>
 
@@ -146,10 +146,15 @@
         <div class="card text-start p-2">
         <div class="input-group">
         <label class="input-group-text text-success" for="googleAnalyticStatus">{{ __('Google Analytic Status') }}</label>
-        <select required class="form-select" name="googleanalyticstatus" id="googleAnalyticStatus" aria-label="googleAnalyticStatus">
-            <option value="{{ $generals->googleanalyticstatus }}" selected require>{{ $generals->googleanalyticstatus }}</option>
-            <option value="{{ ('Enabled') }}">{{ __('Enabled') }}</option>
-            <option value="{{ ('Disabled') }}">{{ __('Disabled') }}</option>
+        <select class="form-select" name="googleanalyticstatus" id="googleAnalyticStatus" aria-label="googleAnalyticStatus" required>
+            @php
+                $status1 = ['Enabled', 'Disabled'];
+            @endphp
+            @foreach ($status1 as $status)
+                <option value="{{ $status }}" {{ $generals->googleanalyticstatus === $status ? 'selected' : '' }}>
+                    {{ __($status) }}
+                </option>
+            @endforeach            
         </select>
         </div>
         <label class="input-group-text text-success" for="googleAnalytic">{{ __('Google Analytic Code') }}</label>
@@ -166,11 +171,16 @@
     <div class="col-sm-12 col-md-6 mb-4">
         <div class="card text-start p-2">
         <div class="input-group">
-        <label class="input-group-text text-success" for="menuStylesheetShowStatus">{{ __('Menu Show Stylesheet Status') }}</label>
-        <select required class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="menuStylesheetShowStatus">
-            <option value="{{ $generals->menustylesheetshowstatus }}" selected require>{{ $generals->menustylesheetshowstatus }}</option>
-            <option value="{{ ('Enabled') }}">{{ __('Enabled') }}</option>
-            <option value="{{ ('Disabled') }}">{{ __('Disabled') }}</option>
+        <label class="input-group-text text-success" for="menuStylesheetShowStatus">{{ __('Show Sidebar Menu & Stylesheet') }}</label>
+        <select class="form-select" name="menustylesheetshowstatus" id="menuStylesheetShowStatus" aria-label="menuStylesheetShowStatus" required>
+            @php
+                $status1 = ['Enabled', 'Disabled'];
+            @endphp
+            @foreach ($status1 as $status)
+                <option value="{{ $status }}" {{ $generals->menustylesheetshowstatus === $status ? 'selected' : '' }}>
+                    {{ __($status) }}
+                </option>
+            @endforeach            
         </select>
         </div>
         <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('Menu Stylesheet Code') }}</label>

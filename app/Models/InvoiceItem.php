@@ -30,12 +30,12 @@ class InvoiceItem extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public function invoiceItem()
+    public function invoiceItemID()
     {
         return $this->belongsTo(Item::class, 'item_id');
     }
 
-    public function invoiceItemUnit()
+    public function invoiceItemUnitID()
     {
         return $this->belongsTo(Unit::class, 'unit_id');
     }

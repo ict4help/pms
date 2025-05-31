@@ -18,6 +18,7 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($mcvs) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Controller') }}</th>
                     <th>{{ __('Model') }}</th>
                     <th>{{ __('View') }}</th>
@@ -34,6 +35,7 @@
                     @foreach ($mcvs as $mcv)
                     
                         <tr data-entry-id="{{ $mcv->id }}">
+                            <td>{{ $mcv->id }}</td>
                             <td>{{ $mcv->controller }}</td>
                             <td>{{ $mcv->model }}</td>
                             <td>{{ $mcv->view }}</td>

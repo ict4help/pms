@@ -23,7 +23,7 @@
                     </form>
                 </th>
                 <th>
-                    <input type="text" name="item_id" value="{!! $invoiceitem->invoiceItem['item_name'] ?? ''!!}" id="itemId" class="form-control item_id" aria-label="itemId" disabled>
+                    <input type="text" name="item_id" value="{!! $invoiceitem->invoiceItemID['item_name'] ?? ''!!}" id="itemId" class="form-control item_id" aria-label="itemId" disabled>
                 </th>
                 <th>
                     <input type="text" name="item_code" value="{{$invoiceitem->item_code}}" id="itemCode" class="form-control item_code" aria-label="itemCode" disabled>
@@ -35,7 +35,7 @@
                     <input type="text" name="price" value="{{$invoiceitem->price}}" id="priceItem" class="form-control price" aria-label="priceItem" disabled>
                 </th>
                 <th>
-                    <input type="text" name="unit_id" value="{!! $invoiceitem->invoiceItemUnit['unitname'] ?? ''!!}" id="unitItem" class="form-control unit" aria-label="unitItem" disabled>
+                    <input type="text" name="unit_id" value="{!! $invoiceitem->invoiceItemUnitID['unitname'] ?? ''!!}" id="unitItem" class="form-control unit" aria-label="unitItem" disabled>
                 </th>
                 <th>
                     <input type="text" name="qty" value="{{$invoiceitem->qty}}" id="qtyItem" class="form-control qty" aria-label="qtyItem" disabled>

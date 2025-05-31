@@ -54,10 +54,10 @@ class UsersController extends Controller
         ]);
 
         $user = User::create([
-            'role_id' => Request::get('role_id'),
-            'team_id' => Request::get('team_id'),
             'name' => Request::get('name'),
             'username' => Request::get('username'),
+            'role_id' => Request::get('role_id'),
+            'team_id' => Request::get('team_id'),            
             'email' => Request::get('email'),
             'password' => Hash::make(Request::get('password')),
             'status' => Request::get('status'),
@@ -107,10 +107,10 @@ class UsersController extends Controller
 
         if ($passwordcheck) {
             $user = User::where('id', $id)->update([
-                'role_id' => Request::get('role_id'),
-                'team_id' => Request::get('team_id'),
                 'name' => Request::get('name'),
                 'username' => Request::get('username'),
+                'role_id' => Request::get('role_id'),
+                'team_id' => Request::get('team_id'),                
                 'email' => Request::get('email'),
                 'password' => Hash::make(Request::get('password')),
                 'status' => Request::get('status'),
@@ -118,10 +118,10 @@ class UsersController extends Controller
             ]);
         }else{
             $user = User::where('id', $id)->update([
-                'role_id' => Request::get('role_id'),
-                'team_id' => Request::get('team_id'),
                 'name' => Request::get('name'),
                 'username' => Request::get('username'),
+                'role_id' => Request::get('role_id'),
+                'team_id' => Request::get('team_id'),                
                 'email' => Request::get('email'),
                 // 'password' => Hash::make(Request::get('password')),
                 'status' => Request::get('status'),

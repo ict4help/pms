@@ -32,9 +32,8 @@
     <div class="text-left fs-4"><b>🧭 {{ __('Cron Alerts') }}</b>
         <i class="bi bi-arrow-right-circle"></i>
         <a href="{{ route('emaillog.DeleteAll') }}" class="btn btn-sm btn-danger" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete All')}}</a>
-        <button id="run-cron-btn" class="btn btn-sm btn-primary" id="cron-result">{{ __('Run All') }}</button>  
-        <div class="float-end responsive-container">
-                   
+        <button id="run-cron-btn" class="btn btn-sm btn-primary" id="cron-result">{{ __('Run All') }}</button>
+        <div class="float-end responsive-container">                   
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('email_todo_alert')}}"><span class="badge"><i class="bi bi-arrow-right-short"></i></span><b class="text-white">{{ __('ToDo') }}</b></a></button>
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('email_task_alert')}}"><span class="badge"><i class="bi bi-arrow-right-short"></i></span><b class="text-white">{{ __('Task') }}</b></a></button>
             <button class="btn btn-sm btn-dark text-white"><a href="{{route('email_project_alert')}}"><span class="badge"><i class="bi bi-arrow-right-short"></i></span><b class="text-white">{{ __('Project') }}</b></a></button>

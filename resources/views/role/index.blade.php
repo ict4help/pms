@@ -18,6 +18,7 @@
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($roles) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated By') }}</th>
@@ -30,6 +31,7 @@
                     @foreach ($roles as $role)
                     
                         <tr data-entry-id="{{ $role->id }}">
+                            <td>{{ $role->id }}</td>
                             <td>{{ $role->rolename }}</td>
                             <td>{!! $role->roleUserName['name'] ?? ''!!}</td>
                             <td>{!! $role->roleUpdatedUser['name'] ?? ''!!}</td>

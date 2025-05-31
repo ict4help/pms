@@ -23,6 +23,7 @@ use Carbon\Carbon as Carbon;
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($invoices) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Company') }}</th>
                     <th>{{ __('Supplier') }}</th>
                     <th>{{ __('Customer') }}</th>
@@ -45,6 +46,7 @@ use Carbon\Carbon as Carbon;
                     @foreach ($invoices as $invoice)
                     
                         <tr data-entry-id="{{ $invoice->id }}">
+                            <td>{{ $invoice->id }}</td>
                             <td>{!! $invoice->invoiceCompany['name'] ?? ''!!}</td>
                             <td>{!! $invoice->invoiceSupplier['name'] ?? ''!!}</td>
                             <td>{!! $invoice->invoiceCustomer['name'] ?? ''!!}</td>

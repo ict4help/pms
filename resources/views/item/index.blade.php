@@ -18,6 +18,7 @@
         <table id="itemTable" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($items) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Code') }}</th>
                     <th>{{ __('Description') }}</th>
@@ -37,6 +38,7 @@
                     @foreach ($items as $item)
                     
                         <tr data-entry-id="{{ $item->id }}">
+                            <td>{{ $item->id }}</td>
                             <td>{{ $item->item_name }}</td>
                             <td>{{ $item->item_code }}</td>
                             <td>{!! str_limit($item->item_description, 25) !!}</td>

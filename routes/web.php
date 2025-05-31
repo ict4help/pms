@@ -30,6 +30,7 @@ use App\Models\MCV;
 use App\Models\Task;
 use App\Models\Item;
 use App\Models\Application;
+use App\Models\General;
 use App\Models\CronTask;
 
 /*Route::get('/', function () {
@@ -127,6 +128,14 @@ Route::get('mcvmigrate', function () {
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
         }
     })->middleware(['auth', 'verified'])->name('configclear');
+    Route::post('viewclear', function () {
+        if (Auth::user()->role_id == 1) {
+            Artisan::call('view:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('viewclear');
     Route::post('composer-dump-autoload', function () {
         if (Auth::user()->role_id == 1) {
             system('composer dump-autoload');
@@ -405,7 +414,9 @@ Route::middleware('auth')->group(function () {
     //Cron Task
     Route::get('/run-cron', function () {
         $token = request('token');
-        $expected = getGeneralSetting('cron_secret_key');
+        // $expected = getGeneralSetting('cron_secret_key');
+        $expected = General::first()->cron_secret_key;
+        $cronjobstatus = General::orderBy('id', 'desc')->value('cron_job_status');
 
         \Log::info('Received cron token: ' . $token);
         \Log::info('Expected cron token: ' . $expected);
@@ -413,14 +424,22 @@ Route::middleware('auth')->group(function () {
         if ($token !== $expected) {
             \Log::warning('Unauthorized access attempt to /run-cron');
             abort(403, 'Unauthorized');
-        }
+        }elseif ($cronjobstatus === 'Enabled') {
 
-        \Artisan::call('check:invoice-alerts');
-        \Artisan::call('check:project-alerts');
-        \Artisan::call('check:task-alerts');
-        \Artisan::call('check:todo-alerts');
+            \Artisan::call('check:invoice-alerts');
+            \Artisan::call('check:project-alerts');
+            \Artisan::call('check:task-alerts');
+            \Artisan::call('check:todo-alerts');
 
-        return 'Cron executed.';
+            \Artisan::call('cache:clear');
+            \Artisan::call('config:clear');
+            \Artisan::call('view:clear');
+            \Artisan::call('route:clear');
+            // \Artisan::call('key:generate');
+
+            return 'Cron executed.';
+        }else{}
+
     })->middleware(['auth', 'verified'])->name('run-cron');
 
 });

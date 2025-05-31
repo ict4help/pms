@@ -13,7 +13,7 @@ use Carbon\Carbon as Carbon;
 <title>{{ __('Invoice | View') }}</title>
 
     <div class="invoice-container">
-        <div class="top"><h2>INVOICE</h2></div> <div class="toptext">{{ $companies->note }}</div><br><hr>
+        <div class="top"><h2>INVOICE</h2></div> <div class="toptext"><!-- {{ $companies->note }} --> {{ $customers->term }}</div><br><hr>
         <table class="details-table">
             <thead>
                 <tr>
@@ -70,11 +70,22 @@ use Carbon\Carbon as Carbon;
                         <th>Unit</th>
                         <th>QTY</th>
                         <th>Price</th>
-                        <th>Net</th>
+                        <th>Value</th>
                         <th>VAT</th>
                     </tr>
                 </thead>
                 <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>(5+6)</td>
+                        <td>8</td>
+                    </tr>
                     @if (count($items) > 0)
                     <?php $i = 0; ?>
                         @foreach ($items as $item)
@@ -84,7 +95,7 @@ use Carbon\Carbon as Carbon;
                                 <td>{!! $item->invoiceItem['item_name'] ?? ''!!}</td>
                                 <td>{{ $item->item_code }}</td>
                                 <td>{{ $item->tax_id }}</td>
-                                <td>{!! $item->invoiceItemUnit['unitname'] ?? ''!!}</td>
+                                <td>{!! $item->invoiceItemUnitID['unitname'] ?? ''!!}</td>
                                 <td>{{ $item->qty }}</td>
                                 <td>{{ $item->price }}</td>
                                 <td>{{ $item->totalnet }}</td>
@@ -111,12 +122,14 @@ use Carbon\Carbon as Carbon;
         </div>
         <hr>
     </div>
-
+    
     <div class="footer">
-        <!-- {{ $companies->note }}<hr> -->
-        <!-- {{ $companies->term }}<hr> -->
-        {{ $projects->project_terms }}<hr>
-        {{ $suppliers->term }}
+        Invoice Notes:<p>{{ $invoices->note }}</p><hr>
+        Company Notes:<p>{{ $companies->note }}</p><hr>
+        Company Terms:<p>{{ $companies->term }}</p><hr>
+        Project terms:<p>{{ $projects->project_terms }}</p><hr>
+        <!-- {{ $suppliers->term }} -->
+        <!-- {{ $customers->term }} -->
     </div>
 
 @else

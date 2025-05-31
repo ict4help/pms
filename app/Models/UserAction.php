@@ -12,7 +12,7 @@ class UserAction extends Model
     protected $table = 'user_actions';
     protected $fillable = ['action', 'app_table', 'model_id', 'ip', 'user_id', 'user_name'];
 
-    public function useractionUserName()
+    public function userActionName()
     {
         return $this->belongsTo(User::class, 'user_id');
     }

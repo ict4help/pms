@@ -23,6 +23,7 @@ use Carbon\Carbon as Carbon;
         <table id="exampleToDo" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($todos) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('ID') }}</th>
                     <th>{{ __('Title') }}</th>
                     <th>{{ __('Due Date') }}</th>
                     <th>{{ __('Overdue') }}</th>
@@ -39,6 +40,7 @@ use Carbon\Carbon as Carbon;
                     @foreach ($todos as $todo)
                     
                         <tr data-entry-id="{{ $todo->id }}">
+                            <td>{{ $todo->id }}</td>
                             <td>{{ $todo->title }}</td>
                             <td>{{ $todo->duedate }}</td>
                             <?php
