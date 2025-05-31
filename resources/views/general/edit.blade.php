@@ -66,10 +66,15 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="showRegPage">{{ __('Show Registration Page') }}</label>
-                    <select class="form-select" name="showregpage" value="{{ $generals->showregpage }}" id="showRegPage" aria-label="showRegPage" required="true">
-                        <option value="{{ $generals->showregpage }}" selected>{{ $generals->showregpage }}</option>
-                        <option value="YES">{{ __('YES') }}</option>
-                        <option value="NO">{{ __('NO') }}</option>
+                    <select class="form-select" name="showregpage" id="showRegPage" aria-label="showRegPage" readonly>
+                        @php
+                            $showregpage2 = ['YES', 'NO'];
+                        @endphp
+                        @foreach ($showregpage2 as $showregpage1)
+                            <option value="{{ $showregpage1 }}" {{ $generals->showregpage === $showregpage1 ? 'selected' : '' }}>
+                                {{ __($showregpage1) }}
+                            </option>
+                        @endforeach            
                     </select>
                 </div>
             </div>
@@ -92,10 +97,15 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="showDoc">{{ __('Show Documentation') }}</label>
-                    <select class="form-select" name="showdoc" value="{{ $generals->showdoc }}" id="showDoc" aria-label="showDoc" required="true">
-                        <option value="{{ $generals->showdoc }}" selected>{{ $generals->showdoc }}</option>
-                        <option value="YES">{{ __('YES') }}</option>
-                        <option value="NO">{{ __('NO') }}</option>
+                    <select class="form-select" name="showdoc" id="showDoc" aria-label="showDoc" readonly>
+                        @php
+                            $showdoc2 = ['YES', 'NO'];
+                        @endphp
+                        @foreach ($showdoc2 as $showdoc1)
+                            <option value="{{ $showdoc1 }}" {{ $generals->showdoc === $showdoc1 ? 'selected' : '' }}>
+                                {{ __($showdoc1) }}
+                            </option>
+                        @endforeach            
                     </select>
                 </div>
             </div>
@@ -107,10 +117,15 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="showDescr">{{ __('Show Description') }}</label>
-                    <select class="form-select" name="showdescr" value="{{ $generals->showdescr }}" id="showDescr" aria-label="showDescr" required="true">
-                        <option value="{{ $generals->showdescr }}" selected>{{ $generals->showdescr }}</option>
-                        <option value="YES">{{ __('YES') }}</option>
-                        <option value="NO">{{ __('NO') }}</option>
+                    <select class="form-select" name="showdescr" id="showDescr" aria-label="showDescr" readonly>
+                        @php
+                            $showdescr2 = ['YES', 'NO'];
+                        @endphp
+                        @foreach ($showdescr2 as $showdescr1)
+                            <option value="{{ $showdescr1 }}" {{ $generals->showdescr === $showdescr1 ? 'selected' : '' }}>
+                                {{ __($showdescr1) }}
+                            </option>
+                        @endforeach            
                     </select>
                 </div>
             </div>
@@ -123,7 +138,7 @@
                 <div class="col-12 mb-4">
                     <div class="input-group">
                         <label class="input-group-text text-success" for="cronSecretKey">{{ __('Cron Job Status') }}</label>
-                        <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Add this to your server’s crontab to trigger the scheduler') }}" data-bs-content="{{ __('For cPanel<br>cd /home2/path/to/your/domain/folder && /usr/local/bin/(ea-php82 or ypur domain php assigned) artisan (command:cron or change this with your command cron) >> /tmp/(e.g. yourCronName).log 2>&1<hr>for Local Server<br>') }}{{ $command }}"></i>&nbsp;
+                        <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Add this to your server’s crontab to trigger the scheduler') }}" data-bs-content="{{ __('For cPanel<br>cd /home2/path/to/your/domain/folder && /usr/local/bin/ea-php82(or your domain php assigned) artisan check:invoice-alerts (then change this with our next 3 commands (check:project-alerts) and (check:task-alerts) and (check:todo-alerts)) >> /tmp/(e.g. InvoiceAlert and change the name for each schedule command like ProjectAlert...).log 2>&1<hr>for Local Server<br>') }}{{ $command }}"></i>&nbsp;
                         <select class="form-select" name="cron_job_status" id="cronSecretKey" aria-label="cronSecretKey" required>
                             @php
                                 $status1 = ['Enabled', 'Disabled'];
@@ -135,7 +150,7 @@
                             @endforeach            
                         </select>
                     </div>
-                    <span class="input-group-text" id="generate-key">Generate Random Key &nbsp;<!--  <i class="bi bi-plus-lg"> --></i><input type="text" name="cron_secret_key" value="{{ $generals->cron_secret_key }}" maxlength="45" id="cronSecretKey" class="form-control" aria-label="cronSecretKey" readonly required></span>
+                    <span class="input-group-text" id="generate-key">Generate Random Key &nbsp;<!--  <i class="bi bi-plus-lg"> --></i><input type="text" name="cron_secret_key" value="{{ $generals->cron_secret_key }}" maxlength="45" id="cronSecretKeyGen" class="form-control" aria-label="cronSecretKeyGen" readonly required></span>
                 </div>
             </div>
         </div>
@@ -220,7 +235,7 @@
             return result;
         }
 
-        const input = document.getElementById('cronSecretKey');
+        const input = document.getElementById('cronSecretKeyGen');
         input.value = generateRandomKey();
     });
 </script>
