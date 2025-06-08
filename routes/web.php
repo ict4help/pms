@@ -26,12 +26,15 @@ use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\GeneralsController;
 use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\EmailLogsController;
+use App\Models\User;
 use App\Models\MCV;
 use App\Models\Task;
 use App\Models\Item;
 use App\Models\Application;
 use App\Models\General;
 use App\Models\CronTask;
+use App\Models\EmailLog;
+use Auth;
 
 /*Route::get('/', function () {
     return view('mainpage');
@@ -437,7 +440,16 @@ Route::middleware('auth')->group(function () {
             \Artisan::call('route:clear');
             // \Artisan::call('key:generate');
 
-            return 'Cron executed.';
+            // Log the email
+            $userEmailLog = User::where('id', Auth::user()->id)->value('email');
+            EmailLog::create([
+                'to_email' => $userEmailLog,
+                'subject' => 'Cron Executed Manually',
+                'status' => 'DONE',
+                'sent_at' => now(),
+            ]);
+
+            return 'Cron executed! Refresh the page!';
         }else{}
 
     })->middleware(['auth', 'verified'])->name('run-cron');

@@ -79,6 +79,7 @@
     },
     //scrollX: true,
     responsive: true,
+    order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
     //columnDefs: [{ width: '4%', targets: 0 }, { width: '10%', targets: 1 }, { width: '20%', targets: 2 }, { width: '20%', targets: 3 }, { width: '6%', targets: 4 }, { width: '6%', targets: 5 }, { width: '6%', targets: 6 }, { width: '6%', targets: 7 }] //the width of an column (e.g. 0 is first one)
 
 });

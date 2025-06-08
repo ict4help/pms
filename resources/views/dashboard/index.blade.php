@@ -18,6 +18,16 @@
         @include('dashboard.dashboard_invoices')
     </div>
 
+    <div class="col">
+      <div class="row p-2 text-left fs-4">
+        {{ __('Projects') }}
+      </div><hr>
+    </div>
+
+    <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+        @include('dashboard.dashboard_projects')
+    </div>
+
     <div class="row p-2 mt-2 mb-2 py-3">
       <div class="col">
         <div class="text-left fs-4">
@@ -66,20 +76,6 @@
 					<div id="calendar"></div>
 				<!-- </div> -->
 			</div>
-		</div>
-
-    <div class="col">
-      <div class="row p-2 text-left fs-4">
-        {{ __('Projects') }}
-      </div><hr>
-    </div>
-
-		<div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-			<div class="col">
-			<!-- <div class="col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 shadow p-2"> -->
-			<!-- <div class="border shadow p-2"> -->
-				@include('dashboard.dashboard_table')
-			<!-- </div> -->
 		</div>
 
 </div>

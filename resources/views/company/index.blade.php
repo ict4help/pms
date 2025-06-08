@@ -103,6 +103,7 @@
     },
     scrollX: true,
     responsive: true,
+    order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
     //columnDefs: [{ width: '10%', targets: 0 }] //the width of an column (e.g. 0 is first one)
 
 });

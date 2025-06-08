@@ -50,7 +50,7 @@
         @endif
         <span class="dropdown">
           <button class="btn btn-md text-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
-            <img src="" class="px-2"></img>{{ Auth::user()->name }}
+            <img src="" class="px-2"></img>{{ Auth::user()->username }}
           </button>
           <ul class="dropdown-menu" style="width: 5rem;">
             <li><a class="dropdown-item text-left text-success" href="{{ route('profile.edit') }}">Profile</a></li>

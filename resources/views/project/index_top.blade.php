@@ -1,4 +1,4 @@
-<div class="hstack gap-3 p-2">
+<div class="hstack gap-2 p-2">
 	<!-- <a href="{{ route('project.indexSelection') }}" id="{{ __('Not Started') }}" value="{{ __('Not Started') }}">{{ __('Not Started') }}</a><span class="float-end">{{ $projects_Not_Started }}</span> -->
 	<!-- <button href="{{ route('project.indexSelection') }}" id="{{ __('Not Started') }}" value="{{ __('Not Started') }}">{{ __('Not Started') }}</a><span class="float-end">{{ $projects_Not_Started }}</span> -->
 	<form enctype="multipart/form-data" method="GET" action="{{ route('project.indexSelection') }}">
@@ -11,14 +11,14 @@
 		@csrf
 	<!-- <a href="" class="text-info">{{ __('In Progress') }}</a><span class="float-end">{{ $projects_In_Progress }}</span> -->
 	<input type="text" hidden name="selection" value="{{ __('In Progress') }}" id="selection" class="form-control">
-	<input type="submit" class="btn btn-sm text-info" value="{{ __('In Progress') }}"><span class="float-end">{{ $projects_In_Progress }}</span>
+	<input type="submit" class="btn btn-sm text-info" value="{{ __('Progress') }}"><span class="float-end">{{ $projects_In_Progress }}</span>
 	</form>
 	<div class="vr"></div>
 	<form enctype="multipart/form-data" method="GET" action="{{ route('project.indexSelection') }}">
 		@csrf
 	<!-- <a href="" class="text-warning">{{ __('On Hold') }}</a><span class="float-end">{{ $projects_On_Hold }}</span> -->
 	<input type="text" hidden name="selection" value="{{ __('On Hold') }}" id="selection" class="form-control">
-	<input type="submit" class="btn btn-sm text-warning" value="{{ __('On Hold') }}"><span class="float-end">{{ $projects_On_Hold }}</span>
+	<input type="submit" class="btn btn-sm text-warning" value="{{ __('Hold') }}"><span class="float-end">{{ $projects_On_Hold }}</span>
 	</form>
 	<div class="vr"></div>
 	<form enctype="multipart/form-data" method="GET" action="{{ route('project.indexSelection') }}">

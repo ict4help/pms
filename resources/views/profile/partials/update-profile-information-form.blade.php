@@ -24,6 +24,12 @@
         </div>
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
+            <label class="input-group-text text-success" for="userUserName">{{ __('UserName') }}</label>
+            <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" class="form-control" aria-label="userUserName">
+            <x-input-error class="mt-2" :messages="$errors->get('username')" />
+        </div>
+
+        <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
             <label class="input-group-text text-success" for="userEmail">{{ __('Email') }}</label>
             <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" class="form-control" aria-label="userEmail">
             <x-input-error class="mt-2" :messages="$errors->get('email')" />

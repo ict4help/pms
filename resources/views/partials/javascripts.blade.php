@@ -66,67 +66,8 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
     },
     scrollX: true,
     responsive: true,
+    order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
     //columnDefs: [{ width: '20%', targets: 0 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
-<script type="text/javascript" >
-
-    $('#exampleProjectDashboard').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    //columnDefs: [{ width: '4%', targets: 3 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
-<script type="text/javascript" >
-
-    $('#exampleTaskDashboard').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    //columnDefs: [{ width: '4%', targets: 3 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
-<script type="text/javascript" >
-
-    $('#exampleContactDashboard').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    //columnDefs: [{ width: '4%', targets: 3 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
-<script type="text/javascript" >
-
-    $('#exampleCustomerDashboard').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    //columnDefs: [{ width: '4%', targets: 3 }] //the width of an column (e.g. 0 is first one)
 
 });
 </script>

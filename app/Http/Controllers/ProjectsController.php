@@ -46,7 +46,9 @@ class ProjectsController extends Controller
     {
         //
         $projects_Selection = Request::get('selection');
-        $projects = Project::where('assigned_to', Auth::user()->id)->where('stage', $projects_Selection)->orderBy('id', 'asc')->get();
+
+        // We need orWhere because the Dashboard send the status as Selection
+        $projects = Project::where('assigned_to', Auth::user()->id)->where('stage', $projects_Selection)->orWhere('status', $projects_Selection)->orderBy('id', 'asc')->get();
         $projects_Not_Started  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
         $projects_In_Progress  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
         $projects_On_Hold  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
