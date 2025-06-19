@@ -45,7 +45,7 @@ use Carbon\Carbon as Carbon;
                             <h3>Bill To:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> {{ $customers->name }}</h2></p>
                             <p><h3><!-- <strong>Address:</strong> --> {{ $customers->address }}</h3></p>
-                            <p><h3><!-- <strong>VAT No.:</strong> --> {{ $suppliers->vatnr }}</h3></p>
+                            <p><h3><!-- <strong>VAT No.:</strong> --> {{ $customers->vatnr }}</h3></p>
                             <p><h3><!-- <strong>Bank Name:</strong> --> {{ $customers->bank_name }}</h3></p>
                             <p><h3><!-- <strong>IBAN:</strong> --> {{ $customers->bank_account }}</h3></p>
                             <p><h3><!-- <strong>Phone:</strong> --> {{ $customers->phone }}</h3></p>

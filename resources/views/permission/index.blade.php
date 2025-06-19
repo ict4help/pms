@@ -12,8 +12,8 @@
 
     <div class="text-left fs-4"><b>{{ __('Permission')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-        <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('permission.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE PERMISSION') }}</b></a></button>
-        <button class="btn btn-sm btn-success text-white"><a href="{{route('permission.editPermission')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EDIT PERMISSION') }}</b></a></button>
+        <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('permission.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button>
+        <button class="btn btn-sm btn-success text-white"><a href="{{route('permission.editPermission')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EDIT') }}</b></a></button>
     </div><hr>
 
     <div class="p-3">
@@ -82,7 +82,7 @@
                                     <form method="POST" action="{{ route('permission.destroy',[$permission->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
                                 </div>
                             </td>

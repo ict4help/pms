@@ -12,7 +12,7 @@
 
     <div class="text-left fs-4"><b>{{ __('Application')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('application.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE APPLICATION') }}</b></a></button></div><hr>
+    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('application.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 
     <div class="p-3">
         <table id="applicationTable" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($applications) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
@@ -53,12 +53,12 @@
                             <td>{!! $application->applicationUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('application.show',[$application->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
-                                    <a href="{{ route('application.edit',[$application->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('application.show',[$application->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('application.edit',[$application->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
                                     <form method="POST" action="{{ route('application.destroy',[$application->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
                                 </div>
                             </td>

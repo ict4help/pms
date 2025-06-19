@@ -16,7 +16,7 @@ use Carbon\Carbon as Carbon;
 
     <div class="text-left fs-4"><b>{{ __('ToDo')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('todo.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE ToDo') }}</b></a></button></div><hr>
+    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('todo.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
     @include('todo.index_top')
 
     <div class="p-3">

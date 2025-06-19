@@ -16,7 +16,7 @@ use Carbon\Carbon as Carbon;
 
     <div class="text-left fs-4"><b>{{ __('Task')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('task.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE TASK') }}</b></a></button></div><hr>
+    <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('task.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
     @include('task.index_top')
 
     <div class="p-3">
@@ -81,12 +81,12 @@ use Carbon\Carbon as Carbon;
                             <td>{!! $task->taskUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('task.show',[$task->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
-                                    <a href="{{ route('task.edit',[$task->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('task.show',[$task->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('task.edit',[$task->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
                                     <form method="POST" action="{{ route('task.destroy',[$task->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
                                 </div>
                             </td>

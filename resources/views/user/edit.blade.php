@@ -21,13 +21,13 @@
             <!-- <div class="mb-1 form-group"> -->
 
             <div class="col-sm-6 mb-2">
-                <label class="input-group mb-1" for="nameUser">{{ __('Name (max. 45 char.)') }}</label>
-                <input type="text" name="name" value="{{ $users->name }}" minlength="4" maxlength="45" title="{{ __('Please enter only one word!') }}" id="nameUser" class="form-control" aria-label="nameUser" required>
+                <label class="input-group mb-1" for="nameUser">{{ __('Name') }}</label>
+                <input type="text" name="name" value="{{ $users->name }}" minlength="4" maxlength="45" title="{{ __('4-45 char!') }}" id="nameUser" class="form-control" aria-label="nameUser" placeholder="{{ __('4-45 char!') }}" required>
             </div>
 
             <div class="col-sm-2 mb-2">
-                <label class="input-group mb-1" for="userName">{{ __('Username (max. 10 char.)') }}</label>
-                <input type="text" name="username" value="{{ $users->username }}" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="userName" class="form-control" aria-label="userName" required>
+                <label class="input-group mb-1" for="userName">{{ __('Username') }}</label>
+                <input type="text" name="username" value="{{ $users->username }}" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('One word, no space! 4-10 char!') }}" id="userName" class="form-control" aria-label="userName" placeholder="{{ __('One word, no space! 4-10 char!') }}" required>
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -47,13 +47,13 @@
             </div>
 
             <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="emailUser">{{ __('Email (max. 45 char.)') }}</label>
-                <input type="text" name="email" value="{{ $users->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="emailUser" class="form-control" aria-label="emailUser" required>
+                <label class="input-group mb-1" for="emailUser">{{ __('Email') }}</label>
+                <input type="text" name="email" value="{{ $users->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('One word, no space! 4-45 char!') }}" id="emailUser" class="form-control" aria-label="emailUser" placeholder="{{ __('One word, no space! 4-45 char!') }}" required>
             </div>
 
             <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="passwordUser">{{ __('Password (min. 8 char.)') }}</label>
-                <input type="password" name="password" minlength="8" maxlength="100" pattern="^\S+$" title="{{ __('Please enter only one word!') }}" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="Leave blank if you don't change it...">
+                <label class="input-group mb-1" for="passwordUser">{{ __('Password') }}</label>
+                <input type="password" name="password" minlength="8" maxlength="20" pattern="^\S+$" title="{{ __('One word, no space! 8-20 char!') }}" id="passwordUser" class="form-control" aria-label="passwordUser" placeholder="{{ __('Leave blank if you do not change it...') }}">
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -69,8 +69,8 @@
     </div><!-- <hr> -->
 
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
-            <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">Cancel</a> -->
-            <a href="{{ route('user.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+            <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('Cancel') }}</a> -->
+            <a href="{{ route('user.index') }}" class="btn btn-sm btn-danger">{{ __('Cancel') }}</a>
 
     </form>
 
@@ -81,3 +81,23 @@
     </div>
 @endif
 @stop
+
+@section('javascript')
+<!-- This is for one element -->
+<!-- <script>
+  document.getElementById('userName').addEventListener('keypress', function (e) {
+    if (e.key === ' ') {
+      e.preventDefault();
+    }
+  });
+</script> -->
+<script>
+  ['userName', 'emailUser', 'passwordUser'].forEach(function(id) {
+    document.getElementById(id).addEventListener('keypress', function(e) {
+      if (e.key === ' ') {
+        e.preventDefault();
+      }
+    });
+  });
+</script>
+@endsection
