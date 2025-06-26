@@ -34,7 +34,6 @@ use App\Models\Application;
 use App\Models\General;
 use App\Models\CronTask;
 use App\Models\EmailLog;
-use Auth;
 
 /*Route::get('/', function () {
     return view('mainpage');
