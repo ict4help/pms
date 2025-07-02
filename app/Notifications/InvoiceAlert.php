@@ -44,7 +44,7 @@ class InvoiceAlert extends Notification
             ->line("Invoice: {$this->invoice->title}")
             ->line("Today: {$today} / Alert Overdue: {$this->invoice->duedate}")
             // ->action('View Invoice', url("/invoice/{$this->invoice->id}"))
-            ->action(__('general.View_Item'), $sitepath . "/item/{$this->item->id}")
+            ->action(__('general.View Invoice'), $sitepath . "/invoice/{$this->invoice->id}")
             ->line('Please check the overdue date.');
     }
 

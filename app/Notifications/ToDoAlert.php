@@ -37,12 +37,14 @@ class ToDoAlert extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
+        $sitepath = \App\Models\Setting::orderBy('id', 'desc')->value('sitepath');
         $today = now()->toDateString();
         return (new MailMessage)
             ->subject('🛑 Critical Alert ToDo')
             ->line("ToDo: {$this->todo->title}")
             ->line("Today: {$today} / Alert Overdue: {$this->todo->duedate}")
-            ->action('View ToDo', url("/todo/{$this->todo->id}"))
+            // ->action('View ToDo', url("/todo/{$this->todo->id}"))
+            ->action(__('general.View ToDo'), $sitepath . "/todo/{$this->todo->id}")
             ->line('Please check the overdue date.');
     }
 
