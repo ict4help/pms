@@ -13,7 +13,13 @@ class FilesNoMiddlewaresController extends Controller
         $path = './myfiles/uploads/logo/' .$filename;
         //dd($path);
 
-        readfile($path);
+        if (!file_exists($path)) {
+            abort(404, 'Logo not found.');
+        }
+
+        return response()->file($path);
+
+        // readfile($path);
 
     }
 
@@ -31,7 +37,13 @@ class FilesNoMiddlewaresController extends Controller
         $path = './myfiles/uploads/icons/' .$filename;
         //dd($path);
 
-        readfile($path);
+        if (!file_exists($path)) {
+            abort(404, 'Icon not found.');
+        }
+
+        return response()->file($path);
+
+        // readfile($path);
 
     }
 }

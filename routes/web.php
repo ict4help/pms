@@ -26,6 +26,7 @@ use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\GeneralsController;
 use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\EmailLogsController;
+use App\Http\Controllers\LicensesController;
 use App\Models\User;
 use App\Models\MCV;
 use App\Models\Task;
@@ -364,6 +365,10 @@ Route::middleware('auth')->group(function () {
     //General
     Route::resource('general', 'App\Http\Controllers\GeneralsController');
 
+    //License
+    Route::resource('license', 'App\Http\Controllers\LicensesController');
+    Route::post('license_mass_destroy', [LicensesController::class, 'massDestroy'])->name('license.mass_destroy');
+    
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
