@@ -20,6 +20,7 @@
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
                     <th>{{ __('License Key') }}</th>
+                    <th>{{ __('App Version') }}</th>
                     <th>{{ __('Client Domain') }}</th>
                     <th>{{ __('Client Name') }}</th>
                     <th>{{ __('License End-Date') }}</th>
@@ -37,6 +38,7 @@
                         <tr data-entry-id="{{ $license->id }}">
                             <td>{{ $license->id }}</td>
                             <td>{{ $license->license_key }}</td>
+                            <td>{{ $license->app_version }}</td>
                             <td>{{ $license->domain }}</td>
                             <td>{{ $license->client }}</td>
                             <td>{{ $license->end_date }}</td>

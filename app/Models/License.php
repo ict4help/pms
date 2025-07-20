@@ -11,7 +11,7 @@ class License extends Model
 {
     //
     protected $table = 'licenses';
-    protected $fillable = ['license_key', 'domain', 'client', 'status', 'end_date', 'created_by', 'updated_by'];
+    protected $fillable = ['license_key', 'app_version', 'domain', 'client', 'status', 'end_date', 'created_by', 'updated_by'];
 
     public static function boot()
     {

@@ -2,23 +2,29 @@
 
 namespace App\Http\Controllers;
 
+/*Illuminate\Http\Request is the actual request object.
+Illuminate\Support\Facades\Request is a facade, which is useful outside controllers (e.g., in views, helpers, or static contexts), but not when you already have $request.*/
 use Illuminate\Http\Request;
+// use Illuminate\Support\Facades\Request;
 use App\Models\License;
 use DB;
 use Auth;
 
 class LicensesController extends Controller
 {
+    // We check the license compatibility with the Client app
     public function verifyLicense(Request $request)
     {
-        // \Log::debug('HIT LICENSE SERVER');
+        \Log::debug('HIT LICENSE SERVER');
 
         $request->validate([
             'license_key' => 'required|string',
             // 'domain' => 'required|string',
         ]);
 
-        $license = License::where('license_key', $request->license_key)->first();
+        // Checking the license on localhost with both sites on the same server will give error (Base table or view not found: 1146 Table 'serviceauto.licenses' doesn't exist) - So, test it on external server
+        $licenseKey = $request->input('license_key');
+        $license = License::where('license_key', $licenseKey)->first();
 
         if (!$license) {
             return response()->json([
@@ -55,6 +61,74 @@ class LicensesController extends Controller
         ]);
     }
 
+    // We check the availability with the Client application version
+    public function verifyAppVersion(Request $request)
+    {
+        \Log::debug('HIT Version SERVER');
+        $request->validate([
+            'app_version' => 'required|string',
+            'license_key' => 'required|string',
+        ]);
+
+        $clientVersion = $request->input('app_version');
+        $clientLicenseKey = $request->input('license_key');
+
+        // \Log::debug('clientLicenseKey: ' . $clientLicenseKey);
+
+        // Step 1: Verify license
+        $license = License::where('license_key', $clientLicenseKey)->first();
+
+        if (!$license->license_key) {
+            \Log::debug('Invalid License Key');
+            return response()->json([
+                'update_available' => false,
+                'licensed' => false,
+                'message' => 'Invalid license.',
+            ]);            
+        }
+
+        if ($license->status != 'Active') {
+            \Log::debug('Inactive License Key');
+            return response()->json([
+                'update_available' => false,
+                'licensed' => false,
+                'message' => 'Inactive license.',
+            ]);            
+        }
+
+        if (!$license->app_version) {
+            \Log::debug('No App Version Found');
+            return response()->json([
+                'update_available' => false,
+                'licensed' => false,
+                'message' => 'No app version.',
+            ]);            
+        }
+
+        // Step 2: Compare version
+        $latestVersion = $license->app_version;
+        $updateAvailable = version_compare($clientVersion, $latestVersion, '<');
+
+        \Log::debug('Client License: ' . $clientLicenseKey);
+        \Log::debug('Client Update Version: ' . $clientVersion);
+        \Log::debug('Client License on Server: ' . $license->license_key);
+        \Log::debug('Server Latest Update Version: ' . $latestVersion);
+
+        \Log::debug('Incoming app_version request', [
+            'license_key' => $clientLicenseKey,
+            'client_version' => $clientVersion,
+            'license_found' => $license !== null,
+            'license_status' => $license?->status,
+        ]);
+
+        return response()->json([
+            'licensed' => true,
+            'client_version' => $clientVersion,
+            'latest_version' => $latestVersion,
+            'update_available' => $updateAvailable,
+        ]);
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -75,6 +149,8 @@ class LicensesController extends Controller
     public function create()
     {
         //
+
+        return view('license.create');
     }
 
     /**
@@ -83,6 +159,18 @@ class LicensesController extends Controller
     public function store(Request $request)
     {
         //
+        $license = new License;
+
+        $license->license_key = $request->input('license_key');
+        $license->app_version = $request->input('app_version');
+        $license->domain = $request->input('domain');
+        $license->client = $request->input('client');
+        $license->status = $request->input('status');
+        $license->created_by = Auth::user()->id;
+
+        $license->save();
+
+        return redirect()->route('license.index')->with('success', 'The record was saved!');
     }
 
     /**
@@ -91,6 +179,9 @@ class LicensesController extends Controller
     public function show(string $id)
     {
         //
+        $license = License::findOrFail($id);
+
+        return view('license.show', compact('license'));
     }
 
     /**
@@ -99,6 +190,9 @@ class LicensesController extends Controller
     public function edit(string $id)
     {
         //
+        $license = License::findOrFail($id);
+
+        return view('license.edit', compact('license'));
     }
 
     /**
@@ -107,6 +201,18 @@ class LicensesController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $license = License::findOrFail($id);
+
+        $license->license_key = $request->input('license_key');
+        $license->app_version = $request->input('app_version');
+        $license->domain = $request->input('domain');
+        $license->client = $request->input('client');
+        $license->status = $request->input('status');
+        $license->updated_by = Auth::user()->id;
+
+        $license->save();
+
+        return redirect()->route('license.index')->with('success', 'The record was updated!');
     }
 
     /**
@@ -115,5 +221,17 @@ class LicensesController extends Controller
     public function destroy(string $id)
     {
         //
+        $license = License::findOrFail($id);
+
+        if ($license->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $license->delete();
+
+        }else{
+        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+
+        }
+
+        return redirect()->route('license.index')->with('success', __('Deleted Successfully'));
     }
 }

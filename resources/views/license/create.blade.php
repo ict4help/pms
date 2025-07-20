@@ -25,6 +25,11 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appVersion">{{ __('App Version') }}</label>
+                <input type="text" name="app_version" id="appVersion" class="form-control" aria-label="appVersion" required>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="licenseDomain">{{ __('Client Domain') }}</label>
                 <input type="text" name="domain" id="licenseDomain" class="form-control" aria-label="licenseDomain" required>
             </div>
@@ -40,8 +45,8 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="taxStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taxStatus" aria-label="taxStatus" required>
+                <label class="input-group mb-1" for="licenseStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="licenseStatus" aria-label="licenseStatus" required>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>
@@ -50,7 +55,7 @@
         </div>
     </div>
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
-            <a href="{{ route('tax.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+            <a href="{{ route('license.index') }}" class="btn btn-sm btn-danger">Cancel</a>
     </form>
 
 </div>

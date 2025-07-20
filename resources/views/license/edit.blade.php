@@ -26,6 +26,11 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="appVersion">{{ __('App Version') }}</label>
+                <input type="text" name="app_version" id="appVersion" value="{{ $license->app_version }}" class="form-control" aria-label="appVersion" required>
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="licenseDomain">{{ __('Client Domain') }}</label>
                 <input type="text" name="domain" value="{{ $license->domain }}" id="licenseDomain" class="form-control" aria-label="licenseDomain" required>
             </div>
@@ -47,7 +52,7 @@
                         $status2 = ['Active', 'Inactive'];
                     @endphp
                     @foreach ($status2 as $status1)
-                        <option value="{{ $status1 }}" {{ $company->status === $status1 ? 'selected' : '' }}>
+                        <option value="{{ $status1 }}" {{ $license->status === $status1 ? 'selected' : '' }}>
                             {{ __($status1) }}
                         </option>
                     @endforeach            
@@ -57,7 +62,7 @@
         </div>
     </div>
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
-            <a href="{{ route('tax.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+            <a href="{{ route('license.index') }}" class="btn btn-sm btn-danger">Cancel</a>
     </form>
 
 </div>

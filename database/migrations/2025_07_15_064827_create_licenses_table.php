@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('licenses', function (Blueprint $table) {
             $table->id();
             $table->string('license_key', 45)->unique();
+            $table->string('app_version', 45);
             $table->string('domain', 100)->unique();
             $table->string('client', 100)->unique();
             $table->string('status', 8);
