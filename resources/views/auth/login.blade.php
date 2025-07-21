@@ -2,22 +2,42 @@
 
 @section('content')
 
+@php
+use App\Models\General;
+    $showregpage = General::value('showregpage');
+    $appname = General::value('appname');
+@endphp
+
 <div class="container" style="font-size: 14px;">
     <div class="row mt-4">
         <div class="row justify-content-center">
-            <div class="col-md-4">
-                <a href="{{ url('/')}}">
-                    <x-application-logo/>
-                </a><br> 
-                <div class="card shadow">                    
+            <div class="col-md-4">                 
+                <div class="card shadow">
+                    <a href="{{ url('/')}}" class="p-1" style="position: absolute; width: 100px;">
+                        <x-application-logo/>
+                    </a>
                     <div class="card-header text-white" style="background: #3F4E5E;">
-                        {{ __('Login') }}
+                        <div style="margin-left: 90px;">
+                            {{ $appname }}
+                        </div>
+                        <div class="float-end">
+                            @if($showregpage == 'YES')
+                            <a href="{{ route('register') }}" class="btn btn-sm text-white-50">{{ __('Register') }}</a>
+                            @else
+                                <div class="text-sm text-white-50">Readme<i class="bi bi-exclamation-circle ms-2 text-sm text-gray-600 dark:text-gray-400" data-bs-toggle="popover" data-bs-placement="top" data-bs-html="true" data-bs-title="{{ __('Important') }}" data-bs-content="{{ __('The Register feature is not available. Please LOGIN as Superadmin and allow the button visibility and functionality!') }}"></i></div>           
+                            @endif
+                        </div>
                     </div>
 
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
                         
-                    <div class="card-body">
+                    <div class="card-body mt-4">
+                        @if (session('status'))
+                            <div class="alert alert-success" role="alert">
+                                {{ session('status') }}
+                            </div>
+                        @endif
                         <div class="row mb-3">
                             <div class="col-md-12">
                                 <label for="email" class="form-label">{{ __('Email Address') }}</label>
@@ -67,16 +87,6 @@
                     </div>
 
                     </form>
-                    @php
-                        $showregpage = include resource_path('views/auth/variable.php');
-                    @endphp
-                    @if($showregpage == 'YES')
-                        <hr>
-                        <a class="btn btn-md mb-3"  href="{{ route('register') }}">{{ __('Register') }}</a>
-                    @else
-                    <br><hr>
-                        <div class="text-center text-sm text-gray-600 dark:text-gray-400">Readme<i class="bi bi-exclamation-circle ms-2 text-sm text-gray-600 dark:text-gray-400" data-bs-toggle="popover" data-bs-placement="top" data-bs-html="true" data-bs-title="{{ __('Register') }}" data-bs-content="{{ __('The Register feature is not available. Please LOGIN as Superadmin and allow the button visibility and functionality!') }}"></i></div>           
-                    @endif
                 </div>
             </div>
         </div>

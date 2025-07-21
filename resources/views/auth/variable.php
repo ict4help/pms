@@ -5,9 +5,9 @@ require 'vendor/autoload.php';
 
 use App\Models\General;
 
-//ToDo
-    $showregpage = General::where('showregpage', 'YES')->value('showregpage');
-    //dd($tododate1);
+    $showregpage = General::value('showregpage');
+    $appname = General::value('appname');
+    // dd($showregpage);
     return $showregpage;
 
 ?>
