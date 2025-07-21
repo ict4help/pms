@@ -141,11 +141,11 @@ Route::get('mcvmigrate', function () {
     })->middleware(['auth', 'verified'])->name('viewclear');
     Route::post('composer-dump-autoload', function () {
         if (Auth::user()->role_id == 1) {
-            system('composer dump-autoload');
+            /*system('composer dump-autoload');
             exec('composer dump-autoload');
-            passthru('composer dump-autoload');
+            passthru('composer dump-autoload');*/
             shell_exec('php artisan dump-autoload');
-            shell_exec('composer dump-autoload');
+            // shell_exec('composer dump-autoload');
             return redirect()->back()->with('success','Completed with success!');
         }else{
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');

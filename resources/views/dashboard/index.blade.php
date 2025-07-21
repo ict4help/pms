@@ -191,10 +191,10 @@ const ctx3 = document.getElementById('myChartProjets');
 </script>
 
 <!-- Calendar -->
-<script src="{{ url('quickadmin/fullcalendar') }}/lib/jquery.min.js"></script>
-<script src="{{ url('quickadmin/fullcalendar') }}/lib/moment.min.js"></script>
-<script src="{{ url('quickadmin/fullcalendar') }}/fullcalendar.js"></script>
-<script src="{{ url('quickadmin/fullcalendar') }}/fullcalendar.min.js"></script>
+<script src="{{ url('public/quickadmin/fullcalendar') }}/lib/jquery.min.js"></script>
+<script src="{{ url('public/quickadmin/fullcalendar') }}/lib/moment.min.js"></script>
+<script src="{{ url('public/quickadmin/fullcalendar') }}/fullcalendar.js"></script>
+<script src="{{ url('public/quickadmin/fullcalendar') }}/fullcalendar.min.js"></script>
 
 <script type="text/javascript">
   $(document).ready(function() {

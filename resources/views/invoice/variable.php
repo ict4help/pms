@@ -1,7 +1,7 @@
 <?php
 
 // Register the Composer autoloader...
-require '../vendor/autoload.php';
+require 'vendor/autoload.php';
 
 use App\Models\Invoice;
 //use Auth;

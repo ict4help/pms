@@ -34,13 +34,6 @@
                     <img class="position-absolute top-50 start-100 translate-middle" style="height: 450px; width: 350px;" src="{{ route('getIcon', 'digital_product_design.png') }}">
                 </div>
             </div>
-            <!-- <div class="row shadow-lg p-3 mb-5 bg-body" style="height: 6rem;">
-                <img class="img-fluid rounded mx-auto mb-2 d-block" src="{{ route('getIcon', 'php_icon_1.png') }}" style="width: 350px; height: 175px;">
-                <img class="img-fluid rounded mx-auto mb-2 d-block" src="{{ route('getIcon', 'php_icon_1.png') }}" style="width: 350px; height: 175px;">
-                <img class="img-fluid rounded mx-auto mb-2 d-block" src="{{ route('getIcon', 'php_icon_1.png') }}" style="width: 350px; height: 175px;">
-                <img class="img-fluid rounded mx-auto mb-2 d-block" src="{{ route('getIcon', 'php_icon_1.png') }}" style="width: 350px; height: 175px;">
-                <img class="img-fluid rounded mx-auto mb-2 d-block" src="{{ route('getIcon', 'php_icon_1.png') }}" style="width: 350px; height: 175px;">
-            </div> -->
         </div>
 
     </body>

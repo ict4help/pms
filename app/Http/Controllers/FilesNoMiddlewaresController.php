@@ -10,7 +10,7 @@ class FilesNoMiddlewaresController extends Controller
 
     public static function getIconLogin($filename) {
 
-        $path = './myfiles/uploads/logo/' .$filename;
+        $path = './public/myfiles/uploads/logo/' .$filename;
         //dd($path);
 
         if (!file_exists($path)) {
@@ -25,7 +25,7 @@ class FilesNoMiddlewaresController extends Controller
 
     public static function getBackgroundIcon($filename) {
 
-        $path = './myfiles/uploads/background/' .$filename;
+        $path = './public/myfiles/uploads/background/' .$filename;
         //dd($path);
 
         readfile($path);
@@ -34,7 +34,7 @@ class FilesNoMiddlewaresController extends Controller
 
     public static function getIcon($filename) {
 
-        $path = './myfiles/uploads/icons/' .$filename;
+        $path = './public/myfiles/uploads/icons/' .$filename;
         //dd($path);
 
         if (!file_exists($path)) {

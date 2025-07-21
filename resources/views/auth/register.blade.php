@@ -1,59 +1,97 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+@extends('layouts.guest')
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+@section('content')
 
-        <!-- Username -->
-        <div class="mt-4">
-            <x-input-label for="name" :value="__('Username')" />
-            <x-text-input id="username" class="block mt-1 w-full" type="text" name="username" :value="old('username')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('username')" class="mt-2" />
-        </div>
+	<div class="container" style="font-size: 14px;">
+		<div class="row mt-4">
+		    <div class="row justify-content-center">
+		        <div class="col-md-4">
+		        	<a href="{{ url('/')}}">
+	                    <x-application-logo/>
+	                </a><br> 
+		            <div class="card shadow-lg">
+		                <div class="card-header text-white" style="background: #3F4E5E;">
+		                    {{ __('Register') }}
+		                </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+		                <form method="POST" action="{{ route('register') }}">
+		                    @csrf
+		                    
+		                <div class="card-body p-4">
+		                    <div class="row mb-3">
+		                        <label for="name" class="form-label">{{ __('Name') }}</label>
+	                            <input id="name" type="text" minlength="6" maxlength="45" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" placeholder="{{ __('Only Letters Allowed') }}">
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+	                            @error('name')
+	                                <span class="invalid-feedback" role="alert">
+	                                    <strong>{{ $message }}</strong>
+	                                </span>
+	                            @enderror
+		                    </div>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
+		                    <div class="row mb-3">
+		                        <label for="username" class="form-label">{{ __('UserName') }}</label>
+	                            <input id="username" type="text" minlength="6" maxlength="10" class="form-control @error('username') is-invalid @enderror" name="username" value="{{ old('username') }}" required autocomplete="username" autofocus pattern="^[a-z0-9]+$" oninput="this.value = this.value.toLowerCase().replace(/[^a-z0-9]/g, '')" placeholder="{{ __('One Lower Word Only') }}">
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+	                            @error('name')
+	                                <span class="invalid-feedback" role="alert">
+	                                    <strong>{{ $message }}</strong>
+	                                </span>
+	                            @enderror
+		                    </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+		                    <div class="row mb-3">
+		                        <label for="email" class="form-label">{{ __('Email Address') }}</label>
+	                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('One Lower Word Only') }}">
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
+	                            @error('email')
+	                                <span class="invalid-feedback" role="alert">
+	                                    <strong>{{ $message }}</strong>
+	                                </span>
+	                            @enderror
+		                    </div>
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
+		                    <div class="row mb-3">
+		                        <label for="password" class="form-label">{{ __('Password') }}</label>
+	                            <input id="password" type="password" minlength="6" maxlength="20" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" placeholder="{{ __('No Spaces Allowed') }}">
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+	                            @error('password')
+	                                <span class="invalid-feedback" role="alert">
+	                                    <strong>{{ $message }}</strong>
+	                                </span>
+	                            @enderror
+		                    </div>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+		                    <div class="row mb-3">
+		                        <label for="password-confirm" class="form-label">{{ __('Confirm Password') }}</label>
+		                        <input id="password-confirm" type="password" minlength="6" maxlength="20" class="form-control" name="password_confirmation" required autocomplete="new-password" placeholder="{{ __('No Spaces Allowed') }}">
+		                    </div>
+		                </div>
+		                <div class="card-footer text-center">
+		                    <div class="row">
+		                        <button type="submit" class="btn btn-md">
+		                            {{ __('Register') }}
+		                        </button>
+		                    </div>
+		                </form>
+		            </div>
+		        </div>
+		    </div>
+		</div>
+	</div>
+
+@endsection
+
+@section('javascripts')
+
+<script>
+	['username', 'email', 'password', 'password-confirm'].forEach(function(id) {
+		document.getElementById(id).addEventListener('keypress', function(e) {
+			if (e.key === ' ') {
+				e.preventDefault();
+			}
+		});
+	});
+</script>
+
+@endsection
