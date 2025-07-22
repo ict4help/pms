@@ -46,6 +46,7 @@ class LicensesController extends Controller
         }*/
 
         if ($license->status !== 'Active') {
+            \Log::debug('License is inactive.');
             return response()->json([
                 'status' => 'Inactive',
                 'valid' => false,
@@ -120,6 +121,7 @@ class LicensesController extends Controller
             'license_found' => $license !== null,
             'license_status' => $license?->status,
         ]);
+        \Log::debug('______________________________');
 
         return response()->json([
             'licensed' => true,
