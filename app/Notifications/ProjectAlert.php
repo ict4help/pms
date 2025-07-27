@@ -37,14 +37,14 @@ class ProjectAlert extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $sitepath = \App\Models\Setting::orderBy('id', 'desc')->value('sitepath');
+        $sitepath = \App\Models\General::orderBy('id', 'desc')->value('sitepath');
         $today = now()->toDateString();
         return (new MailMessage)
             ->subject('🛑 Critical Alert Project')
             ->line("Project: {$this->project->title}")
             ->line("Today: {$today} / Alert Overdue: {$this->project->duedate}")
             // ->action('View Project', url("/project/{$this->project->id}"))
-            ->action(__('general.View Project'), $sitepath . "/project/{$this->project->id}")
+            ->action(__('View Project'), $sitepath . "/project/{$this->project->id}")
             ->line('Please check the overdue date.');
     }
 

@@ -37,14 +37,14 @@ class TaskAlert extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $sitepath = \App\Models\Setting::orderBy('id', 'desc')->value('sitepath');
+        $sitepath = \App\Models\General::orderBy('id', 'desc')->value('sitepath');
         $today = now()->toDateString();
         return (new MailMessage)
             ->subject('🛑 Critical Alert Task')
             ->line("Task: {$this->task->title}")
             ->line("Today: {$today} / Alert Overdue: {$this->task->end_date}")
             // ->action('View Task', url("/task/{$this->task->id}"))
-            ->action(__('general.View Task'), $sitepath . "/task/{$this->task->id}")
+            ->action(__('View Task'), $sitepath . "/task/{$this->task->id}")
             ->line('Please check the overdue date.');
     }
 

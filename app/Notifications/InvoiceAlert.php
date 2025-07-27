@@ -37,14 +37,14 @@ class InvoiceAlert extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $sitepath = \App\Models\Setting::orderBy('id', 'desc')->value('sitepath');
+        $sitepath = \App\Models\General::orderBy('id', 'desc')->value('sitepath');
         $today = now()->toDateString();
         return (new MailMessage)
             ->subject('🛑 Critical Alert Invoice')
             ->line("Invoice: {$this->invoice->title}")
             ->line("Today: {$today} / Alert Overdue: {$this->invoice->duedate}")
             // ->action('View Invoice', url("/invoice/{$this->invoice->id}"))
-            ->action(__('general.View Invoice'), $sitepath . "/invoice/{$this->invoice->id}")
+            ->action(__('View Invoice'), $sitepath . "/invoice/{$this->invoice->id}")
             ->line('Please check the overdue date.');
     }
 
