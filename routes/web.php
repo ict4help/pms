@@ -234,6 +234,7 @@ Route::middleware('auth')->group(function () {
     //Application
     Route::resource('application', 'App\Http\Controllers\ApplicationsController');
     Route::post('application_mass_destroy', [ApplicationsController::class, 'massDestroy'])->name('application.mass_destroy');
+    Route::post('/application-reorder', [ApplicationsController::class, 'reorder'])->name('application.reorder');
 
     //Company
     Route::resource('company', 'App\Http\Controllers\CompaniesController');

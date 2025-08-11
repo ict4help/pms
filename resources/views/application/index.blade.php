@@ -34,12 +34,12 @@
                 </tr>
             </thead>
             
-            <tbody>
+            <tbody id="sortable">
                 @if (count($applications) > 0)
                     @foreach ($applications as $application)
                     
                         <tr data-entry-id="{{ $application->id }}">
-                            <td>{{ $application->id }}</td>
+                            <td>{{ $application->id }}<span class="drag-handle" style="cursor: grab; margin-left: 8px;">&#9776;</span></td>
                             <td>{{ $application->name }}</td>
                             <td>{{ $application->status }}</td>
                             <td>{{ $application->haschild }}</td>
@@ -88,13 +88,56 @@
         $('#applicationTable').DataTable({
             layout: {
               topStart: {
-                  buttons: ['copy', 'csv', 'excel', 'print']
+                  buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
               }
             },
+            lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
+            pageLength: 50,  // Set default number of rows per page
             scrollX: true,
             responsive: true,
             order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
             //columnDefs: [{ width: '2%', targets: 0 }] //the width of an column (e.g. 0 is first one)
+        });
+    </script>
+
+    <!-- Rearrange the menu possition items -->
+    <!-- Include SortableJS -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let el = document.getElementById('sortable');
+
+            Sortable.create(el, {
+                animation: 150,
+                onEnd: function (evt) {
+                    evt.preventDefault(); // stops form submissions
+                    evt.stopPropagation(); // stops bubbling events
+
+                    let order = [];
+                    document.querySelectorAll('#sortable tr').forEach((row, index) => {
+                        order.push({
+                            id: row.getAttribute('data-entry-id'),
+                            appposition: index + 1
+                        });
+                    });
+
+                    fetch("{{ route('application.reorder') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({ order: order })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log(data);
+                        location.reload();  // <-- refresh page after success
+                    })
+                    .catch(err => console.error(err));
+                }
+            });
         });
     </script>
 

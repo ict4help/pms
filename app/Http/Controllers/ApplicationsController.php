@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Log;
 use App\Models\Application;
 use DB;
 use Auth;
@@ -162,5 +163,69 @@ class ApplicationsController extends Controller
         $icondelete = DB::table('icons')->value('icon_delete');
 
         return view('application.develop', compact('applications', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Rearrange the menu possition items
+     */
+    public function reorder()
+    {
+        $data = Request::json()->all();
+
+        Log::info('Received reorder data:', $data);
+
+        if (empty($data['order']) || !is_array($data['order'])) {
+            Log::error('Invalid or empty order data');
+            return response()->json(['status' => 'error', 'message' => 'Invalid or empty order data'], 400);
+        }
+
+        $offset = 1000; // for temporary position shifting
+
+        DB::beginTransaction();
+
+        try {
+            // First pass: set temporary positions far away
+            foreach ($data['order'] as $item) {
+                if (!isset($item['id']) || !isset($item['appposition'])) {
+                    Log::warning('Skipping invalid item:', $item);
+                    continue;
+                }
+                $id = (int) $item['id'];
+                $tempPosition = (int) $item['appposition'] + $offset;
+
+                Log::info("Updating id $id to temporary position $tempPosition");
+                $updated = DB::table('applications')->where('id', $id)->update(['appposition' => $tempPosition]);
+
+                if ($updated === 0) {
+                    Log::warning("No rows updated for id $id on temporary position update");
+                }
+            }
+
+            // Second pass: set final positions
+            foreach ($data['order'] as $item) {
+                if (!isset($item['id']) || !isset($item['appposition'])) {
+                    continue;
+                }
+                $id = (int) $item['id'];
+                $finalPosition = (int) $item['appposition'];
+
+                Log::info("Updating id $id to final position $finalPosition");
+                $updated = DB::table('applications')->where('id', $id)->update(['appposition' => $finalPosition]);
+
+                if ($updated === 0) {
+                    Log::warning("No rows updated for id $id on final position update");
+                }
+            }
+
+            DB::commit();
+
+            Log::info('Reorder transaction committed successfully.');
+
+            return response()->json(['status' => 'success']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Reorder transaction failed:', ['error' => $e->getMessage()]);
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
     }
 }
