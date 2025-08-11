@@ -172,7 +172,7 @@ class ApplicationsController extends Controller
     {
         $data = Request::json()->all();
 
-        Log::info('Received reorder data:', $data);
+        // Log::info('Received reorder data:', $data);
 
         if (empty($data['order']) || !is_array($data['order'])) {
             Log::error('Invalid or empty order data');
@@ -193,7 +193,7 @@ class ApplicationsController extends Controller
                 $id = (int) $item['id'];
                 $tempPosition = (int) $item['appposition'] + $offset;
 
-                Log::info("Updating id $id to temporary position $tempPosition");
+                // Log::info("Updating id $id to temporary position $tempPosition");
                 $updated = DB::table('applications')->where('id', $id)->update(['appposition' => $tempPosition]);
 
                 if ($updated === 0) {
@@ -209,7 +209,7 @@ class ApplicationsController extends Controller
                 $id = (int) $item['id'];
                 $finalPosition = (int) $item['appposition'];
 
-                Log::info("Updating id $id to final position $finalPosition");
+                // Log::info("Updating id $id to final position $finalPosition");
                 $updated = DB::table('applications')->where('id', $id)->update(['appposition' => $finalPosition]);
 
                 if ($updated === 0) {
