@@ -39,6 +39,7 @@ return new class extends Migration
                 'appname' => 'Project Management System',
                 'license' => '0',
                 'cron_secret_key' => Str::random(45),
+                'cron_job_status' => 'Disabled',
                 'license' => 'Disabled',
                 'imgheight' => '40',
                 'imgwidth' => '90',
