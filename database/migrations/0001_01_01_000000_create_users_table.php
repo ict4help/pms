@@ -37,7 +37,7 @@ return new class extends Migration
                 'team_id' => '1',                
                 'status' => 'Active',
                 'email' => 'superadmin@admin.com',
-                'password' => '$2y$12$lygO253K/NAzYxaG.cPIZuTg9yBm0DU8TUGCBOsWDZUpeFf1sDN5S', //superadmin123456
+                'password' => Hash::make('seperadmin123456'),
                 'created_by' => '1',
                 ],
                 [
@@ -47,7 +47,7 @@ return new class extends Migration
                 'team_id' => '1',
                 'status' => 'Active',
                 'email' => 'admin@admin.com',
-                'password' => '$2y$12$4JqIW4q8DFoEoBVyAFo2jO2RcojWK4gfR93NeInXmatXRl2k9Yp4K', //admin123456
+                'password' => Hash::make('admin123456'),
                 'created_by' => '1',
                 ],
                 [
@@ -57,7 +57,7 @@ return new class extends Migration
                 'team_id' => '1',                
                 'status' => 'Active',
                 'email' => 'user@admin.com',
-                'password' => '$2y$12$Lkt9QD7MOOHsNfRG4GOPIObHfNppOMp9siHrAkPv9tD.X/KX/BXwy', //user123456
+                'password' => Hash::make('user123456'),
                 'created_by' => '1',
                 ],
             )

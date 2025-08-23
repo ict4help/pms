@@ -39,7 +39,15 @@
                     @foreach ($applications as $application)
                     
                         <tr data-entry-id="{{ $application->id }}">
-                            <td>{{ str_pad($application->id, 2, '0', STR_PAD_LEFT) }}<span class="drag-handle" style="cursor: grab; margin-left: 8px;">&#9776;</span></td> <!-- We add digits in front of 1, 2..9 to order by ID well -->
+                            @if ($application->appparent_id == 'N/A')
+                            <td>
+                                {{ str_pad($application->id, 2, '0', STR_PAD_LEFT) }}<span class="drag-handle" style="cursor: grab; margin-left: 8px;">&#9776;</span>
+                            </td> <!-- We add digits in front of 1, 2..9 to order by ID well -->
+                            @else
+                            <td>
+                                {{ str_pad($application->id, 2, '0', STR_PAD_LEFT) }} <!-- We allow to drag only if is parent menu -->
+                            </td>
+                            @endif
                             <td>{{ $application->name }}</td>
                             <td>{{ $application->status }}</td>
                             <td>{{ $application->haschild }}</td>
@@ -103,7 +111,7 @@
     <!-- Rearrange the menu possition items -->
     <!-- Include SortableJS -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-    <script>
+    <!-- <script>
         document.addEventListener("DOMContentLoaded", function () {
             let el = document.getElementById('sortable');
 
@@ -139,6 +147,51 @@
                 }
             });
         });
+    </script> -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let el = document.getElementById('sortable');
+
+            Sortable.create(el, {
+                animation: 150,
+                handle: ".drag-handle", // only drag using handle
+                filter: ".non-draggable", // rows with this class won't move
+                onEnd: function (evt) {
+                    evt.preventDefault(); 
+                    evt.stopPropagation();
+
+                    let order = [];
+                    document.querySelectorAll('#sortable tr').forEach((row, index) => {
+                        if (!row.classList.contains("non-draggable")) {
+                            order.push({
+                                id: row.getAttribute('data-entry-id'),
+                                appposition: index + 1
+                            });
+                        }
+                    });
+
+                    fetch("{{ route('application.reorder') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({ order: order })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log(data);
+                        if (data.status === "success") {
+                            location.reload();  // refresh only on success
+                        }
+                    })
+                    .catch(err => console.error(err));
+                }
+            });
+        });
     </script>
+
 
 @endsection
