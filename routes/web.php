@@ -66,6 +66,16 @@ Route::get('/description', function () { return view('description');});
 Route::get('/uploadIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconLogin')->name('uploadIconLogin');
 Route::get('/getBackground/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getBackgroundIcon')->name('getBackgroundImage');
 Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIcon')->name('getIcon');
+
+Route::prefix('install')->group(function() {
+    Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
+    Route::get('/step', [App\Http\Controllers\InstallationsController::class, 'step'])->name('install.step');
+    Route::get('/step1', [App\Http\Controllers\InstallationsController::class, 'step1'])->name('install.step1');
+    Route::post('/saveStep1', [App\Http\Controllers\InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
+    Route::get('/step2', [App\Http\Controllers\InstallationsController::class, 'step2'])->name('install.step2');
+    Route::post('/runMigration', [App\Http\Controllers\InstallationsController::class, 'runMigration'])->name('install.runMigration');
+    Route::get('/done', [App\Http\Controllers\InstallationsController::class, 'step3'])->name('install.step3');
+});
     
 Route::get('mcvexecute', function () {
     if (Auth::user()->role_id == 1) {

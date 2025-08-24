@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use App\Models\General;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,8 +21,22 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
-        // Register a custom view namespace
-        //View::addNamespace('custom', base_path('App/Modules/Tax/Views'));
+        // We use CheckInstallationMiddleware to check the installation.lock file if exist
+        
+        // Share settings globally if installed + generals table exists
+        /*if (file_exists(storage_path('installed.lock')) && Schema::hasTable('generals')) {
+            $settings = General::orderBy('id', 'desc')->first();
+            View::share('settings', $settings);
+        }
+
+        // Blade directive: check if installed
+        Blade::if('installed', function () {
+            return file_exists(storage_path('installed.lock'));
+        });
+
+        // Blade directive: check if NOT installed
+        Blade::if('notinstalled', function () {
+            return ! file_exists(storage_path('installed.lock'));
+        });*/
     }
 }

@@ -11,39 +11,23 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        <!-- Google Analytic Scripts -->
-        <?php
-            use App\Models\General;
-        ?>
-        
-        <?php
-            if(Schema::hasTable('generals')){                    
-                $checkGoogleStatus = General::orderBy('id', 'desc')->value('googleanalyticstatus');
-                $googleAnalytic = General::orderBy('id', 'desc')->value('googleanalytic');
-
-                if ($checkGoogleStatus == 'Enabled') {
-                    echo($googleAnalytic);
-                }else{}
-            }else{}
-        ?>
-
         <!-- Scripts -->
         @include('partials.stylesheets')
 
-        <?php
-            if(Schema::hasTable('generals')){                    
-                $checkMenuStatus = General::orderBy('id', 'desc')->value('menustylesheetshowstatus');
-                $menuStylesheetShow = General::orderBy('id', 'desc')->value('menustylesheetshow');
-                $menuStylesheetNotShow = General::orderBy('id', 'desc')->value('menustylesheetnotshow');
-                //dd($menuStylesheetShow);
+        <!-- Check CheckInstallationMiddleware for the hereunder line -->
+        {{-- Google Analytics --}}
+        @if ($isInstalled && $settings && $settings->googleanalyticstatus === 'Enabled')
+            {!! $settings->googleanalytic !!}
+        @endif
 
-                if ($checkMenuStatus == 'Enabled') {
-                    echo($menuStylesheetShow);
-                }else{
-                    echo($menuStylesheetNotShow);
-                }
-            }else{}
-        ?>
+        {{-- Menu Stylesheet --}}
+        @if ($isInstalled && $settings)
+            @if ($settings->menustylesheetshowstatus === 'Enabled')
+                {!! $settings->menustylesheetshow !!}
+            @else
+                {!! $settings->menustylesheetnotshow !!}
+            @endif
+        @endif
 
     </head>
 
@@ -51,7 +35,7 @@
 
         @auth
             @include('layouts.navigations')
-        @else
+        @else            
             @include('layouts.navigations_noauth')
         @endauth
         <br><br><br><br>
@@ -65,8 +49,12 @@
                 <!-- <div class="col-sm-12 col-md-3 col-lg-3 col-xl-2 px-0 collapse collapse-horizontal show border-end" id="sidebar" style="background-color:#212e36;"> -->
 
                 <div class="col-auto px-0 collapse collapse-horizontal show" style="background-color:#212e36;">
-                
-                    @include('layouts.sidebarleft')
+                    
+                    <!-- Check CheckInstallationMiddleware for the hereunder line -->
+                    {{-- Sidebar --}}
+                    @if ($isInstalled)
+                        @include('layouts.sidebarleft')
+                    @endif
 
                 </div>
 

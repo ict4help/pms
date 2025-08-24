@@ -37,7 +37,7 @@ return new class extends Migration
                 'team_id' => '1',                
                 'status' => 'Active',
                 'email' => 'superadmin@admin.com',
-                'password' => Hash::make('seperadmin123456'),
+                'password' => Hash::make('superadmin123456'),
                 'created_by' => '1',
                 ],
                 [

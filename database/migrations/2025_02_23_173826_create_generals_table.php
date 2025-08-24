@@ -42,7 +42,7 @@ return new class extends Migration
                 'cron_job_status' => 'Disabled',
                 'license' => 'Disabled',
                 'imgheight' => '40',
-                'imgwidth' => '90',
+                'imgwidth' => '50',
                 'showregpage' => 'NO',
                 'sitepath' => 'https://allinsidemarket.eu',
                 'showdoc' => 'YES',
