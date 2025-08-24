@@ -48,7 +48,7 @@ return new class extends Migration
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
                 'googleanalyticstatus' => 'Disabled',
-                'menustylesheetshowstatus' => 'Disabled',
+                'menustylesheetshowstatus' => 'Enabled',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {
                 #sidebar-nav {
