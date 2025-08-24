@@ -21,9 +21,9 @@ class EmailLogsController extends Controller
         $cronsecretkey = General::orderBy('id', 'desc')->value('cron_secret_key');
         $cronjobstatus = General::orderBy('id', 'desc')->value('cron_job_status');
 
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('email.index', compact('emaillogs', 'cronsecretkey', 'cronjobstatus', 'iconview', 'iconedit', 'icondelete'));
     }

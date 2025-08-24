@@ -20,6 +20,10 @@ class ProjectsController extends Controller
     public function index()
     {
         //
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        
         if (Auth::user()->role_id == 1) {
             $projects = Project::orderBy('id', 'desc')->get();
         }else{
@@ -31,10 +35,6 @@ class ProjectsController extends Controller
         $projects_On_Hold  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
         $projects_Cancelled  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
         $projects_Finished  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Finished')->orderBy('id', 'asc')->count();
-
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
 
         return view('project.index', compact('projects', 'projects_Not_Started', 'projects_In_Progress', 'projects_On_Hold', 'projects_Cancelled', 'projects_Finished', 'iconview', 'iconedit', 'icondelete'));
     }

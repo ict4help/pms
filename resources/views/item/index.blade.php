@@ -51,7 +51,7 @@
                             <td>{!! $item->itemUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('item.show',[$item->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('item.show',[$item->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('item.edit',[$item->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
                                     <form method="POST" action="{{ route('item.destroy',[$item->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf

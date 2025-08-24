@@ -37,7 +37,7 @@
                             <td>{!! $team->teamUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-team">
-                                    <a href="{{ route('team.show',[$team->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('team.show',[$team->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('team.edit',[$team->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
                                     <form method="POST" action="{{ route('team.destroy',[$team->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf

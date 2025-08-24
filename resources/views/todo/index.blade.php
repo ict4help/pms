@@ -79,7 +79,7 @@ use Carbon\Carbon as Carbon;
                             <td>{!! $todo->todoUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('todo.show',[$todo->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('todo.show',[$todo->id]) }}" class="btn btn-sm btn-outline-dark"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('todo.edit',[$todo->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
                                     <form method="POST" action="{{ route('todo.destroy',[$todo->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf

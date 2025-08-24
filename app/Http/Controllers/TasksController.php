@@ -20,6 +20,10 @@ class TasksController extends Controller
     public function index()
     {
         //
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        
         if (Auth::user()->role_id == 1) {
             $tasks = Task::orderBy('id', 'desc')->get();
             $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
@@ -31,10 +35,6 @@ class TasksController extends Controller
             $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
             $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
         }
-
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }

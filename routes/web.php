@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Request;
 use App\Http\Controllers\DashboardsController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\SettingsController;
@@ -24,9 +25,10 @@ use App\Http\Controllers\RolesController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\GeneralsController;
-use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\EmailLogsController;
 use App\Http\Controllers\LicensesController;
+use App\Http\Controllers\UserActionsController;
+use App\Http\Controllers\AppModulesController;
 use App\Models\User;
 use App\Models\MCV;
 use App\Models\Task;
@@ -35,6 +37,7 @@ use App\Models\Application;
 use App\Models\General;
 use App\Models\CronTask;
 use App\Models\EmailLog;
+use App\Models\AppModule;
 
 /*Route::get('/', function () {
     return view('mainpage');
@@ -77,7 +80,7 @@ Route::get('mcvexecute', function () {
             Artisan::call("make:view $mcvdb->view/show ");
             Artisan::call("make:migration '$mcvdb->table' ");
             //Artisan::call('migrate');
-            //MCV::where('id', $mcvdb->id)->update( array('status'=>'Done') );
+            MCV::where('id', $mcvdb->id)->update( array('status'=>'EXE') );
         }
             return redirect()->back()->with('success','Completed with success!');
     }else{
@@ -88,7 +91,7 @@ Route::get('mcvexecute', function () {
 
 Route::get('mcvmigrate', function () {
     if (Auth::user()->role_id == 1) {
-        $mcvdbs = MCV::where('status', 'N/A')->orderBy('id', 'desc')->get();
+        $mcvdbs = MCV::where('status', 'EXE')->orderBy('id', 'desc')->get();
         //dd($mcvdbs);
         foreach ($mcvdbs as $mcvdb) {
             Artisan::call('migrate');
@@ -218,9 +221,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('team', 'App\Http\Controllers\TeamsController');
     Route::post('team_mass_destroy', [TeamsController::class, 'massDestroy'])->name('team.mass_destroy');
 
-    //Reports
-    Route::resource('report', 'App\Http\Controllers\DashboardsController');
-
     //Settings
     Route::resource('setting', 'App\Http\Controllers\DashboardsController');
 
@@ -292,10 +292,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/projectSelection', [ProjectsController::class, 'indexSelection'])->name('project.indexSelection');
     Route::post('project_mass_destroy', [ProjectsController::class, 'massDestroy'])->name('project.mass_destroy');
 
-    //Module
-    //Route::resource('module', 'App\Http\Controllers\ModulesController');
-    //Route::post('module_mass_destroy', [ModulesController::class, 'massDestroy'])->name('module.mass_destroy');
-
     //Admin Menu
     Route::get('/adminmenu/', 'App\Http\Controllers\ApplicationsController@adminIndex')->name('admin.index');
 
@@ -359,10 +355,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/todoSelection', [ToDosController::class, 'indexSelection'])->name('todo.indexSelection');
     Route::post('/changeToDoStatus{id}', [ToDosController::class, 'changeToDoStatus'])->name('todo.changeToDoStatus');
 
-    //Module-ToDo
-    //Route::resource('todo', 'Modules\ToDo\Controllers\ToDoController@index');
-    //Route::get('/todoSelection', [ToDoController::class, 'indexSelection'])->name('todo.indexSelection');
-
     //General
     Route::resource('general', 'App\Http\Controllers\GeneralsController');
 
@@ -374,6 +366,15 @@ Route::middleware('auth')->group(function () {
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
+
+    //AppModule
+    Route::resource('appmodule', 'App\Http\Controllers\AppModulesController');
+    Route::post('appmodule_mass_destroy', [AppModulesController::class, 'massDestroy'])->name('appmodule.mass_destroy');
+    Route::post('/check-table', [AppModulesController::class, 'checkModuleName'])->name('check.table');
+    Route::post('/create-module', [AppModulesController::class, 'createNewModule'])->name('appmodule.create');
+    Route::post('/migrate-module{id}', [AppModulesController::class, 'migrateNewModule'])->name('appmodule.migrateModule');
+    Route::post('/appmodule-mcv{id}', [AppModulesController::class, 'createModuleMCV'])->name('appmodule.mcv');
+    Route::post('/migrate-mcv{id}', [AppModulesController::class, 'migrateMCV'])->name('appmodule.migrateMCV');
 
     //Email Log
     Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');

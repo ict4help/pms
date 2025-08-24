@@ -16,9 +16,10 @@ class ToDosController extends Controller
     public function index()
     {
         $todos = ToDo::where('created_by', Auth::user()->id)->orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        
         $todos_Active  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Active')->orderBy('id', 'asc')->count();
         $todos_Inactive  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Inactive')->orderBy('id', 'asc')->count();
 

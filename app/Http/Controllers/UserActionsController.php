@@ -17,9 +17,9 @@ class UserActionsController extends Controller
         //
         // $useractions = UserAction::all();
         $useractions = UserAction::orderBy('id', 'desc')->get();
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('useraction.index', compact('useractions', 'iconview', 'iconedit', 'icondelete'));
     }

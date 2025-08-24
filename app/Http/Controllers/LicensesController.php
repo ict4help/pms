@@ -12,7 +12,113 @@ use Auth;
 
 class LicensesController extends Controller
 {
-    // We check the license compatibility with the Client app
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+        $licenses = License::orderBy('id', 'asc')->get();
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+
+        return view('license.index', compact('licenses', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+
+        return view('license.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+        $license = new License;
+
+        $license->license_key = $request->input('license_key');
+        $license->app_version = $request->input('app_version');
+        $license->domain = $request->input('domain');
+        $license->client = $request->input('client');
+        $license->status = $request->input('status');
+        $license->created_by = Auth::user()->id;
+
+        $license->save();
+
+        return redirect()->route('license.index')->with('success', 'The record was saved!');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+        $license = License::findOrFail($id);
+
+        return view('license.show', compact('license'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+        $license = License::findOrFail($id);
+
+        return view('license.edit', compact('license'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+        $license = License::findOrFail($id);
+
+        $license->license_key = $request->input('license_key');
+        $license->app_version = $request->input('app_version');
+        $license->domain = $request->input('domain');
+        $license->client = $request->input('client');
+        $license->status = $request->input('status');
+        $license->updated_by = Auth::user()->id;
+
+        $license->save();
+
+        return redirect()->route('license.index')->with('success', 'The record was updated!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+        $license = License::findOrFail($id);
+
+        if ($license->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $license->delete();
+
+        }else{
+        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+
+        }
+
+        return redirect()->route('license.index')->with('success', __('Deleted Successfully'));
+    }
+
+        // We check the license compatibility with the Client app
     public function verifyLicense(Request $request)
     {
         \Log::debug('HIT LICENSE SERVER');
@@ -129,111 +235,5 @@ class LicensesController extends Controller
             'latest_version' => $latestVersion,
             'update_available' => $updateAvailable,
         ]);
-    }
-
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-        $licenses = License::orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
-
-        return view('license.index', compact('licenses', 'iconview', 'iconedit', 'icondelete'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-
-        return view('license.create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-        $license = new License;
-
-        $license->license_key = $request->input('license_key');
-        $license->app_version = $request->input('app_version');
-        $license->domain = $request->input('domain');
-        $license->client = $request->input('client');
-        $license->status = $request->input('status');
-        $license->created_by = Auth::user()->id;
-
-        $license->save();
-
-        return redirect()->route('license.index')->with('success', 'The record was saved!');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-        $license = License::findOrFail($id);
-
-        return view('license.show', compact('license'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-        $license = License::findOrFail($id);
-
-        return view('license.edit', compact('license'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-        $license = License::findOrFail($id);
-
-        $license->license_key = $request->input('license_key');
-        $license->app_version = $request->input('app_version');
-        $license->domain = $request->input('domain');
-        $license->client = $request->input('client');
-        $license->status = $request->input('status');
-        $license->updated_by = Auth::user()->id;
-
-        $license->save();
-
-        return redirect()->route('license.index')->with('success', 'The record was updated!');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-        $license = License::findOrFail($id);
-
-        if ($license->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            $license->delete();
-
-        }else{
-        
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
-
-        }
-
-        return redirect()->route('license.index')->with('success', __('Deleted Successfully'));
     }
 }

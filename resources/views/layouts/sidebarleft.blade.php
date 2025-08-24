@@ -57,7 +57,7 @@
             <hr>
             <div class="collapse" id="{{ $settingapp->apptable }}">
                 <?php
-                $appchildids = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->get();
+                $appchildids = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->orderBy('appposition', 'asc')->get();
                 ?>
                 @foreach ($appchildids as $appchildid)
                 <div class="mb-2" style="margin-left: 30px;">

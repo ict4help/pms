@@ -21,9 +21,9 @@ class ContractsController extends Controller
         $contracts = Contract::orderBy('id', 'asc')->get();
         $contracts_Active  = Contract::where('status', 'Active')->orderBy('id', 'asc')->count();
         $contracts_Inactive  = Contract::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('contract.index', compact('contracts', 'contracts_Active', 'contracts_Inactive', 'iconview', 'iconedit', 'icondelete'));
     }
