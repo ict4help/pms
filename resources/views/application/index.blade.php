@@ -100,7 +100,7 @@
               }
             },
             lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
-            pageLength: 50,  // Set default number of rows per page
+            pageLength: 100,  // Set default number of rows per page
             scrollX: true,
             responsive: true,
             order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)

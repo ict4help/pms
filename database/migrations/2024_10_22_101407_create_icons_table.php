@@ -13,11 +13,22 @@ return new class extends Migration
     {
         Schema::create('icons', function (Blueprint $table) {
             $table->id();
-            $table->string('icon_view', 45)->nullable();
-            $table->string('icon_edit', 45)->nullable();
-            $table->string('icon_delete', 45)->nullable();
+            $table->string('iconcode', 45)->nullable();
             $table->timestamps();
         });
+
+        // Insert some stuff
+        DB::table('icons')->insert([
+            [
+                'iconcode' => 'bi bi-binoculars',
+            ],
+            [
+                'iconcode' => 'bi bi-pencil-square',
+            ],
+            [
+                'iconcode' => 'bi bi-trash3-fill',
+            ],
+        ]);
     }
 
     /**
