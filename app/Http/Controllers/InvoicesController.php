@@ -53,9 +53,9 @@ class InvoicesController extends Controller
         $invoices_Paid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Paid')->orderBy('id', 'asc')->count();
         $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();
 
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('invoice.index', compact('invoices', 'invoices_Draft', 'invoices_Overdue', 'invoices_Unpaid', 'invoices_Paid', 'invoices_Cancelled', 'iconview', 'iconedit', 'icondelete'));
     }
@@ -165,7 +165,7 @@ class InvoicesController extends Controller
         $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
         $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
         $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
@@ -192,7 +192,7 @@ class InvoicesController extends Controller
         $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
         $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
         $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');

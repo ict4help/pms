@@ -59,9 +59,9 @@ class TasksController extends Controller
         } else{}
         
         //$tasks = Task::orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }

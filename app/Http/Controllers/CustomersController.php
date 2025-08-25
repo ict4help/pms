@@ -34,11 +34,10 @@ class CustomersController extends Controller
     public function create()
     {
         //
-        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $countries = Country::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $curencies = Currency::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $countries = Country::where('status', 'Active')->orderBy('id', 'asc')->get();
+        $curencies = Currency::where('status', 'Active')->orderBy('id', 'asc')->get();
 
-        return view('customer.create', compact('customers', 'countries', 'curencies'));
+        return view('customer.create', compact('countries', 'curencies'));
     }
 
     /**
@@ -88,12 +87,12 @@ class CustomersController extends Controller
     public function show(string $id)
     {
         //
-        $customers = Customer::findOrFail($id);
+        $customer = Customer::findOrFail($id);
         $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
         $curencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('customer.show', compact('customers', 'taxes', 'countries', 'curencies'));
+        return view('customer.show', compact('customer', 'taxes', 'countries', 'curencies'));
     }
 
     /**

@@ -8,7 +8,7 @@
 
 <title>{{ __('Role') }}</title>
 
-<div class="container shadow p-2 text-start"> 
+<div class="shadow p-2 text-start"> 
 
 <div class="text-left fs-4"><b>{{ __('Role') }} | {{ __('Create') }}</b></div><hr>
 

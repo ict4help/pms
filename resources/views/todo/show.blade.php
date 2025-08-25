@@ -8,7 +8,7 @@
 
 <title>{{ __('ToDo') }}</title>
 
-<div class="container col-sm-6 col-offset-3 shadow p-2 text-start">  
+<div class="col-sm-6 col-offset-3 shadow p-2 text-start">  
 
 <div class="text-left fs-4"><b>{{ __('ToDo') }} | {{ __('View') }}</b></div><hr>
         

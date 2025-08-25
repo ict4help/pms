@@ -8,7 +8,7 @@
 
 <title>{{ __('Tax') }}</title>
 
-<div class="container shadow p-4 text-start"> 
+<div class="shadow p-4 text-start"> 
 
 <div class="text-left fs-4"><b>{{ __('Tax') }} | {{ __('View') }}</b></div><hr>
         
