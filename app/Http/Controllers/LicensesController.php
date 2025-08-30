@@ -49,6 +49,7 @@ class LicensesController extends Controller
         $license->domain = $request->input('domain');
         $license->client = $request->input('client');
         $license->status = $request->input('status');
+        $license->end_date = $request->input('end_date');
         $license->created_by = Auth::user()->id;
 
         $license->save();
@@ -91,6 +92,7 @@ class LicensesController extends Controller
         $license->domain = $request->input('domain');
         $license->client = $request->input('client');
         $license->status = $request->input('status');
+        $license->end_date = $request->input('end_date');
         $license->updated_by = Auth::user()->id;
 
         $license->save();
