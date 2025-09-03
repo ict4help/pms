@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
+use Nwidart\Modules\Facades\Module;
 use App\Models\AppModule;
 use App\Models\Application;
-use Modules\Report\Models\Report;
 use DB;
 use Auth;
 use File;
@@ -73,26 +73,79 @@ class AppModulesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    /*public function destroy(string $id)
     {
         //
         $appmodule = AppModule::findOrFail($id);
+        $moduleName = $appmodule->modulename;
 
-        if (Auth::user()->role_id == '1') {
+        if (Auth::user()->role_id != '1') {
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
+        }
 
-            $modulePath = module_path($appmodule->modulename);
-            
+        // Check if module exists
+        if (Module::has($moduleName)) {
+            $modulePath = module_path($moduleName);
+
+            //dd($modulePath);
+
             if (File::exists($modulePath)) {
                 File::deleteDirectory($modulePath);
             }
+        } else {
+            // Handle gracefully if module doesn't exist
+            // dd("Module '{$moduleName}' not found.");
+        }
 
-            $appmodule->delete();
-            Application::where('name', $appmodule->appname)->delete();                        
-
-        }else{
+        $appmodule->delete();
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
+        // Delete DB row
+        Application::where('name', $appmodule->appname)->first()?->delete();                       
 
+        return redirect()->back()->with('success', __('Deleted Successfully'));
+    }*/
+
+    public function destroy(string $id)
+    {
+        $appmodule = AppModule::findOrFail($id);
+        $moduleName = $appmodule->modulename;
+
+        if (Auth::user()->role_id != 1) {
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
+        }
+
+        // Check if module exists in system
+        if (\Module::has($moduleName)) {
+            $modulePath = module_path($moduleName);
+
+            if (\File::exists($modulePath)) {
+                \File::deleteDirectory($modulePath);
+            }
+        }
+
+        // Remove DB rows
+        $appmodule->delete();
+        Application::where('name', $appmodule->appname)->first()?->delete();
+
+        // Clear Laravel caches
+        \Artisan::call('config:clear');
+        \Artisan::call('cache:clear');
+        \Artisan::call('view:clear');
+        \Artisan::call('route:clear');
+        \Artisan::call('optimize:clear');
+
+        // Remove stale module service provider cache
+        $cacheFile = base_path('bootstrap/cache/module.php');
+        if (file_exists($cacheFile)) {
+            unlink($cacheFile);
+        }
+
+        // Refresh Composer autoload (preferred way to clean classmap)
+        // Fallback: just delete module.php if composer is unavailable
+        try {
+            exec('composer dump-autoload -o');
+        } catch (\Exception $e) {
+            // Safe fallback, Laravel will rebuild when needed
         }
 
         return redirect()->back()->with('success', __('Deleted Successfully'));
@@ -100,25 +153,38 @@ class AppModulesController extends Controller
 
     public function createNewModule(Request $request)
     {
-        if (Auth::user()->role_id == 1) {
-            $modulename = Request::get('modulename');
-            $tablename = Str::plural(strtolower($modulename));
-            //dd($tablename);
-            $lastsition1 = Application::max('appposition');
-            $lastsition = ++$lastsition1;
-            // dd($lastsition);
-
-            Artisan::call("module:make '$modulename'"); // create module
-            Artisan::call("module:make-model '$modulename' '$modulename'"); // create Blog model in Blog module
-            Artisan::call("make:migration create_'$tablename'_table --path=Modules/'$modulename'/Database/Migrations");
-
-            AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
-            Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => '', 'apptable'=>$tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
-
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
+        if (Auth::user()->role_id != 1) {
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
         }
+
+        $modulename = Request::get('modulename');
+        $tablename = Str::plural(strtolower($modulename));
+        //dd($tablename);
+        $lastsition1 = Application::max('appposition');
+        $lastsition = ++$lastsition1;
+        // dd($lastsition);
+
+        Artisan::call("module:make '$modulename'"); // create module
+        Artisan::call("module:make-model '$modulename' '$modulename'"); // create Blog model in Blog module
+        Artisan::call("make:migration create_'mod_$tablename'_table --path=Modules/'$modulename'/Database/Migrations");
+        
+        // Clear Laravel caches
+        Artisan::call('config:clear');
+        Artisan::call('cache:clear');
+        Artisan::call('view:clear');
+        Artisan::call('route:clear');
+        Artisan::call('optimize:clear');
+
+        // Force module.php to regenerate
+        $cacheFile = base_path('bootstrap/cache/module.php');
+        if (file_exists($cacheFile)) {
+            unlink($cacheFile);
+        }
+
+        AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+        Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => NULL, 'apptable'=>'dev_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+
+        return redirect()->back()->with('success','Completed with success!');
     }
 
     public function checkModuleName(Request $request)
@@ -126,13 +192,13 @@ class AppModulesController extends Controller
         $modulename = strtolower(Request::input('modulename')); // normalize lowercase
         // pluralize safely (e.g. "category" → "categories")
         $tableName = Str::plural($modulename);
-        $exists = Schema::hasTable($tableName);
+        $exists = Schema::hasTable('dev' .'_' .$tableName);
 
         return response()->json([
             'exists' => $exists,
             'message' => $exists
-                ? "❌ Table '$tableName' already exists."
-                : "✅ Table '$tableName' is available."
+                ? "❌ Table 'dev_$tableName' already exists."
+                : "✅ Table 'dev_$tableName' is available."
         ]);
     }
 
@@ -150,7 +216,7 @@ class AppModulesController extends Controller
 
         // 2. Check if migration is recorded in migrations table
         $migrationExists = DB::table('migrations')
-            ->where('migration', 'like', "%create_{$appmoduletable}_table%")
+            ->where('migration', 'like', "%create_dev_{$appmoduletable}_table%")
             ->exists();
         // dd($migrationExists);
 

@@ -130,10 +130,6 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'M' => 
         array (
             'Monolog\\' => 8,
-            'Modules\\Report\\Tests\\' => 21,
-            'Modules\\Report\\Database\\Seeders\\' => 32,
-            'Modules\\Report\\Database\\Factories\\' => 34,
-            'Modules\\Report\\' => 15,
             'Modules\\' => 8,
             'Mockery\\' => 8,
             'Matrix\\' => 7,
@@ -448,22 +444,6 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Modules\\Report\\Tests\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Modules/Report/tests',
-        ),
-        'Modules\\Report\\Database\\Seeders\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Modules/Report/database/seeders',
-        ),
-        'Modules\\Report\\Database\\Factories\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Modules/Report/database/factories',
-        ),
-        'Modules\\Report\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Modules/Report/app',
-        ),
         'Modules\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Modules',
@@ -683,6 +663,7 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Console\\Commands\\CheckTaskOverdueAlerts' => __DIR__ . '/../..' . '/app/Console/Commands/CheckTaskOverdueAlerts.php',
         'App\\Console\\Commands\\CheckToDoOverdueAlerts' => __DIR__ . '/../..' . '/app/Console/Commands/CheckToDoOverdueAlerts.php',
         'App\\Exports\\PdfToExcelExport' => __DIR__ . '/../..' . '/app/Exports/PdfToExcelExport.php',
+        'App\\Http\\Controllers\\AppModulesController' => __DIR__ . '/../..' . '/app/Http/Controllers/AppModulesController.php',
         'App\\Http\\Controllers\\ApplicationsController' => __DIR__ . '/../..' . '/app/Http/Controllers/ApplicationsController.php',
         'App\\Http\\Controllers\\Auth\\AuthenticatedSessionController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/AuthenticatedSessionController.php',
         'App\\Http\\Controllers\\Auth\\ConfirmablePasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ConfirmablePasswordController.php',
@@ -707,6 +688,7 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Http\\Controllers\\FilesNoMiddlewaresController' => __DIR__ . '/../..' . '/app/Http/Controllers/FilesNoMiddlewaresController.php',
         'App\\Http\\Controllers\\GeneralsController' => __DIR__ . '/../..' . '/app/Http/Controllers/GeneralsController.php',
         'App\\Http\\Controllers\\GroupsController' => __DIR__ . '/../..' . '/app/Http/Controllers/GroupsController.php',
+        'App\\Http\\Controllers\\InstallationsController' => __DIR__ . '/../..' . '/app/Http/Controllers/InstallationsController.php',
         'App\\Http\\Controllers\\InvoiceItemsController' => __DIR__ . '/../..' . '/app/Http/Controllers/InvoiceItemsController.php',
         'App\\Http\\Controllers\\InvoicesController' => __DIR__ . '/../..' . '/app/Http/Controllers/InvoicesController.php',
         'App\\Http\\Controllers\\ItemLocationsController' => __DIR__ . '/../..' . '/app/Http/Controllers/ItemLocationsController.php',
@@ -725,8 +707,11 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Http\\Controllers\\UnitsController' => __DIR__ . '/../..' . '/app/Http/Controllers/UnitsController.php',
         'App\\Http\\Controllers\\UserActionsController' => __DIR__ . '/../..' . '/app/Http/Controllers/UserActionsController.php',
         'App\\Http\\Controllers\\UsersController' => __DIR__ . '/../..' . '/app/Http/Controllers/UsersController.php',
+        'App\\Http\\Middleware\\CheckInstallationMiddleware' => __DIR__ . '/../..' . '/app/Http/Middleware/CheckInstallationMiddleware.php',
+        'App\\Http\\Middleware\\InstallLockMiddleware' => __DIR__ . '/../..' . '/app/Http/Middleware/InstallLockMiddleware.php',
         'App\\Http\\Requests\\Auth\\LoginRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Auth/LoginRequest.php',
         'App\\Http\\Requests\\ProfileUpdateRequest' => __DIR__ . '/../..' . '/app/Http/Requests/ProfileUpdateRequest.php',
+        'App\\Models\\AppModule' => __DIR__ . '/../..' . '/app/Models/AppModule.php',
         'App\\Models\\Application' => __DIR__ . '/../..' . '/app/Models/Application.php',
         'App\\Models\\Command' => __DIR__ . '/../..' . '/app/Models/Command.php',
         'App\\Models\\Company' => __DIR__ . '/../..' . '/app/Models/Company.php',
@@ -4306,11 +4291,6 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Mockery\\Undefined' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/Undefined.php',
         'Mockery\\VerificationDirector' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/VerificationDirector.php',
         'Mockery\\VerificationExpectation' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/VerificationExpectation.php',
-        'Modules\\Report\\Database\\Seeders\\ReportDatabaseSeeder' => __DIR__ . '/../..' . '/Modules/Report/database/seeders/ReportDatabaseSeeder.php',
-        'Modules\\Report\\Http\\Controllers\\ReportController' => __DIR__ . '/../..' . '/Modules/Report/app/Http/Controllers/ReportController.php',
-        'Modules\\Report\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/Modules/Report/app/Providers/EventServiceProvider.php',
-        'Modules\\Report\\Providers\\ReportServiceProvider' => __DIR__ . '/../..' . '/Modules/Report/app/Providers/ReportServiceProvider.php',
-        'Modules\\Report\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/Report/app/Providers/RouteServiceProvider.php',
         'Monolog\\Attribute\\AsMonologProcessor' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php',
         'Monolog\\Attribute\\WithMonologChannel' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/WithMonologChannel.php',
         'Monolog\\DateTimeImmutable' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/DateTimeImmutable.php',

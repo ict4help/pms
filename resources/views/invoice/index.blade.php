@@ -47,10 +47,10 @@ use Carbon\Carbon as Carbon;
                     
                         <tr data-entry-id="{{ $invoice->id }}">
                             <td>{{ $invoice->id }}</td>
-                            <td>{!! $invoice->invoiceCompany['name'] ?? ''!!}</td>
-                            <td>{!! $invoice->invoiceSupplier['name'] ?? ''!!}</td>
-                            <td>{!! $invoice->invoiceCustomer['name'] ?? ''!!}</td>
-                            <td>{!! $invoice->invoiceProject['name'] ?? ''!!}</td>
+                            <td><a href="{{ route('company.show',[$invoice->company_id]) }}" target="_blank">{!! $invoice->invoiceCompany['name'] ?? ''!!}</a></td>
+                            <td><a href="{{ route('supplier.show',[$invoice->supplier_id]) }}" target="_blank">{!! $invoice->invoiceSupplier['name'] ?? ''!!}</a></td>
+                            <td><a href="{{ route('customer.show',[$invoice->customer_id]) }}" target="_blank">{!! $invoice->invoiceCustomer['name'] ?? ''!!}</a></td>
+                            <td><a href="{{ route('project.show',[$invoice->project_id]) }}" target="_blank">{!! $invoice->invoiceProject['name'] ?? ''!!}</a></td>
                             <td>{{ $invoice->invoice_number }}</td>
                             <td>{{ $invoice->invoicedate }}</td>
                             <td>{{ $invoice->duedate }}</td>
