@@ -13,8 +13,8 @@ class CleanupUpdates extends Command
 
     public function handle()
     {
-        if (! file_exists(storage_path('app/updates') . '/' . 'update.log')) {
-            mkdir(storage_path('app/updates') . '/' . 'update.log', 0755);
+        if (! file_exists(storage_path('app/updates'))) {
+            mkdir(storage_path('app/updates'), 0755, true);
         }
 
         $backupPath = storage_path('app/updates');

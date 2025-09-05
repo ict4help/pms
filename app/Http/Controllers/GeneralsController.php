@@ -433,7 +433,7 @@ class GeneralsController extends Controller
         $licenseServerPath = rtrim($licenseServerPath, '/');
 
         // This should point to the ZIP file, e.g., /updates/update_v1.2.3.zip
-        $zipUrl = $licenseServerPath . "/public/releases/serviceauto/update_serviceauto_{$version['latest_version']}.zip";
+        $zipUrl = $licenseServerPath . "/public/releases/pms/update_pms_{$version['latest_version']}.zip";
 
         try {
             $response = Http::timeout(15)->get($zipUrl);
@@ -442,7 +442,7 @@ class GeneralsController extends Controller
                 abort(404, 'Update ZIP not found.');
             }
 
-            $filename = "update_serviceauto_{$version['latest_version']}.zip";
+            $filename = "update_pms_{$version['latest_version']}.zip";
 
             return response($response->body(), 200)
                 ->header('Content-Type', 'application/zip')

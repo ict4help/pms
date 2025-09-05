@@ -5,18 +5,34 @@ namespace Modules\EFactura\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 // use Modules\EFactura\Database\Factories\EFacturaFactory;
+use App\Models\Permission;
+use Auth;
 
 class EFactura extends Model
 {
     use HasFactory;
 
-    /**
-     * The attributes that are mass assignable.
-     */
+    protected $table = 'efacturas';
     protected $fillable = [];
 
-    // protected static function newFactory(): EFacturaFactory
-    // {
-    //     // return EFacturaFactory::new();
-    // }
+    public static function boot()
+    {
+        parent::boot();
+
+        EFactura::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public static function isAdmin() {
+
+        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 55)->where('app_write', 1)->value('user_id');
+
+        return $userperm == Auth::user()->id;
+    }
+
+    public static function isUser() {
+
+        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 55)->where('app_read', 1)->value('user_id');
+
+        return $userperm == Auth::user()->id;
+    }
 }

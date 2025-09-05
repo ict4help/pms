@@ -2,6 +2,10 @@
 
 @section('content')
 
+<?php use Modules\EFactura\Models\EFactura;?>
+
+@if(EFactura::isAdmin() OR Auth::user()->role_id == 1)
+
 <title>{{ __('eFactura | View') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
@@ -16,4 +20,9 @@
     </div><hr>
 
 </div>
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    Forbiden access on this page. Please contact the Admin!
+    </div>
+@endif
 @stop
