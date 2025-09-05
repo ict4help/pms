@@ -23,7 +23,7 @@ return new class extends Migration
         });
 
         // Insert some stuff
-        DB::table('users')->insert(
+        DB::table('appmodules')->insert(
             array(
                 [
                 'appname' => 'eFactura',
