@@ -29,7 +29,7 @@ return new class extends Migration
             $table->longText('menustylesheetnotshow');
             $table->string('timezone', 45);
             $table->string('licenseserverpath', 100);
-            $table->string('license', 45);
+            $table->string('licenseapp', 45);
             $table->string('appversion', 45);
             $table->string('cron_job_status', 8);
             $table->string('created_by', 4);
@@ -55,7 +55,7 @@ return new class extends Migration
                 'menustylesheetshowstatus' => 'Enabled',
                 'timezone' => 'UTC',
                 'licenseserverpath' => 'https://pms.allinsidemarket.eu',
-                'license' => '0',                
+                'licenseapp' => '0',                
                 'appversion' => '2.1.0',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {
