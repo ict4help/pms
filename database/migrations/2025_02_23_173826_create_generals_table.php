@@ -86,7 +86,9 @@ return new class extends Migration
                     }
                 }</style>',
                 'created_by' => '1',
-                'created_at' => Now()
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
             )
         );
     }

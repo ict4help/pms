@@ -39,6 +39,9 @@ return new class extends Migration
                 'email' => 'superadmin@admin.com',
                 'password' => Hash::make('superadmin123456'),
                 'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'Admin',
@@ -49,6 +52,9 @@ return new class extends Migration
                 'email' => 'admin@admin.com',
                 'password' => Hash::make('admin123456'),
                 'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'User',
@@ -59,6 +65,9 @@ return new class extends Migration
                 'email' => 'user@admin.com',
                 'password' => Hash::make('user123456'),
                 'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
             )
         );

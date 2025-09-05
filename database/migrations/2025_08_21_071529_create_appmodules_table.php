@@ -21,6 +21,22 @@ return new class extends Migration
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
         });
+
+        // Insert some stuff
+        DB::table('users')->insert(
+            array(
+                [
+                'appname' => 'eFactura',
+                'modulename' => 'eFactura',
+                'status' => 'Enabled',
+                'moduleversion' => '2.2.0',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
+                ],
+            )
+        );
     }
 
     /**
