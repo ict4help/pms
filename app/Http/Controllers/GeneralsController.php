@@ -101,7 +101,7 @@ class GeneralsController extends Controller
             }
         }
 
-        return view('general.edit', compact('general', 'command'));
+        return view('general.edit', compact('general', 'command', 'timezones', 'updatelogs', 'logs', 'appversion'));
     }
 
     /**

@@ -15,26 +15,6 @@
 		</div>
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSiteLogo" aria-expanded="false" aria-controls="collapseSiteLogo">{{ __('Site_Logo') }}</button>
-			</h2>
-			<div id="collapseSiteLogo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-				<div class="accordion-body">
-					@include('general.logo')
-				</div>
-			</div>
-		</div>
-		<div class="accordion-item">
-			<h2 class="accordion-header">
-			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFavicon" aria-expanded="false" aria-controls="collapseFavicon">{{ __('Site_Favicon') }}</button>
-			</h2>
-			<div id="collapseFavicon" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-				<div class="accordion-body">
-					@include('general.favicon')
-				</div>
-			</div>
-		</div>
-		<div class="accordion-item">
-			<h2 class="accordion-header">
 			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLicense" aria-expanded="false" aria-controls="collapseLicense">{{ __('License') }}</button>
 			</h2>
 			<div id="collapseLicense" class="accordion-collapse collapse" data-bs-parent="#accordionExample">

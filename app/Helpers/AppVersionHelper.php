@@ -4,21 +4,21 @@ namespace App\Helpers;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
-use App\Models\Setting;
+use App\Models\General;
 
 class AppVersionHelper
 {
 
 	public static function getAppVersion(): string
     {
-        return DB::table('settings')->value('appversion') ?? '1.0.0';
+        return General::value('appversion') ?? '1.0.0';
     }
 
     public static function getRemoteVersion (): array
     {
-        $currentVersion = Setting::orderBy('id', 'desc')->value('appversion');
-        $licenseKey = Setting::orderBy('id', 'desc')->value('license');
-        $licenseServerPath = Setting::orderBy('id', 'desc')->value('licenseserverpath');
+        $currentVersion = General::orderBy('id', 'desc')->value('appversion');
+        $licenseKey = General::orderBy('id', 'desc')->value('license');
+        $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath');
 
         $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid trailing slash
         $apiUrl = $licenseServerPath . '/api/verify-appversion';

@@ -368,6 +368,11 @@ Route::middleware('auth')->group(function () {
 
     //General
     Route::resource('general', 'App\Http\Controllers\GeneralsController');
+    Route::get('/license-check', [App\Http\Controllers\GeneralsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
+    Route::post('/update/import', [App\Http\Controllers\GeneralsController::class, 'importUpdate'])->name('update.import');
+    Route::get('/update/logs', [App\Http\Controllers\GeneralsController::class, 'showUpdateLogs'])->name('update.logs');
+    Route::post('/run-update-cleanup', [\App\Http\Controllers\GeneralsController::class, 'runCleanup'])->name('update.cleanup');
+    Route::get('/update/download', [\App\Http\Controllers\GeneralsController::class, 'downloadZip'])->name('update.download');
 
     //License
     Route::resource('license', 'App\Http\Controllers\LicensesController');

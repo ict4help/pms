@@ -1,8 +1,8 @@
-<div id="setting-updates" class="settings-panel">
+<div id="general-updates" class="generals-panel">
     <div class="card">
-        <div class="card-header">{{ __('general.Updates') }} | {{ __('general.Logs') }}
+        <div class="card-header">{{ __('Updates') }} | {{ __('Setting') }}
             <label class="form-label float-end">
-                {{ __('general.App_Version') }}: {{ $appversion }}
+                {{ __('App Version') }}: {{ $appversion }}
             </label><hr>
             @php
                 $currentVersion = \App\Helpers\AppVersionHelper::getAppVersion();
@@ -11,7 +11,7 @@
 
             @if ($updateCheck['latest_version'] > $updateCheck['client_version'])
                 <div class="alert alert-info text-center">
-                    <strong>{{ __('general.New_Update_Available') }} (v{{ $updateCheck['latest_version'] }})</strong><br>
+                    <strong>{{ __('New Update Available') }} (v{{ $updateCheck['latest_version'] }})</strong><br>
                     <a href="{{ route('update.download') }}" class="btn btn-primary mt-2">
                         {{ __('general.Download_Update_ZIP') }}
                     </a>
@@ -22,10 +22,10 @@
             <form enctype="multipart/form-data" action="{{ route('update.import') }}" method="POST" class="mt-2 no-change-detection">
                 @csrf
                 <div class="mb-3">
-                    <label for="update_file" class="form-label">{{ __('general.Upload_ZIP') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Update_Information') }}"></i></span>
+                    <label for="update_file" class="form-label">{{ __('Upload ZIP') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Update_Information') }}"></i></span>
                     <div class="input-group">
                         <input type="file" name="update_file" id="update_file" class="form-control" accept=".zip" required>
-                        <button type="submit" class="btn btn-outline-success" onclick="return confirm('{{__('general.Upload_Confirm')}}');">⬆️ {{ __('general.Import') }}</button>
+                        <button type="submit" class="btn btn-outline-success" onclick="return confirm('{{__('Upload Confirm')}}');">⬆️ {{ __('Import') }}</button>
                     </div>
                 </div>                
             </form>

@@ -4,7 +4,7 @@ namespace App\Helpers;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
-use App\Models\Setting;
+use App\Models\General;
 
 class LicenseHelper
 {
@@ -22,8 +22,8 @@ class LicenseHelper
 
     public static function checkLicense(): array
     {
-        $licenseKey = Setting::orderBy('id', 'desc')->value('license');
-        $licenseServerPath = Setting::orderBy('id', 'desc')->value('licenseserverpath');
+        $licenseKey = General::orderBy('id', 'desc')->value('license');
+        $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath');
 
         $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid SLASH after path
         $apiUrl = $licenseServerPath . '/api/verify-license';
