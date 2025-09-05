@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 // use Illuminate\Support\Facades\Request;
 use DOMDocument;
 use App\Services\EfacturaValidator;
+use App\Models\Appmodule;
 use App\Models\Invoice;
 use App\Models\Supplier;
 use App\Models\Customer;
@@ -20,7 +21,12 @@ class EFacturaController extends Controller
      */
     public function index()
     {
-        return view('efactura::index');
+        if (Appmodule::where('modulename', 'eFactura')->value('status') == 'Enabled') {
+            return view('efactura::index');
+        }
+
+        return redirect()->back()->with('erroroops', __('The Module is Disabled!'));
+        
     }
 
     /**

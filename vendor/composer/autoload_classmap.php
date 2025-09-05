@@ -3641,6 +3641,7 @@ return array(
     'Mockery\\VerificationExpectation' => $vendorDir . '/mockery/mockery/library/Mockery/VerificationExpectation.php',
     'Modules\\EFactura\\Database\\Seeders\\EFacturaDatabaseSeeder' => $baseDir . '/Modules/EFactura/database/seeders/EFacturaDatabaseSeeder.php',
     'Modules\\EFactura\\Http\\Controllers\\EFacturaController' => $baseDir . '/Modules/EFactura/app/Http/Controllers/EFacturaController.php',
+    'Modules\\EFactura\\Models\\EFactura' => $baseDir . '/Modules/EFactura/app/Models/EFactura.php',
     'Modules\\EFactura\\Providers\\EFacturaServiceProvider' => $baseDir . '/Modules/EFactura/app/Providers/EFacturaServiceProvider.php',
     'Modules\\EFactura\\Providers\\EventServiceProvider' => $baseDir . '/Modules/EFactura/app/Providers/EventServiceProvider.php',
     'Modules\\EFactura\\Providers\\RouteServiceProvider' => $baseDir . '/Modules/EFactura/app/Providers/RouteServiceProvider.php',

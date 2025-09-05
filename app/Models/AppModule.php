@@ -11,7 +11,7 @@ class AppModule extends Model
 {
     //
     protected $table = 'appmodules';
-    protected $fillable = ['appname', 'modulename', 'status', 'created_by', 'updated_by'];
+    protected $fillable = ['appname', 'modulename', 'status', 'moduleversion', 'created_by', 'updated_by'];
 
     public static function boot()
     {

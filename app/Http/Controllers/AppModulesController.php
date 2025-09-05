@@ -180,7 +180,10 @@ class AppModulesController extends Controller
 
     public function createModuleMCV(Request $request, $id)
     {
-        if (Auth::user()->role_id == 1) {
+        if (Auth::user()->role_id != 1) {
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+
             $appmodule = AppModule::findOrFail($id);
             $appmoduletable = Application::where('name', $appmodule->modulename)->value('apptable');
             $modulenameinput = Request::get('createmodulemcv');
@@ -204,21 +207,38 @@ class AppModulesController extends Controller
             Application::insert( array('name'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'N/A', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>'mod_' . $modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
 
             return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
     }
 
     public function migrateMCV(Request $request, $id)
     {
-        if (Auth::user()->role_id == 1) {
-            $appmodule = AppModule::findOrFail($id);
-
-            Artisan::call("module:migrate {$appmodule->modulename}");
-
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
+        if (Auth::user()->role_id != 1) {
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
         }
+
+        $appmodule = AppModule::findOrFail($id);
+
+        Artisan::call("module:migrate {$appmodule->modulename}");
+
+        return redirect()->back()->with('success','Completed with success!');
+    }
+
+    public function changeStatus(Request $request, $id)
+    {
+        if (Auth::user()->role_id != 1) {
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+
+        $appmodule = AppModule::findOrFail($id);
+        $status = Request::get('status');
+
+        if ($status == 'Enabled') {
+            AppModule::where('id', $id)->update(['status' => 'Disabled']);
+            Application::where('name', $appmodule->appname)->update(['status' => 'Disabled']);
+        }else{
+            AppModule::where('id', $id)->update(['status' => 'Enabled']);
+            Application::where('name', $appmodule->appname)->update(['status' => 'Enabled']);
+        }
+
+        return redirect()->back()->with('success','Completed with success!');
     }
 }

@@ -42,6 +42,7 @@ use Illuminate\Support\Str;
                     <th>{{ __('App Name') }}</th>
                     <th>{{ __('Module Name') }}</th>
                     <th>{{ __('Status') }}</th>
+                    <th>{{ __('Version') }}</th>
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated By') }}</th>
                     <th>{{__('Options') }}</th>
@@ -56,7 +57,15 @@ use Illuminate\Support\Str;
                             <td>{{ $appmodule->id }}</td>
                             <td>{{ $appmodule->appname }}</td>
                             <td>{{ $appmodule->modulename }}</td>
-                            <td>{{ $appmodule->status }}</td>
+                            <td>
+                                <form enctype="multipart/form-data" method="POST" action="{{ route('appmodule.changeStatus', $appmodule->id) }}">
+                                    @csrf
+                                    @method('POST')
+                                    <input type="text" hidden name="status" value="{{ $appmodule->status }}">
+                                    <button class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Change Status')}}">{{ $appmodule->status }}</button>
+                                </form>
+                            </td>
+                            <td>{{ $appmodule->moduleversion }}</td>
                             <td>{!! $appmodule->moduleUserName['name'] ?? ''!!}</td>
                             <td>{!! $appmodule->moduleUpdatedUserName['name'] ?? ''!!}</td>
                             <td>

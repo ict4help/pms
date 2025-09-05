@@ -43,6 +43,7 @@ return new class extends Migration
                 'created_by' => '1',
                 'updated_by' => '1',
                 'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'Application',
@@ -56,7 +57,8 @@ return new class extends Migration
                 'task' => 'YES',
                 'created_by' => '1',
                 'updated_by' => '1',
-                'created_at' => Now()
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ]
             )
         );

@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('appname', 45)->unique();
             $table->string('modulename', 45)->unique();
-            $table->string('status', 45);
+            $table->string('status', 8);
+            $table->string('moduleversion', 45);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();

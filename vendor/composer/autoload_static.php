@@ -4313,6 +4313,7 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Mockery\\VerificationExpectation' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/VerificationExpectation.php',
         'Modules\\EFactura\\Database\\Seeders\\EFacturaDatabaseSeeder' => __DIR__ . '/../..' . '/Modules/EFactura/database/seeders/EFacturaDatabaseSeeder.php',
         'Modules\\EFactura\\Http\\Controllers\\EFacturaController' => __DIR__ . '/../..' . '/Modules/EFactura/app/Http/Controllers/EFacturaController.php',
+        'Modules\\EFactura\\Models\\EFactura' => __DIR__ . '/../..' . '/Modules/EFactura/app/Models/EFactura.php',
         'Modules\\EFactura\\Providers\\EFacturaServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/EFacturaServiceProvider.php',
         'Modules\\EFactura\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/EventServiceProvider.php',
         'Modules\\EFactura\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/RouteServiceProvider.php',

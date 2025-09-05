@@ -159,6 +159,7 @@ Route::get('mcvmigrate', function () {
             passthru('composer dump-autoload');*/
             // shell_exec('php artisan dump-autoload');
             shell_exec('composer dump-autoload');
+            Artisan::call('optimize:clear');
             return redirect()->back()->with('success','Completed with success!');
         }else{
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
@@ -385,6 +386,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/migrate-module{id}', [AppModulesController::class, 'migrateNewModule'])->name('appmodule.migrateModule');
     Route::post('/appmodule-mcv{id}', [AppModulesController::class, 'createModuleMCV'])->name('appmodule.mcv');
     Route::post('/migrate-mcv{id}', [AppModulesController::class, 'migrateMCV'])->name('appmodule.migrateMCV');
+    Route::post('/change-status{id}', [AppModulesController::class, 'changeStatus'])->name('appmodule.changeStatus');
 
     //Email Log
     Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');

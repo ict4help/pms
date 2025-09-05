@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 // use Modules\EFactura\Database\Factories\EFacturaFactory;
 
-class eFactura extends Model
+class EFactura extends Model
 {
     use HasFactory;
 
