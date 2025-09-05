@@ -132,7 +132,7 @@ class AppModulesController extends Controller
         exec('composer dump-autoload -o');
 
         AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
-        Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => NULL, 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+        Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => NULL, 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id, 'created_at'=>Now(), 'updated_at'=>Now()) );
 
         return redirect()->back()->with('success','Completed with success!');
     }
