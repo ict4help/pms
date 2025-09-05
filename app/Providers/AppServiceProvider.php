@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Schema;
 use App\Models\General;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,22 +23,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // We use CheckInstallationMiddleware to check the installation.lock file if exist
-        
-        // Share settings globally if installed + generals table exists
-        /*if (file_exists(storage_path('installed.lock')) && Schema::hasTable('generals')) {
+        $isInstalled = File::exists(storage_path('installed.lock'));
+        $settings = null;
+
+        if ($isInstalled && Schema::hasTable('generals')) {
             $settings = General::orderBy('id', 'desc')->first();
-            View::share('settings', $settings);
         }
 
-        // Blade directive: check if installed
-        Blade::if('installed', function () {
-            return file_exists(storage_path('installed.lock'));
-        });
-
-        // Blade directive: check if NOT installed
-        Blade::if('notinstalled', function () {
-            return ! file_exists(storage_path('installed.lock'));
-        });*/
-    }
+        View::share('isInstalled', $isInstalled);
+        View::share('settings', $settings);
+        }
 }

@@ -14,18 +14,16 @@ class CheckInstallationMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $isInstalled = File::exists(storage_path('installed.lock'));
+        /*With Middleware is not working since ask for isInsttalled variable in app.blade.php. So, we use AppServiceProvider to share data/variable with Views Blade*/
+        /*If $isInstalled and $settings are needed across all views/layouts, it’s better to move that logic into AppServiceProvider.
+        Middleware should mainly handle request logic (redirects, authentication, etc.), while service providers or view composers are better for sharing data with views.*/
+
+        /*$isInstalled = File::exists(storage_path('installed.lock'));
         $settings = null;
 
         if ($isInstalled && Schema::hasTable('generals')) {
             $settings = General::orderBy('id', 'desc')->first();
         }
-
-        // Share globally with all Blade views
-        View::share([
-            'isInstalled' => $isInstalled,
-            'settings' => $settings,
-        ]);
 
         if (! $isInstalled) {
             // Allow only installer + assets during installation
@@ -37,6 +35,6 @@ class CheckInstallationMiddleware
             return redirect('/install');
         }
 
-        return $next($request);
+        return $next($request);*/
     }
 }

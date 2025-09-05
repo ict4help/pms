@@ -15,7 +15,7 @@
                 <div class="row">
                     <div class="col-sm-12 mb-4">
                         <div class="bg-success p-2 text-dark bg-opacity-25 p-4">
-                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Run Cron Job Artisan Command') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Run_Cron_Job_Artisan_Command_Info') }}"></i></span>
+                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Run Cron Job Artisan Command') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Run the Artisan Commands. Before selection <YES> you have to create a Cron Job in cPanel or Windows Task Scheduler to run on a specific time (like 12 AM daily)') }}"></i></span>
                             <div class="input-group mb-4">
                                 <select class="form-select" name="cronjobartisancommand" id="runCronJobArtisanCommand" aria-label="runCronJobArtisanCommand" required>
                                     <option value="" selected>{{ __('Select') }}</option>
@@ -30,7 +30,7 @@
                                 </select>
                                 <button type="submit" class="btn btn-outline-success">{{ __('Save') }}</button>
                             </div>
-                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Run_Cron_Job_Artisan_Command_Windows_Info') }}"></i></span>
+                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB') }}"></i></span>
                             <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\mycar\artisan run:artisancommands >> C:\wamp64\www\mycar\storage\logs\cron.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
                             <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:artisancommands >> /tmp/cronArtisanCommands.log 2>&1' }}" disabled>
@@ -40,10 +40,30 @@
 
                         <div class="bg-success p-2 text-dark bg-opacity-25 p-4">
                             <label class="form-label" for="runCronJobUpdateClear">{{ __('Run Cron Job Update Clear') }}</label><br>
-                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Run_Cron_Job_Update_Clear_Windows_Info') }}"></i></span>
+                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB') }}"></i></span>
                             <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\mycar\artisan run:updatecleanup >> C:\wamp64\www\mycar\storage\logs\cron.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
                             <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:updatecleanup >> /tmp/cronUpdateLogs.log 2>&1' }}" disabled>
+                        </div>
+                        
+                        <hr>
+
+                        <div class="bg-success p-2 text-dark bg-opacity-25 p-4">
+                            <div class="input-group">
+                                <label class="input-group-text text-success" for="cronSecretKey">{{ __('Cron Job Status') }}</label>
+                                <i class="bi bi-exclamation-circle text-danger fs-4" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Add this to your server’s crontab to trigger the scheduler') }}" data-bs-content="{{ __('For cPanel<br>cd /home2/path/to/your/domain/folder && /usr/local/bin/ea-php82(or your domain php assigned) artisan check:invoice-alerts (then change this with our next 3 commands (check:project-alerts) and (check:task-alerts) and (check:todo-alerts)) >> /tmp/(e.g. InvoiceAlert and change the name for each schedule command like ProjectAlert...).log 2>&1<hr>for Local Server<br>') }}{{ $command }}"></i>&nbsp;
+                                <select class="form-select" name="cron_job_status" id="cronSecretKey" aria-label="cronSecretKey" required>
+                                    @php
+                                        $status1 = ['Enabled', 'Disabled'];
+                                    @endphp
+                                    @foreach ($status1 as $status)
+                                        <option value="{{ $status }}" {{ $general->cron_job_status === $status ? 'selected' : '' }}>
+                                            {{ __($status) }}
+                                        </option>
+                                    @endforeach            
+                                </select>
+                            </div>
+                            <span class="input-group-text" id="generate-key">Generate Random Key &nbsp;<!--  <i class="bi bi-plus-lg"> --></i><input type="text" name="cron_secret_key" value="{{ $general->cron_secret_key }}" maxlength="45" id="cronSecretKeyGen" class="form-control" aria-label="cronSecretKeyGen" readonly required></span>
                         </div>
                     </div>         
                 </div>                

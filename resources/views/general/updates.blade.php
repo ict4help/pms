@@ -22,7 +22,7 @@
             <form enctype="multipart/form-data" action="{{ route('update.import') }}" method="POST" class="mt-2 no-change-detection">
                 @csrf
                 <div class="mb-3">
-                    <label for="update_file" class="form-label">{{ __('Upload ZIP') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Update_Information') }}"></i></span>
+                    <label for="update_file" class="form-label">{{ __('Upload ZIP') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Every Update leave a log in the System and can be seen here. Use the Cron Job to Clear the Updates Logs Automatically every period of time') }}"></i></span>
                     <div class="input-group">
                         <input type="file" name="update_file" id="update_file" class="form-control" accept=".zip" required>
                         <button type="submit" class="btn btn-outline-success" onclick="return confirm('{{__('Upload Confirm')}}');">⬆️ {{ __('Import') }}</button>

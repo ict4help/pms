@@ -13,6 +13,10 @@ class CleanupUpdates extends Command
 
     public function handle()
     {
+        if (! file_exists(storage_path('app/updates') . '/' . 'update.log')) {
+            mkdir(storage_path('app/updates') . '/' . 'update.log', 0755);
+        }
+
         $backupPath = storage_path('app/updates');
         $logFile = storage_path('logs/update.log');
         $laravelLogs = storage_path('logs/laravel.log');

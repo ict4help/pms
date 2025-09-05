@@ -18,7 +18,7 @@ class LicensesController extends Controller
     public function index()
     {
         //
-        $licenses = License::orderBy('id', 'asc')->get();
+        $licenses = License::orderBy('id', 'desc')->get();
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
@@ -237,5 +237,34 @@ class LicensesController extends Controller
             'latest_version' => $latestVersion,
             'update_available' => $updateAvailable,
         ]);
+    }
+
+    public function copyLicense($id)
+    {
+        // Find the license
+        $license = License::findOrFail($id);
+
+        // Create a duplicate
+        $maxid = License::orderBy('id', 'desc')->max('id');
+        $licensekey = $license->license_key . '_copied' . $maxid;
+        $domain = $license->domain . '_copied' . $maxid;
+        $client = $license->client . '_copied' . $maxid;
+        $created_by = auth()->id();
+        $updated_by = auth()->id();
+
+        License::create([
+            'license_key' => $licensekey,
+            'app_version' => $license->app_version,
+            'domain' => $domain,
+            'client' => $client,            
+            'status' => $license->status,
+            'end_date' => $license->end_date,          
+            'created_by' => $created_by,
+            'updated_by' => $updated_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('license.index')->with('success', __('Record Copied!'));
     }
 }

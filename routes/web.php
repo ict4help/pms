@@ -377,6 +377,7 @@ Route::middleware('auth')->group(function () {
     //License
     Route::resource('license', 'App\Http\Controllers\LicensesController');
     Route::post('license_mass_destroy', [LicensesController::class, 'massDestroy'])->name('license.mass_destroy');
+    Route::get('/license/{id}/copy', [App\Http\Controllers\LicensesController::class, 'copyLicense'])->name('license.copy');
     
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
@@ -400,6 +401,8 @@ Route::middleware('auth')->group(function () {
         $emaillogs = \App\Models\EmailLog::latest()->take(10)->get();
         return view('email.index', compact('emaillogs'));
     })->name('email.logs');*/
+
+    /*Manual Cron*/
     Route::get('email_todo_alert', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:todo-alerts'); // Run the command
@@ -437,7 +440,7 @@ Route::middleware('auth')->group(function () {
         }
     })->middleware(['auth', 'verified'])->name('email_invoice_alert');
 
-    //Cron Task
+    /*Cron Task*/
     Route::get('/run-cron', function () {
         $token = request('token');
         // $expected = getGeneralSetting('cron_secret_key');
@@ -456,11 +459,16 @@ Route::middleware('auth')->group(function () {
             \Artisan::call('check:project-alerts');
             \Artisan::call('check:task-alerts');
             \Artisan::call('check:todo-alerts');
+            \Artisan::call('run:updatecleanup');
+            \Artisan::call('run:artisancommands');
 
-            \Artisan::call('cache:clear');
+            // We commented the hereunder commands because run already above "run:artisancommands"
+            /*\Artisan::call('cache:clear');
             \Artisan::call('config:clear');
             \Artisan::call('view:clear');
             \Artisan::call('route:clear');
+            shell_exec('composer dump-autoload');
+            Artisan::call('optimize:clear');*/
             // \Artisan::call('key:generate');
 
             // Log the email
@@ -468,7 +476,7 @@ Route::middleware('auth')->group(function () {
             EmailLog::create([
                 'to_email' => $userEmailLog,
                 'subject' => 'Cron Executed Manually',
-                'status' => 'DONE',
+                'status' => 'Sent',
                 'sent_at' => now(),
             ]);
 

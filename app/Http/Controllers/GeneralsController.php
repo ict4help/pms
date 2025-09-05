@@ -107,7 +107,7 @@ class GeneralsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    /*public function update(Request $request, string $id)
     {
         //
         $request = General::findOrFail($id);
@@ -132,6 +132,22 @@ class GeneralsController extends Controller
         $request->save();
 
         return redirect()->route('general.index')->with('success', 'The record was updated!');
+    }*/
+
+    public function update(Request $request, General $general)
+    {
+        //
+        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'googleanalytic', 'googleanalyticstatus', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'appversion', 'updated_by' => Auth::user()->id, ]);
+
+        foreach ($data as $key => $value) {
+            if ($general->$key != $value) {
+                $general->$key = $value;
+            }
+        }
+
+        $general->save();
+
+        return redirect()->back()->with('success', 'The record was updated!');
     }
 
     /**
@@ -171,7 +187,7 @@ class GeneralsController extends Controller
         /*if (!$result['valid']) {
             return response()->json([
                 'status' => 'invalid',
-                'message' => __('messages.license_invalid', [
+                'message' => __('❌ License is <strong>Invalid</strong>', [
                     'status' => $result['status'] ?? 'Unknown',
                     'message' => $result['message'] ?? 'License is not valid or expired.'
                 ]),
@@ -181,10 +197,10 @@ class GeneralsController extends Controller
         /*if (!$result['valid']) {
             return response()->json([
                 'status' => 'Inactive',
-                'message' => __('messages.license_inactive', [
+                'message' => __('✅ License is <strong>Inactive</strong>', [
                     'status' => $result['status'] ?? 'Unknown',
                     // 'message' => $result['message'] ?? 'License is not valid or expired.'
-                    'message' => $result['message'] ?? __('messages.license_invalid_default'),
+                    'message' => $result['message'] ?? __('❌ License is <strong>Invalid</strong>'),
                     'expired' => null,
                     'expiring_soon' => null,
                 ]),
@@ -196,10 +212,10 @@ class GeneralsController extends Controller
             
             return response()->json([
                 'status' => 'Inactive',
-                'message' => __('messages.license_invalid', [
+                'message' => __('❌ License is <strong>Invalid</strong>', [
                     'status' => $result['status'] ?? 'Unknown',
                     // 'message' => $result['message'] ?? 'License is not valid or expired.'
-                    'message' => $result['message'] ?? __('messages.license_invalid_default'),
+                    'message' => $result['message'] ?? __('❌ License is <strong>Invalid</strong>'),
                     'expired' => null,
                     'expiring_soon' => null,
                 ]),
@@ -209,7 +225,7 @@ class GeneralsController extends Controller
         return response()->json([
             'status' => 'Active',
             'license_key' => $result['license_key'] ?? null,
-            'message' => __('messages.license_active', ['license' => $result['license_key']]),
+            'message' => __('✅ License is <strong>Active</strong>', ['license' => $result['license_key']]),
             'end_date' => $result['end_date'] ?? null,
             'expired' => $isExpired,
             'expiring_soon' => $isExpiringSoon,
@@ -396,9 +412,10 @@ class GeneralsController extends Controller
         Artisan::call('cache:clear');
         Artisan::call('cache:forget available_locales');
         Artisan::call('config:clear');
-        Artisan::call('view:clear');
-        shell_exec('composer dump-autoload');
+        Artisan::call('view:clear');        
         Artisan::call('route:clear');
+        shell_exec('composer dump-autoload');
+        Artisan::call('optimize:clear');
 
         return back()->with('success', '✅ Cleanup completed successfully.');
     }
