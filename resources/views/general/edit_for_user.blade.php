@@ -6,13 +6,13 @@
 
 @if(General::isUser())
 
-<title>{{ __('general.General') }}</title>
+<title>{{ __('General') }}</title>
 
 <div class="container-fluid shadow p-2 text-start"> 
 
 <div class="text-left fs-4"><b>{{ __('GENERAL') }} | {{ __('Edit') }}</b></div><hr>
 
-<form enctype="multipart/form-data" method="POST" action="{{ route('general.update', $generals->id) }}">
+<form enctype="multipart/form-data" method="POST" action="{{ route('general.update', $general->id) }}">
 @csrf
 @method('PUT')
 
@@ -22,7 +22,7 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="appName">{{ __('Application Name') }}</label>
-                    <input type="text" name="appname" value="{{ $generals->appname }}" id="appName" class="form-control" aria-label="appName" readonly="true">
+                    <input type="text" name="appname" value="{{ $general->appname }}" id="appName" class="form-control" aria-label="appName" readonly="true">
                 </div>
             </div>
         </div>
@@ -33,7 +33,7 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="licenseCode">{{ __('License Code') }}</label>
-                    <input type="text" name="license" value="{{ $generals->license }}" id="licenseCode" class="form-control" aria-label="licenseCode" readonly="true">
+                    <input type="text" name="license" value="{{ $general->license }}" id="licenseCode" class="form-control" aria-label="licenseCode" readonly="true">
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="imgHeight">{{ __('Logo Height (px)') }}</label>
-                    <input type="text" name="imgheight" value="{{ $generals->imgheight }}" id="imgHeight" class="form-control" aria-label="imgHeight" readonly="true">
+                    <input type="text" name="imgheight" value="{{ $general->imgheight }}" id="imgHeight" class="form-control" aria-label="imgHeight" readonly="true">
                 </div>
             </div>
         </div>
@@ -55,7 +55,7 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="imgWidth">{{ __('Logo Width (px)') }}</label>
-                    <input type="text" name="imgwidth" value="{{ $generals->imgwidth }}" id="imgWidth" class="form-control" aria-label="imgWidth" readonly="true">
+                    <input type="text" name="imgwidth" value="{{ $general->imgwidth }}" id="imgWidth" class="form-control" aria-label="imgWidth" readonly="true">
                 </div>
             </div>
         </div>
@@ -71,7 +71,7 @@
                             $showregpage2 = ['YES', 'NO'];
                         @endphp
                         @foreach ($showregpage2 as $showregpage1)
-                            <option value="{{ $showregpage1 }}" {{ $generals->showregpage === $showregpage1 ? 'selected' : '' }}>
+                            <option value="{{ $showregpage1 }}" {{ $general->showregpage === $showregpage1 ? 'selected' : '' }}>
                                 {{ __($showregpage1) }}
                             </option>
                         @endforeach            
@@ -86,7 +86,7 @@
             <div class="row">
                 <div class="col-12 mb-4">
                     <label class="input-group mb-2" for="sitePath">{{ __('Site Path') }}</label>
-                    <input type="text" name="sitepath" value="{{ $generals->sitepath }}" id="sitePath" class="form-control" aria-label="sitePath" readonly="true">
+                    <input type="text" name="sitepath" value="{{ $general->sitepath }}" id="sitePath" class="form-control" aria-label="sitePath" readonly="true">
                 </div>
             </div>
         </div>
@@ -102,7 +102,7 @@
                             $showdoc2 = ['YES', 'NO'];
                         @endphp
                         @foreach ($showdoc2 as $showdoc1)
-                            <option value="{{ $showdoc1 }}" {{ $generals->showdoc === $showdoc1 ? 'selected' : '' }}>
+                            <option value="{{ $showdoc1 }}" {{ $general->showdoc === $showdoc1 ? 'selected' : '' }}>
                                 {{ __($showdoc1) }}
                             </option>
                         @endforeach            
@@ -122,7 +122,7 @@
                             $showdescr2 = ['YES', 'NO'];
                         @endphp
                         @foreach ($showdescr2 as $showdescr1)
-                            <option value="{{ $showdescr1 }}" {{ $generals->showdescr === $showdescr1 ? 'selected' : '' }}>
+                            <option value="{{ $showdescr1 }}" {{ $general->showdescr === $showdescr1 ? 'selected' : '' }}>
                                 {{ __($showdescr1) }}
                             </option>
                         @endforeach            
@@ -143,7 +143,7 @@
                                 $status1 = ['Enabled', 'Disabled'];
                             @endphp
                             @foreach ($status1 as $status)
-                                <option value="{{ $status }}" {{ $generals->cron_job_status === $status ? 'selected' : '' }}>
+                                <option value="{{ $status }}" {{ $general->cron_job_status === $status ? 'selected' : '' }}>
                                     {{ __($status) }}
                                 </option>
                             @endforeach            
@@ -165,18 +165,18 @@
                 $status1 = ['Enabled', 'Disabled'];
             @endphp
             @foreach ($status1 as $status)
-                <option value="{{ $status }}" {{ $generals->googleanalyticstatus === $status ? 'selected' : '' }}>
+                <option value="{{ $status }}" {{ $general->googleanalyticstatus === $status ? 'selected' : '' }}>
                     {{ __($status) }}
                 </option>
             @endforeach            
         </select>
         </div>
         <label class="input-group-text text-success" for="googleAnalytic">{{ __('Google Analytic Code') }}</label>
-        @if($generals->googleanalyticstatus == 'Enabled')
+        @if($general->googleanalyticstatus == 'Enabled')
         <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic">{{ __('Hidden for User') }}</textarea>
         </div>
         @else
-        <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic" readonly="true">{{ $generals->googleanalytic }}</textarea>
+        <textarea type="textarea" name="googleanalytic" id="googleAnalytic" rows="10" class="form-control" placeholder="{{ __('<!-- Google tag (gtag.js) --><script async src=https://www.googletagmanager.com/gtag/js?id=your_ID_here></script>...') }}" aria-label="googleAnalytic" readonly="true">{{ $general->googleanalytic }}</textarea>
         </div>
         @endif
     </div>
@@ -191,18 +191,18 @@
                 $status1 = ['Enabled', 'Disabled'];
             @endphp
             @foreach ($status1 as $status)
-                <option value="{{ $status }}" {{ $generals->menustylesheetshowstatus === $status ? 'selected' : '' }}>
+                <option value="{{ $status }}" {{ $general->menustylesheetshowstatus === $status ? 'selected' : '' }}>
                     {{ __($status) }}
                 </option>
             @endforeach            
         </select>
         </div>
         <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('Menu Stylesheet Code') }}</label>
-        @if($generals->menustylesheetshowstatus == 'Enabled')
-        <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="10" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $generals->menustylesheetshow }}</textarea>
+        @if($general->menustylesheetshowstatus == 'Enabled')
+        <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="10" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $general->menustylesheetshow }}</textarea>
         </div>
         @else
-        <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="10" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $generals->menustylesheetnotshow }}</textarea>
+        <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="10" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $general->menustylesheetnotshow }}</textarea>
         </div>
         @endif
     </div>

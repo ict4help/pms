@@ -15,8 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('appname', 50)->nullable();
             $table->string('license', 100)->nullable();
-            $table->string('cron_secret_key', 45);
-            $table->string('cron_job_status', 8);
+            $table->string('cron_secret_key', 45);            
             $table->string('imgheight', 5);
             $table->string('imgwidth', 5);
             $table->string('showregpage', 3);
@@ -24,10 +23,15 @@ return new class extends Migration
             $table->string('showdoc', 3);
             $table->string('showdescr', 3);
             $table->longText('googleanalytic')->nullable();
-            $table->string('googleanalyticstatus', 8)->nullable();
-            $table->string('menustylesheetshowstatus', 8)->nullable();
-            $table->longText('menustylesheetshow')->nullable();
-            $table->longText('menustylesheetnotshow')->nullable();
+            $table->string('googleanalyticstatus', 8);
+            $table->string('menustylesheetshowstatus', 8);
+            $table->longText('menustylesheetshow');
+            $table->longText('menustylesheetnotshow');
+            $table->string('timezone', 45);
+            $table->string('licenseserverpath', 100);
+            $table->string('license', 45);
+            $table->string('appversion', 45);
+            $table->string('cron_job_status', 8);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -49,6 +53,10 @@ return new class extends Migration
                 'showdescr' => 'YES',
                 'googleanalyticstatus' => 'Disabled',
                 'menustylesheetshowstatus' => 'Enabled',
+                'timezone' => 'UTC',
+                'licenseserverpath' => 'https://pms.allinsidemarket.eu',
+                'license' => '0',                
+                'appversion' => '2.1.0',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {
                 #sidebar-nav {
