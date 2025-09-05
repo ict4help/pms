@@ -4,7 +4,7 @@
 
 <?php use Modules\EFactura\Models\EFactura;?>
 
-@if(EFactura::isAdmin() OR Auth::user()->role_id == 1)
+@if(EFactura::isAdmin())
 
 <title>{{ __('eFactura | View') }}</title>
 
