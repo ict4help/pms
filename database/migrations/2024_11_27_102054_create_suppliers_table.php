@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('suppliers', function (Blueprint $table) {
             $table->id();
             $table->string('name', 100);
-            $table->string('vatnr', 20);
-            $table->string('cuinr', 20);
-            $table->string('cifnr', 20);            
-            $table->string('country', 45);
+            $table->string('vatnr', 45);
+            $table->string('cuinr', 45);
+            $table->string('cifnr', 45);            
+            $table->string('country_id', 4);
             $table->string('county', 45);
             $table->string('city', 45);
             $table->string('zip', 45);
@@ -28,9 +28,9 @@ return new class extends Migration
             $table->string('phone', 19);
             $table->string('email', 45);
             $table->string('status', 8);
-            $table->text('term');
+            $table->text('term')->nullable();
             $table->string('created_by', 4);
-            $table->string('updated_by', 4);
+            $table->string('updated_by', 4)->nullable();
             $table->timestamps();
         });
     }

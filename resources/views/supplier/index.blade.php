@@ -51,7 +51,8 @@
                             <td>{{ $supplier->vatnr }}</td>
                             <td>{{ $supplier->cuinr }}</td>
                             <td>{{ $supplier->cifnr }}</td>
-                            <td>{{ $supplier->country }}</td>
+                            <!-- <td>{{ $supplier->country }}</td> -->
+                            <td>{!! $supplier->countryName['countrycodeshort'] ?? ''!!}</td>
                             <td>{{ $supplier->county }}</td>
                             <td>{{ $supplier->city }}</td>
                             <!-- <td>{{ $supplier->zip }}</td>

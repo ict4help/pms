@@ -25,6 +25,11 @@ class Customer extends Model
         return $this->belongsTo(Country::class, 'country_id');
     }
 
+    public function customerCurrency()
+    {
+        return $this->belongsTo(Currency::class, 'default_currency');
+    }
+
     public function customerUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

@@ -48,7 +48,8 @@
 
                 <!-- <div class="col-sm-12 col-md-3 col-lg-3 col-xl-2 px-0 collapse collapse-horizontal show border-end" id="sidebar" style="background-color:#212e36;"> -->
 
-                <div class="col-auto px-0 collapse collapse-horizontal show" style="background-color:#212e36;">
+                <!-- <div class="col-auto px-0 collapse collapse-horizontal show" style="background-color:#212e36;"> -->
+                <div class="col-auto px-0 collapse collapse-horizontal show border-end shadow">
                     
                     <!-- Check CheckInstallationMiddleware for the hereunder line -->
                     {{-- Sidebar --}}

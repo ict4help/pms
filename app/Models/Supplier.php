@@ -11,7 +11,7 @@ class Supplier extends Model
 {
     //
     protected $table = 'suppliers';
-    protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'country', 'county', 'city', 'zip', 'address', 'bank_name', 'bank_account', 'capital_stock', 'phone', 'email', 'status', 'term', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'country_id', 'county', 'city', 'zip', 'address', 'bank_name', 'bank_account', 'capital_stock', 'phone', 'email', 'status', 'term', 'created_by', 'updated_by'];
 
     public static function boot()
     {
@@ -20,10 +20,10 @@ class Supplier extends Model
         Supplier::observe(new \App\Observers\UserActionsObserver);
     }
 
-    /*public function countryName()
+    public function countryName()
     {
         return $this->belongsTo(Country::class, 'country_id');
-    }*/
+    }
 
     public function supplierUserName()
     {

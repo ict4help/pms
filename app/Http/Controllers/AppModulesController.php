@@ -73,38 +73,6 @@ class AppModulesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    /*public function destroy(string $id)
-    {
-        //
-        $appmodule = AppModule::findOrFail($id);
-        $moduleName = $appmodule->modulename;
-
-        if (Auth::user()->role_id != '1') {
-            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
-        }
-
-        // Check if module exists
-        if (Module::has($moduleName)) {
-            $modulePath = module_path($moduleName);
-
-            //dd($modulePath);
-
-            if (File::exists($modulePath)) {
-                File::deleteDirectory($modulePath);
-            }
-        } else {
-            // Handle gracefully if module doesn't exist
-            // dd("Module '{$moduleName}' not found.");
-        }
-
-        $appmodule->delete();
-        
-        // Delete DB row
-        Application::where('name', $appmodule->appname)->first()?->delete();                       
-
-        return redirect()->back()->with('success', __('Deleted Successfully'));
-    }*/
-
     public function destroy(string $id)
     {
         $appmodule = AppModule::findOrFail($id);
@@ -133,20 +101,7 @@ class AppModulesController extends Controller
         \Artisan::call('view:clear');
         \Artisan::call('route:clear');
         \Artisan::call('optimize:clear');
-
-        // Remove stale module service provider cache
-        $cacheFile = base_path('bootstrap/cache/module.php');
-        if (file_exists($cacheFile)) {
-            unlink($cacheFile);
-        }
-
-        // Refresh Composer autoload (preferred way to clean classmap)
-        // Fallback: just delete module.php if composer is unavailable
-        try {
-            exec('composer dump-autoload -o');
-        } catch (\Exception $e) {
-            // Safe fallback, Laravel will rebuild when needed
-        }
+        exec('composer dump-autoload -o');
 
         return redirect()->back()->with('success', __('Deleted Successfully'));
     }
@@ -174,15 +129,10 @@ class AppModulesController extends Controller
         Artisan::call('view:clear');
         Artisan::call('route:clear');
         Artisan::call('optimize:clear');
-
-        // Force module.php to regenerate
-        $cacheFile = base_path('bootstrap/cache/module.php');
-        if (file_exists($cacheFile)) {
-            unlink($cacheFile);
-        }
+        exec('composer dump-autoload -o');
 
         AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
-        Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => NULL, 'apptable'=>'dev_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+        Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => NULL, 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
 
         return redirect()->back()->with('success','Completed with success!');
     }
@@ -197,8 +147,8 @@ class AppModulesController extends Controller
         return response()->json([
             'exists' => $exists,
             'message' => $exists
-                ? "❌ Table 'dev_$tableName' already exists."
-                : "✅ Table 'dev_$tableName' is available."
+                ? "❌ Table 'mod_$tableName' already exists."
+                : "✅ Table 'mod_$tableName' is available."
         ]);
     }
 
@@ -216,7 +166,7 @@ class AppModulesController extends Controller
 
         // 2. Check if migration is recorded in migrations table
         $migrationExists = DB::table('migrations')
-            ->where('migration', 'like', "%create_dev_{$appmoduletable}_table%")
+            ->where('migration', 'like', "%create_mod_{$appmoduletable}_table%")
             ->exists();
         // dd($migrationExists);
 
@@ -251,7 +201,7 @@ class AppModulesController extends Controller
             Artisan::call("module:make-view {$modulenamelowercase}/show {$appmodule->modulename}");
             Artisan::call("make:migration create_'$modulenametable'_table --path=Modules/'$appmodule->modulename'/Database/Migrations");
 
-            Application::insert( array('name'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'N/A', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>$modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+            Application::insert( array('name'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'N/A', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>'mod_' . $modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
 
             return redirect()->back()->with('success','Completed with success!');
         }else{

@@ -88,10 +88,11 @@
     }
 
     menu_text {
-      color: white;
+      color: #83898f;
       /*text-shadow: 1px 1px 2px #000000;*/
       font-family: "Calibri";
       font-size: 1.3em; /* 40px/16=2.5em */
+      font-weight: bold;
     }
 
     menu_text:hover {
@@ -108,7 +109,7 @@
     }
 
     submenu_text:hover {
-      color: white;
+      color: black;
       /*background-color: yellow;
       font-size: 18px;*/
     }

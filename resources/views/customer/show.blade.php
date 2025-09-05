@@ -146,8 +146,8 @@
                     <div class="col-sm-1 col-md-6 mb-4">
                         <label class="input-group mb-1" for="defaultCurrency">{{ __('Curency') }}</label>
                         <select class="form-select" name="default_currency" id="defaultCurrency" aria-label="defaultCurrency" disabled>
-                            <option value="{{ $customer->default_currency }}" selected>{{ $customer->default_currency }}</option>
-                            @foreach($curencies as $curency) <option value="{{ $curency->currencysymbol }}">{{ $curency->currencyname }}</option>@endforeach
+                            <option value="{{ $customer->default_currency }}" selected>{{ $customer->customerCurrency['currencyname'] }}</option>
+                            @foreach($currencies as $currency) <option value="{{ $currency->currencysymbol }}">{{ $currency->currencyname }}</option>@endforeach
                         </select>
                     </div>
 

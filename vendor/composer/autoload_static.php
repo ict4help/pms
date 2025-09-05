@@ -130,6 +130,10 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'M' => 
         array (
             'Monolog\\' => 8,
+            'Modules\\EFactura\\Tests\\' => 23,
+            'Modules\\EFactura\\Database\\Seeders\\' => 34,
+            'Modules\\EFactura\\Database\\Factories\\' => 36,
+            'Modules\\EFactura\\' => 17,
             'Modules\\' => 8,
             'Mockery\\' => 8,
             'Matrix\\' => 7,
@@ -443,6 +447,22 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Monolog\\' => 
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
+        ),
+        'Modules\\EFactura\\Tests\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/EFactura/tests',
+        ),
+        'Modules\\EFactura\\Database\\Seeders\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/EFactura/database/seeders',
+        ),
+        'Modules\\EFactura\\Database\\Factories\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/EFactura/database/factories',
+        ),
+        'Modules\\EFactura\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/EFactura/app',
         ),
         'Modules\\' => 
         array (
@@ -4291,6 +4311,11 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Mockery\\Undefined' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/Undefined.php',
         'Mockery\\VerificationDirector' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/VerificationDirector.php',
         'Mockery\\VerificationExpectation' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery/VerificationExpectation.php',
+        'Modules\\EFactura\\Database\\Seeders\\EFacturaDatabaseSeeder' => __DIR__ . '/../..' . '/Modules/EFactura/database/seeders/EFacturaDatabaseSeeder.php',
+        'Modules\\EFactura\\Http\\Controllers\\EFacturaController' => __DIR__ . '/../..' . '/Modules/EFactura/app/Http/Controllers/EFacturaController.php',
+        'Modules\\EFactura\\Providers\\EFacturaServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/EFacturaServiceProvider.php',
+        'Modules\\EFactura\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/EventServiceProvider.php',
+        'Modules\\EFactura\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/RouteServiceProvider.php',
         'Monolog\\Attribute\\AsMonologProcessor' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php',
         'Monolog\\Attribute\\WithMonologChannel' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/WithMonologChannel.php',
         'Monolog\\DateTimeImmutable' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/DateTimeImmutable.php',

@@ -46,7 +46,9 @@ class CustomersController extends Controller
     public function store(Request $request)
     {
         //
-        $request = new Customer;
+        Customer::create(Request::all());
+        
+        /*$request = new Customer;
 
         $request->name = Request::get('name');
         $request->vatnr = Request::get('vatnr');
@@ -76,7 +78,7 @@ class CustomersController extends Controller
         $request->term = Request::get('term');
         $request->created_by = Auth::user()->id;
 
-        $request->save();
+        $request->save();*/
 
         return redirect()->route('customer.index')->with('success', 'The record was saved!');
     }
@@ -90,9 +92,9 @@ class CustomersController extends Controller
         $customer = Customer::findOrFail($id);
         $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
-        $curencies = Currency::orderBy('id', 'desc')->get();
+        $currencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('customer.show', compact('customer', 'taxes', 'countries', 'curencies'));
+        return view('customer.show', compact('customer', 'taxes', 'countries', 'currencies'));
     }
 
     /**
@@ -104,9 +106,9 @@ class CustomersController extends Controller
         $customer = Customer::findOrFail($id);
         $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
-        $curencies = Currency::orderBy('id', 'desc')->get();
+        $currencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('customer.edit', compact('customer', 'taxes', 'countries', 'curencies'));
+        return view('customer.edit', compact('customer', 'taxes', 'countries', 'currencies'));
     }
 
     /**
@@ -116,8 +118,10 @@ class CustomersController extends Controller
     {
         //
         $request = Customer::findOrFail($id);
+        $request->update(Request::all());
+        // dd($request->country_id);
 
-        $request->name = Request::get('name');        
+        /*$request->name = Request::get('name');        
         $request->vatnr = Request::get('vatnr');
         $request->cuinr = Request::get('cuinr');
         $request->cifnr = Request::get('cifnr');
@@ -145,7 +149,7 @@ class CustomersController extends Controller
         $request->term = Request::get('term');
         $request->updated_by = Auth::user()->id;
 
-        $request->save();
+        $request->save();*/
 
         return redirect()->route('customer.index')->with('success', 'The record was updated!');
     }

@@ -19,7 +19,7 @@
 ?>
 
 <div id="sidebar-nav" class="collapse">
-    <div class="bg-dark text-light p-3">
+    <div class="p-3">
         <h3>
             <div class="text-center">
                 <a href="{{ url('/dashboard') }}">
@@ -35,7 +35,7 @@
         <div class="moving-bar"></div>
     </div>
 
-    <div class="text-light p-4">
+    <div class="p-4">
         @foreach ($settingapps as $settingapp)
             <?php
             $settingappscount = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->count();

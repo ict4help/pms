@@ -18,17 +18,7 @@ class Invoice extends Model
         parent::boot();
 
         Invoice::observe(new \App\Observers\UserActionsObserver);
-    }
-
-    public function invoiceUserName()
-    {
-        return $this->belongsTo(User::class, 'created_by');
-    }
-
-    public function invoiceUpdatedUserName()
-    {
-        return $this->belongsTo(User::class, 'updated_by');
-    }
+    }    
 
     public function invoiceAssigned()
     {
@@ -53,6 +43,16 @@ class Invoice extends Model
     public function invoiceProject()
     {
         return $this->belongsTo(Project::class, 'project_id');
+    }
+
+    public function invoiceUserName()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function invoiceUpdatedUserName()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 
     public static function isAdmin() {

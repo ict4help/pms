@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\Supplier;
+use App\Models\Country;
 use DB;
 use Auth;
 
@@ -30,8 +31,9 @@ class SuppliersController extends Controller
     public function create()
     {
         //
+        $countries = Country::orderBy('id', 'desc')->get();
 
-        return view('supplier.create');
+        return view('supplier.create', compact('countries'));
     }
 
     /**
@@ -54,9 +56,10 @@ class SuppliersController extends Controller
     public function show(string $id)
     {
         //
-        $suppliers = Supplier::findOrFail($id);
+        $supplier = Supplier::findOrFail($id);
+        $countries = Country::orderBy('id', 'desc')->get();
 
-        return view('supplier.show', compact('suppliers'));
+        return view('supplier.show', compact('supplier', 'countries'));
     }
 
     /**
@@ -65,9 +68,10 @@ class SuppliersController extends Controller
     public function edit(string $id)
     {
         //
-        $suppliers = Supplier::findOrFail($id);
+        $supplier = Supplier::findOrFail($id);
+        $countries = Country::orderBy('id', 'desc')->get();
 
-        return view('supplier.edit', compact('suppliers'));
+        return view('supplier.edit', compact('supplier', 'countries'));
     }
 
     /**
@@ -76,8 +80,8 @@ class SuppliersController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $suppliers = Supplier::findOrFail($id);
-        $suppliers->update(Request::all());
+        $supplier = Supplier::findOrFail($id);
+        $supplier->update(Request::all());
 
         //$request->save();
 

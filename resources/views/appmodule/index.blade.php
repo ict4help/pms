@@ -68,21 +68,21 @@ use Illuminate\Support\Str;
                                     @method ('DELETE')
                                     <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></button>
                                     </form>
-
                                     <form method="POST" action="{{ route('appmodule.mcv',[$appmodule->id]) }}" style="display: inline;">
                                     @csrf
-                                        <div class="input-group input-group-sm ms-4">
-                                            <button class="btn btn-sm btn-outline-dark" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Create MCV')}}" onclick="return confirm('{{__('Confirm MCV Creation \n Before Confirm check if the table is filled up with data!')}}');"><i class="bi bi-plus-square"></i></button>
+                                        <div class="input-group input-group-sm ms-2">
+                                            <input type="text" name="createmodulemcv" id="createModuleMCV" class="form-control" aria-label="createModuleMCV" minlength="4" maxlength="45" pattern="^[A-Z][a-z]*$" title="Create new MCV inside Module. First letter uppercase, next lowercase (letters only allowed)" placeholder="Module MCV" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '').replace(/^(.)/, (m) => m.toUpperCase()).replace(/(.)(.*)/, (m, p1, p2) => p1 + p2.toLowerCase())" required>
+                                            <button class="btn btn-sm btn-outline-dark" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Create MCV')}}" onclick="return confirm('{{__('Confirm MCV Creation')}}');"><i class="bi bi-plus-square"></i></button>
                                         </div>
                                     </form>
-                                    <form method="POST" action="{{ route('appmodule.migrateMCV',[$appmodule->id]) }}" style="display: inline;" onclick="return confirm('{{__('Confirm Migration')}}');">
+                                    <form method="POST" action="{{ route('appmodule.migrateMCV',[$appmodule->id]) }}" style="display: inline;" onclick="return confirm('{{__('Confirm Migration \n Before Confirm check if the table is filled up with data.')}}');">
                                     @csrf                                    
-                                    <button class="btn btn-sm btn-outline-dark ms-2" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Migrate MCV')}}"><i class="bi bi-database-add"></i></button>
+                                    <button class="btn btn-sm btn-outline-success ms-2" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Migrate MCV')}}"><i class="bi bi-database-add"></i></button>
                                     </form>
 
-                                    <form method="POST" action="{{ route('appmodule.migrateModule',[$appmodule->id]) }}" style="display: inline;" onclick="return confirm('{{__('Confirm Migration')}}');">
+                                    <form method="POST" action="{{ route('appmodule.migrateModule',[$appmodule->id]) }}" style="display: inline;" onclick="return confirm('{{__('Confirm Migration \n Before Confirm check if the table is filled up with data.')}}');">
                                     @csrf                                    
-                                    <button class="btn btn-sm btn-outline-danger ms-4" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Migrate ')}}{{$appmodule->modulename}}"><i class="bi bi-database-add"></i></button>
+                                    <button class="btn btn-sm btn-outline-success ms-4" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Migrate ')}}{{$appmodule->modulename}}"><i class="bi bi-database-add"></i></button>
                                     </form>                                    
                                 </div>
                             </td>
@@ -141,7 +141,7 @@ use Illuminate\Support\Str;
 
 <!-- No space -->
 <script>
-    ['moduleName'].forEach(function(id) {
+    ['moduleName', 'createModuleMCV'].forEach(function(id) {
         document.getElementById(id).addEventListener('keypress', function(e) {
             if (e.key === ' ') {
                 e.preventDefault();

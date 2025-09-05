@@ -61,7 +61,8 @@
                             <td>{{ $customer->cifnr }}</td>
                             <td>{{ $customer->phonenumber }}</td>
                             <td>{{ $customer->email }}</td>
-                            <td>{{ $customer->country_id }}</td>
+                            <!-- <td>{{ $customer->country_id }}</td> -->
+                            <td>{!! $customer->countryName['countrycodeshort'] ?? ''!!}</td>
                             <td>{{ $customer->city }}</td>
                             <!-- <td>{{ $customer->zip }}</td>
                             <td>{{ $customer->county }}</td>

@@ -14,6 +14,7 @@ use App\Models\Project;
 use App\Models\User;
 use App\Models\Item;
 use App\Models\Unit;
+use App\Models\Currency;
 use DB;
 use Auth;
 
@@ -155,11 +156,11 @@ class InvoicesController extends Controller
     public function show(string $id)
     {
         //
-        $invoices = Invoice::findOrFail($id);
+        $invoice = Invoice::findOrFail($id);
         $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
         $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
         $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customer1 = Customer::where('id', $invoices->customer_id)->value('id');
+        $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
         $customersid = Customer::findOrFail($customer1);
         $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
         $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
@@ -169,10 +170,10 @@ class InvoicesController extends Controller
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $currency = Customer::where('id', $invoices->customer_id)->value('default_currency');
-        $amount_due = $invoices->paid - $totalbrut;
+        $currency = Customer::where('id', $invoice->customer_id)->value('default_currency');
+        $amount_due = $invoice->paid - $totalbrut;
 
-        return view('invoice.show', compact('invoices', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
     }
 
     /**
@@ -181,11 +182,11 @@ class InvoicesController extends Controller
     public function edit(string $id)
     {
         //
-        $invoices = Invoice::findOrFail($id);
+        $invoice = Invoice::findOrFail($id);
         $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
         $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
         $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customer1 = Customer::where('id', $invoices->customer_id)->value('id');
+        $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
         $customersid = Customer::findOrFail($customer1);
         $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
         $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
@@ -196,8 +197,11 @@ class InvoicesController extends Controller
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $currency = Customer::where('id', $invoices->customer_id)->value('default_currency');
-        $amount_due = $invoices->paid - $totalbrut;
+        $currencies = Customer::where('id', $invoice->customer_id)->value('id');
+        $currency = Currency::findOrFail($currencies);
+        $amount_due = $invoice->paid - $totalbrut;
+
+        // dd($currency);
 
         /*$itemid = Item::all(); // Fetch all items to populate the dropdown
 
@@ -215,7 +219,7 @@ class InvoicesController extends Controller
             $unit = $item ? $item->unit : 'Unit not found';
         }*/
 
-        return view('invoice.edit', compact('invoices','companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'units', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+        return view('invoice.edit', compact('invoice','companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'units', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
     }
 
     /**
