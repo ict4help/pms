@@ -23,8 +23,6 @@ return new class extends Migration
             $table->string('sitepath', 100);
             $table->string('showdoc', 3);
             $table->string('showdescr', 3);
-            $table->longText('googleanalytic')->nullable();
-            $table->string('googleanalyticstatus', 8);
             $table->string('menustylesheetshowstatus', 8);
             $table->longText('menustylesheetshow');
             $table->longText('menustylesheetnotshow');
@@ -52,7 +50,6 @@ return new class extends Migration
                 'sitepath' => 'https://allinsidemarket.eu',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
-                'googleanalyticstatus' => 'Disabled',
                 'menustylesheetshowstatus' => 'Enabled',
                 'timezone' => 'UTC',
                 'licenseserverpath' => 'https://pms.allinsidemarket.eu',

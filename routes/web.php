@@ -403,7 +403,7 @@ Route::middleware('auth')->group(function () {
     })->name('email.logs');*/
 
     /*Manual Cron*/
-    Route::get('email_todo_alert', function () {
+    Route::get('cronjob_todo', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:todo-alerts'); // Run the command
             // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
@@ -411,8 +411,8 @@ Route::middleware('auth')->group(function () {
         }else{
             return redirect()->back()->with('error', __('This Command Is Prohibited'));
         }
-    })->middleware(['auth', 'verified'])->name('email_todo_alert');
-    Route::get('email_task_alert', function () {
+    })->middleware(['auth', 'verified'])->name('cronjob_todo');
+    Route::get('cronjob_task', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:task-alerts'); // Run the command
             // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
@@ -420,8 +420,8 @@ Route::middleware('auth')->group(function () {
         }else{
             return redirect()->back()->with('error', __('This Command Is Prohibited'));
         }
-    })->middleware(['auth', 'verified'])->name('email_task_alert');
-    Route::get('email_project_alert', function () {
+    })->middleware(['auth', 'verified'])->name('cronjob_task');
+    Route::get('cronjob_project', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:project-alerts'); // Run the command
             // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
@@ -429,8 +429,8 @@ Route::middleware('auth')->group(function () {
         }else{
             return redirect()->back()->with('error', __('This Command Is Prohibited'));
         }
-    })->middleware(['auth', 'verified'])->name('email_project_alert');
-    Route::get('email_invoice_alert', function () {
+    })->middleware(['auth', 'verified'])->name('cronjob_project');
+    Route::get('cronjob_invoice', function () {
         if (Auth::user()->role_id == 1) {
             Artisan::call('check:invoice-alerts'); // Run the command
             // Auth::guard('web')->logout(); // Uncomment this if you want the user to log out after running the command manually
@@ -438,7 +438,7 @@ Route::middleware('auth')->group(function () {
         }else{
             return redirect()->back()->with('error', __('This Command Is Prohibited'));
         }
-    })->middleware(['auth', 'verified'])->name('email_invoice_alert');
+    })->middleware(['auth', 'verified'])->name('cronjob_invoice');
 
     /*Cron Task*/
     Route::get('/run-cron', function () {
@@ -452,7 +452,7 @@ Route::middleware('auth')->group(function () {
 
         if ($token !== $expected) {
             \Log::warning('Unauthorized access attempt to /run-cron');
-            abort(403, 'Unauthorized');
+            abort(403, 'Unauthorized access attempt to run');
         }elseif ($cronjobstatus === 'Enabled') {
 
             \Artisan::call('check:invoice-alerts');
@@ -461,15 +461,6 @@ Route::middleware('auth')->group(function () {
             \Artisan::call('check:todo-alerts');
             \Artisan::call('run:updatecleanup');
             \Artisan::call('run:artisancommands');
-
-            // We commented the hereunder commands because run already above "run:artisancommands"
-            /*\Artisan::call('cache:clear');
-            \Artisan::call('config:clear');
-            \Artisan::call('view:clear');
-            \Artisan::call('route:clear');
-            shell_exec('composer dump-autoload');
-            Artisan::call('optimize:clear');*/
-            // \Artisan::call('key:generate');
 
             // Log the email
             $userEmailLog = User::where('id', Auth::user()->id)->value('email');
@@ -480,7 +471,7 @@ Route::middleware('auth')->group(function () {
                 'sent_at' => now(),
             ]);
 
-            return 'Cron executed! Refresh the page!';
+            return 'Cron executed! Check Email Logs page for Alerts!';
         }else{}
 
     })->middleware(['auth', 'verified'])->name('run-cron');

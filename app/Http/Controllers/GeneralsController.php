@@ -61,9 +61,10 @@ class GeneralsController extends Controller
     {
         //
         $general = General::findOrFail($id);
-        // $token = getGeneralGeneral('cron_secret_key', 'default_token_here');
-        $token = General::first()->cron_secret_key;
-        $command = "* * * * * wget -q -O- \"http://localhost/pms/localhost/run-cron?token={$token}\"";
+        // $cronsecretkey = getGeneralGeneral('cron_secret_key', 'default_token_here');
+        $cronsecretkey = General::first()->cron_secret_key;
+        $cronjobstatus = General::first()->cron_job_status;
+        $command = "* * * * * wget -q -O- \"http://localhost/pms/run-cron?token={$cronsecretkey}\"";
 
         $users = User::orderBy('id', 'asc')->get();
 
@@ -101,7 +102,7 @@ class GeneralsController extends Controller
             }
         }
 
-        return view('general.edit', compact('general', 'command', 'timezones', 'updatelogs', 'logs', 'appversion'));
+        return view('general.edit', compact('general', 'cronsecretkey', 'cronjobstatus', 'command', 'timezones', 'updatelogs', 'logs', 'appversion'));
     }
 
     /**
@@ -137,7 +138,7 @@ class GeneralsController extends Controller
     public function update(Request $request, General $general)
     {
         //
-        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'googleanalytic', 'googleanalyticstatus', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
+        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
 
         foreach ($data as $key => $value) {
             if ($general->$key != $value) {
@@ -183,29 +184,6 @@ class GeneralsController extends Controller
             $isExpired = false;
             $isExpiringSoon = false;
         }
-
-        /*if (!$result['valid']) {
-            return response()->json([
-                'status' => 'invalid',
-                'message' => __('❌ License is <strong>Invalid</strong>', [
-                    'status' => $result['status'] ?? 'Unknown',
-                    'message' => $result['message'] ?? 'License is not valid or expired.'
-                ]),
-            ], 403);
-        }*/
-
-        /*if (!$result['valid']) {
-            return response()->json([
-                'status' => 'Inactive',
-                'message' => __('✅ License is <strong>Inactive</strong>', [
-                    'status' => $result['status'] ?? 'Unknown',
-                    // 'message' => $result['message'] ?? 'License is not valid or expired.'
-                    'message' => $result['message'] ?? __('❌ License is <strong>Invalid</strong>'),
-                    'expired' => null,
-                    'expiring_soon' => null,
-                ]),
-            ], 200);
-        }*/
 
         if (!$result['valid']) {
             \Log::debug('License is Invalid');
@@ -404,21 +382,7 @@ class GeneralsController extends Controller
         }
 
         return view('general.update-logs', compact('logs'));
-    }
-
-    public function runCleanup(Request $request)
-    {
-        Artisan::call('run:updatecleanup');
-        Artisan::call('cache:clear');
-        Artisan::call('cache:forget available_locales');
-        Artisan::call('config:clear');
-        Artisan::call('view:clear');        
-        Artisan::call('route:clear');
-        shell_exec('composer dump-autoload');
-        Artisan::call('optimize:clear');
-
-        return back()->with('success', '✅ Cleanup completed successfully.');
-    }
+    }    
 
     public function downloadZip()
     {
@@ -450,5 +414,13 @@ class GeneralsController extends Controller
         } catch (\Exception $e) {
             abort(404, 'Failed to fetch update file.');
         }
+    }
+
+    public function runCleanup(Request $request)
+    {
+        Artisan::call('run:updatecleanup');
+        Artisan::call('run:artisancommands');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
     }
 }

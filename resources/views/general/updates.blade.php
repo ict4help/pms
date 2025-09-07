@@ -13,7 +13,7 @@
                 <div class="alert alert-info text-center">
                     <strong>{{ __('New Update Available') }} (v{{ $updateCheck['latest_version'] }})</strong><br>
                     <a href="{{ route('update.download') }}" class="btn btn-primary mt-2">
-                        {{ __('general.Download_Update_ZIP') }}
+                        {{ __('Download Update ZIP File') }}
                     </a>
                 </div>
             @endif           

@@ -14,9 +14,9 @@ class CleanupUpdates extends Command
 
     public function handle()
     {
-        $dateclearcommandstatus = General::orderBy('id', 'desc')->value('cronjobupdateclearcommandstatus');
+        $dateclearcommandstatus = General::value('cronjobupdateclearcommandstatus');
 
-        if ($dateclearcommandstatus === 'YES') {
+        if ($dateclearcommandstatus == 'YES') {
 
             if (! file_exists(storage_path('app/updates'))) {
                 mkdir(storage_path('app/updates'), 0755, true);
@@ -60,7 +60,7 @@ class CleanupUpdates extends Command
             }
 
             $this->info('Updates Backups/Logs & Laravel Logs cleanup completed.');
-            \Log::debug("Cron Job Updates Backups/Logs & Laravel Logs Commands executed at" . Now());
+            \Log::debug("Cron Job Updates Backups/Logs & Laravel Logs Commands executed at " . Now());
 
         }else{
             $this->info('Cron not executed...');

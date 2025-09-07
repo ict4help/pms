@@ -58,7 +58,8 @@ class AppVersionHelper
             \Log::debug('currentVersion: ' . $currentVersion);
             \Log::debug('licenseKey: ' . $licenseKey);
             \Log::debug('App version check response status: ' . $response->status());
-            // \Log::debug('App version check response body: ' . $response->body());            
+            // \Log::debug('App version check response body: ' . $response->body());
+            \Log::debug('______________________');          
 
             if (!$response->ok()) {
                 \Log::debug('License server error.');

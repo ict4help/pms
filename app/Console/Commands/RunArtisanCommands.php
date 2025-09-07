@@ -27,9 +27,9 @@ class RunArtisanCommands extends Command
     public function handle()
     {
         //
-        $artisancommandstatus = General::orderBy('id', 'desc')->value('cronjobartisancommandstatus');
+        $artisancommandstatus = General::value('cronjobartisancommandstatus');
 
-        if ($artisancommandstatus === 'YES') {
+        if ($artisancommandstatus == 'YES') {
 
             \Artisan::call('cache:clear');
             \Artisan::call('cache:forget available_locales');
@@ -37,11 +37,11 @@ class RunArtisanCommands extends Command
             \Artisan::call('view:clear');
             \Artisan::call('route:clear');
             shell_exec('composer dump-autoload');
-            Artisan::call('optimize:clear');
+            \Artisan::call('optimize:clear');
             // \Artisan::call('key:generate');
 
             $this->info('Cron executed...');
-            \Log::debug("Cron Job Artisan Commands executed at" . Now());
+            \Log::debug("Cron Job Artisan Commands executed at " . Now());
 
         }else{
             $this->info('Cron Job Artisan Commands not executed because is Disabled');

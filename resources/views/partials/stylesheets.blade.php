@@ -42,27 +42,6 @@
     }
 }
 
-/* change transition animation to width when entire sidebar is toggled */
-/*#sidebar-nav.collapse {
-    -webkit-transition-timing-function: ease;
-    -o-transition-timing-function: ease;
-    transition-timing-function: ease;
-    -webkit-transition-duration: .2s;
-    -o-transition-duration: .2s;
-    transition-duration: .2s;
-}*/
-
-/*#sidebar-nav.collapsing {
-    opacity: 0.8;
-    width: 0;
-    -webkit-transition-timing-function: ease-in;
-    -o-transition-timing-function: ease-in;
-    transition-timing-function: ease-in;
-    -webkit-transition-property: width;
-    -o-transition-property: width;
-    transition-property: width;
-}*/
-
 #content {
     width: 100vh;
     /*height: 100vh;*/

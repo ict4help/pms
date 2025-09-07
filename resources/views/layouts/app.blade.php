@@ -14,12 +14,6 @@
         <!-- Scripts -->
         @include('partials.stylesheets')
 
-        <!-- Check CheckInstallationMiddleware for the hereunder line -->
-        {{-- Google Analytics --}}
-        @if ($isInstalled && $settings && $settings->googleanalyticstatus === 'Enabled')
-            {!! $settings->googleanalytic !!}
-        @endif
-
         {{-- Menu Stylesheet --}}
         @if ($isInstalled && $settings)
             @if ($settings->menustylesheetshowstatus === 'Enabled')

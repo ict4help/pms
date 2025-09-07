@@ -18,14 +18,12 @@ class EmailLogsController extends Controller
     {
         //
         $emaillogs = EmailLog::orderBy('id', 'desc')->get();
-        $cronsecretkey = General::orderBy('id', 'desc')->value('cron_secret_key');
-        $cronjobstatus = General::orderBy('id', 'desc')->value('cron_job_status');
 
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
-        return view('email.index', compact('emaillogs', 'cronsecretkey', 'cronjobstatus', 'iconview', 'iconedit', 'icondelete'));
+        return view('email.index', compact('emaillogs', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

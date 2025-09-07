@@ -1,7 +1,3 @@
-<!-- <a href="#" data-bs-target="#sidebar-nav" data-bs-toggle="collapse" class="p-2">
-    <i class="bi bi-list bi-lg py-2 p-2"></i> Menu
-</a> -->
-<!-- <h4><a href="#" data-bs-target="#sidebar-nav" data-bs-toggle="collapse" class="p-2 text-decoration-none align-middle"><i class="bi bi-list bi-lg py-2 p-1"></i>Menu</a></h4> -->
 
 <?php 
     use App\Models\General as General;
