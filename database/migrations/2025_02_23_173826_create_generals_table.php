@@ -52,7 +52,7 @@ return new class extends Migration
                 'showdescr' => 'YES',
                 'menustylesheetshowstatus' => 'Enabled',
                 'timezone' => 'UTC',
-                'licenseserverpath' => 'https://pms.allinsidemarket.eu',
+                'licenseserverpath' => 'http://pms.allinsidemarket.eu',
                 'licenseapp' => '0',
                 'cronjobartisancommandstatus' => 'NO',
                 'cronjobupdateclearcommandstatus' => 'NO',               

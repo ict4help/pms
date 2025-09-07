@@ -40,6 +40,13 @@ class MCVsController extends Controller
     public function store(Request $request)
     {
         //
+        $request->validate([
+            'controller' => ['unique:'.MCV::class],
+            'model' => ['unique:'.MCV::class],
+            'view' => ['unique:'.MCV::class],
+            'table' => ['unique:'.MCV::class],
+        ]);
+
         MCV::create($request->all());
 
         return redirect()->route('mcv.index')->with('success', 'The record was saved!');

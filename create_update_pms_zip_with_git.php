@@ -1,6 +1,6 @@
 <?php
 
-$version = '2.1.2'; // Set your new version here
+$version = '2.1.3'; // Set your new version here
 
 // Run git command to get modified or staged files
 // To get all changes (staged + unstaged), use: git diff --name-only && git diff --name-only --cached
