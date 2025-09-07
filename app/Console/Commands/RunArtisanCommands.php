@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use App\Models\Setting;
+use App\Models\General;
 
 class RunArtisanCommands extends Command
 {
@@ -27,9 +27,9 @@ class RunArtisanCommands extends Command
     public function handle()
     {
         //
-        $cronjobstatus = Setting::orderBy('id', 'desc')->value('cronjobartisancommand');
+        $artisancommandstatus = General::orderBy('id', 'desc')->value('cronjobartisancommandstatus');
 
-        if ($cronjobstatus === 'YES') {
+        if ($artisancommandstatus === 'YES') {
 
             \Artisan::call('cache:clear');
             \Artisan::call('cache:forget available_locales');
@@ -41,9 +41,11 @@ class RunArtisanCommands extends Command
             // \Artisan::call('key:generate');
 
             $this->info('Cron executed...');
+            \Log::debug("Cron Job Artisan Commands executed at" . Now());
 
         }else{
-            $this->info('Cron not executed...');
+            $this->info('Cron Job Artisan Commands not executed because is Disabled');
+            \Log::debug("Cron Job Artisan Commands not executed at " . Now() .' because is Disabled');
         }
     }
 }

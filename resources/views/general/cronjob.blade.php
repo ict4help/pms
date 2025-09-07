@@ -17,13 +17,13 @@
                         <div class="bg-success p-2 text-dark bg-opacity-25 p-4">
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Run Cron Job Artisan Command') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Run the Artisan Commands. Before selection <YES> you have to create a Cron Job in cPanel or Windows Task Scheduler to run on a specific time (like 12 AM daily)') }}"></i></span>
                             <div class="input-group mb-4">
-                                <select class="form-select" name="cronjobartisancommand" id="runCronJobArtisanCommand" aria-label="runCronJobArtisanCommand" required>
+                                <select class="form-select" name="cronjobartisancommandstatus" id="runCronJobArtisanCommand" aria-label="runCronJobArtisanCommand" required>
                                     <option value="" selected>{{ __('Select') }}</option>
                                     @php
                                         $cronjobartisancommand2 = ['YES', 'NO'];
                                     @endphp
                                     @foreach ($cronjobartisancommand2 as $cronjobartisancommand1)
-                                        <option value="{{ $cronjobartisancommand1 }}" {{ $general->cronjobartisancommand === $cronjobartisancommand1 ? 'selected' : '' }}>
+                                        <option value="{{ $cronjobartisancommand1 }}" {{ $general->cronjobartisancommandstatus === $cronjobartisancommand1 ? 'selected' : '' }}>
                                             {{ $cronjobartisancommand1 }}
                                         </option>
                                     @endforeach            
@@ -39,7 +39,21 @@
                         <hr>
 
                         <div class="bg-success p-2 text-dark bg-opacity-25 p-4">
-                            <label class="form-label" for="runCronJobUpdateClear">{{ __('Run Cron Job Update Clear') }}</label><br>
+                            <label class="form-label" for="runCronJobUpdateClear">{{ __('Run Cron Job Update Clear') }}</label><br><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Run the Update Clear Commands. Before selection <YES> you have to create a Cron Job in cPanel or Windows Task Scheduler to run on a specific time (like 12 AM daily)') }}"></i></span>
+                            <div class="input-group mb-4">
+                                <select class="form-select" name="cronjobupdateclearcommandstatus" id="runCronJobArtisanCommand" aria-label="runCronJobArtisanCommand" required>
+                                    <option value="" selected>{{ __('Select') }}</option>
+                                    @php
+                                        $cronjobartisancommand2 = ['YES', 'NO'];
+                                    @endphp
+                                    @foreach ($cronjobartisancommand2 as $cronjobartisancommand1)
+                                        <option value="{{ $cronjobartisancommand1 }}" {{ $general->cronjobupdateclearcommandstatus === $cronjobartisancommand1 ? 'selected' : '' }}>
+                                            {{ $cronjobartisancommand1 }}
+                                        </option>
+                                    @endforeach            
+                                </select>
+                                <button type="submit" class="btn btn-outline-success">{{ __('Save') }}</button>
+                            </div>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB') }}"></i></span>
                             <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\mycar\artisan run:updatecleanup >> C:\wamp64\www\mycar\storage\logs\cron.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>

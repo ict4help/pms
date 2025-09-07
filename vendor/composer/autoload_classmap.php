@@ -12,7 +12,6 @@ return array(
     'App\\Console\\Commands\\CheckToDoOverdueAlerts' => $baseDir . '/app/Console/Commands/CheckToDoOverdueAlerts.php',
     'App\\Console\\Commands\\CleanupUpdates' => $baseDir . '/app/Console/Commands/CleanupUpdates.php',
     'App\\Console\\Commands\\RunArtisanCommands' => $baseDir . '/app/Console/Commands/RunArtisanCommands.php',
-    'App\\Exports\\PdfToExcelExport' => $baseDir . '/app/Exports/PdfToExcelExport.php',
     'App\\Helpers\\AppVersionHelper' => $baseDir . '/app/Helpers/AppVersionHelper.php',
     'App\\Helpers\\LicenseHelper' => $baseDir . '/app/Helpers/LicenseHelper.php',
     'App\\Http\\Controllers\\AppModulesController' => $baseDir . '/app/Http/Controllers/AppModulesController.php',

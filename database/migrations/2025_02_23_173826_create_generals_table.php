@@ -31,6 +31,8 @@ return new class extends Migration
             $table->string('timezone', 45);
             $table->string('licenseserverpath', 100);
             $table->string('licenseapp', 45);
+            $table->string('cronjobartisancommandstatus', 3);
+            $table->string('cronjobupdateclearcommandstatus', 3);
             $table->string('appversion', 45);            
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
@@ -54,7 +56,9 @@ return new class extends Migration
                 'menustylesheetshowstatus' => 'Enabled',
                 'timezone' => 'UTC',
                 'licenseserverpath' => 'https://pms.allinsidemarket.eu',
-                'licenseapp' => '0',                
+                'licenseapp' => '0',
+                'cronjobartisancommandstatus' => 'NO',
+                'cronjobupdateclearcommandstatus' => 'NO',               
                 'appversion' => '2.1.0',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {

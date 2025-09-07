@@ -151,6 +151,7 @@
                                 </select>
                             </div>
                             <span class="input-group-text" id="generate-key">Generate Random Key &nbsp;<!--  <i class="bi bi-plus-lg"> --></i><input type="text" name="cron_secret_key" value="{{ $general->cron_secret_key }}" maxlength="45" id="cronSecretKeyGen" class="form-control" aria-label="cronSecretKeyGen" readonly required></span>
+                            <div class="fs-6 text-danger"><I>The key is used by the Cron Job as token for security reason</I></div>
                         </div>
                     </div>
                 </div>

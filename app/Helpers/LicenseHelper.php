@@ -22,7 +22,7 @@ class LicenseHelper
 
     public static function checkLicense(): array
     {
-        $licenseKey = General::orderBy('id', 'desc')->value('license');
+        $licenseKey = General::orderBy('id', 'desc')->value('licenseapp');
         $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath');
 
         $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid SLASH after path

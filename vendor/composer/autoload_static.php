@@ -684,7 +684,6 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Console\\Commands\\CheckToDoOverdueAlerts' => __DIR__ . '/../..' . '/app/Console/Commands/CheckToDoOverdueAlerts.php',
         'App\\Console\\Commands\\CleanupUpdates' => __DIR__ . '/../..' . '/app/Console/Commands/CleanupUpdates.php',
         'App\\Console\\Commands\\RunArtisanCommands' => __DIR__ . '/../..' . '/app/Console/Commands/RunArtisanCommands.php',
-        'App\\Exports\\PdfToExcelExport' => __DIR__ . '/../..' . '/app/Exports/PdfToExcelExport.php',
         'App\\Helpers\\AppVersionHelper' => __DIR__ . '/../..' . '/app/Helpers/AppVersionHelper.php',
         'App\\Helpers\\LicenseHelper' => __DIR__ . '/../..' . '/app/Helpers/LicenseHelper.php',
         'App\\Http\\Controllers\\AppModulesController' => __DIR__ . '/../..' . '/app/Http/Controllers/AppModulesController.php',

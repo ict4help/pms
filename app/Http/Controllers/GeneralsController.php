@@ -25,7 +25,7 @@ class GeneralsController extends Controller
     public function index()
     {
         //
-        $ids = DB::table('generals')->max('id');
+        $ids = General::max('id');
         
         return redirect()->route('general.edit', [$ids]);
     }
@@ -137,7 +137,7 @@ class GeneralsController extends Controller
     public function update(Request $request, General $general)
     {
         //
-        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'googleanalytic', 'googleanalyticstatus', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'appversion', 'updated_by' => Auth::user()->id, ]);
+        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'googleanalytic', 'googleanalyticstatus', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
 
         foreach ($data as $key => $value) {
             if ($general->$key != $value) {
@@ -295,8 +295,8 @@ class GeneralsController extends Controller
             \Illuminate\Support\Facades\File::delete($zipPath);
 
             // Save new version in DB
-            $maxId = DB::table('Generals')->max('id');
-            DB::table('Generals')->where('id', $maxId)->update(
+            $maxId = General::max('id');
+            General::where('id', $maxId)->update(
                 ['appversion' => $versionInZip]
             );
 
@@ -370,8 +370,8 @@ class GeneralsController extends Controller
             $zip->close();
 
             // Restore previous version in DB
-            $maxId = DB::table('Generals')->max('id');
-            DB::table('Generals')->where('id', $maxId)->update(
+            $maxId = General::max('id');
+            General::where('id', $maxId)->update(
                 ['appversion' => $versionToRestore]
             );
 
