@@ -27,7 +27,7 @@ class CheckInstallationMiddleware
 
         if (! $isInstalled) {
             // Allow only installer + assets during installation
-            if ($request->is('install*', 'getIcon', 'getBackgroundImage', 'uploadIconLogin')) {
+            if ($request->is('install*', 'getLogo', 'getBackgroundImage', 'getIcon')) {
                 return $next($request);
             }
 

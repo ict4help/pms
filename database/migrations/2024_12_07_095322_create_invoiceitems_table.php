@@ -13,14 +13,17 @@ return new class extends Migration
     {
         Schema::create('invoiceitems', function (Blueprint $table) {
             $table->id();
-            $table->string('invoice_id', 4);
-            $table->string('item_id', 4);
+            $table->number('invoice_id', 4);
+            $table->number('item_id', 4);
             $table->string('item_code', 15);
-            $table->string('tax_id', 5);
+            $table->number('tax_id', 5);
             $table->decimal('price', 15, 2);
-            $table->string('unit_id', 4);
-            $table->string('qty', 15);
-            $table->string('discount', 5);
+            $table->number('unit_id', 4);
+            $table->number('qty');
+            $table->number('discount', 5);
+            $table->decimal('totalnet', 15, 2);
+            $table->decimal('totalvat', 15, 2);
+            $table->decimal('totalbrut', 15, 2);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();

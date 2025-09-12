@@ -17,7 +17,7 @@
     </div><hr>
 
     <div class="p-3">
-        <table id="examplePermission" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($permissions) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($permissions) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
@@ -102,20 +102,3 @@
 @stop
 
 @section('javascript')
-
-<script type="text/javascript" >
-
-    $('#examplePermission').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    //columnDefs: [{ width: '10%', targets: 0 }, { width: '15%', targets: 1 }, { width: '8%', targets: 2 }, { width: '8%', targets: 3 }, { width: '4%', targets: 4 }, { width: '4%', targets: 5 }, { width: '10%', targets: 6 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
-@stop

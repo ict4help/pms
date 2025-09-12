@@ -2,18 +2,43 @@
 
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
+@php
+    use App\Models\General;
+    use App\Models\Invoice;
+    use Carbon\Carbon;
+@endphp
 
-<?php use App\Models\Invoice;?>
+@php
+    $logoPath = public_path('myfiles/uploads/logo/logo.png');
+@endphp
+
+@php    
+    if(Schema::hasTable('generals')){
+        $appname = General::first()->value('appname');
+        $showsitelogo = General::first()->value('show_site_logo');
+        $showcustomerterm = General::first()->value('show_customer_term');
+        $showinvoicenote = General::first()->value('show_invoice_note');
+        $showcompanyterm = General::first()->value('show_company_term');
+        $showcompanynote = General::first()->value('show_company_note');
+        $showsupplierterm = General::first()->value('show_supplier_term');
+        $showprojectterm = General::first()->value('show_project_term');        
+    }
+@endphp
 
 @if(Invoice::isUser())
 
 <title>{{ __('Invoice | View') }}</title>
 
+    @if ($showsitelogo == 'YES')
+    <img class="logo-absolute" src="{{ $logoPath }}" alt="PMS">
+    @else
+    @endif
     <div class="invoice-container">
-        <div class="top"><h2>INVOICE</h2></div> <div class="toptext"><!-- {{ $companies->note }} --> {{ $customers->term }}</div><br><hr>
+        <div class="top"><h2>INVOICE</h2></div>
+        @if ($showcustomerterm == 'YES')
+        <div class="toptext">{{ $customers->term }}</div><br><hr>
+        @else
+        @endif
         <table class="details-table">
             <thead>
                 <tr>
@@ -63,15 +88,15 @@ use Carbon\Carbon as Carbon;
             <table class="details-table">
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Item Name</th>
-                        <th>Item Code</th>
-                        <th>Tax</th>
-                        <th>Unit</th>
-                        <th>QTY</th>
-                        <th>Price</th>
-                        <th>Value</th>
-                        <th>VAT</th>
+                        <th style="background-color: black; color: white;">#</th>
+                        <th style="background-color: black; color: white;">Item Name</th>
+                        <th style="background-color: black; color: white;">Item Code</th>
+                        <th style="background-color: black; color: white;">Tax</th>
+                        <th style="background-color: black; color: white;">Unit</th>
+                        <th style="background-color: black; color: white;">QTY</th>
+                        <th style="background-color: black; color: white;">Price</th>
+                        <th style="background-color: black; color: white;">Value</th>
+                        <th style="background-color: black; color: white;">VAT</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -111,25 +136,45 @@ use Carbon\Carbon as Carbon;
         <!-- Summary Section -->
         <div class="summary">
             @if($customers->currency_position == 'Before')
-                <p><strong>Subtotal: </strong> {{ $customers->default_currency }} {{ number_format($totalnet, 2) }}</p>
-                <p><strong>Tax: </strong> {{ $customers->default_currency }} {{ $totalvat }}</p>
-                <p class="total">Total: {{ $customers->default_currency }} {{ number_format($totalbrut, 2) }}</p>
+                <p><strong>Subtotal: </strong> {{ $customers->customerCurrency['currencysymbol'] }} {{ number_format($totalnet, 2) }}</p>
+                <p><strong>Tax: </strong> {{ $customers->customerCurrency['currencysymbol'] }} {{ $totalvat }}</p>
+                <p class="total">Total: {{ $customers->customerCurrency['currencysymbol'] }} {{ number_format($totalbrut, 2) }}</p>
             @else
-                <p><strong>Subtotal: </strong>{{ number_format($totalnet, 2) }} {{ $customers->default_currency }} </p>
-                <p><strong>Tax: </strong>{{ $totalvat }} {{ $customers->default_currency }} </p>
-                <p class="total">Total: {{ number_format($totalbrut, 2) }} {{ $customers->default_currency }} </p>
+                <p><strong>Subtotal: </strong>{{ number_format($totalnet, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                <p><strong>Tax: </strong>{{ $totalvat }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                <p class="total">Total: {{ number_format($totalbrut, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                @php
+                    $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($invoices->duedate);
+                @endphp
+                @if(($invoices->status != 'Paid' && $invoices->status != 'Calcelled' && $invoices->status != 'Overdue') AND $overdue < 0)
+                <p class="total" style="color: red;">Amount Due: {{ number_format($amountdue, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                @endif
             @endif
         </div>
         <hr>
     </div>
     
     <div class="footer">
+        @if ($showinvoicenote == 'YES')
         Invoice Notes:<p>{{ $invoices->note }}</p><hr>
+        @else
+        @endif
+        @if ($showcompanynote == 'YES')
         Company Notes:<p>{{ $companies->note }}</p><hr>
+        @else
+        @endif
+        @if ($showcompanyterm == 'YES')
         Company Terms:<p>{{ $companies->term }}</p><hr>
+        @else
+        @endif
+        @if ($showsupplierterm == 'YES')
+        Supplier terms:<p>{{ $suppliers->term }}</p><hr>
+        @else
+        @endif
+        @if ($showprojectterm == 'YES')
         Project terms:<p>{{ $projects->project_terms }}</p><hr>
-        <!-- {{ $suppliers->term }} -->
-        <!-- {{ $customers->term }} -->
+        @else
+        @endif
     </div>
 
 @else

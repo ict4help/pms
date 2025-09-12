@@ -14,6 +14,7 @@ use App\Http\Controllers\CurrenciesController;
 use App\Http\Controllers\TaxesController;
 use App\Http\Controllers\TasksController;
 use App\Http\Controllers\CustomersController;
+use App\Http\Controllers\SuppliersController;
 use App\Http\Controllers\ContractsController;
 use App\Http\Controllers\ContractTypesController;
 use App\Http\Controllers\ProjectsController;
@@ -29,6 +30,8 @@ use App\Http\Controllers\EmailLogsController;
 use App\Http\Controllers\LicensesController;
 use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\AppModulesController;
+use App\Http\Controllers\CreditNotesController;
+use App\Http\Controllers\CreditNoteItemsController;
 use App\Models\User;
 use App\Models\MCV;
 use App\Models\Task;
@@ -47,25 +50,13 @@ Route::get('welcome', function () {
     return view('welcome');
 })->middleware(['auth', 'verified'])->name('welcome');
 
-/*Route::get('/', function () {
-    return view('welcome');
-});*/
-
-/*Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');*/
-
-/*Route::get('/', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified']);*/
-
 Route::get('/documentation', function () { return view('documentation');});
 Route::get('/description', function () { return view('description');});
 
-//Route::get('/uploadIconDashboard/', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconDashboard')->name('uploadIconDashboard');
-Route::get('/uploadIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIconLogin')->name('uploadIconLogin');
-Route::get('/getBackground/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getBackgroundIcon')->name('getBackgroundImage');
-Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesNoMiddlewaresController@getIcon')->name('getIcon');
+//Route::get('/uploadIconDashboard/', 'App\Http\Controllers\FilesController@getIconDashboard')->name('uploadIconDashboard');
+Route::get('/getLogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('getLogo');
+Route::get('/getBackground/{file}', 'App\Http\Controllers\FilesController@getBackgroundIcon')->name('getBackgroundImage');
+Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesController@getIcon')->name('getIcon');
 
 Route::prefix('install')->group(function() {
     Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
@@ -113,77 +104,64 @@ Route::get('mcvmigrate', function () {
     }
 })->middleware(['auth', 'verified'])->name('mcvmigrate');
 
-
-    /*Route::get('mcv', function () {
-    Artisan::call('make:model MCV');
-    Artisan::call('make:controller MCVsController --resource');
-    Artisan::call('make:view mcv/index ');
-    Artisan::call('make:view mcv/create ');
-    Artisan::call('make:view mcv/edit ');
-    Artisan::call('make:view mcv/show ');
-    //Artisan::call('make:migration create_mcv_table ');
-    //Artisan::call('migrate');
-        return view('welcome')->with('success','Completed with success!');
-    })->middleware(['auth', 'verified'])->name('mcv');*/
-
 //Commands
-    Route::resource('command', 'App\Http\Controllers\CommandsController');
-    Route::post('cacheclear', function () {
-        if (Auth::user()->role_id == 1) {
-            Artisan::call('cache:clear');
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
-    })->middleware(['auth', 'verified'])->name('cacheclear');
-    Route::post('configclear', function () {
-        if (Auth::user()->role_id == 1) {
-            Artisan::call('config:clear');
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
-    })->middleware(['auth', 'verified'])->name('configclear');
-    Route::post('viewclear', function () {
-        if (Auth::user()->role_id == 1) {
-            Artisan::call('view:clear');
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
-    })->middleware(['auth', 'verified'])->name('viewclear');
-    Route::post('composer-dump-autoload', function () {
-        if (Auth::user()->role_id == 1) {
-            /*system('composer dump-autoload');
-            exec('composer dump-autoload');
-            passthru('composer dump-autoload');*/
-            // shell_exec('php artisan dump-autoload');
-            shell_exec('composer dump-autoload');
-            Artisan::call('optimize:clear');
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
-    })->middleware(['auth', 'verified'])->name('composer-dump-autoload');
-    Route::post('routeclear', function () {
-        if (Auth::user()->role_id == 1) {
-            Artisan::call('route:clear');
-            return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
-    })->middleware(['auth', 'verified'])->name('routeclear');
-    Route::post('keygenerate', function () {
-        if (Auth::user()->role_id == 1) {
-            Artisan::call('key:generate');
-            Auth::guard('web')->logout();
-            //return view('auth.login')->with('success','Completed with success!');
-            return redirect('/');
-            //return redirect()->back()->with('success','Completed with success!');
-        }else{
-            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
-        }
-    })->middleware(['auth', 'verified'])->name('keygenerate');
+Route::resource('command', 'App\Http\Controllers\CommandsController');
+Route::post('cacheclear', function () {
+    if (Auth::user()->role_id == 1) {
+        Artisan::call('cache:clear');
+        return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('cacheclear');
+Route::post('configclear', function () {
+    if (Auth::user()->role_id == 1) {
+        Artisan::call('config:clear');
+        return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('configclear');
+Route::post('viewclear', function () {
+    if (Auth::user()->role_id == 1) {
+        Artisan::call('view:clear');
+        return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('viewclear');
+Route::post('composer-dump-autoload', function () {
+    if (Auth::user()->role_id == 1) {
+        /*system('composer dump-autoload');
+        exec('composer dump-autoload');
+        passthru('composer dump-autoload');*/
+        // shell_exec('php artisan dump-autoload');
+        shell_exec('composer dump-autoload');
+        Artisan::call('optimize:clear');
+        return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('composer-dump-autoload');
+Route::post('routeclear', function () {
+    if (Auth::user()->role_id == 1) {
+        Artisan::call('route:clear');
+        return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('routeclear');
+Route::post('keygenerate', function () {
+    if (Auth::user()->role_id == 1) {
+        Artisan::call('key:generate');
+        Auth::guard('web')->logout();
+        //return view('auth.login')->with('success','Completed with success!');
+        return redirect('/');
+        //return redirect()->back()->with('success','Completed with success!');
+    }else{
+        return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+    }
+})->middleware(['auth', 'verified'])->name('keygenerate');
 
 
 Route::middleware('auth')->group(function () {
@@ -253,6 +231,7 @@ Route::middleware('auth')->group(function () {
     //Customer
     Route::resource('customer', 'App\Http\Controllers\CustomersController');
     Route::post('customer_mass_destroy', [CustomersController::class, 'massDestroy'])->name('customer.mass_destroy');
+    Route::get('/customer/{id}/clone', [CustomersController::class, 'cloneCustomer'])->name('customer.cloneCustomer');
 
     //Contact
     Route::resource('contact', 'App\Http\Controllers\ContactsController');
@@ -348,6 +327,7 @@ Route::middleware('auth')->group(function () {
     //Item
     Route::resource('item', 'App\Http\Controllers\ItemsController');
     Route::post('newgroup', [ItemsController::class, 'itemGroupStore'])->name('itemGroup.store');
+    Route::get('/item/{id}/clone', [ItemsController::class, 'cloneItem'])->name('item.cloneItem');
 
     //ItemLocation
     Route::resource('itemlocation', 'App\Http\Controllers\ItemLocationsController');
@@ -357,6 +337,7 @@ Route::middleware('auth')->group(function () {
 
     //Supplier
     Route::resource('supplier', 'App\Http\Controllers\SuppliersController');
+    Route::get('/supplier/{id}/clone', [SuppliersController::class, 'cloneSupplier'])->name('supplier.cloneSupplier');
 
     //Unit
     Route::resource('unit', 'App\Http\Controllers\UnitsController');
@@ -475,6 +456,16 @@ Route::middleware('auth')->group(function () {
         }else{}
 
     })->middleware(['auth', 'verified'])->name('run-cron');
+
+    //CreditNote
+    Route::resource('creditnote', 'App\Http\Controllers\CreditNotesController');
+    Route::post('creditnote_mass_destroy', [CreditNotesController::class, 'massDestroy'])->name('creditnote.mass_destroy');
+    Route::get('/creditnote/{id}/pdf', [CreditNotesController::class, 'generatePDF'])->name('creditnote.generatePDF');
+    Route::get('/creditnote/{id}/items', [App\Http\Controllers\CreditNotesController::class, 'getItems'])->name('creditnote.items');
+    Route::get('/creditnote/{id}/clone', [CreditNotesController::class, 'cloneCreditNote'])->name('creditnote.cloneCreditNote');
+
+    //CreditNoteItem
+    Route::resource('creditnoteitem', 'App\Http\Controllers\CreditNoteItemsController');
 
 });
 

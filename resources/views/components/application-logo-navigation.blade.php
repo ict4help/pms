@@ -8,5 +8,5 @@ use App\Models\General as General;
 	}else{}
 ?>
 @if(Schema::hasTable('generals'))
-<img height="{{$imgheight}}" width="{{$imgwidth}}" src="{{route('uploadIconLogin', 'logo.png')}}" alt="PMS">
+<img height="{{$imgheight}}" width="{{$imgwidth}}" src="{{route('getLogo', 'logo.png')}}" alt="PMS">
 @endif

@@ -31,7 +31,7 @@
                     <a href="{{ route('login') }}" type="button" class="btn btn-sm btn-success">Check it out!</a>
                     <!-- <hr style="height: 25px; color: white;"> -->
                     <!-- <hr style="height:25px;border-width:0;color:gray;background-color:gray"> -->
-                    <img class="position-absolute top-50 start-100 translate-middle" style="height: 450px; width: 350px;" src="{{ route('getIcon', 'digital_product_design.png') }}">
+                    <img class="position-absolute top-50 start-100 translate-middle" style="height: 450px; width: 350px;" src="{{ route('getLogo', 'digital_product_design.png') }}">
                 </div>
             </div>
         </div>

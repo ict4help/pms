@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class FilesNoMiddlewaresController extends Controller
+class FilesController extends Controller
 {
     //
 
-    public static function getIconLogin($filename) {
+    public static function getLogo($filename) {
 
         $path = './public/myfiles/uploads/logo/' .$filename;
         //dd($path);
@@ -34,7 +34,7 @@ class FilesNoMiddlewaresController extends Controller
 
     public static function getIcon($filename) {
 
-        $path = './public/myfiles/uploads/icons/' .$filename;
+        $path = './public/myfiles/uploads/icon/' .$filename;
         //dd($path);
 
         if (!file_exists($path)) {

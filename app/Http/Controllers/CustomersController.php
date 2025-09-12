@@ -173,4 +173,21 @@ class CustomersController extends Controller
 
         return redirect()->route('customer.index')->with('success', __('Deleted Successfully'));
     }
+
+    public function cloneCustomer(string $id)
+    {
+        //
+        $customerid = Customer::findOrFail($id);
+        $createdby = Auth::user()->id;
+        $updatedby = Auth::user()->id;
+        $createdat = Now();
+        $updatedat = Now();
+        $custname = $customerid->name . '_' .'copy';
+
+        //dd($nextId);
+
+        DB::insert('INSERT INTO customers (name, vatnr, cuinr, cifnr, phonenumber, email, country_id, city, zip, county, address, bank_name, bank_account, website, status, billing_country, billing_county, billing_address, billing_city, billing_zip, longitude, latitude, default_currency, currency_position, license_key, term, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($custname, $customerid->vatnr, $customerid->cuinr, $customerid->cifnr, $customerid->phonenumber, $customerid->email, $customerid->country_id, $customerid->city, $customerid->zip, $customerid->county, $customerid->address, $customerid->bank_name, $customerid->bank_account, $customerid->website, $customerid->status, $customerid->billing_country, $customerid->billing_county, $customerid->billing_address, $customerid->billing_city, $customerid->billing_zip, $customerid->longitude, $customerid->latitude, $customerid->default_currency, $customerid->currency_position, $customerid->license_key, $customerid->term, $createdby, $updatedby, $createdat, $updatedat));
+
+        return redirect()->back()->with('success', 'Clone executed with success!');
+    }
 }

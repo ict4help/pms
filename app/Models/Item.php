@@ -11,7 +11,7 @@ class Item extends Model
 {
     //
     protected $table = 'items';
-    protected $fillable = ['item_code', 'item_name', 'item_description', 'tax_id', 'price', 'unit_id', 'group_id', 'location_id', 'status', 'created_by', 'updated_by'];
+    protected $fillable = ['item_name', 'item_code', 'item_description', 'tax_id', 'price', 'unit_id', 'group_id', 'location_id', 'status', 'created_by', 'updated_by'];
 
     public static function boot()
     {
@@ -43,6 +43,11 @@ class Item extends Model
     public function itemLocation()
     {
         return $this->belongsTo(ItemLocation::class, 'location_id');
+    }
+
+    public function invoiceItems()
+    {
+        return $this->hasMany(InvoiceItem::class, 'id');
     }
 
     public static function isAdmin() {

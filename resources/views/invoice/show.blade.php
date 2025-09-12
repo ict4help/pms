@@ -136,7 +136,7 @@
                         Subtotal:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $currency }} {{ $totalnet }}
+                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalnet }}
                     </div>
                 </div>
                 <div class="row">
@@ -144,7 +144,7 @@
                         VAT:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $currency }} {{ $totalvat }}
+                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalvat }}
                     </div>
                 </div>
                 <div class="row">
@@ -152,7 +152,7 @@
                         Total:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $currency }} {{ $totalbrut }}
+                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalbrut }}
                     </div>
                 </div>
                 <div class="row">
@@ -160,7 +160,7 @@
                         Paid:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $currency }} {{ $invoice->paid }}
+                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $invoice->paid }}
                     </div>
                 </div>
                 <div class="row">
@@ -168,7 +168,7 @@
                         Amount Due:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $currency }} {{ $amount_due }}
+                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $amount_due }}
                     </div>
                 </div>
                 @else
@@ -177,7 +177,7 @@
                         Subtotal:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $totalnet }} {{ $currency }}
+                        {{ $totalnet }} {{ $customersid->customerCurrency['currencysymbol'] }}
                     </div>
                 </div>
                 <div class="row">
@@ -185,7 +185,7 @@
                         VAT:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $totalvat }} {{ $currency }}
+                        {{ $totalvat }} {{ $customersid->customerCurrency['currencysymbol'] }}
                     </div>
                 </div>
                 <div class="row">
@@ -193,7 +193,7 @@
                         <b>Total:</b>
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        <b>{{ $totalbrut }} {{ $currency }}</b>
+                        <b>{{ $totalbrut }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
                     </div>
                 </div>
                 <div class="row">
@@ -201,7 +201,7 @@
                         Paid:
                     </div>
                     <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $invoice->paid }} {{ $currency }}
+                        {{ $invoice->paid }} {{ $customersid->customerCurrency['currencysymbol'] }}
                     </div>
                 </div>                
                 <div class="row">
@@ -210,14 +210,14 @@
                     </div>
                     @if($amount_due > 0)
                     <div class="col-sm-2 p-4 mb-2 text-end text-warning border-bottom">                        
-                        <b>You own money = {{ $amount_due }} {{ $currency }}</b>
+                        <b>You own money = {{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
                     @elseif($amount_due == 0)
                     <div class="col-sm-2 p-4 mb-2 text-end text-success border-bottom"> 
-                        <b style="text-bg-primary">{{ $amount_due }} {{ $currency }}</b>
+                        <b style="text-bg-primary">{{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
                     </div>
                     @else
                     <div class="col-sm-2 p-4 mb-2 text-end text-danger border-bottom"> 
-                        <b style="text-bg-primary"> {{ $amount_due }} {{ $currency }}</b>
+                        <b style="text-bg-primary"> {{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
                     </div>
                     @endif
                 </div>

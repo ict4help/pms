@@ -148,4 +148,22 @@ class ItemsController extends Controller
 
         return redirect()->route('item.index')->with('success', __('Deleted Successfully'));
     }
+
+    public function cloneItem(string $id)
+    {
+        //
+        $itemid = Item::findOrFail($id);
+        $createdby = Auth::user()->id;
+        $updatedby = Auth::user()->id;
+        $createdat = Now();
+        $updatedat = Now();
+        $itemname = $itemid->item_name . '_' .'copy';
+        $itemcode = $itemid->item_code . '_' .'copy';
+
+        //dd($nextId);
+
+        DB::insert('INSERT INTO items (item_name, item_code, item_description, tax_id, price, unit_id, group_id, location_id, status, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($itemname, $itemcode, $itemid->item_description, $itemid->tax_id, $itemid->price, $itemid->unit_id, $itemid->group_id, $itemid->location_id, $itemid->status, $createdby, $updatedby, $createdat, $updatedat));
+
+        return redirect()->back()->with('success', 'Clone executed with success!');
+    }
 }

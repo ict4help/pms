@@ -59,7 +59,7 @@
         line-height: 0.2px;
     }
     .table_th_col1 {
-        width: auto;
+        width: 35%;
         border-collapse: collapse;
         word-wrap: break-word;
     }
@@ -69,7 +69,7 @@
         word-wrap: break-word;
     }
     .table_th_col3 {
-        width: auto;
+        width: 35%;
         border-collapse: collapse;
         word-wrap: break-word;
     }
@@ -102,6 +102,15 @@
         text-align: left;
         font-size: 10px;
         color: gray;
+    }
+    .logo-absolute {
+        position: absolute;
+        top: 0.5px;
+        /*bottom: 20px;*/
+        left: 20px;
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
     }
     br:after {
         /*border: 1px none black;

@@ -16,7 +16,7 @@
     @csrf
 
     <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Invoice Details<hr>
+        <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>
             <div class="border p-2 align-items-start">
                 <div class="row">
 
@@ -122,7 +122,7 @@
             </div>
         </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Item Details<hr>
+        <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Add Items<hr>
             <div class="border p-2 align-items-start mb-2">
                 <div class="row">
                     <div class="col-sm-12 p-4 mb-2">
@@ -177,9 +177,11 @@
     $('#exampleInvoiceItemAddRow').DataTable({
     layout: {
       topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
+          buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
       }
     },
+    pageLength: 100, // Set default number of records per page
+    lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
     scrollX: true,
     responsive: true,
     columnDefs: [{ width: '4%', targets: 0 }, { width: '15%', targets: 1 }, { width: '15%', targets: 2 }, { width: '8%', targets: 3 }, { width: '10%', targets: 4 }, { width: '8%', targets: 5 }, { width: '7%', targets: 6 }, { width: '6%', targets: 7 }] //the width of an column (e.g. 0 is first one)

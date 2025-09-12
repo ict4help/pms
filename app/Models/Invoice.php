@@ -55,6 +55,11 @@ class Invoice extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
 
+    public function invoiceItems()
+    {
+        return $this->hasMany(InvoiceItem::class, 'id');
+    }
+
     public static function isAdmin() {
 
         $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 31)->where('app_write', 1)->value('user_id');

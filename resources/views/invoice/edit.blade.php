@@ -17,7 +17,7 @@
     @method('PUT')
 
     <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Invoice Details<hr>
+        <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>
             <div class="border p-2 align-items-start">
                 <div class="row">
 
@@ -86,7 +86,7 @@
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="InvoiceTypeCode">{{ __('Invoice Type Code') }}</label>
-                        <select class="form-select" name="typecode" id="statusCompany" aria-label="statusCompany" required>
+                        <select class="form-select" name="typecode" id="InvoiceTypeCode" aria-label="InvoiceTypeCode" required>
                             @php
                                 $typecode1 = [
                                     '380' => 'Sales invoice',
@@ -106,7 +106,7 @@
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="DescriptionCode">{{ __('Description Code') }}</label>
-                        <select class="form-select" name="descriptioncode" id="statusCompany" aria-label="statusCompany" required>
+                        <select class="form-select" name="descriptioncode" id="DescriptionCode" aria-label="DescriptionCode" required>
                             @php
                                 $descriptioncode1 = [
                                     '3' => 'Invoice issue date',
@@ -164,7 +164,7 @@
             <a href="{{ route('invoice.index') }}" class="btn btn-sm btn-danger">Cancel</a>
         </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Add New Items<hr>
+        <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Add Items<hr>
             <div class="border p-2 align-items-start mb-2">
                 <div class="row">
                     <div class="col-sm-12 p-4 mb-2">
@@ -394,8 +394,8 @@ $(document).ready(function(){
                     <input type="hidden" name="unit_id[]" id="unitItem" class="form-control unit_id" aria-label="unitItem"> <!-- Stores Unit ID -->
                     <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
                 </th>
-                <th><input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required></th>
-                <th><input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required></th>
+                <th><input type="number" step="any" min="0" name="qty[]" class="form-control qty" required></th>
+                <th><input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required></th>
                 <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
                 <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
                 <th><input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly></th>

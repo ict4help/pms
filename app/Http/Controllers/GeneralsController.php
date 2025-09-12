@@ -138,7 +138,7 @@ class GeneralsController extends Controller
     public function update(Request $request, General $general)
     {
         //
-        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
+        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'show_site_logo', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_supplier_term', 'show_project_term', 'show_customer_term', 'menustylesheetshowstatus', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
 
         foreach ($data as $key => $value) {
             if ($general->$key != $value) {

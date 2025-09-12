@@ -1,0 +1,273 @@
+<?php
+
+namespace App\Http\Controllers;
+
+// use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\CreditNote;
+use App\Models\CreditNoteItem;
+use App\Models\Invoice;
+use App\Models\InvoiceItem;
+use App\Models\Company;
+use App\Models\Supplier;
+use App\Models\Customer;
+use App\Models\Project;
+use App\Models\User;
+use App\Models\Item;
+use App\Models\Unit;
+use App\Models\Currency;
+use DB;
+use Auth;
+
+class CreditNotesController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+        $creditnotes = CreditNote::orderBy('id', 'desc')->get();
+
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+
+        return view('creditnote.index', compact('creditnotes', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
+
+        return view('creditnote.create', compact('invoices'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //        
+        $validated = Request::validate([
+            'item_id' => 'required|array',
+            /*'qty' => 'required|integer|min:1',*/
+        ]);
+
+        $lastCreditNote = CreditNote::orderBy('id', 'desc')->first();
+
+        if ($lastCreditNote) {
+            // Get the last credit note number
+            $currentCreditNote = $lastCreditNote->creditnote_number; // e.g., "CN-000012"
+            
+            // Split prefix and number
+            list($prefix, $number) = explode('-', $currentCreditNote);
+            
+            // Increment the number
+            $number = intval($number) + 1;
+            
+            // Pad with 6 digits leading zeros
+            $number = str_pad($number, 6, '0', STR_PAD_LEFT);
+            
+            // Combine to form the new credit note number
+            $newCreditNoteNumber = $prefix . '-' . $number;
+        } else {
+            // If no credit notes exist yet, start with CN-000001
+            $newCreditNoteNumber = 'CN-000001';
+        }
+
+        // dd($newCreditNoteNumber);
+
+        $request = new CreditNote;
+
+        $request->creditnote_number = $newCreditNoteNumber;
+        $request->invoice_id = Request::get('invoice_id');        
+        $request->creditnotedate = Request::get('creditnotedate');
+        $request->typecode = Request::get('typecode');
+        $request->descriptioncode = Request::get('descriptioncode');
+        $request->paid = Request::get('paid');
+        $request->status = Request::get('status');
+        $tax_id = Request::get('tax_id');
+        $price = Request::get('price');
+        $qty = Request::get('qty');
+        $discount = Request::get('discount');
+        //$request->subtotal = array_sum($price) * array_sum($qty);
+        $request->note = Request::get('note');
+        $request->created_by = Auth::user()->id;
+        //dd($request->assigned_to);
+
+        $request->save();
+
+        $item_id = Request::get('item_id');
+        $item_code = Request::get('item_code');
+        $tax_id = Request::get('tax_id');
+        $price = Request::get('price');
+        $unit_id = Request::get('unit_id');
+        $qty = Request::get('qty');
+        $discount = Request::get('discount');
+        $ids = CreditNote::orderBy('id', 'desc')->max('id');
+
+        //dd($request->all());
+
+        foreach ($validated['item_id'] as $key => $value) {
+            CreditNoteItem::create([
+                'creditnote_id' => $ids,
+                'item_id' => $item_id[$key],
+                'item_code' => $item_code[$key],
+                'tax_id' => $tax_id[$key],
+                'unit_id' => $unit_id[$key],
+                'price' => $price[$key],
+                'qty' => $qty[$key],
+                'discount' => $discount[$key],
+                'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
+                'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                'created_by' => Auth::user()->id,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Invoice updated successfully.');
+        //return redirect()->route('creditnote.index')->with('success', 'Invoice updated successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+        $creditnote = CreditNote::findOrFail($id);
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
+        $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customer1 = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
+        $customersid = Customer::findOrFail($customer1);        
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+        $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+        $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $currencies = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
+        // $currencies = $creditnote->creditnoteInvoice->invoiceCustomer->customerCurrency->currencysymbol;
+        $currency = Currency::findOrFail($currencies);
+        $amount_due = $totalbrut - $creditnote->paid;
+        // dd($customer1);
+
+        return view('creditnote.edit', compact('creditnote', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+        $request = CreditNote::findOrFail($id);
+        
+        $request->creditnote_number = Request::get('creditnote_number');
+        $request->invoice_id = Request::get('invoice_id');        
+        $request->creditnotedate = Request::get('creditnotedate');
+        $request->typecode = Request::get('typecode');
+        $request->descriptioncode = Request::get('descriptioncode');
+        $request->paid = Request::get('paid');
+        $request->status = Request::get('status');
+        $tax_id = Request::get('tax_id');
+        $price = Request::get('price');
+        $qty = Request::get('qty');
+        $discount = Request::get('discount');
+        //$request->subtotal = array_sum($price) * array_sum($qty);
+        $request->note = Request::get('note');
+        $request->updated_by = Auth::user()->id;
+        //dd($request->assigned_to);
+
+        $request->save();
+
+        $item_id = Request::get('item_id');
+        //dd($item_id);
+
+        if ($item_id) {
+            $item_id = Request::get('item_id');
+            $item_code = Request::get('item_code');
+            $tax_id = Request::get('tax_id');
+            $price = Request::get('price');
+            $unit_id = Request::get('unit_id');
+            $qty = Request::get('qty');
+            $discount = Request::get('discount');
+
+            //dd($request->all());
+
+            foreach ($item_id as $key => $value) {
+                CreditNoteItem::create([
+                    'creditnote_id' => $id,
+                    'item_id' => $item_id[$key],
+                    'item_code' => $item_code[$key],
+                    'tax_id' => $tax_id[$key],
+                    'unit_id' => $unit_id[$key],
+                    'price' => $price[$key],
+                    'qty' => $qty[$key],
+                    'discount' => $discount[$key],
+                    'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
+                    'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                    'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                    'created_by' => Auth::user()->id,
+                ]);
+            }
+        }else{}
+
+        return redirect()->back()->with('success', 'Invoice updated successfully.');
+        //return redirect()->route('creditnote.index')->with('success', 'Invoice updated successfully.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+        $creditnote = CreditNote::findOrFail($id);
+
+        if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }else{            
+            $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->get();
+            foreach ($creditnoteitems as $creditnoteitem) {
+                $creditnoteitem = InvoiceItem::findOrFail($creditnoteitem->id);
+                //dd($creditnoteitem->id);
+                $creditnoteitem->delete(); 
+            }
+
+            $creditnote->delete();
+            // DB::statement("ALTER TABLE creditnotes AUTO_INCREMENT = 1");
+
+            return redirect()->route('creditnote.index')->with('success', __('Deleted Successfully'));           
+        }        
+    }
+
+    // We get only the fields we need 
+    public function getItems($id)
+    {
+        $items = InvoiceItem::with('invoiceItemID')
+            ->where('invoice_id', $id)
+            ->get()
+            ->map(function ($invoiceItem) {
+                return [
+                    'item_id'   => $invoiceItem->item_id,
+                    'item_name' => optional($invoiceItem->invoiceItemID)->item_name,
+                ];
+            });
+
+        return response()->json($items);
+    }
+}

@@ -89,9 +89,27 @@ class InvoicesController extends Controller
             /*'qty' => 'required|integer|min:1',*/
         ]);
 
-        $invid = Invoice::orderBy('id', 'desc')->max('id');
-        $invnr = '000000' + $invid + 1;
-        //dd($invnr);
+        $lastInvoice = CreditNote::orderBy('id', 'desc')->first();
+
+        if ($lastInvoice) {
+            // Get the last credit note number
+            $currentInvoice = $lastInvoice->invoice_number; // e.g., "INV-000012"
+            
+            // Split prefix and number
+            list($prefix, $number) = explode('-', $currentInvoice);
+            
+            // Increment the number
+            $number = intval($number) + 1;
+            
+            // Pad with 6 digits leading zeros
+            $number = str_pad($number, 6, '0', STR_PAD_LEFT);
+            
+            // Combine to form the new Invoice number
+            $newInvoiceNumber = $prefix . '-' . $number;
+        } else {
+            // If no credit notes exist yet, start with INV-000001
+            $newInvoiceNumber = 'INV-000001';
+        }
 
         $request = new Invoice;
 
@@ -99,7 +117,7 @@ class InvoicesController extends Controller
         $request->supplier_id = Request::get('supplier_id');
         $request->customer_id = Request::get('customer_id');
         $request->project_id = Request::get('project_id');
-        $request->invoice_number = 'INV-' . $invnr;
+        $request->invoice_number = 'INV-' . $newInvoiceNumber;
         $request->status = Request::get('status');
         $request->paid = Request::get('paid');
         $request->invoicedate = Request::get('invoicedate');
@@ -170,10 +188,9 @@ class InvoicesController extends Controller
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $currency = Customer::where('id', $invoice->customer_id)->value('default_currency');
         $amount_due = $invoice->paid - $totalbrut;
 
-        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due'));
     }
 
     /**
@@ -200,24 +217,6 @@ class InvoicesController extends Controller
         $currencies = Customer::where('id', $invoice->customer_id)->value('id');
         $currency = Currency::findOrFail($currencies);
         $amount_due = $invoice->paid - $totalbrut;
-
-        // dd($currency);
-
-        /*$itemid = Item::all(); // Fetch all items to populate the dropdown
-
-        $selectedCode = Request::get('item_id');
-        $description = null;
-        $tax = null;
-        $price = null;
-        $unit = null;
-
-        if ($selectedCode) {
-            $item = Item::where('id', $selectedCode)->first();
-            $description = $item ? $item->item_description : 'Description not found';
-            $tax = $item ? $item->tax_id : 'Tax not found';
-            $price = $item ? $item->price : 'Price not found';
-            $unit = $item ? $item->unit : 'Unit not found';
-        }*/
 
         return view('invoice.edit', compact('invoice','companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'units', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
     }
@@ -310,8 +309,9 @@ class InvoicesController extends Controller
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $amountdue = $invoices->paid - $totalbrut;
 
-        $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut'));
+        $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut', 'amountdue'));
         // return $pdf->download("$invoices->invoice_number.pdf");
         return $pdf->stream("$invoices->invoice_number.pdf");
     }
@@ -325,7 +325,7 @@ class InvoicesController extends Controller
 
         $nextId = Invoice::orderBy('id', 'desc')->max('id');
         $invnr = '000000' + $nextId + 1;
-        $invoicenumber = 'INV-' . $invnr;
+        $invoicenumber = 'INV-' . $invnr . '_copy';
 
         //dd($nextId);
 
@@ -361,33 +361,23 @@ class InvoicesController extends Controller
     public function destroy(string $id)
     {
         //
-        $invoices = Invoice::findOrFail($id);
+        $invoice = Invoice::findOrFail($id);
 
-        //dd($invoices);
-
-        
-
-        if ($invoices->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            
+        if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }else{            
             $invoiceitems = InvoiceItem::where('invoice_id', $id)->get();
             foreach ($invoiceitems as $invoiceitem) {
                 $invoiceitem = InvoiceItem::findOrFail($invoiceitem->id);
                 //dd($invoiceitem->id);
-                $invoiceitem->delete();                
+                $invoiceitem->delete();
             }
 
-            //dd($invoiceitems);
-            $invoices->delete();
+            $invoice->delete();
+            // DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
 
-            DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
-
-        }else{
-        
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
-
+            return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));          
         }
-
-        return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));
     }
 
 }

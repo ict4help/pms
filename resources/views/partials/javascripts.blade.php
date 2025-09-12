@@ -56,22 +56,6 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 
 </script>
 
-<!-- <script type="text/javascript" >
-
-    $('#example').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
-    //columnDefs: [{ width: '20%', targets: 0 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script> -->
-
 <script type="text/javascript" >
 
     $('#example').DataTable({

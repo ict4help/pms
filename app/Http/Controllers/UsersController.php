@@ -9,6 +9,7 @@ use Illuminate\Validation\Rules;
 use App\Models\User;
 use App\Models\Role;
 use App\Models\Team;
+use App\Models\Permission;
 use DB;
 use Auth;
 
@@ -145,7 +146,7 @@ class UsersController extends Controller
 
         }else{
             if (Auth::user()->role_id == '1') {
-                
+                Permission::where('user_id', $id)->delete();
                 $user->delete();
 
             }else{

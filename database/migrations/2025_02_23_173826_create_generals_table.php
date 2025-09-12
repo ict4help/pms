@@ -23,6 +23,13 @@ return new class extends Migration
             $table->string('sitepath', 100);
             $table->string('showdoc', 3);
             $table->string('showdescr', 3);
+            $table->string('show_site_logo', 3);
+            $table->string('show_customer_term', 3);
+            $table->string('show_invoice_note', 3);
+            $table->string('show_company_term', 3);
+            $table->string('show_company_note', 3);
+            $table->string('show_supplier_term', 3);
+            $table->string('show_project_term', 3);            
             $table->string('menustylesheetshowstatus', 8);
             $table->longText('menustylesheetshow');
             $table->longText('menustylesheetnotshow');
@@ -50,6 +57,12 @@ return new class extends Migration
                 'sitepath' => 'https://allinsidemarket.eu',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
+                'show_site_logo' => 'NO',
+                'show_customer_term' => 'NO',
+                'show_invoice_note' => 'NO',
+                'show_company_term' => 'NO',
+                'show_company_note' => 'NO',
+                'show_project_term' => 'NO',                
                 'menustylesheetshowstatus' => 'Enabled',
                 'timezone' => 'UTC',
                 'licenseserverpath' => 'http://pms.allinsidemarket.eu',

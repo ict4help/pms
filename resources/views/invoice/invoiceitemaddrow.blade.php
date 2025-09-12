@@ -40,10 +40,10 @@
                 <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
             </th>
             <th>
-                <input type="number" step="any" min="0" max="15" name="qty[]" id="qtyItem" class="form-control qty" aria-label="qtyItem" required>
+                <input type="number" step="any" min="0" name="qty[]" id="qtyItem" class="form-control qty" aria-label="qtyItem" required>
             </th>
             <th>
-                <input type="number" step="any" min="0" max="5" value="0" name="discount[]" id="discountItem" class="form-control discount" aria-label="discountItem" required>
+                <input type="number" step="any" min="0" value="0" name="discount[]" id="discountItem" class="form-control discount" aria-label="discountItem" required>
             </th>
             <th>
                 <input type="text" class="form-control subtotal" name="subtotal[]" disabled>
