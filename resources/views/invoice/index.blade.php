@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', __('Invoice'))
+
 @section('content')
 
 @php 
@@ -9,8 +11,6 @@
 @endphp
 
 @if(Invoice::isUser())
-
-<title>{{ __('Invoice | View') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

@@ -113,25 +113,6 @@ class CreditNotesController extends Controller
         $discount = Request::get('discount');
         $ids = CreditNote::orderBy('id', 'desc')->max('id');
 
-        //dd($request->all());
-
-        /*foreach ($validated['item_id'] as $key => $value) {
-            CreditNoteItem::create([
-                'creditnote_id' => $ids,
-                'item_id' => $item_id[$key],
-                'item_code' => $item_code[$key],
-                'tax_id' => $tax_id[$key],
-                'unit_id' => $unit_id[$key],
-                'price' => $price[$key],
-                'qty' => $qty[$key],
-                'discount' => $discount[$key],
-                'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
-                'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
-                'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
-                'created_by' => Auth::user()->id,
-            ]);
-        }*/
-
         foreach ($validated['item_id'] as $key => $value) {
             CreditNoteItem::create([
                 'creditnote_id' => $ids,
@@ -149,8 +130,8 @@ class CreditNotesController extends Controller
             ]);
         }
 
-        return redirect()->back()->with('success', 'Invoice updated successfully.');
-        //return redirect()->route('creditnote.index')->with('success', 'Invoice updated successfully.');
+        // return redirect()->back()->with('success', 'Invoice updated successfully.');
+        return redirect()->route('creditnote.index')->with('success', 'Invoice updated successfully.');
     }
 
     /**
@@ -159,6 +140,23 @@ class CreditNotesController extends Controller
     public function show(string $id)
     {
         //
+        $creditnote = CreditNote::findOrFail($id);
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
+        $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->get();
+        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customer1 = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
+        $customersid = Customer::findOrFail($customer1);        
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+        $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+        $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $currencies = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
+        // $currencies = $creditnote->creditnoteInvoice->invoiceCustomer->customerCurrency->currencysymbol;
+        $currency = Currency::findOrFail($currencies);
+        $amount_due = $totalbrut - $creditnote->paid;
+        // dd($customer1);
+
+        return view('creditnote.show', compact('creditnote', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
     }
 
     /**
@@ -168,6 +166,9 @@ class CreditNotesController extends Controller
     {
         //
         $creditnote = CreditNote::findOrFail($id);
+        if ($creditnote->status == 'Closed') {
+            return redirect()->back()->with('erroroops', 'Cannot be edited as long as the status is Closed!');
+        }
         $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
         $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->get();
         $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
@@ -244,8 +245,8 @@ class CreditNotesController extends Controller
             }
         }else{}
 
-        return redirect()->back()->with('success', 'Invoice updated successfully.');
-        //return redirect()->route('creditnote.index')->with('success', 'Invoice updated successfully.');
+        // return redirect()->back()->with('success', 'Invoice updated successfully.');
+        return redirect()->route('creditnote.index')->with('success', 'Invoice updated successfully.');
     }
 
     /**
@@ -300,8 +301,7 @@ class CreditNotesController extends Controller
         $invoiceAmount = $invoice->invoiceItems->sum('totalbrut');
         // $remainAmount  = $invoiceAmount - ($invoice->paid ?? 0);
         if ($creditAmount) {
-            $diffInvoiceCredit  = $invoiceAmount - $creditAmount;
-            $remainAmount  = $invoiceAmount - $diffInvoiceCredit - $invoice->paid;
+            $remainAmount  = $invoiceAmount - $creditAmount - $invoice->paid;
         }else{
             $remainAmount  = $invoiceAmount - $invoice->paid;
         }        
@@ -338,8 +338,7 @@ class CreditNotesController extends Controller
         $creditAmount = Request::get('amountcredit');
         $invoicepaid = Request::get('paid');
         if ($creditAmount) {
-            $diffInvoiceCredit  = $invoiceAmount - $creditAmount;
-            $invoice->paid = $invoicepaid + $diffInvoiceCredit;
+            $invoice->paid = $invoicepaid + $creditAmount;
         }else{
             $invoice->paid  = $invoicepaid;
         }

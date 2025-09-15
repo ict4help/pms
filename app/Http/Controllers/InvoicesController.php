@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Models\Item;
 use App\Models\Unit;
 use App\Models\Currency;
+use App\Models\CreditNote;
 use DB;
 use Auth;
 
@@ -183,8 +184,8 @@ class InvoicesController extends Controller
             ]);
         }
 
-        return redirect()->back()->with('success', 'Invoice created successfully.');
-        //return redirect()->route('invoice.index')->with('success', 'Invoice created successfully.');
+        // return redirect()->back()->with('success', 'Invoice created successfully.');
+        return redirect()->route('invoice.index')->with('success', 'Invoice created successfully.');
     }
 
     /**
@@ -209,7 +210,9 @@ class InvoicesController extends Controller
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
         $amount_due = $invoice->paid - $totalbrut;
 
-        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due'));
+        $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+
+        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes'));
     }
 
     /**
@@ -304,8 +307,8 @@ class InvoicesController extends Controller
             }
         }else{}
 
-        return redirect()->back()->with('success', 'Invoice updated successfully.');
-        //return redirect()->route('invoice.index')->with('success', 'Invoice updated successfully.');
+        // return redirect()->back()->with('success', 'Invoice updated successfully.');
+        return redirect()->route('invoice.index')->with('success', 'Invoice updated successfully.');
     }
 
     public function generatePDF(string $id)
@@ -381,22 +384,28 @@ class InvoicesController extends Controller
     {
         //
         $invoice = Invoice::findOrFail($id);
+        $creditnote = CreditNote::where('invoice_id', $id)->value('id');
+        // dd($creditnote);
 
-        if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
-        }else{            
-            $invoiceitems = InvoiceItem::where('invoice_id', $id)->get();
-            foreach ($invoiceitems as $invoiceitem) {
-                $invoiceitem = InvoiceItem::findOrFail($invoiceitem->id);
-                //dd($invoiceitem->id);
-                $invoiceitem->delete();
+        if ($creditnote > 0) {
+            return redirect()->back()->with('erroroops', __('Delete record is not allowed since exist Credit Notes attached to Invoice!'));
+        }else{
+            if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+                return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            }else{            
+                $invoiceitems = InvoiceItem::where('invoice_id', $id)->get();
+                foreach ($invoiceitems as $invoiceitem) {
+                    $invoiceitem = InvoiceItem::findOrFail($invoiceitem->id);
+                    //dd($invoiceitem->id);
+                    $invoiceitem->delete();
+                }
+
+                $invoice->delete();
+                // DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
+
+                return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));          
             }
-
-            $invoice->delete();
-            // DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
-
-            return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));          
-        }
+        }        
     }
 
 }

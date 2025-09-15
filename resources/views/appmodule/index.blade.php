@@ -1,11 +1,8 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('Module'))
 
-@php 
-use App\Models\Module;
-use Illuminate\Support\Str;
-@endphp
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 

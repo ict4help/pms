@@ -22,7 +22,7 @@ class CreditNote extends Model
 
     public function creditnoteItemID()
     {
-        return $this->hasMany(CreditNoteItem::class, 'id');
+        return $this->hasMany(CreditNoteItem::class, 'creditnote_id');
     }
 
     public function creditnoteInvoice()

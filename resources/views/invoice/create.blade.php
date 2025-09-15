@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Invoice | Create'))
+
 @section('content')
 
-<?php use App\Models\Invoice;?>
-
-@if(Invoice::isAdmin())
+@if(App\Models\Invoice::isAdmin())
 
 <title>{{ __('Invoice') }}</title>
 

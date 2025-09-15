@@ -1,22 +1,19 @@
 @extends('layouts.app')
 
+@section('title', __('Invoice | View'))
+
 @section('content')
 
-<?php use App\Models\Invoice;?>
-
-@if(Invoice::isUser())
-
-<title>{{ __('Invoice') }}</title>
+@if(App\Models\Invoice::isAdmin())
 
 <div class="container-fluid shadow p-4 text-start"> 
 
     <div class="text-left fs-4"><b>{{ __('Invoice') }} | {{ __('View') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
 
     <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Invoice Details<hr>
+        <div class="col-lg-3 text-center mb-2">Invoice Details<hr>
             <div class="border p-2 align-items-start">
                 <div class="row">
-
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="companyId">{{ __('Company') }}</label>
                         <select class="form-select" name="company_id" id="companyId" aria-label="companyId" disabled>
@@ -136,136 +133,147 @@
                 <a href="{{ route('invoice.index') }}" class="btn btn-sm btn-danger">Cancel</a>
         </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Item Details<hr>
+        <div class="col-lg-9 text-center">Item Details<hr>
             <div class="border p-2 align-items-start mb-2">
                 <div class="row">
-                    <div class="col-sm-12 p-4 mb-2">
-                        
-                        @include('invoice.invoiceitem')
-                        
+                    <div class="p-4 mb-2">                        
+                        @include('invoice.invoiceitem')                        
                     </div>
                 </div><hr>
 
-                @if($customersid->default_currency == 'Before')
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        Subtotal:
+                <div class="row p-4">
+                    <div class="col-md-6">Payments<hr>
+                        <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#creditnote" type="button" role="tab">
+                                    Credit Note
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#invoice" type="button" role="tab">
+                                    Invoice
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="creditnote" role="tabpanel">
+                                @include('invoice.payment_creditnote')
+                            </div>
+                            <div class="tab-pane fade" id="invoice" role="tabpanel">
+                                Invoice Payment
+                            </div>
+                        </div><hr>
                     </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalnet }}
+                    <div class="col-md-6">Total Detail<hr>
+                        @if($customersid->default_currency == 'Before')
+                        <div class="row">
+                            <div class="col-sm-6 p-4 mb-2">
+                                Subtotal:
+                            </div>
+                            <div class="col-sm-6 p-4 mb-2 border-bottom">
+                                {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalnet }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-10 p-4 mb-2 text-end">
+                                VAT:
+                            </div>
+                            <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
+                                {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalvat }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-10 p-4 mb-2 text-end">
+                                Total:
+                            </div>
+                            <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
+                                {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalbrut }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-10 p-4 mb-2 text-end">
+                                Paid:
+                            </div>
+                            <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
+                                {{ $customersid->customerCurrency['currencysymbol'] }} {{ $invoice->paid }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-10 p-4 mb-2 text-end">
+                                Amount Due:
+                            </div>
+                            <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
+                                {{ $customersid->customerCurrency['currencysymbol'] }} {{ $amount_due }}
+                            </div>
+                        </div>
+                        @else
+                        <div class="row">
+                            <div class="col-6 p-4 mb-2 text-end">
+                                Subtotal:
+                            </div>
+                            <div class="col-6 p-4 mb-2 text-start border-bottom">
+                                {{ $totalnet }} {{ $customersid->customerCurrency['currencysymbol'] }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 p-4 mb-2 text-end">
+                                VAT:
+                            </div>
+                            <div class="col-6 p-4 mb-2 text-start border-bottom">
+                                {{ $totalvat }} {{ $customersid->customerCurrency['currencysymbol'] }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 p-4 mb-2 text-end">
+                                <b>Total:</b>
+                            </div>
+                            <div class="col-6 p-4 mb-2 text-start border-bottom">
+                                <b>{{ $totalbrut }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 p-4 mb-2 text-end">
+                                Paid:
+                            </div>
+                            <div class="col-6 p-4 mb-2 text-start border-bottom">
+                                {{ $invoice->paid }} {{ $customersid->customerCurrency['currencysymbol'] }}
+                            </div>
+                        </div>                
+                        <div class="row">
+                            @if($amount_due < 0)
+                                <div class="col-6 p-4 mb-2 text-end text-danger">
+                                    <b>Amount Due:</b>
+                                </div>
+                                <div class="col-6 p-4 mb-2 text-start text-danger border-bottom">
+                                    <b>{{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
+                                </div>
+                            @elseif($amount_due > 0)
+                                <div class="col-6 p-4 mb-2 text-end text-warning">
+                                    <b>You own money:</b>
+                                </div>
+                                <div class="col-6 p-4 mb-2 text-start text-warning border-bottom">
+                                    <b>{{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
+                                </div>
+                            @elseif($amount_due == 0)
+                                <div class="col-6 p-4 mb-2 text-end text-success">
+                                    <b>Amount Due:</b>
+                                </div>
+                                <div class="col-6 p-4 mb-2 text-start text-success border-bottom">
+                                    <b>{{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
+                                </div>
+                            @endif
+                        </div>
+                        @endif
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        VAT:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalvat }}
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        Total:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $totalbrut }}
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        Paid:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $invoice->paid }}
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        Amount Due:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $customersid->customerCurrency['currencysymbol'] }} {{ $amount_due }}
-                    </div>
-                </div>
-                @else
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        Subtotal:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $totalnet }} {{ $customersid->customerCurrency['currencysymbol'] }}
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        VAT:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $totalvat }} {{ $customersid->customerCurrency['currencysymbol'] }}
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        <b>Total:</b>
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        <b>{{ $totalbrut }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        Paid:
-                    </div>
-                    <div class="col-sm-2 p-4 mb-2 text-end border-bottom">
-                        {{ $invoice->paid }} {{ $customersid->customerCurrency['currencysymbol'] }}
-                    </div>
-                </div>                
-                <div class="row">
-                    <div class="col-sm-10 p-4 mb-2 text-end">
-                        <b>Amount Due:</b>
-                    </div>
-                    @if($amount_due > 0)
-                    <div class="col-sm-2 p-4 mb-2 text-end text-warning border-bottom">                        
-                        <b>You own money = {{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
-                    @elseif($amount_due == 0)
-                    <div class="col-sm-2 p-4 mb-2 text-end text-success border-bottom"> 
-                        <b style="text-bg-primary">{{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
-                    </div>
-                    @else
-                    <div class="col-sm-2 p-4 mb-2 text-end text-danger border-bottom"> 
-                        <b style="text-bg-primary"> {{ $amount_due }} {{ $customersid->customerCurrency['currencysymbol'] }}</b>
-                    </div>
-                    @endif
-                </div>
-                @endif
             </div>
         </div>
     </div>
-
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
     Forbiden access on this page. Please contact the Admin!
     </div>
 @endif
-@stop
-
-@section('javascript')
-
-<script type="text/javascript">
-
-    $('#invoiceInvoiceItem').DataTable({
-        layout: {
-          topStart: {
-              buttons: ['copy', 'csv', 'excel', 'print']
-          }
-        },
-        scrollX: true,
-        responsive: true,
-        columnDefs: [{ width: '6%', targets: 0 }, { width: '20%', targets: 1 }, { width: '20%', targets: 2 }, { width: '6%', targets: 3 }, { width: '6%', targets: 4 }, { width: '6%', targets: 5 }, { width: '6%', targets: 6 }, { width: '6%', targets: 7 }] //the width of an column (e.g. 0 is first one)
-
-    });
-
-</script>
-
 @stop

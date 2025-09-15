@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Credit Note | Create'))
+
 @section('content')
 
-<?php use App\Models\CreditNote;?>
-
-@if(CreditNote::isAdmin())
-
-<title>{{ __('Credit Note | Create') }}</title>
+@if(App\Models\CreditNote::isAdmin())
 
 <div class="container-fluid shadow p-4 text-start"> 
 

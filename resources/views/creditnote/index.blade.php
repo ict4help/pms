@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', __('Credit Note'))
+
 @section('content')
 
 @php
@@ -8,9 +10,9 @@
     use Carbon\Carbon as Carbon;
 @endphp
 
-@if(CreditNote::isUser())
+@section('content')
 
-<title>{{ __('CreditNote | View') }}</title>
+@if(CreditNote::isAdmin())
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

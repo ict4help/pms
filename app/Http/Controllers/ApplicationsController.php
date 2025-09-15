@@ -138,34 +138,6 @@ class ApplicationsController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
-     */
-    public function adminIndex()
-    {
-        //
-        $applications = Application::where('id', 'appparent_id')->orderBy('appposition', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-
-        return view('application.admin', compact('applications', 'iconview', 'iconedit', 'icondelete'));
-    }
-
-    /**
-     * Display a listing of the resource.
-     */
-    public function developIndex()
-    {
-        //
-        $applications = Application::where('id', 'appparent_id')->orderBy('appposition', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-
-        return view('application.develop', compact('applications', 'iconview', 'iconedit', 'icondelete'));
-    }
-
-    /**
      * Rearrange the menu possition items
      */
     public function reorder()

@@ -1,345 +1,338 @@
 @extends('layouts.app')
 
+@section('title', __('Invoice | Edit'))
+
 @section('content')
 
-<?php use App\Models\Invoice;?>
-
-@if(Invoice::isAdmin())
-
-<title>{{ __('Invoice') }}</title>
+@if(App\Models\Invoice::isAdmin())
 
 <div class="container-fluid shadow p-4 text-start"> 
 
     <div class="text-left fs-4"><b>{{ __('Invoice') }} | {{ __('Edit') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('invoice.update', $invoice->id) }}">
-    @csrf
-    @method('PUT')
+        @csrf
+        @method('PUT')
 
-    <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>
-            <div class="border p-2 align-items-start">
-                <div class="row">
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>
+                <div class="border p-2 align-items-start">
+                    <div class="row">
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="companyId">{{ __('Company') }}</label>
+                            <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+                                @foreach($companies as $company)
+                                    <option value="{{ $company->id }}"
+                                        @if($company->id == $invoice->invoiceCompany['id']) selected @endif>
+                                        {{ $company->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="companyId">{{ __('Company') }}</label>
-                        <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
-                            @foreach($companies as $company)
-                                <option value="{{ $company->id }}"
-                                    @if($company->id == $invoice->invoiceCompany['id']) selected @endif>
-                                    {{ $company->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="supplierId">{{ __('Supplier') }}</label>
+                            <select class="form-select" name="supplier_id" id="supplierId" aria-label="supplierId" required>
+                                @foreach($suppliers as $supplier)
+                                    <option value="{{ $supplier->id }}"
+                                        @if($supplier->id == $invoice->invoiceSupplier['id']) selected @endif>
+                                        {{ $supplier->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="supplierId">{{ __('Supplier') }}</label>
-                        <select class="form-select" name="supplier_id" id="supplierId" aria-label="supplierId" required>
-                            @foreach($suppliers as $supplier)
-                                <option value="{{ $supplier->id }}"
-                                    @if($supplier->id == $invoice->invoiceSupplier['id']) selected @endif>
-                                    {{ $supplier->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="customerID">{{ __('Customer') }}</label>
+                            <select class="form-select" name="customer_id" id="customerID" aria-label="customerID" required>
+                                @foreach($customers as $customer)
+                                    <option value="{{ $customer->id }}"
+                                        @if($customer->id == $invoice->invoiceCustomer['id']) selected @endif>
+                                        {{ $customer->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="customerID">{{ __('Customer') }}</label>
-                        <select class="form-select" name="customer_id" id="customerID" aria-label="customerID" required>
-                            @foreach($customers as $customer)
-                                <option value="{{ $customer->id }}"
-                                    @if($customer->id == $invoice->invoiceCustomer['id']) selected @endif>
-                                    {{ $customer->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="projectID">{{ __('Project') }}</label>
+                            <select class="form-select" name="project_id" id="projectID" aria-label="projectID" required>
+                                @foreach($projects as $project)
+                                    <option value="{{ $project->id }}"
+                                        @if($project->id == $invoice->invoiceProject['id']) selected @endif>
+                                        {{ $project->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="projectID">{{ __('Project') }}</label>
-                        <select class="form-select" name="project_id" id="projectID" aria-label="projectID" required>
-                            @foreach($projects as $project)
-                                <option value="{{ $project->id }}"
-                                    @if($project->id == $invoice->invoiceProject['id']) selected @endif>
-                                    {{ $project->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="invoiceNumber">{{ __('Invoice Number') }}</label>
+                            <input type="text" name="invoice_number" value="{{ $invoice->invoice_number }}" id="invoiceNumber" class="form-control" aria-label="invoiceNumber" readonly>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="invoiceNumber">{{ __('Invoice Number') }}</label>
-                        <input type="text" name="invoice_number" value="{{ $invoice->invoice_number }}" id="invoiceNumber" class="form-control" aria-label="invoiceNumber" readonly>
-                    </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="invoiceDate">{{ __('Invoice Date') }}</label>
+                            <input type="date" name="invoicedate" value="{{ $invoice->invoicedate }}" id="invoiceDate" class="form-control" aria-label="invoiceDate" required>
+                        </div>
 
-                    <div class="col-sm-6 mb-4">
-                        <label class="input-group mb-1" for="invoiceDate">{{ __('Invoice Date') }}</label>
-                        <input type="date" name="invoicedate" value="{{ $invoice->invoicedate }}" id="invoiceDate" class="form-control" aria-label="invoiceDate" required>
-                    </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="dueDate">{{ __('Due Date') }}</label>
+                            <input type="date" name="duedate" value="{{ $invoice->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" required>
+                        </div>
 
-                    <div class="col-sm-6 mb-4">
-                        <label class="input-group mb-1" for="dueDate">{{ __('Due Date') }}</label>
-                        <input type="date" name="duedate" value="{{ $invoice->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" required>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="InvoiceTypeCode">{{ __('Invoice Type Code') }}</label>
+                            <select class="form-select" name="typecode" id="InvoiceTypeCode" aria-label="InvoiceTypeCode" required>
+                                @php
+                                    $typecode1 = [
+                                        '380' => 'Sales invoice',
+                                        '381' => 'Cancellation invoice or credit note',
+                                        '384' => 'Corrected invoice',
+                                        '389' => 'Self-invoice',
+                                        '751' => 'Self-invoice',
+                                    ];
+                                @endphp
+                                @foreach ($typecode1 as $typecode => $description)
+                                    <option value="{{ $typecode }}" {{ $invoice->typecode === $typecode ? 'selected' : '' }}>
+                                        {{ $typecode }} - {{ __($description) }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="InvoiceTypeCode">{{ __('Invoice Type Code') }}</label>
-                        <select class="form-select" name="typecode" id="InvoiceTypeCode" aria-label="InvoiceTypeCode" required>
-                            @php
-                                $typecode1 = [
-                                    '380' => 'Sales invoice',
-                                    '381' => 'Cancellation invoice or credit note',
-                                    '384' => 'Corrected invoice',
-                                    '389' => 'Self-invoice',
-                                    '751' => 'Self-invoice',
-                                ];
-                            @endphp
-                            @foreach ($typecode1 as $typecode => $description)
-                                <option value="{{ $typecode }}" {{ $invoice->typecode === $typecode ? 'selected' : '' }}>
-                                    {{ $typecode }} - {{ __($description) }}
-                                </option>
-                            @endforeach            
-                        </select>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="DescriptionCode">{{ __('Description Code') }}</label>
+                            <select class="form-select" name="descriptioncode" id="DescriptionCode" aria-label="DescriptionCode" required>
+                                @php
+                                    $descriptioncode1 = [
+                                        '3' => 'Invoice issue date',
+                                        '35' => 'Actual delivery date',
+                                        '432' => 'Payment date',
+                                    ];
+                                @endphp
+                                @foreach ($descriptioncode1 as $descriptioncode => $description)
+                                    <option value="{{ $descriptioncode }}" {{ $invoice->descriptioncode === $descriptioncode ? 'selected' : '' }}>
+                                        {{ $descriptioncode }} - {{ __($description) }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="DescriptionCode">{{ __('Description Code') }}</label>
-                        <select class="form-select" name="descriptioncode" id="DescriptionCode" aria-label="DescriptionCode" required>
-                            @php
-                                $descriptioncode1 = [
-                                    '3' => 'Invoice issue date',
-                                    '35' => 'Actual delivery date',
-                                    '432' => 'Payment date',
-                                ];
-                            @endphp
-                            @foreach ($descriptioncode1 as $descriptioncode => $description)
-                                <option value="{{ $descriptioncode }}" {{ $invoice->descriptioncode === $descriptioncode ? 'selected' : '' }}>
-                                    {{ $descriptioncode }} - {{ __($description) }}
-                                </option>
-                            @endforeach            
-                        </select>
-                    </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="statusInvoice">{{ __('Status') }}</label>
+                            <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required>
+                                @php
+                                    $status1 = ['Draft', 'Overdue', 'Unpaid', 'Paid', 'Cancelled'];
+                                @endphp
+                                @foreach ($status1 as $status)
+                                    <option value="{{ $status }}" {{ $invoice->status === $status ? 'selected' : '' }}>
+                                        {{ $status }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
 
-                    <div class="col-sm-6 mb-4">
-                        <label class="input-group mb-1" for="statusInvoice">{{ __('Status') }}</label>
-                        <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required>
-                            @php
-                                $status1 = ['Draft', 'Overdue', 'Unpaid', 'Paid', 'Cancelled'];
-                            @endphp
-                            @foreach ($status1 as $status)
-                                <option value="{{ $status }}" {{ $invoice->status === $status ? 'selected' : '' }}>
-                                    {{ $status }}
-                                </option>
-                            @endforeach            
-                        </select>
-                    </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="paidInvoice">{{ __('Paid Amount') }}</label>
+                            <input type="number" step="0.01" name="paid" value="{{ $invoice->paid }}" id="paidInvoice" class="form-control" aria-label="paidInvoice" readonly>
+                        </div>
 
-                    <div class="col-sm-6 mb-4">
-                        <label class="input-group mb-1" for="paidInvoice">{{ __('Paid Amount') }}</label>
-                        <input type="number" step="0.01" name="paid" value="{{ $invoice->paid }}" id="paidInvoice" class="form-control" aria-label="paidInvoice" required>
-                    </div>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="assignedTo">{{ __('Assigned To') }}</label>
+                            <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}"
+                                        @if($user->id == $invoice->invoiceAssigned['id']) selected @endif>
+                                        {{ $user->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="assignedTo">{{ __('Assigned To') }}</label>
-                        <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required>
-                            @foreach($users as $user)
-                                <option value="{{ $user->id }}"
-                                    @if($user->id == $invoice->invoiceAssigned['id']) selected @endif>
-                                    {{ $user->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="col-sm-12 mb-4">
-                        <label class="input-group mb-1" for="noteInvoice">{{ __('Note') }}</label>
-                        <textarea type="textarea" name="note" id="noteInvoice" class="form-control" aria-label="noteInvoice" placeholder="This will be visible in the Invoice footer page." required rows="5">{{ $invoice->note }}</textarea>
+                        <div class="col-sm-12 mb-4">
+                            <label class="input-group mb-1" for="noteInvoice">{{ __('Note') }}</label>
+                            <textarea type="textarea" name="note" id="noteInvoice" class="form-control" aria-label="noteInvoice" placeholder="This will be visible in the Invoice footer page." required rows="5">{{ $invoice->note }}</textarea>
+                        </div>
                     </div>
                 </div>
+                <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
+                <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">Cancel</a> -->
+                <a href="{{ route('invoice.index') }}" class="btn btn-sm btn-danger">Cancel</a>
             </div>
-            <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
-            <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">Cancel</a> -->
-            <a href="{{ route('invoice.index') }}" class="btn btn-sm btn-danger">Cancel</a>
-        </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Add Items<hr>
-            <div class="border p-2 align-items-start mb-2">
-                <div class="row">
-                    <div class="col-sm-12 p-4 mb-2">
-                        <button type="button" name="add" id="add" class="btn btn-success"><i class="bi bi-plus-square"></i></button>
-                        <table id="exampleInvoiceItemAddRow" class="display" style="width:100%">
-                            <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>Item</th>
-                                    <th>Code</th>
-                                    <th>Tax %</th>                                    
-                                    <th>Price</th>
-                                    <th>Unit</th>
-                                    <th>QTY</th>
-                                    <th>Discount</th>
-                                    <th>Subtotal</th>
-                                    <th>VAT</th>
-                                    <th>Total</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            </tbody>
-                        </table>               
-                    </div>
-                </div>
-
-                <div class="row p-4">
-                    <div class="col-sm-6">Before Update<hr>
-                        @if($customersid->currency_position == 'Before')
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                Subtotal:
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency->currencysymbol }} {{ $totalnet }}
-                                <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
-                            </div>
+            <div class="col-sm-12 col-md-12 col-lg-9 col-xlg-9 text-center">Add Items<hr>
+                <div class="border p-2 align-items-start mb-2">
+                    <div class="row">
+                        <div class="col-sm-12 p-4 mb-2">
+                            <button type="button" name="add" id="add" class="btn btn-success"><i class="bi bi-plus-square"></i></button>
+                            <table id="exampleInvoiceItemAddRow" class="display" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Item</th>
+                                        <th>Code</th>
+                                        <th>Tax %</th>                                    
+                                        <th>Price</th>
+                                        <th>Unit</th>
+                                        <th>QTY</th>
+                                        <th>Discount</th>
+                                        <th>Subtotal</th>
+                                        <th>VAT</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>               
                         </div>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                VAT:
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency->currencysymbol }} {{ $totalvat }}
-                                <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                Total:
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency->currencysymbol }} {{ $totalbrut }}
-                                <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
-                            </div>
-                        </div>
-                        @else
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                Subtotal:
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $totalnet }} {{ $currency->currencysymbol }}
-                                <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                VAT:
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $totalvat }} {{ $currency->currencysymbol }}
-                                <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                Total:
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $totalbrut }} {{ $currency->currencysymbol }}
-                                <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
-                            </div>
-                        </div>
-                        @endif
                     </div>
 
-                    <div class="col-sm-6">After Update<hr>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                <label>Subtotal:</label>
+                    <div class="row p-4">
+                        <div class="col-sm-6">Before Update<hr>
+                            @if($customersid->currency_position == 'Before')
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    Subtotal:
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
+                                    {{ $currency->currencysymbol }} {{ $totalnet }}
+                                    <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
+                                </div>
                             </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start">
-                                <input type="text" id="totalnetupdated" class="text-end totalnetupdated" readonly>
-                                + {{ $totalnet }} <input type="text" id="totalNetInvoice" class="text-end totalNetInvoice" readonly>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    VAT:
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
+                                    {{ $currency->currencysymbol }} {{ $totalvat }}
+                                    <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
+                                </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                <label>VAT:</label>
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start">
-                                <input type="text" id="totalvatupdated" class="text-end totalvatupdated" readonly>
-                                + {{ $totalvat }} <input type="text" id="totalVATInvoice" class="text-end totalVATInvoice" readonly>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                <label>Total:</label>
-                            </div>
-                            <div class="col-sm-6 p-4 mb-2 text-start">
-                                <input type="text" id="totalbrutupdated" class="text-end totalbrutupdated" readonly>
-                                + {{ $totalbrut }} <input type="text" id="totalBrutInvoice" class="text-end text-white bg-success totalBrutInvoice" readonly>
-                            </div>
-                        </div>
-
-                        @if($customersid->currency_position == 'Before')
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                <b>Amount Due:</b>
-                            </div>
-                            @if($amount_due > 0)
-                            <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
-                                <b>You own money ={{ $currency->currencysymbol }} {{ $amount_due }}</b>
-                            @elseif($amount_due == 0)
-                            <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
-                                <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    Total:
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
+                                    {{ $currency->currencysymbol }} {{ $totalbrut }}
+                                    <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
+                                </div>
                             </div>
                             @else
-                            <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                                <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    Subtotal:
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
+                                    {{ $totalnet }} {{ $currency->currencysymbol }}
+                                    <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    VAT:
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
+                                    {{ $totalvat }} {{ $currency->currencysymbol }}
+                                    <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    Total:
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
+                                    {{ $totalbrut }} {{ $currency->currencysymbol }}
+                                    <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
+                                </div>
                             </div>
                             @endif
                         </div>
-                        @else           
-                        <div class="row">
-                            <div class="col-sm-6 p-4 mb-2 text-end">
-                                <b>Amount Due:</b>
+
+                        <div class="col-sm-6">After Update<hr>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    <label>Subtotal:</label>
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start">
+                                    <input type="text" id="totalnetupdated" class="text-end totalnetupdated" readonly>
+                                    + {{ $totalnet }} <input type="text" id="totalNetInvoice" class="text-end totalNetInvoice" readonly>
+                                </div>
                             </div>
-                            @if($amount_due > 0)
-                            <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
-                                <b>You own money = {{ $amount_due }} {{ $currency->currencysymbol }}</b>
-                            @elseif($amount_due == 0)
-                            <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
-                                <b style="text-bg-primary">{{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    <label>VAT:</label>
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start">
+                                    <input type="text" id="totalvatupdated" class="text-end totalvatupdated" readonly>
+                                    + {{ $totalvat }} <input type="text" id="totalVATInvoice" class="text-end totalVATInvoice" readonly>
+                                </div>
                             </div>
-                            @else
-                            <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                                <b style="text-bg-primary"> {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    <label>Total:</label>
+                                </div>
+                                <div class="col-sm-6 p-4 mb-2 text-start">
+                                    <input type="text" id="totalbrutupdated" class="text-end totalbrutupdated" readonly>
+                                    + {{ $totalbrut }} <input type="text" id="totalBrutInvoice" class="text-end text-white bg-success totalBrutInvoice" readonly>
+                                </div>
+                            </div>
+
+                            @if($customersid->currency_position == 'Before')
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    <b>Amount Due:</b>
+                                </div>
+                                @if($amount_due > 0)
+                                <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
+                                    <b>You own money ={{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                </div>
+                                @elseif($amount_due == 0)
+                                <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
+                                    <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                </div>
+                                @else
+                                <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
+                                    <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                </div>
+                                @endif
+                            </div>
+                            @else           
+                            <div class="row">
+                                <div class="col-sm-6 p-4 mb-2 text-end">
+                                    <b>Amount Due:</b>
+                                </div>
+                                @if($amount_due > 0)
+                                <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
+                                    <b>You own money = {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                </div>
+                                @elseif($amount_due == 0)
+                                <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
+                                    <b style="text-bg-primary">{{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                </div>
+                                @else
+                                <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
+                                    <b style="text-bg-primary"> {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                </div>
+                                @endif
                             </div>
                             @endif
                         </div>
-                        @endif
                     </div>
                 </div>
             </div>
         </div>
-    </div>    
-
     </form>
 
     <div class="col-sm-12 col-md-12 col-lg-12 col-xlg-12 text-center">Item Details<hr>
         <div class="border p-2 align-items-start mb-2">
             <div class="row">
-                <div class="col-sm-12 p-4 mb-2">
-                    
-                    @include('invoice.invoiceitem')
-
-                    <!-- <button type="button" name="add" id="add" class="btn btn-success"><i class="bi bi-plus-square"></i></button> -->
-                    
+                <div class="col-sm-12 p-4 mb-2">                    
+                    @include('invoice.invoiceitem')                    
                 </div>
             </div>
         </div>
     </div>
-
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">

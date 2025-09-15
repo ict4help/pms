@@ -282,12 +282,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/projectSelection', [ProjectsController::class, 'indexSelection'])->name('project.indexSelection');
     Route::post('project_mass_destroy', [ProjectsController::class, 'massDestroy'])->name('project.mass_destroy');
 
-    //Admin Menu
-    Route::get('/adminmenu/', 'App\Http\Controllers\ApplicationsController@adminIndex')->name('admin.index');
-
-    //Develop Menu
-    Route::get('/developmenu/', 'App\Http\Controllers\ApplicationsController@developIndex')->name('develop.index');
-
     //Invoice
     Route::resource('invoice', 'App\Http\Controllers\InvoicesController');
     Route::get('/invoiceSelection', [InvoicesController::class, 'indexSelection'])->name('invoice.indexSelection');
