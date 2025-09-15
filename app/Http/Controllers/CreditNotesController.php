@@ -90,7 +90,7 @@ class CreditNotesController extends Controller
         $request->creditnotedate = Request::get('creditnotedate');
         $request->typecode = Request::get('typecode');
         $request->descriptioncode = Request::get('descriptioncode');
-        $request->paid = Request::get('paid');
+        // $request->paid = Request::get('paid');
         $request->status = Request::get('status');
         $tax_id = Request::get('tax_id');
         $price = Request::get('price');
@@ -99,6 +99,7 @@ class CreditNotesController extends Controller
         //$request->subtotal = array_sum($price) * array_sum($qty);
         $request->note = Request::get('note');
         $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
         //dd($request->assigned_to);
 
         $request->save();
@@ -114,7 +115,7 @@ class CreditNotesController extends Controller
 
         //dd($request->all());
 
-        foreach ($validated['item_id'] as $key => $value) {
+        /*foreach ($validated['item_id'] as $key => $value) {
             CreditNoteItem::create([
                 'creditnote_id' => $ids,
                 'item_id' => $item_id[$key],
@@ -127,6 +128,23 @@ class CreditNotesController extends Controller
                 'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
                 'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
                 'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                'created_by' => Auth::user()->id,
+            ]);
+        }*/
+
+        foreach ($validated['item_id'] as $key => $value) {
+            CreditNoteItem::create([
+                'creditnote_id' => $ids,
+                'item_id' => $item_id[$key],
+                'item_code' => $item_code[$key],
+                'tax_id' => $tax_id[$key],
+                'unit_id' => $unit_id[$key],
+                'price' => $price[$key],
+                'qty' => $qty[$key],
+                'discount' => $discount[$key],
+                'totalnet' => $discount[$key],
+                'totalbrut' => $discount[$key] + (($discount[$key]) * ($tax_id[$key]/100)),
+                'totalvat' => (($discount[$key]) * ($tax_id[$key]/100)),
                 'created_by' => Auth::user()->id,
             ]);
         }
@@ -181,7 +199,7 @@ class CreditNotesController extends Controller
         $request->creditnotedate = Request::get('creditnotedate');
         $request->typecode = Request::get('typecode');
         $request->descriptioncode = Request::get('descriptioncode');
-        $request->paid = Request::get('paid');
+        // $request->paid = Request::get('paid');
         $request->status = Request::get('status');
         $tax_id = Request::get('tax_id');
         $price = Request::get('price');
@@ -238,12 +256,12 @@ class CreditNotesController extends Controller
         //
         $creditnote = CreditNote::findOrFail($id);
 
-        if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if (!$creditnote->created_by == Auth::user()->id OR Auth::user()->role_id != '1') {
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
         }else{            
             $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->get();
             foreach ($creditnoteitems as $creditnoteitem) {
-                $creditnoteitem = InvoiceItem::findOrFail($creditnoteitem->id);
+                $creditnoteitem = CreditNoteItem::findOrFail($creditnoteitem->id);
                 //dd($creditnoteitem->id);
                 $creditnoteitem->delete(); 
             }
@@ -270,4 +288,72 @@ class CreditNotesController extends Controller
 
         return response()->json($items);
     }
+
+    public function showModal($id)
+    {
+        $creditnote = CreditNote::with('creditnoteInvoice.invoiceItems')->findOrFail($id);
+
+        $creditAmount = CreditNoteItem::where('creditnote_id', $creditnote->id)->sum('totalbrut');
+        // dd($creditAmount);
+
+        $invoice = $creditnote->creditnoteInvoice;
+        $invoiceAmount = $invoice->invoiceItems->sum('totalbrut');
+        // $remainAmount  = $invoiceAmount - ($invoice->paid ?? 0);
+        if ($creditAmount) {
+            $diffInvoiceCredit  = $invoiceAmount - $creditAmount;
+            $remainAmount  = $invoiceAmount - $diffInvoiceCredit - $invoice->paid;
+        }else{
+            $remainAmount  = $invoiceAmount - $invoice->paid;
+        }        
+        // dd($remainAmount);    
+
+        return response()->json([
+            'creditnote_id'  => $creditnote->id,
+            'invoice_id'     => $invoice->id,
+            'invoice_number' => $invoice->invoice_number,
+            'invoicedate'    => $invoice->invoicedate,
+            'invoice_amount' => $invoiceAmount,
+            'paid'           => $invoice->paid ?? 0,
+            'amount_due' => $remainAmount,
+            'amount_credit' => $creditAmount,
+            'remain_amount'  => $remainAmount,
+        ]);
+    }
+
+    public function applyInvoice(Request $request)
+    {
+        Request::validate([
+            'creditnote_id' => 'required|exists:creditnotes,id',
+            'invoice_id'    => 'required|exists:invoices,id',
+            'paid'          => 'required|numeric|min:0',
+            'amountcredit'  => 'required|numeric|min:0',
+        ]);
+
+        $invoice = Invoice::with('invoiceItems')->findOrFail(Request::get('invoice_id'));
+        $invoiceAmount = $invoice->invoiceItems->sum('totalbrut');
+
+        // dd($invoiceAmount);
+
+        // Update invoice "paid" field
+        $creditAmount = Request::get('amountcredit');
+        $invoicepaid = Request::get('paid');
+        if ($creditAmount) {
+            $diffInvoiceCredit  = $invoiceAmount - $creditAmount;
+            $invoice->paid = $invoicepaid + $diffInvoiceCredit;
+        }else{
+            $invoice->paid  = $invoicepaid;
+        }
+        $invoice->save();        
+
+        // Update credit note status and paid
+        $creditnote = CreditNote::findOrFail(Request::get('creditnote_id'));
+        
+        $creditnote->status = 'Closed';
+        $creditnote->save();
+
+        return redirect()
+            ->route('creditnote.index')
+            ->with('success', 'Credit Note applied to invoice successfully!');
+    }
+
 }

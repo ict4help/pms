@@ -2,11 +2,11 @@
 
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
-
-<?php use App\Models\CreditNote;?>
+@php
+    use App\Models\CreditNote;
+    use App\Models\CreditNoteItem;
+    use Carbon\Carbon as Carbon;
+@endphp
 
 @if(CreditNote::isUser())
 
@@ -27,7 +27,7 @@ use Carbon\Carbon as Carbon;
                     <th>{{ __('Type') }}</th>
                     <th>{{ __('Code') }}</th>
                     <th>{{ __('Date') }}</th>
-                    <th>{{ __('Paid') }}</th>
+                    <th>{{ __('Total') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Created') }}</th>
                     <th>{{ __('Updated') }}</th>
@@ -43,9 +43,12 @@ use Carbon\Carbon as Carbon;
                             <td>{{ $creditnote->id }}</td>
                             <td><a href="{{ route('invoice.show',[$creditnote->invoice_id]) }}" target="_blank">{!! $creditnote->creditnoteInvoice['invoice_number'] ?? ''!!}</a></td>
                             <td>{{ $creditnote->typecode }}</td>
-                            <td>{{ $creditnote->descriptioncode }}</td>
+                            <td>{{ $creditnote->descriptioncode }}</td>                            
                             <td>{{ $creditnote->creditnotedate }}</td>
-                            <td>{{ $creditnote->paid }}</td>
+                            @php
+                                $total = CreditNoteItem::where('creditnote_id', $creditnote->id)->sum('totalbrut');
+                            @endphp
+                            <td>{{ $total }}</td>
                             <td>{{ $creditnote->status }}</td>
                             <td>{!! $creditnote->creditnoteUserName['name'] ?? ''!!}</td>
                             <td>{!! $creditnote->creditnoteUpdatedUserName['name'] ?? ''!!}</td>
@@ -60,6 +63,8 @@ use Carbon\Carbon as Carbon;
                                     </form>
                                     <a href="{{ route('creditnote.generatePDF',[$creditnote->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Export PDF" target="_blank"><i class="bi bi-filetype-pdf"></i></a>
                                     <a href="{{ route('creditnote.cloneCreditNote',[$creditnote->id]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Clone" onclick="return confirm('{{__('Clone Confirm')}}');"><i class="bi bi-copy"></i></a>
+                                    <!-- <a href="javascript:void(0)" class="btn btn-sm btn-outline-success apply-to-invoice" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Apply to Invoice" data-id="{{ $creditnote->id }}" data-invoice="{{ $creditnote->creditnoteInvoice->id }}"><i class="bi bi-arrow-repeat"></i></a> -->
+                                    <a href="#" class="btn btn-sm btn-outline-success apply-invoice-btn" data-id="{{ $creditnote->id }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Apply to Invoice"><i class="bi bi-arrow-repeat"></i></a>
                                 </div>
                             </td>
                         </tr>                                            
@@ -68,6 +73,7 @@ use Carbon\Carbon as Carbon;
                 @endif
             </tbody>
         </table>
+        @include('creditnote.applytoinvoice')
     </div>
 </div>
 @else
@@ -76,3 +82,48 @@ use Carbon\Carbon as Carbon;
     </div>
 @endif
 @stop
+
+@section('javascripts')
+<script>
+    $(document).on('click', '.apply-invoice-btn', function (e) {
+        e.preventDefault();
+        let creditnoteId = $(this).data('id');
+
+        // $.get('/creditnote/' + creditnoteId + '/showModal', function (data) {
+        $.get("{{ url('/creditnote') }}/" + creditnoteId + "/showModal", function (data) {
+            $('#creditnote_id').val(data.creditnote_id);
+            $('#invoice_id').val(data.invoice_id);
+            $('#invoice_number').val(data.invoice_number);
+            $('#invoicedate').val(data.invoicedate);
+            $('#invoice_amount').val(data.invoice_amount);
+            $('#paid').val(data.paid);
+            $('#amount_due').val(data.amount_due.toFixed(2));
+            $('#amount_credit').val(data.amount_credit);
+            $('#remain_amount').val(data.remain_amount.toFixed(2));
+
+            // ✅ Set max value for amount_credit input dynamically
+            $('#amount_credit').attr('max', data.amount_due);
+
+            $('#applyInvoiceModal').modal('show');
+        });
+    });
+
+    // When typing in the credit amount input
+    /*$(document).on('input', '#amount_credit', function () {
+        let amountCredit = parseFloat($(this).val()) || 0;  
+        let amountDue = parseFloat($('#amount_due').val()) || 0;
+
+        // ✅ Set max value for amount_credit input dynamically
+        if (amountCredit > amountDue) {
+            amountCredit = amountDue;
+            $(this).val(amountCredit.toFixed(2)); // clamp the value
+        }
+
+        // remain = invoiceAmount - amountCredit (so it decreases as you apply credit)
+        let remain = amountDue - amountCredit;  
+
+        $('#remain_amount').val(remain.toFixed(2));
+    });*/
+
+</script>
+@endsection

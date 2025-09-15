@@ -2,7 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use App\Models\CreditNoteItem;
+use App\Models\CreditNote;
+use App\Models\Item;
+use DB;
+use Auth;
 
 class CreditNoteItemsController extends Controller
 {
@@ -59,6 +65,24 @@ class CreditNoteItemsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $creditnoteitem = CreditNoteItem::findOrFail($id);
+        $creditnote = CreditNote::findOrFail($creditnoteitem->creditnote_id);
+
+        if ($creditnoteitem->created_by == Auth::user()->id || Auth::user()->role_id == '1') {            
+            $creditnoteitem->delete();
+
+            // Check if other items still exist for this credit note
+            $remainingItems = CreditNoteItem::where('creditnote_id', $creditnote->id)->count();
+
+            if ($remainingItems > 0) {
+                $creditnote->status = 'Open';
+                $creditnote->save();
+            }
+
+            return redirect()->back()->with('success', __('Deleted Successfully!'));
+
+        } else {
+            return redirect()->back()->with('error', __('Delete record is not allowed if it was not created by you!'));
+        }
     }
 }

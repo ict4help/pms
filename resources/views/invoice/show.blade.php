@@ -67,22 +67,38 @@
                     <div class="col-sm-12 mb-5">
                         <label class="input-group mb-1" for="InvoiceTypeCode">{{ __('Invoice Type Code') }}</label>
                         <select class="form-select" name="typecode" id="InvoiceTypeCode" aria-label="InvoiceTypeCode" disabled>
-                            <option value="{{ $invoice->typecode }}" selected>{{ $invoice->typecode }}</option>
-                            <option value="380">{{ __('380 - Sales invoice') }}</option>
-                            <option value="381">{{ __('381 - Cancellation invoice or credit note') }}</option>
-                            <option value="384">{{ __('384 - Corrected invoice') }}</option>
-                            <option value="389">{{ __('389 - Self-invoice') }}</option>
-                            <option value="751">{{ __('751 - Self-invoice') }}</option>
+                            @php
+                                $typecode1 = [
+                                    '380' => 'Sales invoice',
+                                    '381' => 'Cancellation invoice or credit note',
+                                    '384' => 'Corrected invoice',
+                                    '389' => 'Self-invoice',
+                                    '751' => 'Self-invoice',
+                                ];
+                            @endphp
+                            @foreach ($typecode1 as $typecode => $description)
+                                <option value="{{ $typecode }}" {{ $invoice->typecode === $typecode ? 'selected' : '' }}>
+                                    {{ $typecode }} - {{ __($description) }}
+                                </option>
+                            @endforeach            
                         </select>
                     </div>
 
                     <div class="col-sm-12 mb-5">
                         <label class="input-group mb-1" for="DescriptionCode">{{ __('Description Code') }}</label>
                         <select class="form-select" name="descriptioncode" id="DescriptionCode" aria-label="DescriptionCode" disabled>
-                            <option value="{{ $invoice->descriptioncode }}" selected>{{ $invoice->descriptioncode }}</option>
-                            <option value="3">{{ __('3 - Invoice issue date') }}</option>
-                            <option value="35">{{ __('35 - Actual delivery date') }}</option>
-                            <option value="432">{{ __('432 - Payment date') }}</option>
+                            @php
+                                $descriptioncode1 = [
+                                    '3' => 'Invoice issue date',
+                                    '35' => 'Actual delivery date',
+                                    '432' => 'Payment date',
+                                ];
+                            @endphp
+                            @foreach ($descriptioncode1 as $descriptioncode => $description)
+                                <option value="{{ $descriptioncode }}" {{ $invoice->descriptioncode === $descriptioncode ? 'selected' : '' }}>
+                                    {{ $descriptioncode }} - {{ __($description) }}
+                                </option>
+                            @endforeach            
                         </select>
                     </div>
 

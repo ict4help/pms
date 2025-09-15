@@ -18,8 +18,7 @@ return new class extends Migration
             $table->string('creditnotedate', 19);
             $table->integer('typecode');
             $table->integer('descriptioncode');
-            $table->decimal('paid', 15, 2);
-            $table->string('status', 15);
+            $table->string('status', 20);
             $table->text('note');
             $table->integer('created_by');
             $table->integer('updated_by')->nullable();

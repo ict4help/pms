@@ -463,6 +463,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/creditnote/{id}/pdf', [CreditNotesController::class, 'generatePDF'])->name('creditnote.generatePDF');
     Route::get('/creditnote/{id}/items', [App\Http\Controllers\CreditNotesController::class, 'getItems'])->name('creditnote.items');
     Route::get('/creditnote/{id}/clone', [CreditNotesController::class, 'cloneCreditNote'])->name('creditnote.cloneCreditNote');
+    // For loading invoice data into the modal
+    Route::get('/creditnote/{id}/showModal', [CreditNotesController::class, 'showModal'])->name('creditnote.showModal');
+    // For applying the credit note to the invoice
+    Route::post('/creditnote/apply-invoice', [CreditNotesController::class, 'applyInvoice'])->name('creditnote.applyInvoice');
 
     //CreditNoteItem
     Route::resource('creditnoteitem', 'App\Http\Controllers\CreditNoteItemsController');

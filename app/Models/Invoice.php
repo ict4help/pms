@@ -57,7 +57,7 @@ class Invoice extends Model
 
     public function invoiceItems()
     {
-        return $this->hasMany(InvoiceItem::class, 'id');
+        return $this->hasMany(InvoiceItem::class, 'invoice_id');
     }
 
     public static function isAdmin() {

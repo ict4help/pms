@@ -33,8 +33,9 @@
                     <th>{{ __('Code') }}</th>                    
                     <th>{{ __('Date') }}</th>
                     <th>{{ __('Due Date') }}</th>
-                    <th>{{ __('Overdue') }}</th>
+                    <th>{{ __('Overdue') }}</th>                    
                     <th>{{ __('Status') }}</th>
+                    <th>{{ __('Total') }}</th>
                     <th>{{ __('Paid') }}</th>
                     <!-- <th>{{ __('Assigned') }}</th> -->
                     <!-- <th>{{ __('Created') }}</th>
@@ -76,7 +77,14 @@
                             @else
                             <td>{{ $invoice->status }}</td>
                             @endif
+                            <td>{{ $totalbrut }}</td>
+                            @if($payment > 0)
+                            <td class="bg-danger text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="You own money!">{{ $invoice->paid }}</td>
+                            @elseif($payment < 0)
+                            <td class="bg-warning text-red" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="The Invoice is Unpaid!">{{ $invoice->paid }}</td>
+                            @else
                             <td>{{ $invoice->paid }}</td>
+                            @endif
                             <!-- <td>{!! $invoice->invoiceAssigned['name'] ?? ''!!}</td> -->
                             <!-- <td>{!! $invoice->invoiceUserName['name'] ?? ''!!}</td>
                             <td>{!! $invoice->invoiceUpdatedUserName['name'] ?? ''!!}</td> -->

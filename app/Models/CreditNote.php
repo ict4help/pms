@@ -11,7 +11,7 @@ class CreditNote extends Model
 {
     //
     protected $table = 'creditnotes';
-    protected $fillable = ['creditnote_number', 'invoice_id', 'creditnotedate', 'typecode', 'descriptioncode', 'paid', 'status', 'note', 'created_by', 'updated_by'];
+    protected $fillable = ['creditnote_number', 'invoice_id', 'creditnotedate', 'typecode', 'descriptioncode', 'status', 'note', 'created_by', 'updated_by'];
 
     public static function boot()
     {

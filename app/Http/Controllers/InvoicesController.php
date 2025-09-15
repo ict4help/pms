@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Services\InvoiceService;
+use App\Services\IconService;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\Company;
@@ -23,19 +25,36 @@ class InvoicesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(InvoiceService $invoiceService, IconService $iconService)
     {
         //
         $invoices = Invoice::orderBy('id', 'desc')->get();
-        $invoices_Draft  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Draft')->orderBy('id', 'asc')->count();
+        /*$invoices_Draft  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Draft')->orderBy('id', 'asc')->count();
         $invoices_Overdue  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Overdue')->orderBy('id', 'asc')->count();
         $invoices_Unpaid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Unpaid')->orderBy('id', 'asc')->count();
         $invoices_Paid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Paid')->orderBy('id', 'asc')->count();
-        $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();
+        $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();*/
 
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $invoiceStats = $invoiceService->getStats();
+        // dd($invoiceStats);
+
+        // Access counts
+        $invoices_Draft   = $invoiceStats['counts']['Draft'] ?? 0;
+        $invoices_Overdue   = $invoiceStats['counts']['Overdue'] ?? 0;
+        $invoices_Unpaid   = $invoiceStats['counts']['Unpaid'] ?? 0;
+        $invoices_Paid    = $invoiceStats['counts']['Paid'] ?? 0;
+        $invoices_Cancelled    = $invoiceStats['counts']['Cancelled'] ?? 0;
+
+        // Access totals
+        // $total_PaidAmount = $invoiceStats['totals']['Paid'] ?? 0;
+
+        /*$iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');*/
+
+        $iconview   = $iconService->get('bi bi-binoculars');
+        $iconedit   = $iconService->get('bi bi-pencil-square');
+        $icondelete = $iconService->get('bi bi-trash3-fill');
 
         return view('invoice.index', compact('invoices', 'invoices_Draft', 'invoices_Overdue', 'invoices_Unpaid', 'invoices_Paid', 'invoices_Cancelled', 'iconview', 'iconedit', 'icondelete'));
     }

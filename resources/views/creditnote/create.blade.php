@@ -55,12 +55,7 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-6 mb-4">
-                        <label class="input-group mb-1" for="creditnotePaid">{{ __('Paid') }}</label>
-                        <input type="number" step="0.01" name="paid" value="{{ old('paid') }}" id="creditnotePaid" class="form-control" aria-label="creditnotePaid" required>
-                    </div>
-
-                    <div class="col-sm-6 mb-4">
+                    <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="creditnoteStatus">{{ __('Status') }}</label>
                         <input type="text" name="status" value="Open" id="creditnoteStatus" class="form-control" aria-label="creditnoteStatus" readonly>
                     </div>
@@ -221,6 +216,9 @@ $(document).ready(function () {
             row.find('[name="unit_id[]"]').val(data.unit_id);
             row.find('[name="unitname[]"]').val(data.unitname);
         });
+
+        // ✅ set max discount based on price
+        row.find('[name="discount[]"]').attr('max', data.price);
     });
 
     // Recalculate totals when qty, discount or price change
@@ -237,7 +235,7 @@ $(document).ready(function () {
             const discount = parseFloat(row.find('.discount').val()) || 0;
             const tax = parseFloat(row.find('.tax_id').val()) || 0;
 
-            const subtotal = price * qty - discount;
+            const subtotal = discount;
             const subtotalVAT = subtotal * tax / 100;
             const subtotalBrut = subtotal + subtotalVAT;
 
@@ -286,6 +284,18 @@ $(document).ready(function () {
     if ($('#invoiceID').val()) {
         $('#invoiceID').trigger('change');
     }
+
+    // When typing discount no more than price value
+    $(document).on('input', '[name="discount[]"]', function() {
+        let row = $(this).closest('tr');
+        let discount = parseFloat($(this).val()) || 0;
+        let price = parseFloat(row.find('[name="price[]"]').val()) || 0;
+
+        if (discount > price) {
+            discount = price;
+            $(this).val(discount.toFixed(2)); // ✅ clamp to price
+        }
+    });
 });
 </script>
 
