@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Group | Edit'))
+
 @section('content')
 
-<?php use App\Models\Group;?>
-
-@if(Group::isAdmin())
-
-<title>{{ __('Group') }}</title>
+@if(App\Models\Group::isAdmin())
 
 <div class="shadow p-2 text-start"> 
 
-<div class="text-left fs-4"><b>{{ __('Group') }} | {{ __('Edit') }}</b></div><hr>
+<div class="text-left fs-4"><b>{{ __('Group') }} | {{ __('Edit') }}</b><a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill float-end" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Back')}}"></a></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('group.update', $groups->id) }}">
     @csrf

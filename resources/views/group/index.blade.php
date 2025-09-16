@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Group | Create'))
+
 @section('content')
 
-<?php use App\Models\Group;?>
-
-@if(Group::isUser())
-
-<title>{{ __('Group | View') }}</title>
+@if(App\Models\Group::isAdmin())
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

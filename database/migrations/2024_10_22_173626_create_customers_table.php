@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('cifnr', 45);
             $table->string('phonenumber', 19);
             $table->string('email', 45);
-            $table->string('country_id', 4);
+            $table->unsignedInteger('country_id');
             $table->string('city', 45);
             $table->string('zip', 15);
             $table->string('county', 45);

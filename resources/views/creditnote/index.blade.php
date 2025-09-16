@@ -29,7 +29,7 @@
                     <th>{{ __('Type') }}</th>
                     <th>{{ __('Code') }}</th>
                     <th>{{ __('Date') }}</th>
-                    <th>{{ __('Total') }}</th>
+                    <th>{{ __('Amount') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Created') }}</th>
                     <th>{{ __('Updated') }}</th>
@@ -51,7 +51,11 @@
                                 $total = CreditNoteItem::where('creditnote_id', $creditnote->id)->sum('totalbrut');
                             @endphp
                             <td>{{ $total }}</td>
+                            @if($creditnote->status == 'Open')
+                            <td class="bg-danger text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Apply the Amount to the Invoice to Close the Credit Note!">{{ $creditnote->status }}</td>
+                            @else
                             <td>{{ $creditnote->status }}</td>
+                            @endif
                             <td>{!! $creditnote->creditnoteUserName['name'] ?? ''!!}</td>
                             <td>{!! $creditnote->creditnoteUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
@@ -65,7 +69,6 @@
                                     </form>
                                     <a href="{{ route('creditnote.generatePDF',[$creditnote->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Export PDF" target="_blank"><i class="bi bi-filetype-pdf"></i></a>
                                     <a href="{{ route('creditnote.cloneCreditNote',[$creditnote->id]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Clone" onclick="return confirm('{{__('Clone Confirm')}}');"><i class="bi bi-copy"></i></a>
-                                    <!-- <a href="javascript:void(0)" class="btn btn-sm btn-outline-success apply-to-invoice" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Apply to Invoice" data-id="{{ $creditnote->id }}" data-invoice="{{ $creditnote->creditnoteInvoice->id }}"><i class="bi bi-arrow-repeat"></i></a> -->
                                     <a href="#" class="btn btn-sm btn-outline-success apply-invoice-btn" data-id="{{ $creditnote->id }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Apply to Invoice"><i class="bi bi-arrow-repeat"></i></a>
                                 </div>
                             </td>
@@ -91,23 +94,33 @@
         e.preventDefault();
         let creditnoteId = $(this).data('id');
 
-        // $.get('/creditnote/' + creditnoteId + '/showModal', function (data) {
-        $.get("{{ url('/creditnote') }}/" + creditnoteId + "/showModal", function (data) {
-            $('#creditnote_id').val(data.creditnote_id);
-            $('#invoice_id').val(data.invoice_id);
-            $('#invoice_number').val(data.invoice_number);
-            $('#invoicedate').val(data.invoicedate);
-            $('#invoice_amount').val(data.invoice_amount);
-            $('#paid').val(data.paid);
-            $('#amount_due').val(data.amount_due.toFixed(2));
-            $('#amount_credit').val(data.amount_credit);
-            $('#remain_amount').val(data.remain_amount.toFixed(2));
+        $.get("{{ url('/creditnote') }}/" + creditnoteId + "/showModal")
+            .done(function (data) {
+                // Fill modal fields
+                $('#creditnote_id').val(data.creditnote_id);
+                $('#invoice_id').val(data.invoice_id);
+                $('#invoice_number').val(data.invoice_number);
+                $('#invoicedate').val(data.invoicedate);
+                $('#invoice_amount').val(data.invoice_amount);
+                $('#paid').val(data.paid);
+                $('#amount_due').val(data.amount_due.toFixed(2));
+                $('#amount_credit').val(data.amount_credit);
+                $('#remain_amount').val(data.remain_amount.toFixed(2));
 
-            // ✅ Set max value for amount_credit input dynamically
-            $('#amount_credit').attr('max', data.amount_due);
+                // ✅ Set max value for amount_credit input dynamically
+                $('#amount_credit').attr('max', data.amount_due);
 
-            $('#applyInvoiceModal').modal('show');
-        });
+                // Show modal
+                $('#applyInvoiceModal').modal('show');
+            })
+            .fail(function (xhr) {
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    alert(xhr.responseJSON.error); // Simple alert
+                    // Or show error nicely in your page with toastr/swal/etc.
+                } else {
+                    alert("An unexpected error occurred.");
+                }
+            });
     });
 
     // When typing in the credit amount input

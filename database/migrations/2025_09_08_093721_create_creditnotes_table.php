@@ -14,14 +14,14 @@ return new class extends Migration
         Schema::create('creditnotes', function (Blueprint $table) {
             $table->id();
             $table->string('creditnote_number', 20)->unique(); 
-            $table->integer('invoice_id');            
+            $table->unsignedInteger('invoice_id');            
             $table->string('creditnotedate', 19);
-            $table->integer('typecode');
-            $table->integer('descriptioncode');
+            $table->unsignedInteger('typecode');
+            $table->unsignedInteger('descriptioncode');
             $table->string('status', 20);
             $table->text('note');
-            $table->integer('created_by');
-            $table->integer('updated_by')->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

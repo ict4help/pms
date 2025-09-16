@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Request;
 use App\Http\Controllers\DashboardsController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\InstallationsController;
 use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\MCVsController;
 use App\Http\Controllers\ContactsController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\AppModulesController;
 use App\Http\Controllers\CreditNotesController;
 use App\Http\Controllers\CreditNoteItemsController;
+use App\Http\Controllers\PaymentsController;
 use App\Models\User;
 use App\Models\MCV;
 use App\Models\Task;
@@ -59,13 +61,13 @@ Route::get('/getBackground/{file}', 'App\Http\Controllers\FilesController@getBac
 Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesController@getIcon')->name('getIcon');
 
 Route::prefix('install')->group(function() {
-    Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
-    Route::get('/step', [App\Http\Controllers\InstallationsController::class, 'step'])->name('install.step');
-    Route::get('/step1', [App\Http\Controllers\InstallationsController::class, 'step1'])->name('install.step1');
-    Route::post('/saveStep1', [App\Http\Controllers\InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
-    Route::get('/step2', [App\Http\Controllers\InstallationsController::class, 'step2'])->name('install.step2');
-    Route::post('/runMigration', [App\Http\Controllers\InstallationsController::class, 'runMigration'])->name('install.runMigration');
-    Route::get('/done', [App\Http\Controllers\InstallationsController::class, 'step3'])->name('install.step3');
+    Route::get('/', [InstallationsController::class, 'welcome'])->name('install.welcome');
+    Route::get('/step', [InstallationsController::class, 'step'])->name('install.step');
+    Route::get('/step1', [InstallationsController::class, 'step1'])->name('install.step1');
+    Route::post('/saveStep1', [InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
+    Route::get('/step2', [InstallationsController::class, 'step2'])->name('install.step2');
+    Route::post('/runMigration', [InstallationsController::class, 'runMigration'])->name('install.runMigration');
+    Route::get('/done', [InstallationsController::class, 'step3'])->name('install.step3');
 });
     
 Route::get('mcvexecute', function () {
@@ -343,16 +345,16 @@ Route::middleware('auth')->group(function () {
 
     //General
     Route::resource('general', 'App\Http\Controllers\GeneralsController');
-    Route::get('/license-check', [App\Http\Controllers\GeneralsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
-    Route::post('/update/import', [App\Http\Controllers\GeneralsController::class, 'importUpdate'])->name('update.import');
-    Route::get('/update/logs', [App\Http\Controllers\GeneralsController::class, 'showUpdateLogs'])->name('update.logs');
-    Route::post('/run-update-cleanup', [\App\Http\Controllers\GeneralsController::class, 'runCleanup'])->name('update.cleanup');
-    Route::get('/update/download', [\App\Http\Controllers\GeneralsController::class, 'downloadZip'])->name('update.download');
+    Route::get('/license-check', [GeneralsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
+    Route::post('/update/import', [GeneralsController::class, 'importUpdate'])->name('update.import');
+    Route::get('/update/logs', [GeneralsController::class, 'showUpdateLogs'])->name('update.logs');
+    Route::post('/run-update-cleanup', [GeneralsController::class, 'runCleanup'])->name('update.cleanup');
+    Route::get('/update/download', [GeneralsController::class, 'downloadZip'])->name('update.download');
 
     //License
     Route::resource('license', 'App\Http\Controllers\LicensesController');
     Route::post('license_mass_destroy', [LicensesController::class, 'massDestroy'])->name('license.mass_destroy');
-    Route::get('/license/{id}/copy', [App\Http\Controllers\LicensesController::class, 'copyLicense'])->name('license.copy');
+    Route::get('/license/{id}/copy', [LicensesController::class, 'copyLicense'])->name('license.copy');
     
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
@@ -455,7 +457,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('creditnote', 'App\Http\Controllers\CreditNotesController');
     Route::post('creditnote_mass_destroy', [CreditNotesController::class, 'massDestroy'])->name('creditnote.mass_destroy');
     Route::get('/creditnote/{id}/pdf', [CreditNotesController::class, 'generatePDF'])->name('creditnote.generatePDF');
-    Route::get('/creditnote/{id}/items', [App\Http\Controllers\CreditNotesController::class, 'getItems'])->name('creditnote.items');
+    Route::get('/creditnote/{id}/items', [CreditNotesController::class, 'getItems'])->name('creditnote.items');
     Route::get('/creditnote/{id}/clone', [CreditNotesController::class, 'cloneCreditNote'])->name('creditnote.cloneCreditNote');
     // For loading invoice data into the modal
     Route::get('/creditnote/{id}/showModal', [CreditNotesController::class, 'showModal'])->name('creditnote.showModal');
@@ -464,6 +466,9 @@ Route::middleware('auth')->group(function () {
 
     //CreditNoteItem
     Route::resource('creditnoteitem', 'App\Http\Controllers\CreditNoteItemsController');
+
+    //Payment
+    Route::resource('payment', 'App\Http\Controllers\PaymentsController');
 
 });
 

@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
+use App\Models\Payment;
+use App\Models\Invoice;
+use DB;
+use Auth;
 
 class PaymentsController extends Controller
 {
@@ -12,6 +17,13 @@ class PaymentsController extends Controller
     public function index()
     {
         //
+        $payments = Payment::orderBy('id', 'desc')->get();
+
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+
+        return view('payment.index', compact('payments', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**
@@ -20,6 +32,9 @@ class PaymentsController extends Controller
     public function create()
     {
         //
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('invoice_number', 'desc')->get();
+
+        return view('payment.create', compact('invoices'));
     }
 
     /**
@@ -28,6 +43,49 @@ class PaymentsController extends Controller
     public function store(Request $request)
     {
         //
+        $lastPayment = Payment::orderBy('id', 'desc')->first();
+
+        if ($lastPayment) {
+            // Get the last credit note number
+            $currentPayment = $lastPayment->payment_number; // e.g., "PAY-000012"
+            
+            // Split prefix and number
+            list($prefix, $number) = explode('-', $currentPayment);
+            
+            // Increment the number
+            $number = intval($number) + 1;
+            
+            // Pad with 6 digits leading zeros
+            $number = str_pad($number, 6, '0', STR_PAD_LEFT);
+            
+            // Combine to form the new Invoice number
+            $newPaymentNumber = $prefix . '-' . $number;
+        } else {
+            // If no credit notes exist yet, start with INV-000001
+            $newPaymentNumber = 'PAY-000001';
+        }
+
+        $request = new Payment;
+
+        $request->payment_number = $newPaymentNumber;
+        $request->invoice_id = Request::get('invoice_id');
+        $request->paymode = Request::get('paymode');
+        $request->transactionid = Request::get('transactionid');
+        $request->paydate = Request::get('paydate');
+        $request->payamount = Request::get('payamount');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
+
+        $request->save();
+
+        // Update Invoice paid
+        $invoice = Invoice::findOrFail(Request::get('invoice_id'));        
+        // $invoice->paid = $invoice->paid + Request::get('payamount'); // We calculate the previous invoice paid with the payment
+        // Or even shorter way
+        $invoice->increment('paid', Request::get('payamount')); // increment is cleaner, avoids a race condition (since it runs directly in SQL), and doesn’t require you to manually calculate the sum.
+        $invoice->save();
+
+        return redirect()->route('payment.index')->with('success', 'The record was saved!');
     }
 
     /**
@@ -36,6 +94,11 @@ class PaymentsController extends Controller
     public function show(string $id)
     {
         //
+        /*$payment = Payment::findOrFail($id);
+
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('invoice_number', 'desc')->get();
+
+        return view('payment.show', compact('payment', 'invoices'));*/
     }
 
     /**
@@ -44,6 +107,7 @@ class PaymentsController extends Controller
     public function edit(string $id)
     {
         //
+        return redirect()->back()->with('erroroops', _('Cannot be Edited!'));
     }
 
     /**
@@ -60,5 +124,23 @@ class PaymentsController extends Controller
     public function destroy(string $id)
     {
         //
+        $payment = Payment::findOrFail($id);
+
+        if (!$payment->created_by == Auth::user()->id OR Auth::user()->role_id != '1') {
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }else{            
+            $invoices = Invoice::where('id', $payment->invoice_id)->get();
+            foreach ($invoices as $invoice) {
+                $invoice = Invoice::findOrFail($invoice->id);
+                $invoice->decrement('paid', $payment->payamount); // We decrement/update the paid value from Invoice if we delete the Payment
+                // $invoice->paid -= $invoice->id; // Works too
+            }
+
+            $payment->delete();
+            // DB::statement("ALTER TABLE creditnotes AUTO_INCREMENT = 1");
+
+            // return redirect()->route('payment.index')->with('success', __('Deleted Successfully'));
+            return redirect()->back()->with('success', __('Deleted Successfully'));           
+        } 
     }
 }

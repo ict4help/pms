@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('permissions', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id', 4);
-            $table->string('app_id', 4);
-            $table->string('app_write', 2);
-            $table->string('app_read', 2);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('user_id');
+            $table->unsignedInteger('app_id');
+            $table->unsignedInteger('app_write');
+            $table->unsignedInteger('app_read');
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

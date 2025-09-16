@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('approute', 45)->nullable();
             $table->string('apptable', 45)->nullable();
             $table->string('appicon', 45)->nullable();
-            $table->integer('appposition')->nullable()->unique();
+            $table->unsignedInteger('appposition')->nullable()->unique();
             $table->string('task', 3)->nullable();
             $table->string('created_by', 4)->nullable();
             $table->string('updated_by', 4)->nullable();

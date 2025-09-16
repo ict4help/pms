@@ -18,12 +18,12 @@ return new class extends Migration
             $table->string('item_description');
             $table->decimal('tax_id', 5, 2);
             $table->decimal('price', 15, 2);
-            $table->string('unit_id', 4);
-            $table->string('group_id', 4);
-            $table->string('location_id', 4);
+            $table->unsignedInteger('unit_id');
+            $table->unsignedInteger('group_id');
+            $table->unsignedInteger('location_id');
             $table->string('status', 8);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

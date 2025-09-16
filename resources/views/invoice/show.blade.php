@@ -161,7 +161,7 @@
                                 @include('invoice.payment_creditnote')
                             </div>
                             <div class="tab-pane fade" id="invoice" role="tabpanel">
-                                Invoice Payment
+                                @include('invoice.payment_invoice')
                             </div>
                         </div><hr>
                     </div>
@@ -270,6 +270,7 @@
             </div>
         </div>
     </div>
+    @include('creditnote.applytoinvoice')
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
@@ -277,3 +278,58 @@
     </div>
 @endif
 @stop
+
+@section('javascripts')
+<script>
+    $(document).on('click', '.apply-invoice-btn', function (e) {
+        e.preventDefault();
+        let creditnoteId = $(this).data('id');
+
+        $.get("{{ url('/creditnote') }}/" + creditnoteId + "/showModal")
+            .done(function (data) {
+                // Fill modal fields
+                $('#creditnote_id').val(data.creditnote_id);
+                $('#invoice_id').val(data.invoice_id);
+                $('#invoice_number').val(data.invoice_number);
+                $('#invoicedate').val(data.invoicedate);
+                $('#invoice_amount').val(data.invoice_amount);
+                $('#paid').val(data.paid);
+                $('#amount_due').val(data.amount_due.toFixed(2));
+                $('#amount_credit').val(data.amount_credit);
+                $('#remain_amount').val(data.remain_amount.toFixed(2));
+
+                // ✅ Set max value for amount_credit input dynamically
+                $('#amount_credit').attr('max', data.amount_due);
+
+                // Show modal
+                $('#applyInvoiceModal').modal('show');
+            })
+            .fail(function (xhr) {
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    alert(xhr.responseJSON.error); // Simple alert
+                    // Or show error nicely in your page with toastr/swal/etc.
+                } else {
+                    alert("An unexpected error occurred.");
+                }
+            });
+    });
+
+    // When typing in the credit amount input
+    /*$(document).on('input', '#amount_credit', function () {
+        let amountCredit = parseFloat($(this).val()) || 0;  
+        let amountDue = parseFloat($('#amount_due').val()) || 0;
+
+        // ✅ Set max value for amount_credit input dynamically
+        if (amountCredit > amountDue) {
+            amountCredit = amountDue;
+            $(this).val(amountCredit.toFixed(2)); // clamp the value
+        }
+
+        // remain = invoiceAmount - amountCredit (so it decreases as you apply credit)
+        let remain = amountDue - amountCredit;  
+
+        $('#remain_amount').val(remain.toFixed(2));
+    });*/
+
+</script>
+@endsection

@@ -27,12 +27,12 @@ return new class extends Migration
             $table->string('bank_name', 45);
             $table->string('bank_account', 45);
             $table->string('website', 150);
-            $table->string('default_currency', 4);
+            $table->unsignedInteger('default_currency');
             $table->string('status', 7);
             $table->text('note');
             $table->text('term');
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Group | View'))
+
 @section('content')
 
-<?php use App\Models\Group;?>
-
-@if(Group::isUser())
-
-<title>{{ __('Group') }}</title>
+@if(App\Models\Group::isAdmin())
 
 <div class="shadow p-2 text-start"> 
 
-<div class="text-left fs-4"><b>{{ __('Group') }} | {{ __('Show') }}</b></div><hr>
+<div class="text-left fs-4"><b>{{ __('Group') }} | {{ __('Show') }}</b><a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill float-end" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Back')}}"></a></div><hr>
         
     <div class="text-start">
         <div class="row">

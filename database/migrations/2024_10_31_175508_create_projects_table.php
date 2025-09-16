@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
             $table->string('name', 45);
-            $table->string('customer_id', 4);
-            $table->string('assigned_to', 4);
+            $table->unsignedInteger('customer_id');
+            $table->unsignedInteger('assigned_to');
             $table->string('billingtype', 45);
             $table->string('pvalue', 4);
             $table->string('ehours', 4);

@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('license', 100)->nullable();
             $table->string('cron_secret_key', 45);
             $table->string('cron_job_status', 8);
-            $table->string('imgheight', 5);
-            $table->string('imgwidth', 5);
+            $table->unsignedInteger('imgheight');
+            $table->unsignedInteger('imgwidth');
             $table->string('showregpage', 3);
             $table->string('sitepath', 100);
             $table->string('showdoc', 3);
@@ -39,8 +39,8 @@ return new class extends Migration
             $table->string('cronjobartisancommandstatus', 3);
             $table->string('cronjobupdateclearcommandstatus', 3);
             $table->string('appversion', 45);            
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
 
@@ -62,6 +62,7 @@ return new class extends Migration
                 'show_invoice_note' => 'NO',
                 'show_company_term' => 'NO',
                 'show_company_note' => 'NO',
+                'show_supplier_term' => 'NO',
                 'show_project_term' => 'NO',                
                 'menustylesheetshowstatus' => 'Enabled',
                 'timezone' => 'UTC',

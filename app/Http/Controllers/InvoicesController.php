@@ -18,6 +18,7 @@ use App\Models\Item;
 use App\Models\Unit;
 use App\Models\Currency;
 use App\Models\CreditNote;
+use App\Models\Payment;
 use DB;
 use Auth;
 
@@ -30,14 +31,8 @@ class InvoicesController extends Controller
     {
         //
         $invoices = Invoice::orderBy('id', 'desc')->get();
-        /*$invoices_Draft  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Draft')->orderBy('id', 'asc')->count();
-        $invoices_Overdue  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Overdue')->orderBy('id', 'asc')->count();
-        $invoices_Unpaid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Unpaid')->orderBy('id', 'asc')->count();
-        $invoices_Paid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Paid')->orderBy('id', 'asc')->count();
-        $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();*/
 
         $invoiceStats = $invoiceService->getStats();
-        // dd($invoiceStats);
 
         // Access counts
         $invoices_Draft   = $invoiceStats['counts']['Draft'] ?? 0;
@@ -45,13 +40,6 @@ class InvoicesController extends Controller
         $invoices_Unpaid   = $invoiceStats['counts']['Unpaid'] ?? 0;
         $invoices_Paid    = $invoiceStats['counts']['Paid'] ?? 0;
         $invoices_Cancelled    = $invoiceStats['counts']['Cancelled'] ?? 0;
-
-        // Access totals
-        // $total_PaidAmount = $invoiceStats['totals']['Paid'] ?? 0;
-
-        /*$iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');*/
 
         $iconview   = $iconService->get('bi bi-binoculars');
         $iconedit   = $iconService->get('bi bi-pencil-square');
@@ -211,8 +199,9 @@ class InvoicesController extends Controller
         $amount_due = $invoice->paid - $totalbrut;
 
         $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+        $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();
 
-        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes'));
+        return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments'));
     }
 
     /**
@@ -385,10 +374,11 @@ class InvoicesController extends Controller
         //
         $invoice = Invoice::findOrFail($id);
         $creditnote = CreditNote::where('invoice_id', $id)->value('id');
+        $payment = Payment::where('invoice_id', $id)->value('id');
         // dd($creditnote);
 
-        if ($creditnote > 0) {
-            return redirect()->back()->with('erroroops', __('Delete record is not allowed since exist Credit Notes attached to Invoice!'));
+        if ($creditnote > 0 OR $payment > 0) {
+            return redirect()->back()->with('erroroops', __('Delete record is not allowed since exist Credit Notes or Payments attached to Invoice! You can change the Invoice Status to Draft or Cancel!'));
         }else{
             if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
                 return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));

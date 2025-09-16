@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('itemlocation_name', 45);
             $table->string('status', 8);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name', 45);
             $table->string('username', 10)->unique();
-            $table->string('role_id', 4);
-            $table->string('team_id', 4);            
+            $table->unsignedInteger('role_id');
+            $table->unsignedInteger('team_id');            
             $table->string('status', 8);
             $table->string('email', 45)->unique();
             $table->timestamp('email_verified_at')->nullable();

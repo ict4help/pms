@@ -13,13 +13,14 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->integer('invoice_id');
+            $table->string('payment_number', 20)->unique();
+            $table->unsignedInteger('invoice_id');
             $table->string('paymode', 45);
             $table->string('transactionid', 45);
             $table->string('paydate', 19);
             $table->decimal('payamount', 15, 2);
-            $table->integer('created_by');
-            $table->integer('updated_by')->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

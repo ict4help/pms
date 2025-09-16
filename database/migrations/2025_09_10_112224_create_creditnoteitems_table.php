@@ -14,18 +14,18 @@ return new class extends Migration
         Schema::create('creditnoteitems', function (Blueprint $table) {
             $table->id();
             $table->string('creditnote_id');
-            $table->integer('item_id');
+            $table->unsignedInteger('item_id');
             $table->string('item_code', 15);
-            $table->integer('tax_id');
+            $table->unsignedInteger('tax_id');
             $table->decimal('price', 15, 2);
-            $table->integer('unit_id');
-            $table->integer('qty');
-            $table->integer('discount');
+            $table->unsignedInteger('unit_id');
+            $table->unsignedInteger('qty');
+            $table->unsignedInteger('discount');
             $table->decimal('totalnet', 15, 2);
             $table->decimal('totalvat', 15, 2);
             $table->decimal('totalbrut', 15, 2);
-            $table->integer('created_by');
-            $table->integer('updated_by')->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

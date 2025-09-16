@@ -256,11 +256,23 @@ class CreditNotesController extends Controller
     {
         //
         $creditnote = CreditNote::findOrFail($id);
+        $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->get();
+        $creditnoteitemstotal = CreditNoteItem::where('creditnote_id', $id)->sum('totalbrut');
+        // dd($creditnoteitemstotal);
 
         if (!$creditnote->created_by == Auth::user()->id OR Auth::user()->role_id != '1') {
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
-        }else{            
-            $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->get();
+        }else{  
+
+            // We decrement/update the paid value from Invoice if we delete the Payment
+            $invoices = Invoice::where('id', $creditnote->invoice_id)->get();
+            foreach ($invoices as $invoice) {
+                $invoice = Invoice::findOrFail($invoice->id);
+                $invoice->decrement('paid', $creditnoteitemstotal);
+                // $invoice->paid -= $invoice->id; // Works too
+            }
+            
+            // We delete the Credit Note Items            
             foreach ($creditnoteitems as $creditnoteitem) {
                 $creditnoteitem = CreditNoteItem::findOrFail($creditnoteitem->id);
                 //dd($creditnoteitem->id);
@@ -270,7 +282,8 @@ class CreditNotesController extends Controller
             $creditnote->delete();
             // DB::statement("ALTER TABLE creditnotes AUTO_INCREMENT = 1");
 
-            return redirect()->route('creditnote.index')->with('success', __('Deleted Successfully'));           
+            // return redirect()->route('creditnote.index')->with('success', __('Deleted Successfully'));
+            return redirect()->back()->with('success', __('Deleted Successfully'));          
         }        
     }
 
@@ -293,6 +306,16 @@ class CreditNotesController extends Controller
     public function showModal($id)
     {
         $creditnote = CreditNote::with('creditnoteInvoice.invoiceItems')->findOrFail($id);
+
+        /*if ($creditnote->status == 'Closed') {
+            return redirect()->back()->with('erroroops', _('You cannot Apply the Amount because the Credit Note is Closed!'));
+        }*/ // This doesn't work with Modal
+
+        if ($creditnote->status == 'Closed') {
+            return response()->json([
+                'error' => 'The Amount is already Applied since the Credit Note is Closed!'
+            ], 400); // 400 = Bad Request
+        }
 
         $creditAmount = CreditNoteItem::where('creditnote_id', $creditnote->id)->sum('totalbrut');
         // dd($creditAmount);
@@ -350,9 +373,8 @@ class CreditNotesController extends Controller
         $creditnote->status = 'Closed';
         $creditnote->save();
 
-        return redirect()
-            ->route('creditnote.index')
-            ->with('success', 'Credit Note applied to invoice successfully!');
+        // return redirect()->route('creditnote.index')->with('success', 'Applied to Invoice successfully!');
+        return redirect()->back()->with('success', 'Applied to Invoice successfully!');
     }
 
 }

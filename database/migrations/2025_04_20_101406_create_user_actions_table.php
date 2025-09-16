@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('action', 15);
             $table->string('app_table', 15);
-            $table->string('model_id', 4);
+            $table->unsignedInteger('model_id');
             $table->string('ip', 15);
-            $table->string('user_id', 4);
+            $table->unsignedInteger('user_id');
             $table->string('user_name', 15);
             $table->timestamps();
         });
