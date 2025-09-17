@@ -17,6 +17,7 @@
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
+                    <th>{{ __('Payment No.') }}</th>
                     <th>{{ __('Invoice No.') }}</th>
                     <th>{{ __('Mode') }}</th>
                     <th>{{ __('Transaction ID') }}</th>
@@ -34,6 +35,7 @@
                     
                         <tr data-entry-id="{{ $payment->id }}">
                             <td>{{ $payment->id }}</td>
+                            <td>{{ $payment->payment_number }}</td>
                             <td><a href="{{ route('invoice.show',[$payment->invoice_id]) }}" target="_blank">{!! $payment->paymentInvoice['invoice_number'] ?? ''!!}</a></td>
                             <td>{{ $payment->paymode }}</td>
                             <td>{{ $payment->transactionid }}</td>
@@ -43,7 +45,7 @@
                             <td>{!! $payment->paymentUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <!-- <a href="{{ route('payment.show',[$payment->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a> -->
+                                    <a href="{{ route('payment.show',[$payment->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
                                     <!-- <a href="{{ route('payment.edit',[$payment->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a> -->
                                     <form method="POST" action="{{ route('payment.destroy',[$payment->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf

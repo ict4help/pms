@@ -172,24 +172,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    Route::get('/task_dashboard', function () {
-
-        $events = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
-        /*$events = Task::orderBy('id', 'desc')->whereYear('start_date', date('Y'))->whereMonth('start_date', date('m'))->where('status', 'Active')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();*/
-
-        foreach($events as $event) //keep event as variable otherwise will not work
-        {
-            //$appname = $event->taskAppName['appname'];
-            //$assignedto = $event->taskUserName['name'];
-            $event->title = $event->id . ' - ' .$event->subject;
-            $event->url = url('task/' . $event->id);
-        }
-        if ($events) {
-            return $events;
-        } else {}
-
-    });
+    Route::get('/task_dashboard/events', [App\Http\Controllers\TasksController::class, 'getCalendarEvents'])->name('task.dashboard.events');
 
     //MCV
     Route::resource('mcv', 'App\Http\Controllers\MCVsController');

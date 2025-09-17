@@ -201,4 +201,39 @@ class TasksController extends Controller
 
         return redirect()->route('task.index')->with('success', __('Deleted Successfully'));
     }
+
+    public function getCalendarEvents(Request $request)
+    {
+        $tasks = Task::where('status', 'Active')
+            ->where(function ($q) {
+                $q->where('assigned_to', auth()->id())
+                  ->orWhere('created_by', auth()->id());
+            })
+            ->get();        
+
+        $events = $tasks->map(function ($task) { //keep events as variable otherwise will not work
+            return [
+                'title' => $task->subject, // or task name
+                'start' => $task->start_date ?? $task->end_date, // use actual start date
+                'end'   => $task->end_date,
+                'url'   => route('task.show', $task->id), // optional: link to task details
+            ];
+        });
+
+        // Or this way - works too
+        /*$events = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
+
+        foreach($events as $event) //keep event as variable otherwise will not work
+        {
+            //$appname = $event->taskAppName['appname'];
+            //$assignedto = $event->taskUserName['name'];
+            $event->title = $event->id . ' - ' .$event->subject;
+            $event->url = url('task/' . $event->id);
+        }
+        if ($events) {
+            return $events;
+        } else {}*/
+
+        return response()->json($events);
+    }
 }

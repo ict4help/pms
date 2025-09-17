@@ -94,11 +94,11 @@ class PaymentsController extends Controller
     public function show(string $id)
     {
         //
-        /*$payment = Payment::findOrFail($id);
+        $payment = Payment::findOrFail($id);
 
         $invoices = Invoice::where('status', 'Unpaid')->orderBy('invoice_number', 'desc')->get();
 
-        return view('payment.show', compact('payment', 'invoices'));*/
+        return view('payment.show', compact('payment', 'invoices'));
     }
 
     /**

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Dashboard;
+use App\Services\DashboardService;
+use App\Services\IconService;
+/*use App\Models\Dashboard;
 use App\Models\User;
 use App\Models\Application;
 use App\Models\Customer;
@@ -17,84 +19,31 @@ use App\Models\Invoice;
 use App\Models\ToDo;
 use App\Models\Permission;
 use DB;
-use Auth;
+use Auth;*/
 
 class DashboardsController extends Controller
 {
+    protected $dashboardService;
+
+    public function __construct(DashboardService $dashboardService)
+    {
+        $this->dashboardService = $dashboardService;
+    }
+
     /**
      * Display a listing of the resource.
      */
+
     public function index()
     {
-        //
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $stats = $this->dashboardService->getAllStats();
 
-        $invoicesunpaid = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->count();
-        $invoicespaid = Invoice::where('status', 'Paid')->orderBy('id', 'desc')->count();
-        $invoicesoverdue = Invoice::where('status', 'Overdue')->orderBy('id', 'desc')->count();
+        // Pass charts as a separate variable
+        $charts = $stats['charts'];
 
-        $users = User::orderBy('id', 'desc')->count();
-            $usersactive = User::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $usersinactive = User::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $applications = Application::orderBy('id', 'desc')->count();
-            $applicationsactive = Application::where('status', 'Enabled')->orderBy('id', 'desc')->count();
-            $applicationsinactive = Application::where('status', 'Disabled')->orderBy('id', 'desc')->count();
-        $customers = Customer::orderBy('id', 'desc')->count();
-            $customersactive = Customer::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $customersinactive = Customer::where('status', 'Inactive')->orderBy('id', 'desc')->count();        
-        $countries = Country::orderBy('id', 'desc')->count();
-            $countriesactive = Country::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $countriesinactive = Country::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $taxes = Tax::orderBy('id', 'desc')->count();
-            $taxesactive = Tax::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $taxesinactive = Tax::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $projects = Project::orderBy('id', 'desc')->count();
-            $projectsactive = Project::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $projectsinactive = Project::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $tasks = Task::orderBy('id', 'desc')->count();
-        $tasksall = Task::where('assigned_to', Auth::user()->id)->where('status', 'Active')->where('activity', 'In Progress')->orderBy('id', 'desc')->get();
-            $tasksactive = Task::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $tasksinactive = Task::where('status', 'Inactive')->orderBy('id', 'desc')->count();        
-        $contacts = Contact::orderBy('id', 'desc')->count();
-            $contactsactive = Contact::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $contactsinactive = Contact::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $todos = ToDo::orderBy('id', 'desc')->count();
-            $todosactive = ToDo::where('status', 'Active')->orderBy('id', 'desc')->count();
-            $todosinactive = ToDo::where('status', 'Inactive')->orderBy('id', 'desc')->count();
-        $myapps = Permission::where('user_id', Auth::user()->id)->orderBy('id', 'asc')->get();
-
-        //Charts
-        //https://www.chartjs.org/docs/latest/charts/doughnut.html
-        //https://www.itsolutionstuff.com/post/laravel-10-chartjs-chart-example-tutorialexample.html
-        $applicationschart = Application::where('status', 'Enabled')->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
-        $appslabels = $applicationschart->keys();
-        $appsdata = $applicationschart->values();
-        
-        $projectschart = Project::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
-        $projectslabels = $projectschart->keys();
-        $projectsdata = $projectschart->values();
-
-        $currentYear = date('Y');
-        $lastYear = $currentYear - 1; // Filter for last year and current year
-        $taskschart = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->whereYear('end_date', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(end_date, '%Y-%m-%d') as day"))->groupBy('id')->pluck('count', 'day');
-        //$taskschart = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->whereYear('end_date', '>=', date('Y') - 1)->select(DB::raw("DATE_FORMAT(end_date, '%Y-%m-%d') as month"))->orderBy('end_date', 'ASC')->pluck('month', 'month');
-        //$taskschart = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->whereYear('end_date', '>=', date('Y') - 1)->select(DB::raw("DATE_FORMAT(end_date, '%Y-%m') as month"))->orderBy('end_date', 'ASC')->get();
-        $taskslabels = $taskschart->keys();
-        $tasksdaychart = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->whereYear('end_date', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DAY(end_date) as day"))->groupBy('id')->pluck('count', 'day');
-        $tasksdata = $tasksdaychart->keys();
-
-        $todoschart = ToDo::where('status', 'Active')->where('created_by', Auth::user()->id)->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(duedate, '%Y-%m-%d') as day"))->groupBy('id')->pluck('count', 'day');
-        $todoslabels = $todoschart->keys();
-        $todosdaychart = ToDo::where('status', 'Active')->where('created_by', Auth::user()->id)->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DAY(duedate) as day"))->groupBy('id')->pluck('count', 'day');
-        $todosdata = $todosdaychart->keys();
-
-        //dd($todosdata);
-
-        return view('dashboard.index', compact('iconview', 'iconedit', 'icondelete', 'invoicesunpaid', 'invoicespaid', 'invoicesoverdue', 'users', 'usersactive', 'usersinactive', 'applications', 'applicationsactive', 'applicationsinactive', 'customers', 'customersactive', 'customersinactive', 'countries', 'countries', 'countriesactive', 'countriesinactive', 'taxes', 'taxesactive', 'taxesinactive', 'projects', 'projectsactive', 'projectsinactive', 'tasks', 'tasksall', 'tasksactive', 'tasksinactive', 'contacts', 'contactsactive', 'contactsinactive', 'customers', 'customersactive', 'customersinactive', 'todos', 'todosactive', 'todosinactive', 'myapps', 'appslabels', 'appsdata', 'projectslabels', 'projectsdata', 'taskslabels', 'tasksdata', 'todoslabels', 'todosdata'));
+        return view('dashboard.index', array_merge($stats, compact('charts')));
     }
-
+    
     /**
      * Show the form for creating a new resource.
      */

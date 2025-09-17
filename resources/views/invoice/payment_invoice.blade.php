@@ -18,7 +18,7 @@
                 
                     <tr data-entry-id="{{ $payment->id }}">
                         <td>{{ $payment->id }}</td>
-                        <td><a href="{{ route('invoice.show',[$payment->invoice_id]) }}" target="_blank">{!! $payment->paymentInvoice['invoice_number'] ?? ''!!}</a></td>
+                        <td><a href="{{ route('payment.show',[$payment->id]) }}" target="_blank">{{ $payment->payment_number }}</a></td>
                         <td>{{ $payment->paymode }}</td>
                         <td>{{ $payment->transactionid }}</td>
                         <td>{{ $payment->paydate }}</td>
