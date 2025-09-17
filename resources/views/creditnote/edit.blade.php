@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(App\Models\CreditNote::isAdmin())
+@if(auth()->user()->isAdmin(App\Models\CreditNote::class))
 
 <div class="container-fluid shadow p-4 text-start"> 
 

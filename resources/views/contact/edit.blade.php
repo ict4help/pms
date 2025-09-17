@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Contact'))
+
 @section('content')
 
-<?php use App\Models\Contact;?>
-
-@if(Contact::isAdmin())
-
-<title>{{ __('Contact') }}</title>
+@if(auth()->user()->isAdmin(App\Models\Contact::class))
 
 <div class="shadow p-2 text-start"> 
 

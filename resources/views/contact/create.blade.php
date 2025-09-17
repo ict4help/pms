@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Contact'))
+
 @section('content')
 
-<?php use App\Models\Contact;?>
-
-@if(Contact::isAdmin())
+@if(auth()->user()->isAdmin(App\Models\Contact::class))
 
 <title>{{ __('Contact') }}</title>
 

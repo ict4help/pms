@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Blade;
 use App\Models\General;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,5 +33,13 @@ class AppServiceProvider extends ServiceProvider
 
         View::share('isInstalled', $isInstalled);
         View::share('settings', $settings);
-        }
+
+        // Create Blade directives for User App Permission
+        Blade::if('admin', function ($model) {
+        return auth()->check() && auth()->user()->isAdmin($model);
+        });
+        Blade::if('user', function ($model) {
+            return auth()->check() && auth()->user()->isUser($model);
+        });
+    }
 }

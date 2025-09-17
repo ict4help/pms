@@ -2,9 +2,7 @@
 
 @section('content')
 
-<?php use App\Models\Company;?>
-
-@if(Company::isAdmin())
+@if(auth()->user()->isAdmin(App\Models\Company::class))
 
 <title>{{ __('Company') }}</title>
 

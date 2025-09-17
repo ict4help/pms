@@ -5,14 +5,13 @@
 @section('content')
 
 @php
-    use App\Models\CreditNote;
     use App\Models\CreditNoteItem;
     use Carbon\Carbon as Carbon;
 @endphp
 
 @section('content')
 
-@if(CreditNote::isAdmin())
+@if(auth()->user()->isAdmin(App\Models\CreditNote::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

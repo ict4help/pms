@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Contact'))
+
 @section('content')
 
-<?php use App\Models\Contact;?>
-
-@if(Contact::isUser())
-
-<title>{{ __('Contact | View') }}</title>
+@if(auth()->user()->isUser(App\Models\Contact::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

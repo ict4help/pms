@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(App\Models\Application::isAdmin() OR Auth::user()->role_id == 1)
+@if(Auth::user()->role_id == 1)
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

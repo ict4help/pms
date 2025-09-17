@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Permission'))
+
 @section('content')
 
-<?php use App\Models\Permission;?>
-
-@if(Permission::isAdmin() OR Auth::user()->role_id == 1)
-
-<title>{{ __('Permission | View') }}</title>
+@if(Auth::user()->role_id == 1)
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

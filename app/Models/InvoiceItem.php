@@ -44,18 +44,4 @@ class InvoiceItem extends Model
     {
         return $this->belongsTo(Invoice::class, 'invoice_id');
     }
-
-    public static function isAdmin() {
-
-        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 42)->where('app_write', 1)->value('user_id');
-
-        return $userperm == Auth::user()->id;
-    }
-
-    public static function isUser() {
-
-        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 42)->where('app_read', 1)->value('user_id');
-
-        return $userperm == Auth::user()->id;
-    }
 }

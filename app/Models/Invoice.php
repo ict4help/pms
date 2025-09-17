@@ -58,20 +58,5 @@ class Invoice extends Model
     public function invoiceItems()
     {
         return $this->hasMany(InvoiceItem::class, 'invoice_id');
-    }
-
-    public static function isAdmin() {
-
-        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 31)->where('app_write', 1)->value('user_id');
-
-        return $userperm == Auth::user()->id;
-    }
-
-    public static function isUser() {
-
-        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 31)->where('app_read', 1)->value('user_id');
-
-        return $userperm == Auth::user()->id;
-    }
-    
+    }    
 }

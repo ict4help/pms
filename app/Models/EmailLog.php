@@ -18,18 +18,4 @@ class EmailLog extends Model
 
         EmailLog::observe(new \App\Observers\UserActionsObserver);
     }
-
-    public static function isAdmin() {
-
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 1)->value('id');
-
-        return $userperm == Auth::user()->id;
-    }
-
-    public static function isUser() {
-
-        $userperm = User::where('id', Auth::user()->id)->where('role_id', 2)->value('id');
-
-        return $userperm == Auth::user()->id;
-    }
 }

@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class CreditNote extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'creditnotes';
     protected $fillable = ['creditnote_number', 'invoice_id', 'creditnotedate', 'typecode', 'descriptioncode', 'status', 'note', 'created_by', 'updated_by'];
@@ -38,19 +40,5 @@ class CreditNote extends Model
     public function creditnoteUpdatedUserName()
     {
         return $this->belongsTo(User::class, 'updated_by');
-    }
-
-    public static function isAdmin() {
-
-        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 56)->where('app_write', 1)->value('user_id');
-
-        return $userperm == Auth::user()->id;
-    }
-
-    public static function isUser() {
-
-        $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 56)->where('app_read', 1)->value('user_id');
-
-        return $userperm == Auth::user()->id;
     }
 }

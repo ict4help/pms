@@ -82,7 +82,43 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public static function isAdmin() {
+    public function permissions()
+    {
+        return $this->hasMany(Permission::class);
+    }
+
+    public function isAdmin($model)
+    {
+        $moduleName = is_object($model) ? $model::$moduleName : $model;
+
+        // Look up app_id from applications table dynamically
+        $appId = \App\Models\Application::where('name', $moduleName)->value('id');
+
+        if (!$appId) return false;
+
+        // Filter already-loaded permissions
+        return $this->permissions
+            ->where('app_id', $appId)
+            ->where('app_write', 1)
+            ->isNotEmpty();
+    }
+
+    public function isUser($model)
+    {
+        $moduleName = is_object($model) ? $model::$moduleName : $model;
+
+        // Look up app_id from applications table dynamically
+        $appId = \App\Models\Application::where('name', $moduleName)->value('id');
+
+        if (!$appId) return false;
+
+        return $this->permissions
+            ->where('app_id', $appId)
+            ->where('app_read', 1)
+            ->isNotEmpty();
+    }
+
+    /*public static function isAdmin() {
 
         $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 39)->where('app_write', 1)->value('user_id');
 
@@ -94,5 +130,5 @@ class User extends Authenticatable
         $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 39)->where('app_read', 1)->value('user_id');
 
         return $userperm == Auth::user()->id;
-    }
+    }*/
 }
