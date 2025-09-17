@@ -13,16 +13,17 @@ return new class extends Migration
     {
         Schema::create('applications', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 45)->nullable()->unique();
-            $table->string('status', 10)->nullable();
-            $table->string('haschild', 4)->nullable();
-            $table->string('appparent_id', 4)->nullable()->default('0');
+            $table->string('name', 45)->unique();
+            $table->string('modelname', 45)->unique();
+            $table->string('status', 10);
+            $table->string('haschild', 4);
+            $table->string('appparent_id', 4)->default('0');
             $table->string('approute', 45)->nullable();
-            $table->string('apptable', 45)->nullable();
-            $table->string('appicon', 45)->nullable();
-            $table->unsignedInteger('appposition')->nullable()->unique();
-            $table->string('task', 3)->nullable();
-            $table->string('created_by', 4)->nullable();
+            $table->string('apptable', 45);
+            $table->string('appicon', 45);
+            $table->unsignedInteger('appposition')->unique();
+            $table->string('task', 3);
+            $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
         });
@@ -32,6 +33,7 @@ return new class extends Migration
             array(
                 [
                 'name' => 'Dashboard',
+                'modelname' => 'Dashboard',
                 'status' => 'Enabled',
                 'haschild' => 'YES',
                 'appparent_id' => 'N/A',
@@ -47,6 +49,7 @@ return new class extends Migration
                 ],
                 [
                 'name' => 'Application',
+                'modelname' => 'Application',
                 'status' => 'Enabled',
                 'haschild' => 'YES',
                 'appparent_id' => 'N/A',
@@ -59,7 +62,39 @@ return new class extends Migration
                 'updated_by' => '1',
                 'created_at' => Now(),
                 'updated_at' => Now(),
-                ]
+                ],
+                [
+                'name' => 'Setting',
+                'modelname' => 'Setting',
+                'status' => 'Enabled',
+                'haschild' => 'YES',
+                'appparent_id' => 'N/A',
+                'approute' => NULL,
+                'apptable' => 'settings',
+                'appicon' => 'bi bi-gear',
+                'appposition' => '3',
+                'task' => 'YES',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
+                ],
+                [
+                'name' => 'Permission',
+                'modelname' => 'Permission',
+                'status' => 'Enabled',
+                'haschild' => 'YES',
+                'appparent_id' => '3',
+                'approute' => 'permission.index',
+                'apptable' => 'permissions',
+                'appicon' => 'bi bi-person-dash',
+                'appposition' => '29',
+                'task' => 'YES',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
+                ],
             )
         );
     }

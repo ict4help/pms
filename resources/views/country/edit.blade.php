@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Country | Edit'))
+
 @section('content')
 
-<?php use App\Models\Country;?>
-
-@if(Country::isAdmin())
-
-<title>{{ __('Country') }}</title>
+@if(auth()->user()->isAdmin(App\Models\Country::class))
 
 <div class="shadow p-2 text-start">
 

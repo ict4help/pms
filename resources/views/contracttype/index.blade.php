@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('ContractType'))
+
 @section('content')
 
-<?php use App\Models\ContractType;?>
-
-@if(ContractType::isUser())
-
-<title>{{ __('Contract Type | View') }}</title>
+@if(auth()->user()->isUser(App\Models\ContractType::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

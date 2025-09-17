@@ -4,9 +4,7 @@
 
 @section('content')
 
-@if(App\Models\Invoice::isAdmin())
-
-<title>{{ __('Invoice') }}</title>
+@if(auth()->user()->isAdmin(App\Models\Invoice::class))
 
 <div class="container-fluid shadow p-4 text-start"> 
 

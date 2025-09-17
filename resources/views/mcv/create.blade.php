@@ -26,7 +26,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="modelName">{{ __('Model') }}</label>
-                <input type="text" name="model" id="modelName" class="form-control" aria-label="modelName" required="true" placeholder="Test">
+                <input type="text" name="model" id="modelName" class="form-control" aria-label="modelName" autocomplete="modulename" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^(.)/, c => c.toUpperCase())" required placeholder="One word - PascalCase, no numbers or special characters">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
@@ -59,3 +59,17 @@
     </div>
 @endif
 @stop
+
+@section('javascript')
+
+<script>
+    ['modelName'].forEach(function(id) {
+        document.getElementById(id).addEventListener('keypress', function(e) {
+            if (e.key === ' ') {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+
+@endsection

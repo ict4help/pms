@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Company'))
+
 @section('content')
 
 @if(auth()->user()->isUser(App\Models\Company::class))
-
-<title>{{ __('Company | View') }}</title>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

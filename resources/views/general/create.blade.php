@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('General | Create'))
+
 @section('content')
 
-<?php use App\Models\General;?>
-
-@if(General::isAdmin() OR Auth::user()->role_id == 1)
-
-<title>{{ __('General') }}</title>
+@if(auth()->user()->isAdmin(App\Models\General::class) OR Auth::user()->role_id == 1)
 
 Hi there
 

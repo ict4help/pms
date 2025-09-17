@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(App\Models\Group::isAdmin())
+@if(auth()->user()->isAdmin(App\Models\Group::class))
 
 <div class="shadow p-2 text-start"> 
 

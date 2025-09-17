@@ -6,7 +6,6 @@
 <?php    
     $settingapps = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', 'N/A')->orderBy('appposition', 'asc')->get();
     if(Schema::hasTable('generals')){
-        $settingappname = General::orderBy('id', 'asc')->value('appname');
         $sitepath = General::orderBy('id', 'asc')->value('sitepath');
         $appname = General::orderBy('id', 'asc')->value('appname');
         $showdocstatus = General::orderBy('id', 'asc')->value('showdoc');
@@ -20,7 +19,7 @@
             <div class="text-center">
                 <a href="{{ url('/dashboard') }}">
                 @if(Schema::hasTable('generals'))                 
-                    <app_name_text>{{$settingappname}}</app_name_text>
+                    <app_name_text>{{$appname}}</app_name_text>
                 @endif
                 </a>
             </div>

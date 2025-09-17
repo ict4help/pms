@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('Contract'))
+@section('title', __('Contract | Edit'))
 
 @section('content')
 
@@ -46,12 +46,12 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="startDate">{{ __('Start Date') }}</label>
-                <input type="date" name="start_date" value="{{ Carbon::parse($contracts->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" placeholder="" required="true">
+                <input type="date" name="start_date" value="{{ $contracts->start_date }}" id="startDate" class="form-control" aria-label="startDate" placeholder="" required="true">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="endDate">{{ __('End Date') }}</label>
-                <input type="date" name="end_date" value="{{ Carbon::parse($contracts->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" placeholder="" required="true">
+                <input type="date" name="end_date" value="{{ $contracts->end_date }}" id="endDate" class="form-control" aria-label="endDate" placeholder="" required="true">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

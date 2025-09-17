@@ -23,6 +23,11 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
+                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Module Name created in MCV') }}</label>
+                <input type="text" name="modelname" value="{{ old('modelname') }}" id="modelName" class="form-control" aria-label="modelName" autocomplete="modelname" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^(.)/, c => c.toUpperCase())" required placeholder="One word - PascalCase, no numbers or special characters">
+            </div>
+
+            <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="appStatus">{{ __('Status') }}</label>
                 <select class="form-select" name="status" id="appStatus" aria-label="appStatus" required="true">
                     <option value="" disabled selected>{{ __('Select an option...') }}</option>
@@ -54,24 +59,24 @@
                 <input type="text" name="approute" id="appRoute" class="form-control" aria-label="appRoute" placeholder="application.index">
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="appTable">{{ __('Application Table') }}</label>
                 <input type="text" name="apptable" id="appTable" class="form-control" aria-label="appTable" placeholder="tests" required="true">
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-3 mb-4">
                 <div class="mb-2 input-group">
                     <label class="input-group mb-1" for="appIcon">{{ __('Application Icon') }}</label>
                     <input type="text" name="appicon" id="appIcon" class="form-control" aria-label="appIcon" placeholder="bi bi-house" required="true"><span class="input-group-text" id="basic-addon1"><a href="https://icons.getbootstrap.com/" target="_blank" class="text-dark"><i class="bi bi-link"></i></a></span>
                 </div>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="appPosition">{{ __('Position') }}</label>
                 <input type="text" name="appposition" id="appPosition" class="form-control" aria-label="appPosition" required="true" placeholder="Last position is {{$lastposition}}">
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="taskApp">{{ __('Task') }}</label>
                 <select class="form-select" name="task" id="taskApp" aria-label="taskApp" required="true">
                     <option value="" disabled selected>{{ __('Select an option...') }}</option>
@@ -96,3 +101,17 @@
     </div>
 @endif
 @stop
+
+@section('javascript')
+
+<script>
+    ['modelName'].forEach(function(id) {
+        document.getElementById(id).addEventListener('keypress', function(e) {
+            if (e.key === ' ') {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+
+@endsection

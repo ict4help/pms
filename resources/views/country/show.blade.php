@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Country | View'))
+
 @section('content')
 
-<?php use App\Models\Country;?>
-
-@if(Country::isUser())
-
-<title>{{ __('Country') }}</title>
+@if(auth()->user()->isUser(App\Models\Country::class))
 
 <div class="shadow p-2 text-start">
 

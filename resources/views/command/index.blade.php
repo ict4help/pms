@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('Command'))
 
-<?php use App\Models\Command;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 

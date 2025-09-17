@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('License | Create'))
+
 @section('content')
 
-<?php use App\Models\License;?>
-
-@if(License::isAdmin())
-
-<title>{{ __('License') }}</title>
+@if(Auth::user()->role_id == 1)
 
 <div class="shadow p-2 text-start"> 
 

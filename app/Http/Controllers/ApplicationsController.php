@@ -48,7 +48,8 @@ class ApplicationsController extends Controller
 
         $request = new Application;
 
-        $request->name = Request::get('name');        
+        $request->name = Request::get('name');
+        $request->modelname = Request::get('modelname');        
         $request->status = Request::get('status');
         $request->haschild = Request::get('haschild');
         $request->appparent_id = Request::get('appparent_id');
@@ -83,11 +84,11 @@ class ApplicationsController extends Controller
     public function edit(string $id)
     {
         //
-        $applications = Application::findOrFail($id);
+        $application = Application::findOrFail($id);
         $apps = Application::where('haschild', 'YES')->orderBy('id', 'desc')->get();
         $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
 
-        return view('application.edit', compact('applications', 'apps', 'lastposition'));
+        return view('application.edit', compact('application', 'apps', 'lastposition'));
 
     }
 
@@ -100,7 +101,8 @@ class ApplicationsController extends Controller
         $request = Application::findOrFail($id);
         //dd($request->id);
 
-        $request->name = Request::get('name');        
+        $request->name = Request::get('name');
+        $request->modelname = Request::get('modelname');        
         $request->status = Request::get('status');
         $request->haschild = Request::get('haschild');
         $request->appparent_id = Request::get('appparent_id');

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('InvoiceItem | View'))
+
 @section('content')
 
-<?php use App\Models\InvoiceItem;?>
-
-@if(InvoiceItem::isAdmin())
-
-<title>{{ __('InvoiceItem') }}</title>
+@if(auth()->user()->isUser(App\Models\InvoiceItem::class))
 
 <div class="shadow p-2 text-start"> 
 

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Currency'))
+
 @section('content')
 
-<?php use App\Models\Currency;?>
-
-@if(Currency::isUser())
-
-<title>{{ __('Currency | View') }}</title>
+@if(auth()->user()->isUser(App\Models\Currency::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

@@ -1,14 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Contract | View'))
+
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
-
-<?php use App\Models\Contract;?>
-
-@if(Contract::isUser())
+@if(auth()->user()->isUser(App\Models\Contract::class))
 
 <title>{{ __('Contract') }}</title>
 
@@ -48,12 +44,12 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="startDate">{{ __('Start Date') }}</label>
-                <input type="date" name="start_date" value="{{ Carbon::parse($contracts->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" disabled>
+                <input type="date" name="start_date" value="{{ $contracts->start_date }}" id="startDate" class="form-control" aria-label="startDate" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="endDate">{{ __('End Date') }}</label>
-                <input type="date" name="end_date" value="{{ Carbon::parse($contracts->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" disabled>
+                <input type="date" name="end_date" value="{{ $contracts->end_date }}" id="endDate" class="form-control" aria-label="endDate" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

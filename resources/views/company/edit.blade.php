@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Company | Edit'))
+
 @section('content')
 
 @if(auth()->user()->isAdmin(App\Models\Company::class))
-
-<title>{{ __('Company') }}</title>
 
 <div class="shadow p-2 text-start"> 
 

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Item | Create'))
+
 @section('content')
 
-<?php use App\Models\Item;?>
-
-@if(Item::isAdmin())
-
-<title>{{ __('Item') }}</title>
+@if(auth()->user()->isAdmin(App\Models\Item::class))
 
 <div class="shadow p-2 text-start"> 
 

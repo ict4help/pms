@@ -18,6 +18,7 @@
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
                     <th>{{ __('Name') }}</th>
+                    <th>{{ __('Model Name') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Has Submenu') }}</th>
                     <th>{{ __('Parent App') }}</th>
@@ -47,6 +48,7 @@
                             </td>
                             @endif
                             <td>{{ $application->name }}</td>
+                            <td>{{ $application->modelname }}</td>
                             <td>{{ $application->status }}</td>
                             <td>{{ $application->haschild }}</td>
                             <td>{{ $application->appparent_id }}</td>

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('License'))
+
 @section('content')
 
-<?php use App\Models\License;?>
-
-@if(License::isUser())
-
-<title>{{ __('License | View') }}</title>
+@if(Auth::user()->role_id == 1)
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

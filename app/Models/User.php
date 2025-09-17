@@ -89,12 +89,19 @@ class User extends Authenticatable
 
     public function isAdmin($model)
     {
-        $moduleName = is_object($model) ? $model::$moduleName : $model;
+        // $moduleName = is_object($model) ? $model::$moduleName : $model; // This return App\Models\ModelName and we want only ModelName
+        // If it's an object, use its class name; if it's a string, strip namespace
+        $moduleName = is_object($model)
+        ? class_basename($model)
+        : class_basename($model);
 
         // Look up app_id from applications table dynamically
         $appId = \App\Models\Application::where('name', $moduleName)->value('id');
 
-        if (!$appId) return false;
+        if (!$appId) {
+            // \Log::warning("No application found for module: {$moduleName}");
+            return false;
+        }
 
         // Filter already-loaded permissions
         return $this->permissions
@@ -105,12 +112,19 @@ class User extends Authenticatable
 
     public function isUser($model)
     {
-        $moduleName = is_object($model) ? $model::$moduleName : $model;
+        // $moduleName = is_object($model) ? $model::$moduleName : $model; // This return App\Models\ModelName and we want only ModelName
+        // If it's an object, use its class name; if it's a string, strip namespace
+        $moduleName = is_object($model)
+        ? class_basename($model)
+        : class_basename($model);
 
         // Look up app_id from applications table dynamically
         $appId = \App\Models\Application::where('name', $moduleName)->value('id');
 
-        if (!$appId) return false;
+        if (!$appId) {
+            // \Log::warning("No application found for module: {$moduleName}");
+            return false;
+        }
 
         return $this->permissions
             ->where('app_id', $appId)

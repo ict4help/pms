@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Customer'))
+
 @section('content')
 
-<?php use App\Models\Customer;?>
-
-@if(Customer::isUser())
-
-<title>{{ __('Customer | View') }}</title>
+@if(auth()->user()->isUser(App\Models\Customer::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

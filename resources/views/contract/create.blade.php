@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('Contract'))
+@section('title', __('Contract | Create'))
 
 @section('content')
 

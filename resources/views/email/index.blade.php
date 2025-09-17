@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('EmailLog'))
+
 @section('content')
 
-<?php use App\Models\EmailLog;?>
-
-@if(EmailLog::isUser() OR EmailLog::isAdmin())
-
-<title>{{ __('Email Logs') }} | {{ __('View') }}</title>
+@if(auth()->user()->isUser(App\Models\EmailLog::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
     

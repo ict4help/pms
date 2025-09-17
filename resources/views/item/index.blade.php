@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Item'))
+
 @section('content')
 
-<?php use App\Models\Item;?>
-
-@if(Item::isUser())
-
-<title>{{ __('Item | View') }}</title>
+@if(auth()->user()->isUser(App\Models\Item::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

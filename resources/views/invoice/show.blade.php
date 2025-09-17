@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(App\Models\Invoice::isAdmin())
+@if(auth()->user()->isUser(App\Models\Invoice::class))
 
 <div class="container-fluid shadow p-4 text-start"> 
 

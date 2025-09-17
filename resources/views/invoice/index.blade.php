@@ -4,13 +4,13 @@
 
 @section('content')
 
+@if(auth()->user()->isUser(App\Models\Invoice::class))
+
 @php 
     use App\Models\Invoice;
     use App\Models\InvoiceItem;
     use Carbon\Carbon as Carbon;
 @endphp
-
-@if(Invoice::isUser())
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

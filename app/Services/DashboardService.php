@@ -119,6 +119,7 @@ class DashboardService
         return \App\Models\Permission::where('user_id', Auth::id())
             ->with(['application:id,name,approute,appicon']) // relationship must exist in Permission model
             ->get()
+            // ->filter(fn($perm) => $perm->application) // remove orphans - uncomment this if exist ids in Permission table under app_id but not in Application ID, then clean the IDs and comment back the line - this happen when the Application IDs change manually by mistake
             ->map(function ($perm) {
                 return (object) [
                     'name'      => $perm->application->name,

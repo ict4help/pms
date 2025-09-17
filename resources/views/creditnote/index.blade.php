@@ -11,7 +11,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\CreditNote::class))
+@if(auth()->user()->isUser(App\Models\CreditNote::class))
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 

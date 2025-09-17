@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('Currency | Create'))
+
 @section('content')
 
-<?php use App\Models\Currency;?>
-
-@if(Currency::isAdmin())
-
-<title>{{ __('Contact') }}</title>
+@if(auth()->user()->isAdmin(App\Models\Currency::class))
 
 <div class="shadow p-2 text-start"> 
 

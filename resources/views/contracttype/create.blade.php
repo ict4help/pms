@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('ContractType | Create'))
+
 @section('content')
 
-<?php use App\Models\ContractType;?>
-
-@if(ContractType::isAdmin())
-
-<title>{{ __('Contract Type') }}</title>
+@if(auth()->user()->isAdmin(App\Models\ContractType::class))
 
 <div class="shadow p-2 text-start"> 
 

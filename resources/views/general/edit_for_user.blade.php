@@ -1,12 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('General | Create'))
+
 @section('content')
 
-<?php use App\Models\General;?>
-
-@if(General::isUser())
-
-<title>{{ __('General') }}</title>
+@if(auth()->user()->isUser(App\Models\General::class))
 
 <div class="container-fluid shadow p-2 text-start"> 
 
