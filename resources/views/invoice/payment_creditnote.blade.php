@@ -27,7 +27,10 @@
                         @endif
                         <td>
                             <div class="input-group">
+                                @if($creditnote->status == 'Open')
                                 <a href="#" class="btn btn-sm btn-outline-success apply-invoice-btn" data-id="{{ $creditnote->id }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Apply to Invoice"><i class="bi bi-arrow-repeat"></i></a>
+                                @else
+                                @endif
                                 <form method="POST" action="{{ route('creditnote.destroy',[$creditnote->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                 @csrf
                                 @method ('DELETE')

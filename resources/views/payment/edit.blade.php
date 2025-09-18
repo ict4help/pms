@@ -53,7 +53,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-2" for="paymentAmount">{{ __('Payment Amount') }}</label>
-                <input type="number" min="0" name="payamount" value="{{ old('payamount', $payment->payamount ?? '') }}" id="paymentAmount" class="form-control" aria-label="paymentAmount" required>
+                <input type="number" step="any" min="0" name="payamount" value="{{ old('payamount', $payment->payamount ?? '') }}" id="paymentAmount" class="form-control" aria-label="paymentAmount" required>
             </div>
         </div>
     </div>
