@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Unit | Create'))
+
 @section('content')
 
-<?php use App\Models\Unit;?>
+@if(auth()->user()->isAdmin(App\Models\Unit::class))
 
-@if(Unit::isAdmin())
-
-<title>{{ __('Unit') }}</title>
-
-<div class="shadow p-2 text-start">
-
-<div class="text-left fs-4"><b>{{ __('Unit') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="Unit" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('unit.update', $units->id) }}">
     @csrf

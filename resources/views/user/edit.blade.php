@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('User | Create'))
 
-<?php use App\Models\User;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('User') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('User') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="User" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $users->id) }}">
     @csrf

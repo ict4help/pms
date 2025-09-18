@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Unit | Create'))
+
 @section('content')
 
-<?php use App\Models\Unit;?>
+@if(auth()->user()->isUser(App\Models\Unit::class))
 
-@if(Unit::isUser())
+<div class="shadow p-3 text-start">
 
-<title>{{ __('Unit | View') }}</title>
-
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-
-    <div class="text-left fs-4"><b>{{ __('Unit')}}</b>
+    <div class="fs-4"><b>{{ __('Unit')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('unit.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 

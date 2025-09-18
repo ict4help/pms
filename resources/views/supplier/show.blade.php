@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Supplier | View'))
+
 @section('content')
 
-<?php use App\Models\Supplier;?>
+@if(auth()->user()->isUser(App\Models\Supplier::class))
 
-@if(Supplier::isAdmin())
+<x-blade-header title="Supplier" />
 
-<title>{{ __('Supplier') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Supplier') }} | {{ __('View') }}</b></div><hr>
+<div class="fs-4"><b>{{ __('Supplier') }} | {{ __('View') }}</b></div><hr>
 
     <div class="text-start">
         <div class="row">

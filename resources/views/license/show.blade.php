@@ -6,9 +6,7 @@
 
 @if(Auth::user()->role_id == 1)
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('License') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="License" />
         
     <div class="text-start">
         <div class="row">

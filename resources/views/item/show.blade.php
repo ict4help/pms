@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isUser(App\Models\Item::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Item') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Item" />
         
     <div class="text-start">
         <div class="row">

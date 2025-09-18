@@ -6,9 +6,9 @@
 
 @if(auth()->user()->isUser(App\Models\Company::class))
 
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-3 text-start">
 
-    <div class="text-left fs-4"><b>{{ __('Company')}}</b>
+    <div class="fs-4"><b>{{ __('Company')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('company.create')}}"><span class="badge"><i class="bi bi-arrow-right-square"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 

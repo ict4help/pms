@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\CreditNote::class))
 
-<div class="container-fluid shadow p-4 text-start"> 
-
-    <div class="text-left fs-4"><b>{{ __('Credit Note') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="CreditNote" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('creditnote.store') }}">
     @csrf

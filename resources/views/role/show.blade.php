@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('Role | View'))
 
-<?php use App\Models\Role;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('Role') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Role') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Role" />
         
     <div class="text-start">
         <div class="row">

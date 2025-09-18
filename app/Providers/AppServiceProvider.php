@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
@@ -40,6 +41,20 @@ class AppServiceProvider extends ServiceProvider
         });
         Blade::if('user', function ($model) {
             return auth()->check() && auth()->user()->isUser($model);
+        });
+
+        // Auto-share a title based on route/model name
+        View::composer('*', function ($view) {
+            // Default to controller name if no explicit title set
+            $route = request()->route();
+            
+            if ($route) {
+                // Example: "CountryController@index" → "Country"
+                $controller = class_basename(optional($route->getController()));
+                $title = Str::before($controller, 'Controller');
+
+                $view->with('title', $title);
+            }
         });
     }
 }

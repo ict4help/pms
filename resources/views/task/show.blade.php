@@ -1,20 +1,16 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
+@section('title', __('Task | View'))
+
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
+@if(auth()->user()->isUser(App\Models\Task::class))
 
-<?php use App\Models\Task;?>
-
-@if(Task::isUser())
-
-<title>{{ __('Task') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Task') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Task" />
         
     <div class="text-start">
         <div class="row">

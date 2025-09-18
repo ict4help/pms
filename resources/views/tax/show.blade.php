@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Tax | Create'))
+
 @section('content')
 
-<?php use App\Models\Tax;?>
+@if(auth()->user()->isUser(App\Models\Tax::class))
 
-@if(Tax::isUser())
-
-<title>{{ __('Tax') }}</title>
-
-<div class="shadow p-4 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Tax') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Tax" />
         
     <div class="text-start">
         <div class="row">

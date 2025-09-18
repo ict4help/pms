@@ -6,9 +6,9 @@
 
 @if(auth()->user()->isAdmin(App\Models\CreditNote::class))
 
-<div class="container-fluid shadow p-4 text-start"> 
+<div class="shadow p-3 text-start">
 
-    <div class="text-left fs-4"><b>{{ __('Credit Note') }} | {{ __('Edit') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('creditnote.generatePDF',[$creditnote->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
+    <div class="fs-4"><b>{{ __('Credit Note') }} | {{ __('Edit') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('creditnote.generatePDF',[$creditnote->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('creditnote.update', $creditnote->id) }}">
     @csrf

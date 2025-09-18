@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('User | Create'))
 
-<?php use App\Models\User;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('User | View') }}</title>
+<x-blade-header title="User" />
 
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-3 text-start">
 
-    <div class="text-left fs-4"><b>{{ __('User')}}</b>
+    <div class="fs-4"><b>{{ __('User')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('user.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 

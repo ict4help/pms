@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('Role | Create'))
 
-<?php use App\Models\Role;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('Role') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Role') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Role" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('role.store') }}">
         @csrf

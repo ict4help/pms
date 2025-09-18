@@ -1,20 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('ToDo | Create'))
+
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
+@if(auth()->user()->isUser(App\Models\ToDo::class))
 
-<?php use App\Models\ToDo;?>
+<div class="shadow p-3 text-start">
 
-@if(ToDo::isUser())
-
-<title>{{ __('ToDo | View') }}</title>
-
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-
-    <div class="text-left fs-4"><b>{{ __('ToDo')}}</b>
+    <div class="fs-4"><b>{{ __('ToDo')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('todo.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
     @include('todo.index_top')

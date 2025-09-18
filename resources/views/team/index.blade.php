@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Team'))
+
 @section('content')
 
-<?php use App\Models\Team;?>
+@if(auth()->user()->isAdmin(App\Models\Team::class))
 
-@if(Auth::user()->role_id == 1)
+<div class="shadow p-3 text-start">
 
-<title>{{ __('Team | View') }}</title>
-
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-
-    <div class="text-left fs-4"><b>{{ __('Team')}}</b>
+    <div class="fs-4"><b>{{ __('Team')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('team.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 

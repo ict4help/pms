@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isUser(App\Models\InvoiceItem::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('InvoiceItem') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="InvoiceItem" />
         
     <div class="text-start">
         <div class="row">

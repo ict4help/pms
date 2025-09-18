@@ -1,20 +1,16 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
+@section('title', __('Task | Edit'))
+
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
+@if(auth()->user()->isAdmin(App\Models\Task::class))
 
-<?php use App\Models\Task;?>
-
-@if(Task::isAdmin())
-
-<title>{{ __('Task') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Task') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="Task" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('task.update', $task->id) }}">
     @csrf

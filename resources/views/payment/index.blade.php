@@ -4,11 +4,11 @@
 
 @section('content')
 
-@if(App\Models\Payment::isAdmin())
+@if(auth()->user()->isUser(App\Models\Payment::class))
 
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-3 text-start">
 
-    <div class="text-left fs-4"><b>{{ __('Payment')}}</b>
+    <div class="fs-4"><b>{{ __('Payment')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('payment.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 

@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('MCV | Create'))
 
-<?php use App\Models\MCV;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('MCV') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('MCV') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="MCV" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('mcv.store') }}">
         @csrf

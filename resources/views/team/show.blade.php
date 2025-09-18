@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Team | View'))
+
 @section('content')
 
-<?php use App\Models\Team;?>
+@if(auth()->user()->isAdmin(App\Models\Team::class))
 
-@if(Auth::user()->role_id == 1)
-
-<title>{{ __('Team') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Team') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Team" />
         
     <div class="text-start">
         <div class="row">

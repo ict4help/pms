@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
+@section('title', __('ToDo | Edit'))
+
 @section('content')
 
-<?php use App\Models\ToDo;?>
+@if(auth()->user()->isAdmin(App\Models\ToDo::class))
 
-@if(ToDo::isUser())
-
-<title>{{ __('ToDo') }}</title>
-
-<div class="shadow p-2 text-start">  
-
-<div class="text-left fs-4"><b>{{ __('ToDo') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="ToDo" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('todo.update', $todos->id) }}">
         @csrf

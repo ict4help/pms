@@ -6,9 +6,7 @@
 
 @if(Auth::user()->role_id == 1)
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Permission') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Permission" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('permission.store') }}">
         @csrf

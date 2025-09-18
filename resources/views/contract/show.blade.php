@@ -6,11 +6,7 @@
 
 @if(auth()->user()->isUser(App\Models\Contract::class))
 
-<title>{{ __('Contract') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Contract') }} | {{ __('Show') }}</b></div><hr>
+<x-blade-header title="Contract" />
         
     <div class="text-start">
         <div class="row">

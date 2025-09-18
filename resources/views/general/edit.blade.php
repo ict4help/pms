@@ -27,7 +27,7 @@
 
 <div class="container-fluid shadow p-2 text-start"> 
 
-    <div class="text-left fs-4"><b>{{ __('GENERAL') }} | {{ __('Edit') }}</b></div><hr>
+    <div class="fs-4"><b>{{ __('GENERAL') }} | {{ __('Edit') }}</b></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('general.update', $general->id) }}" class="no-change-detection">
         @csrf

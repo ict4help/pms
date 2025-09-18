@@ -6,11 +6,7 @@
 
 @if(auth()->user()->isUser(App\Models\Contact::class))
 
-<title>{{ __('Contact') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Contact') }} | {{ __('Show') }}</b></div><hr>
+<x-blade-header title="Contact" />
         
     <div class="text-start">
         <div class="row">

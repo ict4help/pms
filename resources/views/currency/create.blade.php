@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\Currency::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Contact') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Currency" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('currency.store') }}">
         @csrf

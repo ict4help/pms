@@ -6,11 +6,7 @@
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('Module | Execute') }}</title>
-
-<div class="container-fluid shadow p-2 text-start">
-
-    <div class="text-left fs-4"><b>{{ __('Module') }} | {{ __('Execute') }}</b></div><hr>
+<x-blade-header title="Module Execute" />
 
         <div class="row text-center justify-content-center">
             <div class="col-12">

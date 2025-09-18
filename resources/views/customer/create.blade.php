@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\Customer::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Customer') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Customer" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('customer.store') }}">
     @csrf

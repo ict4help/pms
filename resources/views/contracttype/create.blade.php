@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\ContractType::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Contract Type') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="ContractType" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('contracttype.store') }}">
         @csrf

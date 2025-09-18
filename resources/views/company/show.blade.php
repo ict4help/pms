@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isUser(App\Models\Company::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Company') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Company" />
         
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-6 col-xlg-6 text-center mb-2">Company Details<hr>

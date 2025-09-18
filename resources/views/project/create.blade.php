@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Project | Create'))
+
 @section('content')
 
-<?php use App\Models\Project;?>
+@if(auth()->user()->isAdmin(App\Models\Project::class))
 
-@if(Project::isAdmin())
-
-<title>{{ __('Project') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Project') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Project" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('project.store') }}">
         @csrf

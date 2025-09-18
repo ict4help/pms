@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
+@extends('layouts.app')
+
+@section('title', __('UserAction | Create'))
+
 @section('content')
 
-<?php use App\Models\UserAction;?>
+@if(Auth::user()->role_id == 1)
 
-@if(UserAction::isAdmin())
+<x-blade-header title="UserAction" />
 
-<title>{{ __('UserAction') }}  {{ __('View') }}</title>
-
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-
-    <div class="text-left fs-4"><b>{{ __('UserAction')}}</b>
+    <div class="fs-4"><b>{{ __('UserAction')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
         <a href="{{ route('useraction.DeleteAll') }}" class="btn btn-danger" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete All')}}</a>
     </div><hr>

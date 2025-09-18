@@ -6,9 +6,9 @@
 
 @if(auth()->user()->isUser(App\Models\Invoice::class))
 
-<div class="container-fluid shadow p-4 text-start"> 
+<div class="shadow p-3 text-start"> 
 
-    <div class="text-left fs-4"><b>{{ __('Invoice') }} | {{ __('View') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
+    <div class="fs-4"><b>{{ __('Invoice') }} | {{ __('View') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
 
     <div class="row">
         <div class="col-lg-3 text-center mb-2">Invoice Details<hr>

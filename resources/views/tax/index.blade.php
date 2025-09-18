@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
+@section('title', __('Tax | Create'))
+
 @section('content')
 
-<?php use App\Models\Tax;?>
+@if(auth()->user()->isUser(App\Models\Tax::class))
 
-@if(Tax::isUser())
+<div class="shadow p-3 text-start">
 
-<title>{{ __('Tax | View') }}</title>
-
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-
-    <div class="text-left fs-4"><b>{{ __('Tax')}}</b>
+    <div class="fs-4"><b>{{ __('Tax')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('tax.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 

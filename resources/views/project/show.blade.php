@@ -1,20 +1,16 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
+@section('title', __('Project | View'))
+
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
+@if(auth()->user()->isUser(App\Models\Project::class))
 
-<?php use App\Models\Project;?>
-
-@if(Project::isUser())
-
-<title>{{ __('Project') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Project') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="Project" />
         
     <div class="text-start">
         <div class="row">
@@ -62,12 +58,12 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 col-md-2 mb-2">
                 <label class="input-group mb-1" for="startDate">{{ __('Start Date') }}</label>
-                <input type="date" name="start_date" value="{{ Carbon::parse($projects->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" placeholder="" disabled="true">
+                <input type="date" name="start_date" value="{{ $projects->start_date }}" id="startDate" class="form-control" aria-label="startDate" placeholder="" disabled="true">
             </div>
 
             <div class="col-sm-6 col-md-2 mb-2">
                 <label class="input-group mb-1" for="endDate">{{ __('End Date') }}</label>
-                <input type="date" name="end_date" value="{{ Carbon::parse($projects->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" placeholder="" disabled="true">
+                <input type="date" name="end_date" value="{{ $projects->end_date }}" id="endDate" class="form-control" aria-label="endDate" placeholder="" disabled="true">
             </div>
 
             <div class="col-sm-6 col-md-2 mb-2">

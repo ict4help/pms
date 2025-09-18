@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Tax | Create'))
+
 @section('content')
 
-<?php use App\Models\Tax;?>
+@if(auth()->user()->isAdmin(App\Models\Tax::class))
 
-@if(Tax::isAdmin())
-
-<title>{{ __('Tax') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Tax') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="Tax" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('tax.update', $taxes->id) }}">
     @csrf

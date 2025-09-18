@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('ToDo | Create'))
+
 @section('content')
 
-<?php use App\Models\ToDo;?>
+@if(auth()->user()->isAdmin(App\Models\ToDo::class))
 
-@if(ToDo::isUser())
-
-<title>{{ __('ToDo') }}</title>
-
-<div class="shadow p-2 text-start">  
-
-<div class="text-left fs-4"><b>{{ __('ToDo') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="ToDo" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('todo.store') }}">
         @csrf

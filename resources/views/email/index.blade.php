@@ -6,9 +6,9 @@
 
 @if(auth()->user()->isUser(App\Models\EmailLog::class))
 
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-3 text-start">
     
-    <div class="text-left fs-4"><b>🧭 {{ __('Email Logs') }}</b>
+    <div class="fs-4"><b>🧭 {{ __('Email Logs') }}</b>
         <i class="bi bi-arrow-right-circle"></i>
         <a href="{{ route('emaillog.DeleteAll') }}" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Delete All Email Logs.') }}" data-bs-custom-class="custom-tooltip" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete Logs ')}}</a>
     </div><hr>

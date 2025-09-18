@@ -4,11 +4,9 @@
 
 @section('content')
 
-@if(App\Models\Payment::isAdmin())
+@if(auth()->user()->isAdmin(App\Models\Payment::class))
 
-<div class="shadow p-2 text-start"> 
-
-    <div class="text-left fs-4"><b>{{ __('Payment') }} | {{ __('Create') }}</b><a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill float-end" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Back')}}"></a></div><hr>
+<x-blade-header title="Payment" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('payment.update', $payment->id) }}">
     @csrf

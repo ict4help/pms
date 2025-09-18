@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Task | Create'))
+
 @section('content')
 
-<?php use App\Models\Task;?>
+@if(auth()->user()->isAdmin(App\Models\Task::class))
 
-@if(Task::isAdmin())
-
-<title>{{ __('Task') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Task') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Task" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('task.store') }}">
         @csrf

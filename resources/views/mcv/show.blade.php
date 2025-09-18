@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
-@section('content')
+@section('title', __('MCV | View'))
 
-<?php use App\Models\MCV;?>
+@section('content')
 
 @if(Auth::user()->role_id == 1)
 
-<title>{{ __('MCV') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('MCV') }} | {{ __('View') }}</b></div><hr>
+<x-blade-header title="MCV" />
         
     <div class="text-start">
         <div class="row">

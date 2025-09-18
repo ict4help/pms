@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\Invoice::class))
 
-<div class="container-fluid shadow p-4 text-start"> 
-
-    <div class="text-left fs-4"><b>{{ __('Invoice') }} | {{ __('Create') }}</b><a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill float-end" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Back')}}"></a></div><hr>
+<x-blade-header title="Invoice" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('invoice.store') }}">
     @csrf

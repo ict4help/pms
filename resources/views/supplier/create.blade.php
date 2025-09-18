@@ -1,16 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('Supplier | Create'))
+
 @section('content')
 
-<?php use App\Models\Supplier;?>
+@if(auth()->user()->isAdmin(App\Models\Supplier::class))
 
-@if(Supplier::isAdmin())
-
-<title>{{ __('Supplier') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Supplier') }} | {{ __('Create') }}</b></div><hr>
+<x-blade-header title="Supplier" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('supplier.store') }}">
     @csrf

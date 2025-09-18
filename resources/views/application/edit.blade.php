@@ -6,9 +6,7 @@
 
 @if(Auth::user()->role_id == 1)
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Application') }} | {{ __('Edit') }}</b></div><br>
+<x-blade-header title="Application" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('application.update', $application->id) }}">
     @csrf
@@ -24,7 +22,7 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Module Name created in MCV') }}</label>
+                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Module Name Class created in MCV') }}</label>
                 <input type="text" name="modelname" value="{{ old('modelname', $application->modelname ?? '') }}" id="modelName" class="form-control" aria-label="modelName" autocomplete="modelname" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^(.)/, c => c.toUpperCase())" required placeholder="One word - PascalCase, no numbers or special characters">
             </div>
 

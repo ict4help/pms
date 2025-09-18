@@ -89,17 +89,17 @@ class User extends Authenticatable
 
     public function isAdmin($model)
     {
-        // $moduleName = is_object($model) ? $model::$moduleName : $model; // This return App\Models\ModelName and we want only ModelName
+        // $modelName = is_object($model) ? $model::$modelName : $model; // This return App\Models\ModelName and we want only ModelName
         // If it's an object, use its class name; if it's a string, strip namespace
-        $moduleName = is_object($model)
+        $modelName = is_object($model)
         ? class_basename($model)
         : class_basename($model);
 
         // Look up app_id from applications table dynamically
-        $appId = \App\Models\Application::where('name', $moduleName)->value('id');
+        $appId = \App\Models\Application::where('name', $modelName)->value('id');
 
         if (!$appId) {
-            // \Log::warning("No application found for module: {$moduleName}");
+            // \Log::warning("No application found for module: {$modelName}");
             return false;
         }
 
@@ -112,17 +112,17 @@ class User extends Authenticatable
 
     public function isUser($model)
     {
-        // $moduleName = is_object($model) ? $model::$moduleName : $model; // This return App\Models\ModelName and we want only ModelName
+        // $modelName = is_object($model) ? $model::$modelName : $model; // This return App\Models\ModelName and we want only ModelName
         // If it's an object, use its class name; if it's a string, strip namespace
-        $moduleName = is_object($model)
+        $modelName = is_object($model)
         ? class_basename($model)
         : class_basename($model);
 
         // Look up app_id from applications table dynamically
-        $appId = \App\Models\Application::where('name', $moduleName)->value('id');
+        $appId = \App\Models\Application::where('name', $modelName)->value('id');
 
         if (!$appId) {
-            // \Log::warning("No application found for module: {$moduleName}");
+            // \Log::warning("No application found for module: {$modelName}");
             return false;
         }
 

@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\Group::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Group') }} | {{ __('Edit') }}</b><a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill float-end" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Back')}}"></a></div><hr>
+<x-blade-header title="Group" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('group.update', $groups->id) }}">
     @csrf

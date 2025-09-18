@@ -17,7 +17,7 @@
   </div>
 
   <div class="col">
-    <div class="row p-2 text-left fs-4">
+    <div class="row p-2 fs-4">
       {{ __('Projects') }}
     </div><hr>
   </div>
@@ -28,7 +28,7 @@
 
   <div class="row p-2 mt-2 mb-2 py-3">
     <div class="col">
-      <div class="text-left fs-4">
+      <div class="fs-4">
         {{ __('Apps Status') }}
       </div><hr>
     </div>
@@ -40,7 +40,7 @@
 
   <div class="row p-2 mt-2 mb-2 py-3">
     <div class="col">
-      <div class="text-left fs-4">
+      <div class="fs-4">
         {{ __('Charts') }}
       </div><hr>
     </div>
@@ -52,7 +52,7 @@
 
   <div class="row p-2 mt-2 mb-2 py-3">
     <div class="col">
-      <div class="text-left fs-4">
+      <div class="fs-4">
         {{ __('My Apps') }}
       </div><hr>
     </div>
@@ -65,7 +65,7 @@
   </div>
 
   <div class="col">
-    <div class="row p-2 text-left fs-4">
+    <div class="row p-2 fs-4">
       {{ __('Tasks') }}
     </div><hr>
   </div>

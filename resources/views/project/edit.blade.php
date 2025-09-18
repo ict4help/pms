@@ -1,20 +1,16 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
+@section('title', __('Project | Edit'))
+
 @section('content')
 
-<?php
-use Carbon\Carbon as Carbon;
-?>
+@if(auth()->user()->isAdmin(App\Models\Project::class))
 
-<?php use App\Models\Project;?>
-
-@if(Project::isAdmin())
-
-<title>{{ __('Project') }}</title>
-
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Project') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="Project" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('project.update', $projects->id) }}">
     @csrf

@@ -6,9 +6,7 @@
 
 @if(auth()->user()->isAdmin(App\Models\Contract::class))
 
-<div class="shadow p-2 text-start"> 
-
-<div class="text-left fs-4"><b>{{ __('Contract') }} | {{ __('Edit') }}</b></div><hr>
+<x-blade-header title="Contract" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('contract.update', $contracts->id) }}">
     @csrf
