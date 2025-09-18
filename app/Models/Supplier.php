@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Supplier extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'suppliers';
     protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'country_id', 'county', 'city', 'zip', 'address', 'bank_name', 'bank_account', 'capital_stock', 'phone', 'email', 'status', 'term', 'created_by', 'updated_by'];

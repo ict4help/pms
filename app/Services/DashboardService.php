@@ -117,16 +117,22 @@ class DashboardService
     public function getMyApps()
     {
         return \App\Models\Permission::where('user_id', Auth::id())
-            ->with(['application:id,name,approute,appicon']) // relationship must exist in Permission model
-            ->get()
-            // ->filter(fn($perm) => $perm->application) // remove orphans - uncomment this if exist ids in Permission table under app_id but not in Application ID, then clean the IDs and comment back the line - this happen when the Application IDs change manually by mistake
-            ->map(function ($perm) {
+            ->join('applications', 'permissions.app_id', '=', 'applications.id')
+            ->orderBy('applications.name', 'asc')
+            ->get([
+                'applications.name',
+                'applications.approute',
+                'applications.appicon',
+                'permissions.app_write',
+                'permissions.app_read',
+            ])
+            ->map(function ($row) {
                 return (object) [
-                    'name'      => $perm->application->name,
-                    'approute'  => $perm->application->approute,
-                    'appicon'   => $perm->application->appicon,
-                    'app_write' => $perm->app_write,
-                    'app_read'  => $perm->app_read,
+                    'name'      => $row->name,
+                    'approute'  => $row->approute,
+                    'appicon'   => $row->appicon,
+                    'app_write' => $row->app_write,
+                    'app_read'  => $row->app_read,
                 ];
             });
     }

@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Invoice extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'invoices';
     protected $fillable = ['company_id', 'supplier_id', 'customer_id', 'project_id', 'invoice_number', 'status', 'paid', 'invoicedate', 'duedate', 'typecode', 'descriptioncode', 'assigned_to', 'note', 'created_by', 'updated_by'];

@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class License extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'licenses';
     protected $fillable = ['license_key', 'app_version', 'domain', 'client', 'status', 'end_date', 'created_by', 'updated_by'];

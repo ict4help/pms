@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Customer extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'customers';
     protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'phonenumber', 'email', 'country_id', 'city', 'zip', 'county', 'address', 'bank_name', 'bank_account', 'website', 'status', 'billing_country', 'billing_county', 'billing_address', 'billing_city', 'billing_zip', 'longitude', 'latitude', 'default_currency', 'currency_position', 'license_key', 'term', 'created_by', 'updated_by'];

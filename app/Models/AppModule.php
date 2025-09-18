@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class AppModule extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'appmodules';
     protected $fillable = ['appname', 'modulename', 'status', 'moduleversion', 'created_by', 'updated_by'];

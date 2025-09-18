@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Task extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'tasks';
     protected $fillable = ['subject', 'start_date', 'end_date', 'priority', 'related_app', 'related_app_content', 'assigned_to', 'activity', 'status', 'note', 'created_by', 'updated_by'];

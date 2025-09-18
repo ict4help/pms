@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Contract extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'contracts';
     protected $fillable = ['customer', 'subject', 'cvalue', 'ctype', 'start_date', 'end_date', 'description', 'status', 'created_by', 'updated_by'];

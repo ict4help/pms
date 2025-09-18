@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class MCV extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'mcv';
     protected $fillable = ['controller', 'model', 'view', 'table', 'status', 'created_by', 'updated_by'];

@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Item extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'items';
     protected $fillable = ['item_name', 'item_code', 'item_description', 'tax_id', 'price', 'unit_id', 'group_id', 'location_id', 'status', 'created_by', 'updated_by'];

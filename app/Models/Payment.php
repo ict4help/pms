@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Payment extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'payments';
     protected $fillable = ['payment_number', 'invoice_id', 'paymode', 'transactionid', 'paydate', 'payamount', 'created_by', 'updated_by'];

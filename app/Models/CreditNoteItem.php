@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class CreditNoteItem extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'creditnoteitems';
     protected $fillable = ['creditnote_id', 'item_id', 'item_code', 'tax_id', 'price', 'unit_id', 'qty', 'discount', 'totalnet', 'totalbrut', 'totalvat', 'created_by', 'updated_by'];

@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Group extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'groups';
     protected $fillable = ['group_name', 'status', 'created_by', 'updated_by'];

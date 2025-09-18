@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Project extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'projects';
     protected $fillable = ['name', 'customer_id', 'assigned_to', 'billingtype', 'pvalue', 'ehours', 'start_date', 'end_date', 'status', 'stage', 'description', 'project_terms', 'created_by', 'updated_by'];

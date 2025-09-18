@@ -261,10 +261,10 @@ class CreditNotesController extends Controller
         // dd($creditnoteitemstotal);
 
         if (!$creditnote->created_by == Auth::user()->id OR Auth::user()->role_id != '1') {
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('erroroops', __('Delete record is not allowed if is not created by you!'));
         }else{  
 
-            // We decrement/update the paid value from Invoice if we delete the Payment
+            // We decrement/update the paid value from Invoice if we delete the Credit Note
             $invoices = Invoice::where('id', $creditnote->invoice_id)->get();
             foreach ($invoices as $invoice) {
                 $invoice = Invoice::findOrFail($invoice->id);

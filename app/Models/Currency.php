@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Currency extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'currencies';
     protected $fillable = ['currencysymbol', 'currencyname', 'status', 'created_by', 'updated_by'];

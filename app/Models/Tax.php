@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Tax extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'taxes';
     protected $fillable = ['taxname', 'taxrate', 'status', 'created_by', 'updated_by'];

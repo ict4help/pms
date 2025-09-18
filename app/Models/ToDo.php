@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class ToDo extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'todos';
     protected $fillable = ['title', 'duedate', 'status', 'description', 'created_by', 'updated_by'];

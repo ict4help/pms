@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Contact extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'contacts';
     protected $fillable = ['customer_id', 'title', 'firstname', 'lastname', 'email', 'phonenumber', 'status', 'created_by', 'updated_by'];

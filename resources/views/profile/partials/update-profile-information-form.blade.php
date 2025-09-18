@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h2 class="text-lg font-medium text-gray-900 text-center">
             {{ __('Update Profile') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="text-sm text-gray-600 text-center">
             {{ __('Update your profile here') }}
         </p>
     </header>
@@ -60,6 +60,12 @@
             <label class="input-group-text text-success" for="roleId">{{ __('Role') }}</label>
             <input type="text" name="roleid" id="roleid" value="{!! $user->userRole['rolename'] ?? ''!!}" class="form-control" aria-label="roleId" disabled>
             <x-input-error :messages="$errors->roleId->get('roleid')" class="mt-2" />
+        </div>
+
+        <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
+            <label class="input-group-text text-success" for="teamID">{{ __('Team') }}</label>
+            <input type="text" name="team_id" id="teamID" value="{{ old('team_id', $user->userTeam['teamname']) }}" class="form-control" aria-label="teamID">
+            <x-input-error class="mt-2" :messages="$errors->get('team_id')" />
         </div>
 
         <div class="flex items-center gap-4">

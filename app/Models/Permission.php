@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class Permission extends Model
 {
+    use HasTeamScope;
     //
     protected $table = 'permissions';
     protected $fillable = ['user_id', 'app_id', 'app_write', 'app_read', 'created_by', 'updated_by'];

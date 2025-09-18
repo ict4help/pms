@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
 
 class General extends Model
 {
+    use HasTeamScope;
+    //
     protected $table = 'generals';
     protected $fillable = ['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'show_site_logo', 'show_customer_term', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_supplier_term', 'show_project_term', 'menustylesheetshowstatus', 'menustylesheetshow', 'menustylesheetnotshow', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'created_by', 'updated_by'];
 
