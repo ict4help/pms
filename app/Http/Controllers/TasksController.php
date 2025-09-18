@@ -122,11 +122,21 @@ class TasksController extends Controller
     public function show(string $id)
     {
         //
-        $tasks = Task::findOrFail($id);
+        $task = Task::findOrFail($id);
+        $relatedapptable = Application::where('id', $task->related_app)->value('apptable');
+
+        // Get all column names from the table
+        $columns = Schema::getColumnListing($relatedapptable);
+        // Get the first column that's not 'id'
+        $firstContentColumn = collect($columns)->filter(fn($col) => $col !== 'id')->first();
+        // Get the row based on related_app_content
+        $record = DB::table($relatedapptable)->where('id', $task->related_app_content)->first();
+        // Get the value of the first non-id column
+        $relatedAppContent = $record ? $record->$firstContentColumn : null;
         $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
         $users = User::orderBy('id', 'desc')->get();
 
-        return view('task.show', compact('tasks', 'apps', 'users'));
+        return view('task.show', compact('task', 'relatedAppContent', 'apps', 'users'));
     }
 
     /**

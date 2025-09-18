@@ -19,16 +19,16 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="itemName">{{ __('Item') }}</label>
-                <input type="text" name="item" value="{!! $invoiceitems->invoiceItem['item_name'] ?? ''!!}" id="itemName" class="form-control" aria-label="itemName" disabled>
+                <input type="text" name="item" value="{!! $invoiceitems->invoiceItemID['item_name'] ?? ''!!}" id="itemName" class="form-control" aria-label="itemName" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="itemCode">{{ __('Item Code') }}</label>
-                <input type="text" name="item_code" value="{!! $invoiceitems->invoiceItem['item_code'] ?? ''!!}" id="itemCode" class="form-control" aria-label="itemCode" disabled>
+                <input type="text" name="item_code" value="{!! $invoiceitems->invoiceItemID['item_code'] ?? ''!!}" id="itemCode" class="form-control" aria-label="itemCode" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="taxId">{{ __('Item Code') }}</label>
+                <label class="input-group mb-1" for="taxId">{{ __('Item Tax') }}</label>
                 <input type="text" name="item_code" value="{{ $invoiceitems->tax_id }}" id="taxId" class="form-control" aria-label="taxId" disabled>
             </div>
 
@@ -39,15 +39,15 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="unitItem">{{ __('Unit') }}</label>
-                <input type="text" name="unit" value="{{ $invoiceitems->unit }}" id="unitItem" class="form-control" aria-label="unitItem" disabled>
+                <input type="text" name="unit" value="{!! $invoiceitems->invoiceItemUnitID['unitname'] ?? ''!!}" id="unitItem" class="form-control" aria-label="unitItem" disabled>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="qtyItem">{{ __('QTY') }}</label>
                 <input type="text" name="qty" value="{{ $invoiceitems->qty }}" id="qtyItem" class="form-control" aria-label="qtyItem" disabled>
             </div>
 
-            <div class="col-sm-6 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="discountItem">{{ __('Discount') }}</label>
                 <input type="text" name="discount" value="{{ $invoiceitems->discount }}" id="discountItem" class="form-control" aria-label="discountItem" disabled>
             </div>

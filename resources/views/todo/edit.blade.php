@@ -12,7 +12,7 @@ use Carbon\Carbon as Carbon;
 
 <x-blade-header title="ToDo" />
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('todo.update', $todos->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('todo.update', $todo->id) }}">
         @csrf
         @method('PUT')
         
@@ -22,20 +22,25 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-md-12 mb-4">
                 <label class="input-group mb-1" for="titleToDo">{{ __('Title') }}</label>
-                <input type="text" name="title" value="{{$todos->title}}" id="titleToDo" class="form-control" aria-label="titleToDo" required>
+                <input type="text" name="title" value="{{$todo->title}}" id="titleToDo" class="form-control" aria-label="titleToDo" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="dueDate">{{ __('Due Date') }}</label>
-                <input type="date" name="duedate" value="{{ $todos->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" required>
+                <input type="date" name="duedate" value="{{ $todo->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="todoStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="todoStatus" aria-label="todoStatus" required="true">
-                    <option value="{{ $todos->status }}" selected>{{ $todos->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <select class="form-select" name="status" id="todoStatus" aria-label="todoStatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $todo->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 
@@ -47,7 +52,7 @@ use Carbon\Carbon as Carbon;
         <div class="row">
             <div class="col-md-12 mb-4">
                 <label class="input-group mb-1" for="descriptionToDo">{{ __('Description') }}</label>
-                <textarea type="textarea" name="description" id="descriptionToDo" class="form-control" aria-label="descriptionToDo" rows="3" required>{{$todos->description}}</textarea>
+                <textarea type="textarea" name="description" id="descriptionToDo" class="form-control" aria-label="descriptionToDo" rows="3" required>{{$todo->description}}</textarea>
             </div>
         </div>
     </div><!-- <hr> -->

@@ -57,9 +57,9 @@ class UnitsController extends Controller
     public function show(string $id)
     {
         //
-        $units = Unit::findOrFail($id);
+        $unit = Unit::findOrFail($id);
 
-        return view('unit.show', compact('units'));
+        return view('unit.show', compact('unit'));
     }
 
     /**
@@ -68,9 +68,9 @@ class UnitsController extends Controller
     public function edit(string $id)
     {
         //
-        $units = Unit::findOrFail($id);
+        $unit = Unit::findOrFail($id);
 
-        return view('unit.edit', compact('units'));
+        return view('unit.edit', compact('unit'));
     }
 
     /**

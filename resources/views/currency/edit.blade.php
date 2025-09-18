@@ -8,7 +8,7 @@
 
 <x-blade-header title="Currency" />
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('currency.update', $currencies->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('currency.update', $currency->id) }}">
     @csrf
     @method('PUT')
         
@@ -18,20 +18,25 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="currencySymbol">{{ __('Currency Symbol') }}</label>
-                <input type="text" name="currencysymbol" value="{{ $currencies->currencysymbol }}" id="currencySymbol" class="form-control" aria-label="currencySymbol" placeholder="">
+                <input type="text" name="currencysymbol" value="{{ $currency->currencysymbol }}" id="currencySymbol" class="form-control" aria-label="currencySymbol" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="currencyName">{{ __('Currency Name') }}</label>
-                <input type="text" name="currencyname" value="{{ $currencies->currencyname }}" id="currencyName" class="form-control" aria-label="currencyName" placeholder="">
+                <input type="text" name="currencyname" value="{{ $currency->currencyname }}" id="currencyName" class="form-control" aria-label="currencyName" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="statusCurrency">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="statusCurrency" aria-label="statusCurrency" required="true">
-                    <option value="{{ $currencies->status }}" selected>{{ $currencies->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <select class="form-select" name="status" id="statusCurrency" aria-label="statusCurrency" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $currency->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

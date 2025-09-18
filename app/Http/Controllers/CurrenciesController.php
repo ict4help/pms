@@ -65,9 +65,9 @@ class CurrenciesController extends Controller
     public function edit(string $id)
     {
         //
-        $currencies = Currency::findOrFail($id);
+        $currency = Currency::findOrFail($id);
 
-        return view('currency.edit', compact('currencies'));
+        return view('currency.edit', compact('currency'));
     }
 
     /**

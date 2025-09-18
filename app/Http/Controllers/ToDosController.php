@@ -75,9 +75,9 @@ class ToDosController extends Controller
      */
     public function show($id)
     {
-        $todos = ToDo::findOrFail($id);
+        $todo = ToDo::findOrFail($id);
 
-        return view('todo.show', compact('todos'));
+        return view('todo.show', compact('todo'));
     }
 
     /**
@@ -85,9 +85,9 @@ class ToDosController extends Controller
      */
     public function edit($id)
     {
-        $todos = ToDo::findOrFail($id);
+        $todo = ToDo::findOrFail($id);
 
-        return view('todo.edit', compact('todos'));
+        return view('todo.edit', compact('todo'));
     }
 
     /**

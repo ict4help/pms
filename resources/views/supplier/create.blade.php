@@ -41,7 +41,7 @@
                 </select>
             </div>
 
-            <div class="col-sm-6 col-md-4 col-md-4 mb-4">
+            <div class="col-sm-6 col-md-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="countyName">{{ __('Area') }}</label>
                 <input type="text" name="county" id="countyName" class="form-control" aria-label="countyName" placeholder="US-NY" required>
             </div>

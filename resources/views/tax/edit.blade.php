@@ -8,7 +8,7 @@
 
 <x-blade-header title="Tax" />
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('tax.update', $taxes->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('tax.update', $tax->id) }}">
     @csrf
     @method('PUT')
         
@@ -18,20 +18,25 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="taxName">{{ __('Tax Name') }}</label>
-                <input type="text" name="taxname" value="{{ $taxes->taxname }}" id="taxName" class="form-control" aria-label="taxName" placeholder="">
+                <input type="text" name="taxname" value="{{ $tax->taxname }}" id="taxName" class="form-control" aria-label="taxName" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="taxRate">{{ __('Tax Rate') }}</label>
-                <input type="number" name="taxrate" step="any" min="00.00" value="{{ $taxes->taxrate }}" id="taxRate" class="form-control" aria-label="taxRate" required>
+                <input type="number" name="taxrate" step="any" min="00.00" value="{{ $tax->taxrate }}" id="taxRate" class="form-control" aria-label="taxRate" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="taxStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taxStatus" aria-label="taxStatus" required="true">
-                    <option value="{{ $taxes->status }}" selected>{{ $taxes->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <select class="form-select" name="status" id="taxStatus" aria-label="taxStatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $tax->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

@@ -8,7 +8,7 @@ use Carbon\Carbon as Carbon;
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Task::class))
+@if(auth()->user()->isAdmin(App\Models\Task::class))
 
 <x-blade-header title="Task" />
         
@@ -18,73 +18,101 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-12 mb-2">
                 <label class="input-group mb-1" for="subjectTask">{{ __('Subject') }}</label>
-                <input type="text" name="subject" value="{{ $tasks->subject }}" id="subjectTask" class="form-control" aria-label="subjectTask" disabled>
+                <input type="text" name="subject" value="{{ $task->subject }}" id="subjectTask" class="form-control" aria-label="subjectTask" placeholder="" disabled>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-2">
                 <label class="input-group mb-1" for="startDate">{{ __('Start Date') }}</label>
-                <input type="date" name="start_date" value="{{ Carbon::parse($tasks->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" disabled>
+                <input type="date" name="start_date" value="{{ Carbon::parse($task->start_date)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" placeholder="" disabled>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-2">
                 <label class="input-group mb-1" for="endDate">{{ __('End Date') }}</label>
-                <input type="date" name="end_date" value="{{ Carbon::parse($tasks->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" disabled>
+                <input type="date" name="end_date" value="{{ Carbon::parse($task->end_date)->format('Y-m-d')}}" id="endDate" class="form-control" aria-label="endDate" placeholder="" disabled>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="priorityTask">{{ __('Priority') }}</label>
                 <select class="form-select" name="priority" id="priorityTask" aria-label="priorityTask" disabled>
-                    <option value="{{ $tasks->priority }}" selected>{{ $tasks->priority }}</option>
-                    <option value="Low">{{ __('Low') }}</option>
-                    <option value="Medium">{{ __('Medium') }}</option>
-                    <option value="High">{{ __('High') }}</option>
-                    <option value="Urgent">{{ __('Urgent') }}</option>
+                    @php
+                        $priorities = ['Low', 'Medium', 'High', 'Urgent'];
+                    @endphp
+                    @foreach ($priorities as $priority)
+                        <option value="{{ $priority }}" {{ $task->priority === $priority ? 'selected' : '' }}>
+                            {{ $priority }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="relatedApp">{{ __('Related App') }}</label>
                 <select class="form-select" name="related_app" id="relatedApp" aria-label="relatedApp" disabled>
-                    <option value="{{ $tasks->related_app }}" selected>{!! $tasks->taskAppName['name'] ?? ''!!}</option>
-                    @foreach($apps as $app) <option value="{{ $app->id }}">{{ $app->name }}</option>@endforeach
+                    @foreach($apps as $app)
+                        <option value="{{ $app->id }}"
+                            @if($app->id == $task->taskAppName['id']) selected @endif>
+                            {{ $app->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="col-sm-6 col-md-3 mb-4" id="relatedAppContentDiv">
+                <label class="input-group mb-1" for="relatedAppContent">{{ __('Related App Content') }}</label>
+                <select class="form-select" name="related_app_content" id="relatedAppContent" aria-label="relatedAppContent" disabled="true">
+                    <option value="{{ $task->related_app_content }}">{{ $relatedAppContent }}</option>
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="assignedTo">{{ __('Assigned To') }}</label>
                 <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" disabled>
-                    <option value="{{ $tasks->assigned_to }}" selected>{!! $tasks->taskUserName['name'] ?? ''!!}</option>
-                    @foreach($users as $user) <option value="{{ $user->id }}">{{ $user->name }}</option>@endforeach
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}"
+                            @if($user->id == $task->taskAssigned['id']) selected @endif>
+                            {{ $user->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="activityTask">{{ __('Activity') }}</label>
                 <select class="form-select" name="activity" id="activityTask" aria-label="activityTask" disabled>
-                    <option  value="{{ $tasks->assigned_to }}" selected>{{ $tasks->assigned_to }}</option>
-                    <option value="Not Started">{{ __('Not Started') }}</option>
-                    <option value="In Progress">{{ __('In Progress') }}</option>
-                    <option value="Complete">{{ __('Complete') }}</option>
+                    @php
+                        $activities = ['Not Started', 'In Progress', 'Complete'];
+                    @endphp
+                    @foreach ($activities as $activity)
+                        <option value="{{ $activity }}" {{ $task->activity === $activity ? 'selected' : '' }}>
+                            {{ $activity }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">
                 <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
                 <select class="form-select" name="status" id="taskStatus" aria-label="taskStatus" disabled>
-                    <option value="{{ $tasks->status }}" selected>{{ $tasks->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $task->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 
             <div class="col-sm-12 mb-4">
                 <label class="input-group mb-1" for="noteTask">{{ __('Note') }}</label>
-                <textarea type="textarea" name="note" id="noteTask" class="form-control" aria-label="noteTask" disabled rows="10">{{ $tasks->note }}</textarea>
+                <textarea type="textarea" name="note" id="noteTask" class="form-control" aria-label="noteTask" disabled rows="10">{{ $task->note }}</textarea>
             </div>
 
         </div>
     </div>
             <a href="{{ route('task.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+    </form>
 
 </div>
 @else

@@ -17,37 +17,37 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="countryCodeShort">{{ __('Code Short') }}</label>
-                <input type="text" name="countrycodeshort" id="countryCodeShort" class="form-control" aria-label="countryCodeShort" required="true" placeholder="">
+                <input type="text" name="countrycodeshort" maxlength="2" id="countryCodeShort" class="form-control" aria-label="countryCodeShort" required="true" placeholder="US">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="countryCodeLong">{{ __('Code Long') }}</label>
-                <input type="text" name="countrycodelong" id="countryCodeLong" class="form-control" aria-label="countryCodeLong" required="true" placeholder="">
+                <input type="text" name="countrycodelong" maxlength="3" id="countryCodeLong" class="form-control" aria-label="countryCodeLong" required="true" placeholder="USA">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="shortName">{{ __('Short Name') }}</label>
-                <input type="text" name="shortname" id="shortName" class="form-control" aria-label="shortName" required="true" placeholder="">
+                <input type="text" name="shortname" maxlength="45" id="shortName" class="form-control" aria-label="shortName" required="true" placeholder="United States">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="longName">{{ __('Long Name') }}</label>
-                <input type="text" name="longname" id="longName" class="form-control" aria-label="longName" required="true" placeholder="">
+                <input type="text" name="longname" maxlength="80" id="longName" class="form-control" aria-label="longName" required="true" placeholder="United States of America">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="codeCaen">{{ __('Code CAEN') }}</label>
-                <input type="text" name="codecaen" id="codeCaen" class="form-control" aria-label="codeCaen" required="true" placeholder="">
+                <input type="text" name="codecaen" maxlength="4" id="codeCaen" class="form-control" aria-label="codeCaen" required="true" placeholder="840">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="phoneCode">{{ __('Phone Prefix') }}</label>
-                <input type="text" name="phonecode" id="phoneCode" class="form-control" aria-label="phoneCode" required="true" placeholder="">
+                <input type="text" name="phonecode" maxlength="8" id="phoneCode" class="form-control" aria-label="phoneCode" required="true" placeholder="253">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="urlSuffix">{{ __('URL suffix') }}</label>
-                <input type="text" name="urlsuffix" id="urlSuffix" class="form-control" aria-label="urlSuffix" required="true" placeholder="">
+                <input type="text" name="urlsuffix" maxlength="5" id="urlSuffix" class="form-control" aria-label="urlSuffix" required="true" placeholder=".us - NONE">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

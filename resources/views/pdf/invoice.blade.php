@@ -25,7 +25,7 @@
     }
 @endphp
 
-@if(Invoice::isUser())
+@if(auth()->user()->isUser(App\Models\Invoice::class))
 
 <title>{{ __('Invoice | View') }}</title>
 

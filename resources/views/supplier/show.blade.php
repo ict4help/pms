@@ -8,8 +8,6 @@
 
 <x-blade-header title="Supplier" />
 
-<div class="fs-4"><b>{{ __('Supplier') }} | {{ __('View') }}</b></div><hr>
-
     <div class="text-start">
         <div class="row">
             <div class="col-sm-12 mb-4">

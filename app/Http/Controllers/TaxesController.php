@@ -58,9 +58,9 @@ class TaxesController extends Controller
     public function show(string $id)
     {
         //
-        $taxes = Tax::findOrFail($id);
+        $tax = Tax::findOrFail($id);
 
-        return view('tax.show', compact('taxes'));
+        return view('tax.show', compact('tax'));
     }
 
     /**
@@ -69,9 +69,9 @@ class TaxesController extends Controller
     public function edit(string $id)
     {
         //
-        $taxes = Tax::findOrFail($id);
+        $tax = Tax::findOrFail($id);
 
-        return view('tax.edit', compact('taxes'));
+        return view('tax.edit', compact('tax'));
     }
 
     /**

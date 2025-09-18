@@ -18,20 +18,25 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-md-12 mb-4">
                 <label class="input-group mb-1" for="titleToDo">{{ __('Title') }}</label>
-                <input type="text" name="title" value="{{ $todos->title }}" id="titleToDo" class="form-control" aria-label="titleToDo" disabled>
+                <input type="text" name="title" value="{{ $todo->title }}" id="titleToDo" class="form-control" aria-label="titleToDo" disabled>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="dueDate">{{ __('Due Date') }}</label>
-                <input type="date" name="duedate" value="{{ $todos->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" disabled>
+                <input type="date" name="duedate" value="{{ $todo->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" disabled>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taskStatus" aria-label="taskStatus" disabled>
-                    <option value="{{ $todos->status }}" selected>{{ $todos->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <select class="form-select" name="status" id="todotatus" aria-label="todotatus" disabled>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $todo->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
         </div>
@@ -39,7 +44,7 @@ use Carbon\Carbon as Carbon;
         <div class="row">
             <div class="col-md-12 mb-4">
                 <label class="input-group mb-1" for="descriptionToDo">{{ __('Description') }}</label>
-                <textarea type="textarea" name="description" id="descriptionToDo" class="form-control" aria-label="descriptionToDo" rows="3" disabled>{{ $todos->description }}</textarea>
+                <textarea type="textarea" name="description" id="descriptionToDo" class="form-control" aria-label="descriptionToDo" rows="3" disabled>{{ $todo->description }}</textarea>
             </div>
         </div>
     </div>

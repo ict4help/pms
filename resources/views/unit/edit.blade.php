@@ -8,7 +8,7 @@
 
 <x-blade-header title="Unit" />
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('unit.update', $units->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('unit.update', $unit->id) }}">
     @csrf
     @method('PUT')
         
@@ -16,17 +16,22 @@
         <div class="row">
             <!-- <div class="mb-1 form-group"> -->
 
-            <div class="col-sm-3 mb-2">
+            <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="unitName">{{ __('Unit Name') }}</label>
-                <input type="text" name="unitname" value="{{ $units->unitname }}" id="unitName" class="form-control" aria-label="unitName" placeholder="">
+                <input type="text" name="unitname" value="{{ $unit->unitname }}" id="unitName" class="form-control" aria-label="unitName" placeholder="" required>
             </div>
 
-            <div class="col-sm-2 mb-4">
-                <label class="input-group mb-1" for="unitStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required="true">
-                    <option value="{{ $units->status }}" selected>{{ $units->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="unittatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="unittatus" aria-label="unittatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $unit->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

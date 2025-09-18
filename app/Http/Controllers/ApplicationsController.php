@@ -71,11 +71,11 @@ class ApplicationsController extends Controller
     public function show(string $id)
     {
         //
-        $applications = Application::findOrFail($id);
+        $application = Application::findOrFail($id);
         $apps = Application::where('haschild', 'YES')->orderBy('id', 'desc')->get();
         $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
 
-        return view('application.show', compact('applications', 'apps', 'lastposition'));
+        return view('application.show', compact('application', 'apps', 'lastposition'));
     }
 
     /**

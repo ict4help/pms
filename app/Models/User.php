@@ -96,7 +96,7 @@ class User extends Authenticatable
         : class_basename($model);
 
         // Look up app_id from applications table dynamically
-        $appId = \App\Models\Application::where('name', $modelName)->value('id');
+        $appId = \App\Models\Application::where('modelname', $modelName)->value('id');
 
         if (!$appId) {
             // \Log::warning("No application found for module: {$modelName}");
@@ -119,7 +119,7 @@ class User extends Authenticatable
         : class_basename($model);
 
         // Look up app_id from applications table dynamically
-        $appId = \App\Models\Application::where('name', $modelName)->value('id');
+        $appId = \App\Models\Application::where('modelname', $modelName)->value('id');
 
         if (!$appId) {
             // \Log::warning("No application found for module: {$modelName}");

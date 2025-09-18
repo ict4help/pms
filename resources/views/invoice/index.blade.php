@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', __('Invoice'))
-
-@section('content')
-
-@if(auth()->user()->isUser(App\Models\Invoice::class))
-
 @php 
     use App\Models\Invoice;
     use App\Models\InvoiceItem;
     use Carbon\Carbon as Carbon;
 @endphp
+
+@section('title', __('Invoice'))
+
+@section('content')
+
+@if(auth()->user()->isUser(App\Models\Invoice::class))
 
 <div class="shadow p-3 text-start">
 
