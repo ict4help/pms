@@ -111,6 +111,38 @@
                             </select>
                         </div>
                     </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="card text-start p-2">
+                            <label class="input-group mb-2" for="orderSubmenuBy">{{ __('Arrange Submenu By') }}</label>
+                            <select class="form-select" name="ordersubmenuby" id="orderSubmenuBy" aria-label="orderSubmenuBy" readonly>
+                                @php
+                                    $ordersubmenuby1 = ['name', 'appposition'];
+                                @endphp
+                                @foreach ($ordersubmenuby1 as $ordersubmenuby)
+                                    <option value="{{ $ordersubmenuby }}" {{ $general->ordersubmenuby === $ordersubmenuby ? 'selected' : '' }}>
+                                        {{ __($ordersubmenuby) }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="card text-start p-2">
+                            <label class="input-group mb-2" for="orderSubmenuAs">{{ __('Arrange Submenu As') }}</label>
+                            <select class="form-select" name="ordersubmenuas" id="orderSubmenuAs" aria-label="orderSubmenuAs" readonly>
+                                @php
+                                    $ordersubmenuas1 = ['asc', 'desc'];
+                                @endphp
+                                @foreach ($ordersubmenuas1 as $ordersubmenuas)
+                                    <option value="{{ $ordersubmenuas }}" {{ $general->ordersubmenuas === $ordersubmenuas ? 'selected' : '' }}>
+                                        {{ __($ordersubmenuas) }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -132,9 +164,9 @@
                     </div>
                     <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('Menu Stylesheet Code') }}</label>
                     @if($general->menustylesheetshowstatus == 'Enabled')
-                    <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="13" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $general->menustylesheetshow }}</textarea>
+                    <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="17" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $general->menustylesheetshow }}</textarea>
                     @else
-                    <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="13" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $general->menustylesheetnotshow }}</textarea>
+                    <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="17" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $general->menustylesheetnotshow }}</textarea>
                     @endif
                 </div>
             </div>

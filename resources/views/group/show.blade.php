@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', __('Group | View'))
+@section('title', __('ItemGroup | View'))
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Group::class))
+@if(auth()->user()->isUser(App\Models\ItemGroup::class))
 
-<x-blade-header title="Group" />
+<x-blade-header title="ItemGroup" />
         
     <div class="text-start">
         <div class="row">

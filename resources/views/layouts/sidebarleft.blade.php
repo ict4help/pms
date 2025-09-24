@@ -1,17 +1,18 @@
-
-<?php 
+@php
     use App\Models\General as General;
     use DB as DB;
-?>
-<?php    
+   
     $settingapps = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', 'N/A')->orderBy('appposition', 'asc')->get();
     if(Schema::hasTable('generals')){
         $sitepath = General::orderBy('id', 'asc')->value('sitepath');
         $appname = General::orderBy('id', 'asc')->value('appname');
         $showdocstatus = General::orderBy('id', 'asc')->value('showdoc');
         $showdescrstatus = General::orderBy('id', 'asc')->value('showdescr');
+        $ordersubmenuby = General::orderBy('id', 'asc')->value('ordersubmenuby');
+        $ordersubmenuas = General::orderBy('id', 'asc')->value('ordersubmenuas');
     }
-?>
+
+@endphp
 
 <div id="sidebar-nav" class="collapse">
     <div class="p-3">
@@ -52,7 +53,7 @@
             <hr>
             <div class="collapse" id="{{ $settingapp->apptable }}">
                 <?php
-                $appchildids = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->orderBy('appposition', 'asc')->get();
+                $appchildids = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->orderBy($ordersubmenuby, $ordersubmenuas)->get();
                 ?>
                 @foreach ($appchildids as $appchildid)
                 <div class="mb-2" style="margin-left: 30px;">

@@ -8,7 +8,7 @@
 
 <div class="shadow p-3 text-start">
     
-    <div class="fs-4"><b>🧭 {{ __('Email Logs') }}</b>
+    <div class="fs-4"><b>🧭 {{ __('EmailLog') }}</b>
         <i class="bi bi-arrow-right-circle"></i>
         <a href="{{ route('emaillog.DeleteAll') }}" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-title="{{ __('Delete All Email Logs.') }}" data-bs-custom-class="custom-tooltip" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete Logs ')}}</a>
     </div><hr>
@@ -22,6 +22,7 @@
                     <th>{{ __('Subject') }}</th>
                     <th>{{ __('Status') }}</th>
                     <th>{{ __('Sent At') }}</th>
+                    <th>{{ __('App Created By') }}</th>
                     <th>{{ __('Options') }}</th>
                 </tr>
             </thead>
@@ -36,6 +37,7 @@
                             <td>{{ $emaillog->subject }}</td>
                             <td>{{ $emaillog->status }}</td>
                             <td>{{ $emaillog->sent_at }}</td>
+                            <td>{!! $emaillog->emaillogUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
                                     <form method="POST" action="{{ route('emaillog.destroy',[$emaillog->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">

@@ -26,4 +26,9 @@ class Group extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function groupUpdatedUserName()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
 }

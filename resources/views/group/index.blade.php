@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', __('Group'))
+@section('title', __('ItemGroup'))
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Group::class))
+@if(auth()->user()->isUser(App\Models\ItemGroup::class))
 
 <div class="shadow p-3 text-start">
 
-    <div class="fs-4"><b>{{ __('Group')}}</b>
+    <div class="fs-4"><b>{{ __('ItemGroup')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     <button class="btn btn-sm btn-dark text-white float-end"><a href="{{route('group.create')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('CREATE') }}</b></a></button></div><hr>
 
@@ -34,7 +34,7 @@
                             <td>{{ $group->group_name }}</td>
                             <td>{{ $group->status }}</td>
                             <td>{!! $group->groupUserName['name'] ?? ''!!}</td>
-                            <td>{!! $group->groupUserName['name'] ?? ''!!}</td>
+                            <td>{!! $group->groupUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
                                     <a href="{{ route('group.show',[$group->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>

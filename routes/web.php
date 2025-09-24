@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\DashboardsController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\SettingsController;
@@ -432,8 +433,12 @@ Route::middleware('auth')->group(function () {
                 'created_by' => auth()->user()->id,
             ]);
 
+            \Log::warning('The Cron for route /run-cron has been executed manually!');
             return 'Cron executed! Check Email Logs page for Alerts!';
-        }else{}
+
+        }else{
+            \Log::warning('The Cron Job Status route /run-cron is Disabled!');
+        }
 
     })->middleware(['auth', 'verified'])->name('run-cron');
 

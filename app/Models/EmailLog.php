@@ -20,4 +20,9 @@ class EmailLog extends Model
 
         EmailLog::observe(new \App\Observers\UserActionsObserver);
     }
+
+    public function emaillogUserName()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
 }

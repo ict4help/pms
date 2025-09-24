@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', __('Group | Edit'))
+@section('title', __('ItemGroup | Edit'))
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Group::class))
+@if(auth()->user()->isAdmin(App\Models\ItemGroup::class))
 
-<x-blade-header title="Group" />
+<x-blade-header title="ItemGroup" />
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('group.update', $groups->id) }}">
     @csrf
