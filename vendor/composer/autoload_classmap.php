@@ -3666,6 +3666,8 @@ return array(
     'Modules\\EFactura\\Providers\\EFacturaServiceProvider' => $baseDir . '/Modules/EFactura/app/Providers/EFacturaServiceProvider.php',
     'Modules\\EFactura\\Providers\\EventServiceProvider' => $baseDir . '/Modules/EFactura/app/Providers/EventServiceProvider.php',
     'Modules\\EFactura\\Providers\\RouteServiceProvider' => $baseDir . '/Modules/EFactura/app/Providers/RouteServiceProvider.php',
+    'Modules\\EFactura\\Services\\AnafClient' => $baseDir . '/Modules/EFactura/app/Services/AnafClient.php',
+    'Modules\\EFactura\\Services\\EfacturaValidator' => $baseDir . '/Modules/EFactura/app/Services/EfacturaValidator.php',
     'Monolog\\Attribute\\AsMonologProcessor' => $vendorDir . '/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php',
     'Monolog\\Attribute\\WithMonologChannel' => $vendorDir . '/monolog/monolog/src/Monolog/Attribute/WithMonologChannel.php',
     'Monolog\\DateTimeImmutable' => $vendorDir . '/monolog/monolog/src/Monolog/DateTimeImmutable.php',

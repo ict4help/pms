@@ -150,6 +150,25 @@
                             </select>
                         </div>
 
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="eFacturaStatus">{{ __('eFactura Status') }}</label>
+                            <select class="form-select" name="efactura_status" id="eFacturaStatus" aria-label="eFacturaStatus" required>
+                                @php
+                                    $efacturastatus1 = ['SENT', 'UNSENT'];
+                                @endphp
+                                @foreach ($efacturastatus1 as $efacturastatus)
+                                    <option value="{{ $efacturastatus }}" {{ $invoice->efactura_status === $efacturastatus ? 'selected' : '' }}>
+                                        {{ $efacturastatus }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
+
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="eFacturaAnafID">{{ __('Invoice Number') }}</label>
+                            <input type="text" name="efactura_anafid" value="{{ $invoice->efactura_anafid }}" id="eFacturaAnafID" class="form-control" aria-label="eFacturaAnafID" readonly>
+                        </div>
+
                         <div class="col-sm-12 mb-4">
                             <label class="input-group mb-1" for="noteInvoice">{{ __('Note') }}</label>
                             <textarea type="textarea" name="note" id="noteInvoice" class="form-control" aria-label="noteInvoice" placeholder="This will be visible in the Invoice footer page." required rows="5">{{ $invoice->note }}</textarea>

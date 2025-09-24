@@ -49,8 +49,8 @@
                     </div>
 
                     <div class="col-sm-12 mb-4">
-                        <!-- <label class="input-group mb-1" for="invoiceNumber">{{ __('Invoice Number') }}</label> -->
-                        <input type="text" hidden name="invoice_number" id="invoiceNumber" class="form-control" aria-label="invoiceNumber" placeholder="">
+                        <label class="input-group mb-1" for="invoiceNumber">{{ __('Invoice Number') }}</label>
+                        <input type="text" name="invoice_number" id="invoiceNumber" class="form-control" aria-label="invoiceNumber" placeholder="INV-" disabled>
                     </div>
 
                     <div class="col-sm-6 mb-4">

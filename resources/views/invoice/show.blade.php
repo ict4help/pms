@@ -8,7 +8,7 @@
 
 <div class="shadow p-3 text-start"> 
 
-    <div class="fs-4"><b>{{ __('Invoice') }} | {{ __('View') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
+    <div class="fs-4"><b>{{ __('Invoice') }} | {{ __('View') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}" target="_blank"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
 
     <div class="row">
         <div class="col-lg-3 text-center mb-2">Invoice Details<hr>
@@ -61,7 +61,7 @@
                         <input type="date" name="duedate" value="{{ $invoice->duedate }}" id="dueDate" class="form-control" aria-label="dueDate" disabled>
                     </div>
 
-                    <div class="col-sm-12 mb-5">
+                    <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="InvoiceTypeCode">{{ __('Invoice Type Code') }}</label>
                         <select class="form-select" name="typecode" id="InvoiceTypeCode" aria-label="InvoiceTypeCode" disabled>
                             @php
@@ -81,7 +81,7 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-12 mb-5">
+                    <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="DescriptionCode">{{ __('Description Code') }}</label>
                         <select class="form-select" name="descriptioncode" id="DescriptionCode" aria-label="DescriptionCode" disabled>
                             @php
@@ -99,7 +99,7 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-6 mb-2">
+                    <div class="col-sm-6 mb-4">
                         <label class="input-group mb-1" for="statusInvoice">{{ __('Status') }}</label>
                         <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" disabled>
                             <option value="{{ $invoice->status }}" selected>{{ $invoice->status }}</option>
@@ -123,6 +123,25 @@
                             @foreach($users as $user) <option value="{{ $user->id }}">{{ $user->name }}</option>@endforeach
                         </select>
                     </div>
+
+                    <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="eFacturaStatus">{{ __('eFactura Status') }}</label>
+                            <select class="form-select" name="efactura_status" id="eFacturaStatus" aria-label="eFacturaStatus" disabled>
+                                @php
+                                    $efacturastatus1 = ['SENT', 'UNSENT'];
+                                @endphp
+                                @foreach ($efacturastatus1 as $efacturastatus)
+                                    <option value="{{ $efacturastatus }}" {{ $invoice->efactura_status === $efacturastatus ? 'selected' : '' }}>
+                                        {{ $efacturastatus }}
+                                    </option>
+                                @endforeach            
+                            </select>
+                        </div>
+
+                        <div class="col-sm-6 mb-4">
+                            <label class="input-group mb-1" for="eFacturaAnafID">{{ __('Invoice Number') }}</label>
+                            <input type="text" name="efactura_anafid" value="{{ $invoice->efactura_anafid }}" id="eFacturaAnafID" class="form-control" aria-label="eFacturaAnafID" disabled>
+                        </div>
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="noteInvoice">{{ __('Note') }}</label>

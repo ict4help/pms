@@ -26,6 +26,8 @@ return new class extends Migration
             $table->string('descriptioncode', 4);            
             $table->unsignedInteger('assigned_to');
             $table->unsignedInteger('item_id');
+            $table->string('efactura_status', 6);// values: SENT | UNSENT
+            $table->string('efactura_anafid', 45); // ANAF ID if sent
             $table->text('note');
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();

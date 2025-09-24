@@ -138,6 +138,8 @@ class InvoicesController extends Controller
         $qty = Request::get('qty');
         $discount = Request::get('discount');
         //$request->subtotal = array_sum($price) * array_sum($qty);/
+        $request->efactura_status = 'UNSENT';
+        $request->efactura_anafid = '0';
         $request->note = Request::get('note');
         $request->created_by = Auth::user()->id;
         //dd($discount);
@@ -258,6 +260,8 @@ class InvoicesController extends Controller
         $qty = Request::get('qty');
         $discount = Request::get('discount');
         //$request->subtotal = array_sum($price) * array_sum($qty);
+        $request->efactura_status = Request::get('efactura_status');
+        $request->efactura_anafid = Request::get('efactura_anafid');
         $request->note = Request::get('note');
         $request->updated_by = Auth::user()->id;
         //dd($request->assigned_to);

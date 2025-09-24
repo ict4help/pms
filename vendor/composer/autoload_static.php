@@ -4338,6 +4338,8 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Modules\\EFactura\\Providers\\EFacturaServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/EFacturaServiceProvider.php',
         'Modules\\EFactura\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/EventServiceProvider.php',
         'Modules\\EFactura\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/RouteServiceProvider.php',
+        'Modules\\EFactura\\Services\\AnafClient' => __DIR__ . '/../..' . '/Modules/EFactura/app/Services/AnafClient.php',
+        'Modules\\EFactura\\Services\\EfacturaValidator' => __DIR__ . '/../..' . '/Modules/EFactura/app/Services/EfacturaValidator.php',
         'Monolog\\Attribute\\AsMonologProcessor' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php',
         'Monolog\\Attribute\\WithMonologChannel' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/WithMonologChannel.php',
         'Monolog\\DateTimeImmutable' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/DateTimeImmutable.php',

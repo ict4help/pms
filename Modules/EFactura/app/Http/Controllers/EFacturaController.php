@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 // use Illuminate\Support\Facades\Request;
 use DOMDocument;
-use App\Services\EfacturaValidator;
+use Modules\EFactura\Services\EfacturaValidator;
+use Modules\EFactura\Services\AnafClient;
+use App\Services\IconService;
 use App\Models\AppModule;
 use App\Models\Invoice;
 use App\Models\Supplier;
@@ -16,13 +18,29 @@ use App\Models\Item;
 
 class EFacturaController extends Controller
 {
+    protected $anaf;
+    protected $validator;
+
+    public function __construct(AnafClient $anaf, EfacturaValidator $validator)
+    {
+        $this->anaf = $anaf;
+        $this->validator = $validator;
+    }
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(IconService $iconService)
     {
         if (AppModule::where('modulename', 'eFactura')->value('status') == 'Enabled') {
-            return view('efactura::index');
+
+            $invoices = Invoice::where('status', 'Paid')->where('efactura_status', 'UNSENT')->orderBy('invoice_number', 'asc')->get();
+
+            $iconview   = $iconService->get('bi bi-binoculars');
+            $iconedit   = $iconService->get('bi bi-pencil-square');
+            $icondelete = $iconService->get('bi bi-trash3-fill');
+
+            return view('efactura::index', compact('invoices', 'iconview', 'iconedit', 'icondelete'));
         }
 
         return redirect()->back()->with('erroroops', __('The Module is Disabled!'));
@@ -55,7 +73,10 @@ class EFacturaController extends Controller
      */
     public function edit($id)
     {
-        return view('efactura::edit');
+
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
+
+        return view('efactura::edit', compact('invoices'));
     }
 
     /**
@@ -273,7 +294,7 @@ class EFacturaController extends Controller
         }
 
         // Save + download
-        $filename = 'invoice_' . $invoiceNR . '.xml';
+        $filename = $invoiceNR . '.xml';
         $path = $uploadDir . $filename;
         $doc->save($path);
 
@@ -282,4 +303,172 @@ class EFacturaController extends Controller
         ]);
     }
 
+    public function send(Request $request)
+    {
+        $invoiceID = $request->input('invoice');
+        if (!$invoiceID) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No invoice selected.',
+            ], 400);
+        }
+
+        // dd($invoiceID);
+
+        $xmlPath = storage_path("app/efactura/ubl/{$invoiceID}.xml");
+
+        if (!file_exists($xmlPath)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => "XML file not found: {$xmlPath}",
+            ], 404);
+        }
+
+        // dd($xmlPath);
+
+        try {
+            \Log::info('Uploading invoice to ANAF', ['xmlPath' => $xmlPath]);
+
+            $uploadResponse = $this->anaf->uploadInvoice($xmlPath);
+
+            \Log::info('Upload response', ['response' => $uploadResponse]);
+
+            $id = $uploadResponse['id'] ?? null;
+
+            // ✅ Save status in DB
+            $invoice = Invoice::where('invoice_number', $request->invoice)->first();
+            if ($invoice) {
+                $invoice->update([
+                    'efactura_status' => 'SENT',
+                    'efactura_anafid'     => $id,
+                ]);
+            }
+
+            return response()->json([
+                'status' => 'uploaded',
+                'upload_response' => $uploadResponse,
+                'id' => $id,
+            ]);
+
+        } catch (\Throwable $e) {
+            \Log::error('Send error', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function resend($id)
+    {
+        $invoice = Invoice::findOrFail($id);
+        $invoiceID = $invoice->invoice_number;
+
+        if (!$invoiceID) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No invoice selected.',
+            ], 400);
+        }
+
+        $xmlPath = storage_path("app/efactura/ubl/{$invoiceID}.xml");
+
+        if (!file_exists($xmlPath)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => "XML file not found: {$xmlPath}",
+            ], 404);
+        }
+
+        try {
+            \Log::info('Resending invoice to ANAF', ['xmlPath' => $xmlPath]);
+
+            $uploadResponse = $this->anaf->uploadInvoice($xmlPath);
+            $anafId = $uploadResponse['id'] ?? null;
+
+            // Save status in DB
+            $invoice->update([
+                'efactura_status' => 'SENT',
+                'efactura_anafid' => $anafId,
+            ]);
+
+            // ✅ In test mode: create ZIP file in storage/results
+            if ($this->anaf->isTestMode()) {
+                $savePath = storage_path("app/efactura/results/{$anafId}.zip");
+                if (!is_dir(dirname($savePath))) {
+                    mkdir(dirname($savePath), 0755, true);
+                }
+                $this->anaf->downloadResult($anafId, $savePath);
+            }
+
+            return response()->json([
+                'status' => 'uploaded',
+                'upload_response' => $uploadResponse,
+                'id' => $anafId,
+            ]);
+
+        } catch (\Throwable $e) {
+            \Log::error('Resend error', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function status(string $id)
+    {
+        try {
+            $statusResponse = $this->anaf->checkStatus($id);
+            return response()->json([
+                'status' => 'status_checked',
+                'response' => $statusResponse,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function download(string $id)
+    {
+        $savePath = storage_path("app/efactura/results/{$id}.zip");
+
+        // Create folder if missing
+        if (!is_dir(dirname($savePath))) {
+            mkdir(dirname($savePath), 0755, true);
+        }
+
+        try {
+            $this->anaf->downloadResult($id, $savePath);
+
+            if (!file_exists($savePath) || filesize($savePath) === 0) {
+                return response()->json(['status' => 'error', 'message' => "ZIP file is empty or missing"], 500);
+            }
+
+            return response()->download($savePath, "{$id}.zip", [
+                'Content-Type' => 'application/zip',
+                'Content-Disposition' => 'attachment; filename="'.$id.'.zip"',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }

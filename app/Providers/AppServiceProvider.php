@@ -25,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Thiscopy the cert files to storage/certs folder in case are missing on app load
+        \Modules\EFactura\Providers\EFacturaServiceProvider::ensureCertificates();
+
         $isInstalled = File::exists(storage_path('installed.lock'));
         $settings = null;
 

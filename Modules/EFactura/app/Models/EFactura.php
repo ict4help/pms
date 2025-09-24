@@ -3,6 +3,7 @@
 namespace Modules\EFactura\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasTeamScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 // use Modules\EFactura\Database\Factories\EFacturaFactory;
 use App\Models\Permission;
@@ -10,7 +11,7 @@ use Auth;
 
 class EFactura extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTeamScope;
 
     protected $table = 'efacturas';
     protected $fillable = [];

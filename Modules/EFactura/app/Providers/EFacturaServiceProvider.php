@@ -73,9 +73,7 @@ class EFacturaServiceProvider extends ServiceProvider
         }
     }
 
-    /**
-     * Register config.
-     */
+    // This is updated for eFactura
     protected function registerConfig(): void
     {
         $configPath = module_path($this->name, config('modules.paths.generator.config.path'));
@@ -85,21 +83,16 @@ class EFacturaServiceProvider extends ServiceProvider
 
             foreach ($iterator as $file) {
                 if ($file->isFile() && $file->getExtension() === 'php') {
-                    $config = str_replace($configPath.DIRECTORY_SEPARATOR, '', $file->getPathname());
-                    $config_key = str_replace([DIRECTORY_SEPARATOR, '.php'], ['.', ''], $config);
-                    $segments = explode('.', $this->nameLower.'.'.$config_key);
+                    // Get filename without extension manually
+                    $filename = $file->getFilename(); // e.g., efactura.php
+                    $configFileName = pathinfo($filename, PATHINFO_FILENAME); // efactura
 
-                    // Remove duplicated adjacent segments
-                    $normalized = [];
-                    foreach ($segments as $segment) {
-                        if (end($normalized) !== $segment) {
-                            $normalized[] = $segment;
-                        }
-                    }
+                    $key = $this->nameLower === $configFileName ? $this->nameLower : $this->nameLower.'.'.$configFileName;
 
-                    $key = ($config === 'config.php') ? $this->nameLower : implode('.', $normalized);
+                    // Publishable
+                    $this->publishes([$file->getPathname() => config_path($filename)], 'config');
 
-                    $this->publishes([$file->getPathname() => config_path($config)], 'config');
+                    // Merge config
                     $this->merge_config_from($file->getPathname(), $key);
                 }
             }
@@ -150,5 +143,28 @@ class EFacturaServiceProvider extends ServiceProvider
         }
 
         return $paths;
+    }
+
+    /**
+     * Ensure certs folder and dev certificates exist.
+     */
+    public static function ensureCertificates(): void
+    {
+        $certDir = storage_path('certs');
+        $certFile = $certDir . '/cert.pem';
+        $keyFile  = $certDir . '/key.pem';
+
+        // Create folder if it doesn't exist
+        if (!is_dir($certDir)) {
+            mkdir($certDir, 0755, true);
+        }
+
+        // Copy default dev certs if missing
+        if (!file_exists($certFile)) {
+            copy(module_path('EFactura', 'Resources/certs/dev_cert.pem'), $certFile);
+        }
+        if (!file_exists($keyFile)) {
+            copy(module_path('EFactura', 'Resources/certs/dev_key.pem'), $keyFile);
+        }
     }
 }
