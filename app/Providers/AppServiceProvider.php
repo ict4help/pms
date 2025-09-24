@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
         // Thiscopy the cert files to storage/certs folder in case are missing on app load
         \Modules\EFactura\Providers\EFacturaServiceProvider::ensureCertificates();
 
+        // Shares $isInstalled and $settings with Blade views (so your templates know whether to show installer UI, app UI, etc.).
         $isInstalled = File::exists(storage_path('installed.lock'));
         $settings = null;
 

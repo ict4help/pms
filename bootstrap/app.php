@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             Middleware should mainly handle request logic (redirects, authentication, etc.), while service providers or view composers are better for sharing data with views.*/
         ]);
         $middleware->alias([
-            'install.lock' => \App\Http\Middleware\InstallLockMiddleware::class,
+            'install.lock' => \App\Http\Middleware\InstallLockMiddleware::class, //Controls the flow of requests (redirect users depending on whether the app is installed).
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
