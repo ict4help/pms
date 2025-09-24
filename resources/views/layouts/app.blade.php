@@ -28,11 +28,13 @@
 
     <body id="bodypage" style="background-color:#f0f3f5;">        
 
-        @auth
-            @include('layouts.navigations')
-        @else            
-            @include('layouts.navigations_noauth')
-        @endauth
+        @if ($isInstalled)
+            @auth
+                @include('layouts.navigations')
+            @else            
+                @include('layouts.navigations_noauth')
+            @endauth
+        @endif
         <br><br><br><br>
         
         <div class="container-fluid">

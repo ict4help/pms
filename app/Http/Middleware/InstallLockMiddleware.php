@@ -37,7 +37,7 @@ class InstallLockMiddleware
         // Case 1: App NOT installed → only allow installer
         if (! File::exists($lockFilePath)) {
             if (! $request->is('install*')) {
-                return redirect()->route('install.step1'); // adjust route name if different
+                return redirect()->route('install.welcome'); // adjust route name if different
             }
         }
 
