@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('modelname', 45)->unique();
             $table->string('status', 10);
             $table->string('haschild', 4);
-            $table->string('appparent_id', 4)->default('0');
+            $table->string('appparent_id', 4);
             $table->string('approute', 45)->nullable();
             $table->string('apptable', 45);
             $table->string('appicon', 45);

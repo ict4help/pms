@@ -18,7 +18,7 @@
     <div class="mb-3">
         <div class="input-group">
             <select class="form-select" name="invoice" id="invoiceID" required>
-                <option value="" disabled selected>{{ __('Select invoice...') }}</option>
+                <option value="" disabled selected>{{ __('Select invoice... show only PAID and UNSENT') }}</option>
                 @foreach($invoices as $invoice)
                     <option value="{{ $invoice->invoice_number }}">{{ $invoice->invoice_number }}</option>
                 @endforeach
