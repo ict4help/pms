@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('email_logs', function (Blueprint $table) {
             $table->id();
-            $table->string('to_email')->nullable();
-            $table->string('subject')->nullable();
-            $table->text('status')->nullable();
-            $table->timestamp('sent_at')->useCurrent()->nullable();
+            $table->string('to_email', 45);
+            $table->string('subject', 45);
+            $table->string('status', 10);
+            $table->string('sent_at', 19);
+            // $table->timestamp('sent_at')->useCurrent();
+            $table->unsignedInteger('created_by');
             $table->timestamps();
         });
     }

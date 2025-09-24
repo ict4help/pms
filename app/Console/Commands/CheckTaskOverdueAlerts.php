@@ -34,8 +34,9 @@ class CheckTaskOverdueAlerts extends Command
             EmailLog::create([
                 'to_email' => $creator->email,
                 'subject' => 'Task Alert Notification',
-                'status' => 'sent',
+                'status' => 'Sent',
                 'sent_at' => now(),
+                'created_by' => $creator->id,
             ]);
 
             // Send the notification

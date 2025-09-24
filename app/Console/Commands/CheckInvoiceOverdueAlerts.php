@@ -19,8 +19,9 @@ class CheckInvoiceOverdueAlerts extends Command
         $today = now()->toDateString();
 
         // Fetch critical Invoices that are overdue
+        $criticalInvoices = Invoice::where('status', 'Unpaid')->whereDate('duedate', '<', $today)->get();
         // $criticalInvoices = Invoice::where('status', '!=', 'Active')->whereDate('duedate', '<', $today)->get();
-        $criticalInvoices = Invoice::whereNotIn('status', ['Paid', 'Cancelled', 'Overdue'])->whereDate('duedate', '<', $today)->get(); // If you want to exclude multiple statuses, use whereNotIn
+        // $criticalInvoices = Invoice::whereNotIn('status', ['Paid', 'Cancelled', 'Overdue', 'Draft'])->whereDate('duedate', '<', $today)->get(); // If you want to exclude multiple statuses, use whereNotIn
         
         foreach ($criticalInvoices as $criticalInvoice) {
             // Get the creator of the Invoice
@@ -35,8 +36,9 @@ class CheckInvoiceOverdueAlerts extends Command
             EmailLog::create([
                 'to_email' => $creator->email,
                 'subject' => 'Invoice Alert Notification',
-                'status' => 'sent',
+                'status' => 'Sent',
                 'sent_at' => now(),
+                'created_by' => $creator->id,
             ]);
 
             // Send the notification

@@ -1,14 +1,10 @@
 @extends('layouts.app')
 
-@extends('layouts.app')
-
 @section('title', __('UserAction | Create'))
 
 @section('content')
 
 @if(Auth::user()->role_id == 1)
-
-<x-blade-header title="UserAction" />
 
     <div class="fs-4"><b>{{ __('UserAction')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
@@ -64,7 +60,7 @@
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    {{ __('Forbiden access on this page. Please contact the Admin!') }}
+    {{ __('{{ __('Forbiden access') }}') }}
     </div>
 @endif
 @stop

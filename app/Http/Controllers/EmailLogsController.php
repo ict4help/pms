@@ -17,7 +17,11 @@ class EmailLogsController extends Controller
     public function index()
     {
         //
-        $emaillogs = EmailLog::orderBy('id', 'desc')->get();
+        if (Auth::user()->role_id == '1') {
+            $emaillogs = EmailLog::orderBy('id', 'desc')->get();
+        }else{
+            $emaillogs = EmailLog::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
+        }
 
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
@@ -69,9 +73,12 @@ class EmailLogsController extends Controller
     public function DeleteAll()
     {
         //
-        DB::table('email_logs')->delete();
-
-        return redirect()->back()->with('success', __('Records Deleted'));
+        if (Auth::user()->role_id == '1') {
+            DB::table('email_logs')->delete();
+            return redirect()->back()->with('success', __('Records Deleted'));
+        }else{
+            DB::table('email_logs')->where('created_by', Auth()->user()->id)->delete();
+        }        
     }
 
     /**
@@ -80,9 +87,13 @@ class EmailLogsController extends Controller
     public function destroy(string $id)
     {
         //
-        $emaillogs = EmailLog::findOrFail($id);
-        $emaillogs->delete();
+        $emaillog = EmailLog::findOrFail($id);
 
-        return redirect()->route('emaillog.index')->with('success', __('Record Deleted'));
+        if ($emaillog->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+            $emaillog->delete();
+            return redirect()->route('emaillog.index')->with('success', __('Record Deleted'));
+        }else{        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }
     }
 }

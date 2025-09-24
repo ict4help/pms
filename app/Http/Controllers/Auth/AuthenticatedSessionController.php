@@ -44,7 +44,8 @@ class AuthenticatedSessionController extends Controller
             'action'     => 'logged out',
             'app_table'  => 'users', // If your user table is 'users'
             'ip'         => $request->ip(),
-            'model_id'   => Auth::user()->id
+            'model_id'   => Auth::user()->id,
+            'created_by'      => Auth::user()->id,
         ]);
 
         Auth::guard('web')->logout();

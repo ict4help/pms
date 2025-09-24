@@ -17,6 +17,7 @@ class UserActionsController extends Controller
         //
         // $useractions = UserAction::all();
         $useractions = UserAction::orderBy('id', 'desc')->get();
+        
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
@@ -67,9 +68,12 @@ class UserActionsController extends Controller
     public function DeleteAll()
     {
         //
-        DB::table('user_actions')->delete();
-
-        return redirect()->back()->with('success', __('Records Deleted'));
+        if (Auth::user()->role_id == '1') {
+            DB::table('user_actions')->delete();
+            return redirect()->back()->with('success', __('Records Deleted'));
+        }else{        
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
+        }
     }
 
     /**

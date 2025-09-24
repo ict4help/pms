@@ -96,13 +96,9 @@ class MCVsController extends Controller
 
         if ($mcvs->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
             $mcvs->delete();
-
-        }else{
-        
+            return redirect()->route('mcv.index')->with('success', __('Deleted Successfully'));
+        }else{        
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
-
-        }
-
-        return redirect()->route('mcv.index')->with('success', __('Deleted Successfully'));
+        }        
     }
 }

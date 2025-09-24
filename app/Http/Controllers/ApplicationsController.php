@@ -32,7 +32,7 @@ class ApplicationsController extends Controller
     {
         //
         //$applications = DB::table('applications')->orderBy('id', 'desc')->get();
-        $applications = Application::where('haschild', 'YES')->orderBy('id', 'desc')->get();
+        $applications = Application::where('haschild', 'YES')->where('status', 'Enabled')->orderBy('id', 'desc')->get();
         $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
 
         return view('application.create', compact('applications', 'lastposition'));
@@ -85,7 +85,7 @@ class ApplicationsController extends Controller
     {
         //
         $application = Application::findOrFail($id);
-        $apps = Application::where('haschild', 'YES')->orderBy('id', 'desc')->get();
+        $apps = Application::where('haschild', 'YES')->where('status', 'Enabled')->orderBy('id', 'desc')->get();
         $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
 
         return view('application.edit', compact('application', 'apps', 'lastposition'));

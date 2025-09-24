@@ -71,7 +71,8 @@ class LoginRequest extends FormRequest
             'app_table'  => 'users', // If your user table is 'users'
             // 'ip'         => $request->ip(), //we get error unknown variable $request - That error is happening because $request isn’t defined in the authenticate() method — it’s actually in the store() method of your controller
             'ip'         => request()->ip(), //we use Laravel’s global request() helper instead of $request
-            'model_id'   => $user->id
+            'model_id'   => $user->id,
+            'created_by'      => Auth::user()->id,
         ]);
     }
 

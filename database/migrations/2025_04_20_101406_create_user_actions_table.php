@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('ip', 15);
             $table->unsignedInteger('user_id');
             $table->string('user_name', 15);
+            $table->unsignedInteger('created_by');
             $table->timestamps();
         });
     }

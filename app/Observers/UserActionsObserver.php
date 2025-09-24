@@ -25,7 +25,8 @@ class UserActionsObserver
                 'action'       => $action,
                 'app_table' => $model->getTable(),
                 'ip'    => Request::ip(),
-                'model_id'    => $model->id
+                'model_id'    => $model->id,
+                'created_by'      => Auth::user()->id,
             ]);
         }
     }
@@ -40,7 +41,8 @@ class UserActionsObserver
                 'action'       => 'deleted',
                 'app_table' => $model->getTable(),
                 'ip'    => Request::ip(),
-                'model_id'    => $model->id
+                'model_id'    => $model->id,
+                'created_by'      => Auth::user()->id,
             ]);
         }
     }

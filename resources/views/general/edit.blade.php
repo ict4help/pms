@@ -260,7 +260,7 @@
     @include('general.edit_for_user')
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    Forbiden access on this page. Please contact the Admin!
+    {{ __('Forbiden access') }}
     </div>
 @endif
 @stop

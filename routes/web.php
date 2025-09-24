@@ -429,6 +429,7 @@ Route::middleware('auth')->group(function () {
                 'subject' => 'Cron Executed Manually',
                 'status' => 'Sent',
                 'sent_at' => now(),
+                'created_by' => auth()->user()->id,
             ]);
 
             return 'Cron executed! Check Email Logs page for Alerts!';

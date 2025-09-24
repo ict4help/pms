@@ -12,7 +12,7 @@ class EmailLog extends Model
     use HasTeamScope;
     //
     protected $table = 'email_logs';
-    protected $fillable = ['to_email', 'subject', 'status', 'sent_at'];
+    protected $fillable = ['to_email', 'subject', 'status', 'sent_at', 'created_by'];
 
     public static function boot()
     {
