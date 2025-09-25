@@ -35,7 +35,7 @@
   </div>
 
   <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-    @include('dashboard.dashboard_top')
+    @include('dashboard.dashboard_stat-card')
   </div>
 
   <div class="row p-2 mt-2 mb-2 py-3">

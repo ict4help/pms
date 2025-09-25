@@ -296,7 +296,7 @@ class CreditNotesController extends Controller
             ->map(function ($invoiceItem) {
                 return [
                     'item_id'   => $invoiceItem->item_id,
-                    'item_name' => optional($invoiceItem->invoiceItemID)->item_name,
+                    'item_name' => optional($invoiceItem->invoiceItemID)->item_name, // optional: link to invoiceitem details
                 ];
             });
 

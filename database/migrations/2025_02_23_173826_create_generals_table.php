@@ -33,6 +33,8 @@ return new class extends Migration
             $table->string('menustylesheetshowstatus', 8);
             $table->longText('menustylesheetshow');
             $table->longText('menustylesheetnotshow');
+            $table->string('ordersubmenuby', 45);
+            $table->string('ordersubmenuas', 4);
             $table->string('timezone', 45);
             $table->string('licenseserverpath', 100);
             $table->string('licenseapp', 45);
@@ -65,6 +67,8 @@ return new class extends Migration
                 'show_supplier_term' => 'NO',
                 'show_project_term' => 'NO',                
                 'menustylesheetshowstatus' => 'Enabled',
+                'ordersubmenuby' => 'name',
+                'ordersubmenuas' => 'asc',
                 'timezone' => 'UTC',
                 'licenseserverpath' => 'http://pms.allinsidemarket.eu',
                 'licenseapp' => '0',

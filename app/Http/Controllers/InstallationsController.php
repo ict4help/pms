@@ -65,35 +65,45 @@ class InstallationsController extends Controller
     public function saveStep1(Request $request)
     {
         $request->validate([
+            'db_connection' => 'required',
             'db_host' => 'required',
+            'db_port' => 'required',
             'db_database' => 'required',
             'db_username' => 'required',
             'db_password' => 'nullable',
         ]);
 
+        // Update the .env file
         $envPath = base_path('.env');
         $envContent = File::get($envPath);
 
+        $envContent = preg_replace('/DB_CONNECTION=.*/', 'DB_CONNECTION=' . $request->db_connection, $envContent);
         $envContent = preg_replace('/DB_HOST=.*/', 'DB_HOST=' . $request->db_host, $envContent);
+        $envContent = preg_replace('/DB_PORT=.*/', 'DB_PORT=' . $request->db_port, $envContent);
         $envContent = preg_replace('/DB_DATABASE=.*/', 'DB_DATABASE=' . $request->db_database, $envContent);
         $envContent = preg_replace('/DB_USERNAME=.*/', 'DB_USERNAME=' . $request->db_username, $envContent);
         $envContent = preg_replace('/DB_PASSWORD=.*/', 'DB_PASSWORD=' . $request->db_password, $envContent);
 
         File::put($envPath, $envContent);
 
-        Artisan::call('config:clear');
+        // Also update runtime config immediately
+        config([
+            'database.connections.mysql.connection' => $request->db_connection,
+            'database.connections.mysql.host' => $request->db_host,
+            'database.connections.mysql.port' => $request->db_port,
+            'database.connections.mysql.database' => $request->db_database,
+            'database.connections.mysql.username' => $request->db_username,
+            'database.connections.mysql.password' => $request->db_password,
+        ]);
 
         try {
-            \DB::purge();
-            \DB::reconnect();
-            \DB::connection()->getPdo();
+            \DB::purge('mysql');
+            \DB::reconnect('mysql');
+            \DB::connection('mysql')->getPdo();
 
-            // ✅ Only advance if connection works
             session()->put('step', '2');
-
             return redirect()->route('install.step');
         } catch (\Exception $e) {
-            // ❌ Stay on step 1 if DB fails
             session()->put('step', '1');
             return back()->withErrors(['db' => 'Database connection failed: ' . $e->getMessage()]);
         }

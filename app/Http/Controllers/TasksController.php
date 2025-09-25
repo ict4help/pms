@@ -225,7 +225,7 @@ class TasksController extends Controller
                 'title' => $task->subject, // or task name
                 'start' => $task->start_date ?? $task->end_date, // use actual start date
                 'end'   => $task->end_date,
-                'url'   => route('task.show', $task->id), // optional: link to task details
+                'url'   => route('task.show', $task->id),
             ];
         });
 

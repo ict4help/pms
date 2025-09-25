@@ -41,6 +41,9 @@ class DashboardsController extends Controller
         // Pass charts as a separate variable
         $charts = $stats['charts'];
 
+        // dd($stats['applications']['title']);
+        // dd($stats);
+
         return view('dashboard.index', array_merge($stats, compact('charts')));
     }
     
