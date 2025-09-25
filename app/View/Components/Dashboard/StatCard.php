@@ -8,7 +8,7 @@ use Illuminate\View\Component;
 
 class StatCard extends Component
 {
-    public ?string $title;
+    public ?string $titleapp;
     public ?int $total;
     public array $statuses;
     public ?string $route;
@@ -20,7 +20,7 @@ class StatCard extends Component
      * Create a new component instance.
      */
     public function __construct(
-        ?string $title,
+        ?string $titleapp,
         ?int $total = null,
         array $statuses = [],
         ?string $route = null,
@@ -28,7 +28,7 @@ class StatCard extends Component
         ?int $active = null,
         ?int $inactive = null,
     ) {
-        $this->title = $title;
+        $this->titleapp = $titleapp;
         $this->total = $total;
         $this->statuses = $statuses;
         $this->route = $route;

@@ -3,7 +3,7 @@
         
         {{-- Title & total --}}
         <div class="fw-bold">
-            {{ $title }}
+            {{ $titleapp }}
             @if($total !== null)
                 <span class="float-end">{{ $total }}</span>
             @endif

@@ -9,14 +9,14 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardService
 {
-    private function getEntityStats($model, string $title, string $route, string $icon, string $statusField = 'status'): array
+    private function getEntityStats($model, string $titleapp, string $route, string $icon, string $statusField = 'status'): array
     {
         $total = $model::count();
         $active = $model::where($statusField, 'Active')->count();
         $inactive = $model::where($statusField, 'Inactive')->count();
 
         return [
-            'title' => $title,
+            'titleapp' => $titleapp,
             'active'   => $active,
             'inactive' => $inactive,
             'total' => $total,
@@ -193,6 +193,7 @@ class DashboardService
         return [
             'users'        => $this->getEntityStats(\App\Models\User::class, 'Users', 'user.index', 'bi-people-fill'),
             'applications' => $this->getEntityStats(\App\Models\Application::class, 'Applications', 'application.index', 'bi-app-indicator'),
+            'projects' => $this->getEntityStats(\App\Models\Project::class, 'Projects', 'project.index', 'bi-app-indicator'),
             'customers'    => $this->getEntityStats(\App\Models\Customer::class, 'Customers', 'customer.index', 'bi-buildings-fill'),
             'contacts'     => $this->getEntityStats(\App\Models\Contact::class, 'Contacts', 'contact.index', 'bi-person-lines-fill'),
             'countries'    => $this->getEntityStats(\App\Models\Country::class, 'Countries', 'country.index', 'bi-flag-fill'),
