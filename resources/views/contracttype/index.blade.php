@@ -31,7 +31,7 @@
                     
                         <tr data-entry-id="{{ $contracttype->id }}">
                             <td>{{ $contracttype->id }}</td>
-                            <td>{{ $contracttype->ctypename }}</td>
+                            <td>{{ $contracttype->name }}</td>
                             <td>{{ $contracttype->status }}</td>
                             <td>{!! $contracttype->contracttypeUserName['name'] ?? ''!!}</td>
                             <td>{!! $contracttype->contracttypeUpdatedUserName['name'] ?? ''!!}</td>
