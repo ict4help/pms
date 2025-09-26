@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 45);
-            $table->string('vatnr', 20);
-            $table->string('cuinr', 20);
-            $table->string('cifnr', 20);
+            $table->string('name', 45)->unique();
+            $table->string('vatnr', 20)->unique();
+            $table->string('cuinr', 20)->unique();
+            $table->string('cifnr', 20)->unique();
             $table->string('phonenumber', 19);
             $table->string('country_id', 45);
             $table->string('city', 45);
@@ -29,8 +29,8 @@ return new class extends Migration
             $table->string('website', 150);
             $table->unsignedInteger('default_currency');
             $table->string('status', 7);
-            $table->text('note');
-            $table->text('term');
+            $table->text('note')->nullable();
+            $table->text('term')->nullable();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

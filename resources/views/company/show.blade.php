@@ -88,17 +88,22 @@
                     <div class="col-sm-6 col-md-6 mb-4">
                         <label class="input-group mb-1" for="defaultCurrency">{{ __('Curency') }}</label>
                         <select class="form-select" name="default_currency" id="defaultCurrency" aria-label="defaultCurrency" disabled>
-                            <option value="{{ $companies->default_currency }}" selected>{{ $companies->default_currency }}</option>
+                            <option value="{{ $companies->default_currency }}" selected>{!! $companies->currencyName['currencyname'] ?? ''!!}</option>
                             @foreach($curencies as $curency) <option value="{{ $curency->currencysymbol }}">{{ $curency->currencyname }}</option>@endforeach
                         </select>
                     </div>
 
                     <div class="col-sm-6 col-md-6 mb-4">
-                        <label class="input-group mb-1" for="statuscompanie">{{ __('Status') }}</label>
-                        <select class="form-select" name="status" id="statuscompanie" aria-label="statuscompanie" disabled>
-                            <option value="{{ $companies->status }}" selected>{{ $companies->status }}</option>
-                            <option value="Active">{{ __('Active') }}</option>
-                            <option value="Inactive">{{ __('Inactive') }}</option>
+                        <label class="input-group mb-1" for="statusCompany">{{ __('Status') }}</label>
+                        <select class="form-select" name="status" id="statusCompany" aria-label="statusCompany" disabled>
+                            @php
+                                $status1 = ['Active', 'Inactive'];
+                            @endphp
+                            @foreach ($status1 as $status)
+                                <option value="{{ $status }}" {{ $companies->status === $status ? 'selected' : '' }}>
+                                    {{ $status }}
+                                </option>
+                            @endforeach            
                         </select>
                     </div>
                 </div>

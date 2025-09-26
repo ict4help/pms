@@ -64,7 +64,7 @@ class TeamsController extends Controller
         //
         $teams = Team::findOrFail($id);
 
-        if ($teams->id == '1' OR $teams->teamname == 'IT') {
+        if ($teams->id == '1' OR $teams->name == 'IT') {
             return redirect()->back()->with('error', __('Change the Team IT is not allowed!'));
         }else{
             return view('team.edit', compact('teams'));
@@ -91,7 +91,7 @@ class TeamsController extends Controller
         //
         $teams = Team::findOrFail($id);
 
-        if ($teams->id == '1' OR $teams->teamname == 'IT') {
+        if ($teams->id == '1' OR $teams->name == 'IT') {
             return redirect()->back()->with('error', __('Delete the Team IT is not allowed!'));
         }else{
             if (Auth::user()->role_id == '1' OR Auth::user()->team_id == $id) {

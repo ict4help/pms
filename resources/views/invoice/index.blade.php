@@ -70,17 +70,19 @@
                             @endif
                             @php
                                 $totalbrut = InvoiceItem::where('invoice_id', $invoice->id)->sum('totalbrut');
-                                $payment = $invoice->paid - $totalbrut;
+                                $paymentstatus = $invoice->paid - $totalbrut;
                             @endphp
-                            @if (($invoice->status != 'Cancelled' && $invoice->status != 'Draft') AND $payment < 0)
+                            @if (($invoice->status != 'Cancelled' && $invoice->status != 'Draft') AND $paymentstatus < 0)
                             <td>{{ $invoice->status }} <i class="bi bi-bell text-danger" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="The Invoice is Unpaid!"></i></td>
+                            @elseif (($invoice->status != 'Cancelled' && $invoice->status != 'Draft'&& $invoice->status != 'Paid') AND $paymentstatus == 0)
+                            <td>{{ $invoice->status }} <i class="bi bi-bell text-danger" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="The Invoice is Paid. You should change the status!"></i></td>
                             @else
                             <td>{{ $invoice->status }}</td>
                             @endif
                             <td>{{ $totalbrut }}</td>
-                            @if($payment > 0)
+                            @if($paymentstatus > 0)
                             <td class="bg-danger text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="You own money!">{{ $invoice->paid }}</td>
-                            @elseif($payment < 0)
+                            @elseif($paymentstatus < 0)
                             <td class="bg-warning text-red" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="The Invoice is Unpaid!">{{ $invoice->paid }}</td>
                             @else
                             <td>{{ $invoice->paid }}</td>

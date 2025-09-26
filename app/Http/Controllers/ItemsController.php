@@ -67,22 +67,6 @@ class ItemsController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
-     */
-    public function itemGroupStore(Request $request)
-    {
-        //
-        $groupname = Request::get('group_name');
-        $status = Request::get('status');
-        $createdby = Auth::user()->id;
-
-        Group::orderBy('id', 'desc')->insert(['group_name' => $groupname, 'status' => $status, 'created_by' => $createdby]);
-
-        return back();
-        /*return redirect()->route('item.create');*/
-    }
-
-    /**
      * Display the specified resource.
      */
     public function show(string $id)
@@ -165,5 +149,50 @@ class ItemsController extends Controller
         DB::insert('INSERT INTO items (item_name, item_code, item_description, tax_id, price, unit_id, group_id, location_id, status, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($itemname, $itemcode, $itemid->item_description, $itemid->tax_id, $itemid->price, $itemid->unit_id, $itemid->group_id, $itemid->location_id, $itemid->status, $createdby, $updatedby, $createdat, $updatedat));
 
         return redirect()->back()->with('success', 'Clone executed with success!');
+    }
+
+        /**
+     * Store a newly created resource in storage.
+     */
+    public function itemUnitStore(Request $request)
+    {
+        //
+        $unitname = Request::get('unitname');
+        $status = Request::get('status');
+        $createdby = Auth::user()->id;
+
+        Unit::orderBy('id', 'desc')->insert(['unitname' => $unitname, 'status' => $status, 'created_by' => $createdby]);
+
+        return back();
+    }
+
+        /**
+     * Store a newly created resource in storage.
+     */
+    public function itemGroupStore(Request $request)
+    {
+        //
+        $groupname = Request::get('group_name');
+        $status = Request::get('status');
+        $createdby = Auth::user()->id;
+
+        Group::orderBy('id', 'desc')->insert(['group_name' => $groupname, 'status' => $status, 'created_by' => $createdby]);
+
+        return back();
+    }
+
+        /**
+     * Store a newly created resource in storage.
+     */
+    public function itemLocationStore(Request $request)
+    {
+        //
+        $itemlocationname = Request::get('itemlocation_name');
+        $status = Request::get('status');
+        $createdby = Auth::user()->id;
+
+        ItemLocation::orderBy('id', 'desc')->insert(['itemlocation_name' => $itemlocationname, 'status' => $status, 'created_by' => $createdby]);
+
+        return back();
     }
 }

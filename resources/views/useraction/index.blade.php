@@ -60,7 +60,7 @@
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
-    {{ __('{{ __('Forbiden access') }}') }}
+    {{ __('Forbiden access') }}
     </div>
 @endif
 @stop

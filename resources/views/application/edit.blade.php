@@ -18,17 +18,17 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="appName">{{ __('Application Name') }}</label>
-                <input type="text" name="name" value="{{ old('name', $application->name ?? '') }}" id="appName" class="form-control" aria-label="appName" required="true">
+                <input type="text" name="name" maxlength="45" value="{{ old('name', $application->name ?? '') }}" id="appName" class="form-control" aria-label="appName" required="true">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Module Name Class created in MCV') }}</label>
-                <input type="text" name="modelname" value="{{ old('modelname', $application->modelname ?? '') }}" id="modelName" class="form-control" aria-label="modelName" autocomplete="modelname" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^(.)/, c => c.toUpperCase())" required placeholder="One word - PascalCase, no numbers or special characters">
+                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Model Name Class created in MCV') }}</label>
+                <input type="text" name="modelname" maxlength="45" value="{{ old('modelname', $application->modelname ?? '') }}" id="modelName" class="form-control" aria-label="modelName" autocomplete="modelname" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^(.)/, c => c.toUpperCase())" required placeholder="One word - PascalCase, no numbers or special characters">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="status">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required>
+                <label class="input-group mb-1" for="appStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="appStatus" aria-label="appStatus" required>
                     @php
                         $status1 = ['Enabled', 'Disabled'];
                     @endphp

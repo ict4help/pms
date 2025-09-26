@@ -306,7 +306,9 @@ Route::middleware('auth')->group(function () {
 
     //Item
     Route::resource('item', 'App\Http\Controllers\ItemsController');
+    Route::post('newunit', [ItemsController::class, 'itemUnitStore'])->name('itemUnit.store');
     Route::post('newgroup', [ItemsController::class, 'itemGroupStore'])->name('itemGroup.store');
+    Route::post('newlocation', [ItemsController::class, 'itemLocationStore'])->name('itemLocation.store');
     Route::get('/item/{id}/clone', [ItemsController::class, 'cloneItem'])->name('item.cloneItem');
 
     //ItemLocation

@@ -6,8 +6,6 @@
 
 @if(Auth::user()->role_id == 1)
 
-<x-blade-header title="User" />
-
 <div class="shadow p-3 text-start">
 
     <div class="fs-4"><b>{{ __('User')}}</b>
@@ -41,7 +39,7 @@
                             <td>{{ $user->username }}</td>
                             <td>{{ $user->email }}</td>
                             <td>{!! $user->userRole['rolename'] ?? ''!!}</td>
-                            <td>{!! $user->userTeam['teamname'] ?? ''!!}</td>
+                            <td>{!! $user->userTeam['name'] ?? ''!!}</td>
                             <td>{{ $user->status }}</td>
                             <td>{!! $user->createdUserName['name'] ?? ''!!}</td>
                             <td>{!! $user->updatedUserName['name'] ?? ''!!}</td>

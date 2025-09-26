@@ -42,7 +42,7 @@
                                 <form enctype="multipart/form-data" class="row col-12" id="{{ $permission->id }}" method="POST" action="{{ route('permission.changePermissionWrite', $permission->id) }}">
                                 @csrf
                                     <div class="col-10 text-center">
-                                        @if($permission->app_write === '1')
+                                        @if($permission->app_write == '1')
                                         <input checked type="checkbox" name="app_write" id="appWrite" class="form-check-input" aria-label="appWrite" onclick="document.getElementById('{{ $permission->id }}').submit();" style="width: 20px; height: 20px;">
                                         &nbsp;&nbsp;&nbsp;
                                         @else
@@ -59,7 +59,7 @@
                                 <form enctype="multipart/form-data" class="row col-12" id="{{ $permission->id }}" method="POST" action="{{ route('permission.changePermissionRead', $permission->id) }}">
                                 @csrf
                                     <div class="col-10 text-center">
-                                        @if($permission->app_read === '1')
+                                        @if($permission->app_read == '1')
                                         <input checked type="checkbox" name="app_read" id="appRead" class="form-check-input" aria-label="appRead" onclick="document.getElementById('{{ $permission->id }}').submit();" style="width: 20px; height: 20px;">
                                         &nbsp;&nbsp;&nbsp;
                                         @else

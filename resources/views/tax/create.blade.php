@@ -17,7 +17,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="taxName">{{ __('Tax Name') }}</label>
-                <input type="text" name="taxname" id="taxName" class="form-control" aria-label="taxName" required>
+                <input type="text" name="taxname" maxlength="8" id="taxName" class="form-control" aria-label="taxName" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

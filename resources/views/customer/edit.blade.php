@@ -161,7 +161,7 @@
                         <select class="form-select" name="default_currency" id="defaultCurrency" aria-label="defaultCurrency" required>
                             @foreach($currencies as $currency)
                                 <option value="{{ $currency->id }}"
-                                    @if($currency->id == $customer->customerCurrency['id']) selected @endif>
+                                    @if($currency->id == $customer->default_currency) selected @endif>
                                     {{ $currency->currencyname }}
                                 </option>
                             @endforeach

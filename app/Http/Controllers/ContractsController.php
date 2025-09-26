@@ -66,7 +66,7 @@ class ContractsController extends Controller
         //
         $request = new Contract;
 
-        $request->customer = Request::get('customer');        
+        $request->customer_id = Request::get('customer_id');        
         $request->subject = Request::get('subject');
         $request->cvalue = Request::get('cvalue');        
         $request->ctype = Request::get('ctype');
@@ -115,7 +115,7 @@ class ContractsController extends Controller
         //
         $request = Contract::findOrFail($id);
 
-        $request->customer = Request::get('customer');        
+        $request->customer_id = Request::get('customer_id');        
         $request->subject = Request::get('subject');
         $request->cvalue = Request::get('cvalue');        
         $request->ctype = Request::get('ctype');
@@ -141,12 +141,12 @@ class ContractsController extends Controller
         if ($contracts->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
             $contracts->delete();
 
+            return redirect()->route('contract.index')->with('success', __('Deleted Successfully'));
+
         }else{
         
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
         }
-
-        return redirect()->route('contract.index')->with('success', __('Deleted Successfully'));
     }
 }

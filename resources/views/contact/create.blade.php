@@ -17,7 +17,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="customerId">{{ __('Customer') }}</label>
-                    <select class="form-select" name="customer_id" id="customerId" aria-label="customerId">
+                    <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required>
                     <option value="" disabled selected>{{ __('Select an option...') }}</option>
                     @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach
                 </select>
@@ -25,7 +25,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="titleName">{{ __('Title') }}</label>
-                <select class="form-select" name="title" id="titleName" aria-label="titleName" required="true">
+                <select class="form-select" name="title" id="titleName" aria-label="titleName" required>
                     <!-- <option value="" disabled selected>{{ __('Select an option...') }}</option> -->
                     <option value="Mr.">{{ __('Mr.') }}</option>
                     <option value="Mrs.">{{ __('Mrs.') }}</option>
@@ -34,28 +34,23 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="firstName">{{ __('First Name') }}</label>
-                <input type="text" name="firstname" id="firstName" class="form-control" aria-label="firstName" placeholder="">
-            </div>
-
-            <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="lastName">{{ __('Last Name') }}</label>
-                <input type="text" name="lastname" id="lastName" class="form-control" aria-label="lastName" placeholder="">
+                <label class="input-group mb-1" for="contactName">{{ __('Name') }}</label>
+                <input type="text" name="name" maxlength="45" id="contactName" class="form-control" aria-label="contactName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="emailAdress">{{ __('Email') }}</label>
-                <input type="text" name="email" id="emailAdress" class="form-control" aria-label="emailAdress" placeholder="">
+                <input type="text" name="email" maxlength="45" id="emailAdress" class="form-control" aria-label="emailAdress" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="phoneNumber">{{ __('Phone Number') }}</label>
-                <input type="text" name="phonenumber" id="phoneNumber" class="form-control" aria-label="phoneNumber" placeholder="">
+                <input type="text" name="phonenumber" maxlength="19" id="phoneNumber" class="form-control" aria-label="phoneNumber" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="appStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="appStatus" aria-label="appStatus" required="true">
+                <label class="input-group mb-1" for="contactStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="contactStatus" aria-label="contactStatus" required>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

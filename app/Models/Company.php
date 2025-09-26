@@ -27,6 +27,11 @@ class Company extends Model
         return $this->belongsTo(Country::class, 'country_id');
     }
 
+    public function currencyName()
+    {
+        return $this->belongsTo(Currency::class, 'default_currency');
+    }
+
     public function companyUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

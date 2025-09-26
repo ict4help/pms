@@ -13,7 +13,7 @@ class Contract extends Model
     use HasTeamScope;
     //
     protected $table = 'contracts';
-    protected $fillable = ['customer', 'subject', 'cvalue', 'ctype', 'start_date', 'end_date', 'description', 'status', 'created_by', 'updated_by'];
+    protected $fillable = ['customer_id', 'subject', 'cvalue', 'ctype', 'start_date', 'end_date', 'description', 'status', 'created_by', 'updated_by'];
 
     public static function boot()
     {
@@ -24,7 +24,7 @@ class Contract extends Model
 
     public function customerName()
     {
-        return $this->belongsTo(Customer::class, 'customer');
+        return $this->belongsTo(Customer::class, 'customer_id');
     }
 
     public function contractUserName()

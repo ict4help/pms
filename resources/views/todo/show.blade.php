@@ -27,7 +27,7 @@ use Carbon\Carbon as Carbon;
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
+                <label class="input-group mb-1" for="todotatus">{{ __('Status') }}</label>
                 <select class="form-select" name="status" id="todotatus" aria-label="todotatus" disabled>
                     @php
                         $status1 = ['Active', 'Inactive'];

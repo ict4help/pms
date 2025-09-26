@@ -15,22 +15,22 @@
         <div class="row">
             <div class="col-sm-12 mb-4">
                 <label class="input-group mb-1" for="supplierName">{{ __('Supplier Name') }}</label>
-                <input type="text" name="name" id="supplierName" class="form-control" aria-label="supplierName" placeholder="" required>
+                <input type="text" name="name" maxlength="100" id="supplierName" class="form-control" aria-label="supplierName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="vatNr">{{ __('VAT Number') }}</label>
-                <input type="text" name="vatnr" id="vatNr" class="form-control" aria-label="vatNr" placeholder="" required>
+                <input type="text" name="vatnr" maxlength="45" id="vatNr" class="form-control" aria-label="vatNr" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="cuiNr">{{ __('CUI Number') }}</label>
-                <input type="text" name="cuinr" id="cuiNr" class="form-control" aria-label="cuiNr" placeholder="" required>
+                <input type="text" name="cuinr" maxlength="45" id="cuiNr" class="form-control" aria-label="cuiNr" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="cifNr">{{ __('CIF Number') }}</label>
-                <input type="text" name="cifnr" id="cifNr" class="form-control" aria-label="cifNr" placeholder="" required>
+                <input type="text" name="cifnr" maxlength="45" id="cifNr" class="form-control" aria-label="cifNr" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
@@ -43,47 +43,47 @@
 
             <div class="col-sm-6 col-md-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="countyName">{{ __('Area') }}</label>
-                <input type="text" name="county" id="countyName" class="form-control" aria-label="countyName" placeholder="US-NY" required>
+                <input type="text" name="county" maxlength="45" id="countyName" class="form-control" aria-label="countyName" placeholder="US-NY" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="cityName">{{ __('City') }}</label>
-                <input type="text" name="city" id="cityName" class="form-control" aria-label="cityName" placeholder="" required>
+                <input type="text" name="city" maxlength="45" id="cityName" class="form-control" aria-label="cityName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="zipNumber">{{ __('ZIP') }}</label>
-                <input type="text" name="zip" id="zipNumber" class="form-control" aria-label="zipNumber" placeholder="" required>
+                <input type="text" name="zip" maxlength="45" id="zipNumber" class="form-control" aria-label="zipNumber" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="addressName">{{ __('Address') }}</label>
-                <input type="text" name="address" id="addressName" class="form-control" aria-label="addressName" placeholder="" required>
+                <input type="text" name="address" maxlength="100" id="addressName" class="form-control" aria-label="addressName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="bankName">{{ __('Bank Name') }}</label>
-                <input type="text" name="bank_name" id="bankName" class="form-control" aria-label="bankName" placeholder="" required>
+                <input type="text" name="bank_name" maxlength="45" id="bankName" class="form-control" aria-label="bankName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 col-md-4 mb-4">
                 <label class="input-group mb-1" for="bankAccount">{{ __('Bank Account') }}</label>
-                <input type="text" name="bank_account" id="bankAccount" class="form-control" aria-label="bankAccount" placeholder="" required>
+                <input type="text" name="bank_account" maxlength="45" id="bankAccount" class="form-control" aria-label="bankAccount" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="capitalStock">{{ __('Capital Stock') }}</label>
-                <input type="text" name="capital_stock" id="capitalStock" class="form-control" aria-label="capitalStock" placeholder="" required>
+                <input type="number" step="any" name="capital_stock" id="capitalStock" class="form-control" aria-label="capitalStock" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="phoneSupplier">{{ __('Phone') }}</label>
-                <input type="text" name="phone" id="phoneSupplier" class="form-control" aria-label="phoneSupplier" placeholder="" required>
+                <input type="text" name="phone" maxlength="19" id="phoneSupplier" class="form-control" aria-label="phoneSupplier" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="emailStock">{{ __('Email') }}</label>
-                <input type="text" name="email" id="emailStock" class="form-control" aria-label="emailStock" placeholder="" required>
+                <label class="input-group mb-1" for="emailSupplier">{{ __('Email') }}</label>
+                <input type="text" name="email" maxlength="45" id="emailSupplier" class="form-control" aria-label="emailSupplier" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

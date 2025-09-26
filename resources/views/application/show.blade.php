@@ -18,13 +18,13 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Module Name created in MCV') }}</label>
+                <label class="input-group mb-1" for="modelName">{{ __('Module Name - Must be exactly as the Model Name created in MCV') }}</label>
                 <input type="text" name="modelname" value="{{ old('modelname', $application->modelname ?? '') }}" id="modelName" class="form-control" aria-label="modelName" autocomplete="modelname" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^(.)/, c => c.toUpperCase())" disabled placeholder="One word - PascalCase, no numbers or special characters">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="status">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" disabled>
+                <label class="input-group mb-1" for="appStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="appStatus" aria-label="appStatus" disabled>
                     @php
                         $status1 = ['Enabled', 'Disabled'];
                     @endphp
@@ -65,7 +65,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="appRoute">{{ __('Application Route') }}</label>
-                <input type="text" name="approute" value="{{ old('approute', $application->approute ?? '') }}" id="appRoute" class="form-control" aria-label="appRoute" placeholder="application.index">
+                <input type="text" name="approute" value="{{ old('approute', $application->approute ?? '') }}" id="appRoute" class="form-control" aria-label="appRoute" placeholder="application.index" disabled>
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">

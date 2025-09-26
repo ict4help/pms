@@ -13,7 +13,7 @@ class Team extends Model
     use HasTeamScope;
     //
     protected $table = 'teams';
-    protected $fillable = ['teamname', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'created_by', 'updated_by'];
 
     public static function boot()
     {

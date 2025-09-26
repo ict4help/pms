@@ -14,12 +14,12 @@
 
             <div class="col-sm-6 col-md-6 mb-2">
                 <label class="input-group mb-1" for="itemName">{{ __('Item Name') }}</label>
-                <input type="text" name="item_name" value="{{ $items->item_name }}" id="itemName" class="form-control" aria-label="itemName" disabled>
+                <input type="text" name="item_name" maxlength="45" value="{{ $items->item_name }}" id="itemName" class="form-control" aria-label="itemName" disabled>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-2">
                 <label class="input-group mb-1" for="itemCode">{{ __('Item Code') }}</label>
-                <input type="text" name="item_code" value="{{ $items->item_code }}" id="itemCode" class="form-control" aria-label="itemCode" disabled>
+                <input type="text" name="item_code" maxlength="11" value="{{ $items->item_code }}" id="itemCode" class="form-control" aria-label="itemCode" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
@@ -32,7 +32,7 @@
 
             <div class="col-sm-6 col-md-4 mb-2">
                 <label class="input-group mb-1" for="priceItem">{{ __('Price') }}</label>
-                <input type="text" name="price" value="{{ $items->price }}" id="priceItem" class="form-control" aria-label="priceItem" disabled>
+                <input type="number" name="price" value="{{ $items->price }}" id="priceItem" class="form-control" aria-label="priceItem" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-2">

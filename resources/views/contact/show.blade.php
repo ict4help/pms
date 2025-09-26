@@ -31,13 +31,8 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="firstName">{{ __('First Name') }}</label>
-                <input type="text" name="firstname" value="{{ $contacts->firstname }}" id="firstName" class="form-control" aria-label="firstName" disabled>
-            </div>
-
-            <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="lastName">{{ __('Last Name') }}</label>
-                <input type="text" name="lastname" value="{{ $contacts->lastname }}" id="lastName" class="form-control" aria-label="lastName" disabled>
+                <label class="input-group mb-1" for="contactName">{{ __('Name') }}</label>
+                <input type="text" name="name" maxlength="45" value="{{ $contacts->name }}" id="contactName" class="form-control" aria-label="contactName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

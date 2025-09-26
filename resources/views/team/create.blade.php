@@ -17,7 +17,7 @@
 
             <div class="col-sm-12 mb-2">
                 <label class="input-team mb-1" for="teamName">{{ __('Name') }}</label>
-                <input type="text" name="teamname" id="teamName" class="form-control" aria-label="teamName">
+                <input type="text" name="name" id="teamName" class="form-control" aria-label="teamName">
             </div>
 
             <div class="col-sm-12 mb-2">

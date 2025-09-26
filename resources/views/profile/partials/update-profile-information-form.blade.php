@@ -64,7 +64,7 @@
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
             <label class="input-group-text text-success" for="teamID">{{ __('Team') }}</label>
-            <input type="text" name="team_id" id="teamID" value="{{ old('team_id', $user->userTeam['teamname']) }}" class="form-control" aria-label="teamID">
+            <input type="text" name="team_id" id="teamID" value="{{ old('team_id', $user->userTeam['name']) }}" class="form-control" aria-label="teamID">
             <x-input-error class="mt-2" :messages="$errors->get('team_id')" />
         </div>
 

@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('taxes', function (Blueprint $table) {
             $table->id();
-            $table->string('taxname', 4);
-            $table->decimal('taxrate', 4,2);
+            $table->string('taxname', 8)->unique();
+            $table->decimal('taxrate', 4,2)->unique();
             $table->string('status', 8);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();

@@ -18,12 +18,12 @@
 
             <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="groupName">{{ __('Name') }}</label>
-                <input type="text" name="group_name" value="{{ $groups->group_name }}" id="groupName" class="form-control" aria-label="groupName">
+                <input type="text" name="group_name" maxlength="45" value="{{ $groups->group_name }}" id="groupName" class="form-control" aria-label="groupName" required>
             </div>
 
             <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="statusGroup">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="statusGroup" aria-label="statusGroup" required="true">
+                <select class="form-select" name="status" id="statusGroup" aria-label="statusGroup" required>
                     <option value="{{ $groups->status }}" selected>{{ $groups->status }}</option>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>

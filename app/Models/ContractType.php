@@ -13,7 +13,7 @@ class ContractType extends Model
     use HasTeamScope;
     //
     protected $table = 'contracttypes';
-    protected $fillable = ['ctypename', 'status', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'status', 'created_by', 'updated_by'];
 
     public static function boot()
     {

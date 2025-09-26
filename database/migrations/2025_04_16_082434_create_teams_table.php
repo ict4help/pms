@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
-            $table->string('teamname', 45);
+            $table->string('name', 45);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
@@ -23,7 +23,7 @@ return new class extends Migration
         DB::table('teams')->insert(
             array(
                 [
-                'teamname' => 'IT',
+                'name' => 'IT',
                 'created_by' => '1',
                 'updated_by' => '1',
                 'created_at' => NOW(),

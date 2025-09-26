@@ -15,9 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('customer_id', 4)->nullable();
             $table->string('title', 4);
-            $table->string('firstname', 100);
-            $table->string('lastname', 100);
-            $table->string('email', 100);
+            $table->string('name', 45);
+            $table->string('email', 45);
             $table->string('phonenumber', 19);
             $table->string('status', 7);
             $table->string('created_by', 4);

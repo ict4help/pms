@@ -17,7 +17,7 @@
 
             <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="unitName">{{ __('Unit Name') }}</label>
-                <input type="text" name="unitname" id="unitName" class="form-control" aria-label="unitName" placeholder="" required>
+                <input type="text" name="unitname" maxlength="45" id="unitName" class="form-control" aria-label="unitName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 mb-4">

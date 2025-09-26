@@ -97,7 +97,7 @@ class InvoicesController extends Controller
             /*'qty' => 'required|integer|min:1',*/
         ]);
 
-        $lastInvoice = CreditNote::orderBy('id', 'desc')->first();
+        $lastInvoice = Invoice::orderBy('id', 'desc')->first();
 
         if ($lastInvoice) {
             // Get the last credit note number
@@ -125,7 +125,7 @@ class InvoicesController extends Controller
         $request->supplier_id = Request::get('supplier_id');
         $request->customer_id = Request::get('customer_id');
         $request->project_id = Request::get('project_id');
-        $request->invoice_number = 'INV-' . $newInvoiceNumber;
+        $request->invoice_number = $newInvoiceNumber;
         $request->status = Request::get('status');
         $request->paid = Request::get('paid');
         $request->invoicedate = Request::get('invoicedate');
@@ -133,11 +133,6 @@ class InvoicesController extends Controller
         $request->typecode = Request::get('typecode');
         $request->descriptioncode = Request::get('descriptioncode');
         $request->assigned_to = Request::get('assigned_to');
-        $tax_id = Request::get('tax_id');
-        $price = Request::get('price');
-        $qty = Request::get('qty');
-        $discount = Request::get('discount');
-        //$request->subtotal = array_sum($price) * array_sum($qty);/
         $request->efactura_status = 'UNSENT';
         $request->efactura_anafid = '0';
         $request->note = Request::get('note');
@@ -240,7 +235,6 @@ class InvoicesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-
         $request = Invoice::findOrFail($id);
         
         $request->company_id = Request::get('company_id');
@@ -255,11 +249,6 @@ class InvoicesController extends Controller
         $request->typecode = Request::get('typecode');
         $request->descriptioncode = Request::get('descriptioncode');
         $request->assigned_to = Request::get('assigned_to');
-        $tax_id = Request::get('tax_id');
-        $price = Request::get('price');
-        $qty = Request::get('qty');
-        $discount = Request::get('discount');
-        //$request->subtotal = array_sum($price) * array_sum($qty);
         $request->efactura_status = Request::get('efactura_status');
         $request->efactura_anafid = Request::get('efactura_anafid');
         $request->note = Request::get('note');
@@ -337,14 +326,33 @@ class InvoicesController extends Controller
         $invoiceid = Invoice::findOrFail($id);
         $createdby = Auth::user()->id;
         $createdat = Now();
+        // $newInvoiceNumber = $invoiceid->invoice_number . '_copy';
 
-        $nextId = Invoice::orderBy('id', 'desc')->max('id');
-        $invnr = '000000' + $nextId + 1;
-        $invoicenumber = 'INV-' . $invnr . '_copy';
+        $lastInvoice = Invoice::orderBy('id', 'desc')->first();
+
+        if ($lastInvoice) {
+            // Get the last credit note number
+            $currentInvoice = $lastInvoice->invoice_number; // e.g., "INV-000012"
+            
+            // Split prefix and number
+            list($prefix, $number) = explode('-', $currentInvoice);
+            
+            // Increment the number
+            $number = intval($number) + 1;
+            
+            // Pad with 6 digits leading zeros
+            $number = str_pad($number, 6, '0', STR_PAD_LEFT);
+            
+            // Combine to form the new Invoice number
+            $newInvoiceNumber = $prefix . '-' . $number;
+        } else {
+            // If no credit notes exist yet, start with INV-000001
+            $newInvoiceNumber = 'INV-000001';
+        }
 
         //dd($nextId);
 
-        DB::insert('INSERT INTO invoices (company_id, supplier_id, customer_id, project_id, invoice_number, status, paid, invoicedate, duedate, typecode, descriptioncode, assigned_to, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($invoiceid->company_id, $invoiceid->supplier_id, $invoiceid->customer_id, $invoiceid->project_id, $invoicenumber, $invoiceid->status, $invoiceid->paid, $invoiceid->invoicedate, $invoiceid->duedate, $invoiceid->typecode, $invoiceid->descriptioncode, $invoiceid->assigned_to, $invoiceid->note, $invoiceid->created_by, $createdat));
+        DB::insert('INSERT INTO invoices (company_id, supplier_id, customer_id, project_id, invoice_number, status, paid, invoicedate, duedate, typecode, descriptioncode, assigned_to, efactura_status, efactura_anafid, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($invoiceid->company_id, $invoiceid->supplier_id, $invoiceid->customer_id, $invoiceid->project_id, $newInvoiceNumber, $invoiceid->status, $invoiceid->paid, $invoiceid->invoicedate, $invoiceid->duedate, $invoiceid->typecode, $invoiceid->descriptioncode, $invoiceid->assigned_to, $invoiceid->efactura_status, $invoiceid->efactura_anafid, $invoiceid->note, $createdby, $createdat));
 
         $newinvid = Invoice::orderBy('id', 'desc')->max('id');
         $itemids = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
@@ -381,25 +389,25 @@ class InvoicesController extends Controller
         $payment = Payment::where('invoice_id', $id)->value('id');
         // dd($creditnote);
 
+        if ($invoice->created_by != Auth::user()->id OR Auth::user()->role_id != '1') {
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }
+
         if ($creditnote > 0 OR $payment > 0) {
             return redirect()->back()->with('erroroops', __('Delete record is not allowed since exist Credit Notes or Payments attached to Invoice! You can change the Invoice Status to Draft or Cancel!'));
-        }else{
-            if ($invoice->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-                return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
-            }else{            
-                $invoiceitems = InvoiceItem::where('invoice_id', $id)->get();
-                foreach ($invoiceitems as $invoiceitem) {
-                    $invoiceitem = InvoiceItem::findOrFail($invoiceitem->id);
-                    //dd($invoiceitem->id);
-                    $invoiceitem->delete();
-                }
-
-                $invoice->delete();
-                // DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
-
-                return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));          
+        }else{            
+            $invoiceitems = InvoiceItem::where('invoice_id', $id)->get();
+            foreach ($invoiceitems as $invoiceitem) {
+                $invoiceitem = InvoiceItem::findOrFail($invoiceitem->id);
+                //dd($invoiceitem->id);
+                $invoiceitem->delete();
             }
-        }        
+            $invoice->delete();
+
+            // DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
+
+            return redirect()->route('invoice.index')->with('success', __('Deleted Successfully'));          
+        } 
     }
 
 }

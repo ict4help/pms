@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('units', function (Blueprint $table) {
             $table->id();
-            $table->string('unitname', 45);
+            $table->string('unitname', 45)->unique();
             $table->string('status', 8);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();

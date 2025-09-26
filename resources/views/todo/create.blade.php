@@ -26,8 +26,8 @@
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taskStatus" aria-label="taskStatus" required="true">
+                <label class="input-group mb-1" for="todotatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="todotatus" aria-label="todotatus" required="true">
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

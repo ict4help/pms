@@ -13,18 +13,18 @@ return new class extends Migration
     {
         Schema::create('suppliers', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 100);
-            $table->string('vatnr', 45);
-            $table->string('cuinr', 45);
-            $table->string('cifnr', 45);            
+            $table->string('name', 100)->unique();
+            $table->string('vatnr', 45)->unique();
+            $table->string('cuinr', 45)->unique();
+            $table->string('cifnr', 45)->unique();            
             $table->string('country_id', 4);
             $table->string('county', 45);
             $table->string('city', 45);
             $table->string('zip', 45);
-            $table->string('address', 255);
+            $table->string('address', 100);
             $table->string('bank_name', 45);
             $table->string('bank_account', 45);            
-            $table->string('capital_stock', 15);
+            $table->unsignedInteger('capital_stock');
             $table->string('phone', 19);
             $table->string('email', 45);
             $table->string('status', 8);

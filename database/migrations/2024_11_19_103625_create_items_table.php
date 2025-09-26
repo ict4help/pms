@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->string('item_code', 15);
-            $table->string('item_name', 45);
-            $table->string('item_description');
+            $table->string('item_code', 15)->unique();
+            $table->string('item_name', 45)->unique();            
             $table->decimal('tax_id', 5, 2);
             $table->decimal('price', 15, 2);
             $table->unsignedInteger('unit_id');
             $table->unsignedInteger('group_id');
             $table->unsignedInteger('location_id');
+            $table->text('item_description');
             $table->string('status', 8);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();

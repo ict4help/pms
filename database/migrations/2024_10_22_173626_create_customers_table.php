@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 45);
-            $table->string('vatnr', 45);
-            $table->string('cuinr', 45);
-            $table->string('cifnr', 45);
+            $table->string('name', 45)->unique();
+            $table->string('vatnr', 45)->unique();
+            $table->string('cuinr', 45)->unique();
+            $table->string('cifnr', 45)->unique();
             $table->string('phonenumber', 19);
-            $table->string('email', 45);
+            $table->string('email', 45)->unique();
             $table->unsignedInteger('country_id');
             $table->string('city', 45);
             $table->string('zip', 15);

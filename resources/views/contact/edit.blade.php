@@ -18,7 +18,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="customerId">{{ __('Customer') }}</label>
-                    <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required="true">
+                    <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required>
                     <option value="{{ $contacts->customer_id }}" selected>{!! $contacts->customerName['name'] ?? ''!!}</option>
                     @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach
                 </select>
@@ -26,7 +26,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="titleName">{{ __('Title') }}</label>
-                <select class="form-select" name="title" id="titleName" aria-label="titleName" required="true">
+                <select class="form-select" name="title" id="titleName" aria-label="titleName" required>
                     <option value="{{ $contacts->title }}" selected>{{ $contacts->title }}</option>
                     <option value="Mr.">{{ __('Mr.') }}</option>
                     <option value="Mrs.">{{ __('Mrs.') }}</option>
@@ -35,31 +35,31 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="firstName">{{ __('First Name') }}</label>
-                <input type="text" name="firstname" value="{{ $contacts->firstname }}" id="firstName" class="form-control" aria-label="firstName" placeholder="">
-            </div>
-
-            <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="lastName">{{ __('Last Name') }}</label>
-                <input type="text" name="lastname" value="{{ $contacts->lastname }}" id="lastName" class="form-control" aria-label="lastName" placeholder="">
+                <label class="input-group mb-1" for="contactName">{{ __('Name') }}</label>
+                <input type="text" name="name" maxlength="45" value="{{ $contacts->name }}" id="contactName" class="form-control" aria-label="contactName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="emailAdress">{{ __('Email') }}</label>
-                <input type="text" name="email" value="{{ $contacts->email }}" id="emailAdress" class="form-control" aria-label="emailAdress" placeholder="">
+                <input type="text" name="email" maxlength="45" value="{{ $contacts->email }}" id="emailAdress" class="form-control" aria-label="emailAdress" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="phoneNumber">{{ __('Phone Number') }}</label>
-                <input type="text" name="phonenumber" value="{{ $contacts->phonenumber }}" id="phoneNumber" class="form-control" aria-label="phoneNumber" placeholder="">
+                <input type="text" name="phonenumber" maxlength="19" value="{{ $contacts->phonenumber }}" id="phoneNumber" class="form-control" aria-label="phoneNumber" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="appStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="appStatus" aria-label="appStatus" required="true">
-                    <option value="{{ $contacts->status }}" selected>{{ $contacts->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <label class="input-group mb-1" for="contactStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="contactStatus" aria-label="contactStatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $contacts->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

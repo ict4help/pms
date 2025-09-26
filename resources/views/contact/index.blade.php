@@ -19,8 +19,7 @@
                     <th>{{ __('ID') }}</th>
                     <th>{{ __('Customer') }}</th>
                     <th>{{ __('Title') }}</th>
-                    <th>{{ __('First Name') }}</th>
-                    <th>{{ __('Last Name') }}</th>
+                    <th>{{ __('Name') }}</th>
                     <th>{{ __('Email') }}</th>
                     <th>{{ __('Phone Number') }}</th>
                     <th>{{ __('Status') }}</th>
@@ -42,8 +41,7 @@
                             <td>{!! $contact->customerName['name'] ?? ''!!}</td>
                             @endif                            
                             <td>{{ $contact->title }}</td>
-                            <td>{{ $contact->firstname }}</td>
-                            <td>{{ $contact->lastname }}</td>
+                            <td>{{ $contact->name }}</td>
                             <td>{{ $contact->email }}</td>
                             <td>{{ $contact->phonenumber }}</td>
                             <td>{{ $contact->status }}</td>

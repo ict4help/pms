@@ -19,7 +19,8 @@ class CheckProjectOverdueAlerts extends Command
         $today = now()->toDateString();
 
         // Fetch critical Projects that are overdue
-        $criticalProjects = Project::where('status', 'Active')->whereIn('status', ['Paid', 'Cancelled', 'Overdue'])->whereDate('end_date', '<', $today)->get();
+        $criticalProjects = Project::where('status', 'Active')->where('stage', 'In Progress')->whereDate('end_date', '<', $today)->get();
+        // $criticalProjects = Project::where('status', 'Active')->whereIn('stage', ['Paid', 'Cancelled', 'Overdue'])->whereDate('end_date', '<', $today)->get();
         
         foreach ($criticalProjects as $criticalProject) {
             // Get the creator of the Project

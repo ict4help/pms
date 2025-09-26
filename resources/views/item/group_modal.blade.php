@@ -16,30 +16,22 @@
 
                 <div class="col-sm-6 mb-2">
                     <label class="input-group mb-1" for="groupName">{{ __('Name') }}</label>
-                    <input type="text" name="group_name" id="groupName" class="form-control" aria-label="groupName">
+                    <input type="text" name="group_name" maxlength="45" id="groupName" class="form-control" aria-label="groupName" required>
                 </div>
 
                 <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="statusGroup">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="statusGroup" aria-label="statusGroup" required="true">
+                <select class="form-select" name="status" id="statusGroup" aria-label="statusGroup" required>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>
             </div>
 
             </div>
-        </div><!-- <hr> -->
-
+        </div>
                 <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Submit') }}">
-                <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">Cancel</a> -->
-                <!-- <a href="{{ route('item.index') }}" class="btn btn-sm btn-danger">Cancel</a> -->
-
         </form>
       </div>
-      <!-- <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
-      </div> -->
     </div>
   </div>
 </div>

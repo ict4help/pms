@@ -46,7 +46,7 @@ use Carbon\Carbon as Carbon;
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($todoenddate);
                             ?>
                             @if ($overdue < 0)
-                                @if ($todo->status === 'Active')
+                                @if ($todo->status == 'Active')
                                 <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
                                 @else
                                 <td>N/A</td>

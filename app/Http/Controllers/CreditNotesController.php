@@ -362,10 +362,8 @@ class CreditNotesController extends Controller
         $invoicepaid = Request::get('paid');
         if ($creditAmount) {
             $invoice->paid = $invoicepaid + $creditAmount;
-        }else{
-            $invoice->paid  = $invoicepaid;
-        }
-        $invoice->save();        
+            $invoice->save();
+        }else{}                
 
         // Update credit note status and paid
         $creditnote = CreditNote::findOrFail(Request::get('creditnote_id'));

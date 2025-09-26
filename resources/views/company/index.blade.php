@@ -59,7 +59,7 @@
                             <td>{{ $company->bank_name }}</td>
                             <td>{{ $company->bank_account }}</td>
                             <td>{{ $company->website }}</td>
-                            <td>{{ $company->default_currency }}</td>
+                            <td>{!! $company->currencyName['currencyname'] ?? ''!!}</td>
                             <td>{{ $company->status }}</td>                            
                             <td>{!! $company->companyUserName['name'] ?? ''!!}</td>
                             <td>{!! $company->companyUpdatedUserName['name'] ?? ''!!}</td>

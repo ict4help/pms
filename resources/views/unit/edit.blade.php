@@ -18,12 +18,12 @@
 
             <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="unitName">{{ __('Unit Name') }}</label>
-                <input type="text" name="unitname" value="{{ $unit->unitname }}" id="unitName" class="form-control" aria-label="unitName" placeholder="" required>
+                <input type="text" name="unitname" maxlength="45" value="{{ $unit->unitname }}" id="unitName" class="form-control" aria-label="unitName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="unittatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="unittatus" aria-label="unittatus" required>
+                <label class="input-group mb-1" for="unitStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required>
                     @php
                         $status1 = ['Active', 'Inactive'];
                     @endphp

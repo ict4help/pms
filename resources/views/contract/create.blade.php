@@ -25,12 +25,12 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="subjectContract">{{ __('Subject') }}</label>
-                <input type="text" name="subject" id="subjectContract" class="form-control" aria-label="subjectContract" placeholder="">
+                <input type="text" name="subject" maxlength="45" id="subjectContract" class="form-control" aria-label="subjectContract" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="valueContract">{{ __('Contract Value') }}</label>
-                <input type="text" name="cvalue" id="valueContract" class="form-control" aria-label="valueContract" placeholder="">
+                <input type="text" name="cvalue" maxlength="11" id="valueContract" class="form-control" aria-label="valueContract" placeholder="">
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
@@ -52,8 +52,8 @@
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taskStatus" aria-label="taskStatus" required="true">
+                <label class="input-group mb-1" for="contractStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="contractStatus" aria-label="contractStatus" required="true">
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

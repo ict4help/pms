@@ -37,7 +37,7 @@
                 <label class="input-group mb-1" for="teamId">{{ __('Team') }}</label>
                 <select class="form-select" name="team_id" id="teamId" aria-label="teamId" required>
                     <option value="" selected>{{ __('Select an option...') }}</option>
-                    @foreach($teams as $team) <option value="{{ $team->id }}">{{ $team->teamname }}</option>@endforeach
+                    @foreach($teams as $team) <option value="{{ $team->id }}">{{ $team->name }}</option>@endforeach
                 </select>
             </div>
 

@@ -42,7 +42,7 @@ class ContractTypesController extends Controller
         //
         $request = new ContractType;
 
-        $request->ctypename = Request::get('ctypename');
+        $request->name = Request::get('name');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
 
@@ -81,7 +81,7 @@ class ContractTypesController extends Controller
         //
         $request = ContractType::findOrFail($id);
 
-        $request->ctypename = Request::get('ctypename');
+        $request->name = Request::get('name');
         $request->status = Request::get('status');
         $request->updated_by = Auth::user()->id;
 
@@ -101,12 +101,12 @@ class ContractTypesController extends Controller
         if ($contracttypes->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
             $contracttypes->delete();
 
+            return redirect()->route('contracttype.index')->with('success', __('Deleted Successfully'));
+
         }else{
         
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
         }
-
-        return redirect()->route('contracttype.index')->with('success', __('Deleted Successfully'));
     }
 }

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contracts', function (Blueprint $table) {
             $table->id();
-            $table->string('customer', 45);
+            $table->string('customer_id', 4);
             $table->string('subject', 45);
             $table->string('cvalue', 11);
             $table->string('ctype', 4);

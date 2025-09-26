@@ -17,12 +17,12 @@
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="ctypeName">{{ __('Contract Type Name') }}</label>
-                <input type="text" name="ctypename" id="ctypeName" class="form-control" aria-label="ctypeName" placeholder="">
+                <input type="text" name="name" maxlength="45" id="ctypeName" class="form-control" aria-label="ctypeName" placeholder="" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="ctypeStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="ctypeStatus" aria-label="ctypeStatus" required="true">
+                <select class="form-select" name="status" id="ctypeStatus" aria-label="ctypeStatus" required>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>
