@@ -66,18 +66,6 @@ class TasksController extends Controller
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }
 
-    public function changeTaskStatus(Request $request, $id)
-    {
-        $request = Task::findOrFail($id);
-        $tasks = Task::orderBy('id', 'asc')->get();
-        $request->status = Request::get('status');
-        //dd($request->status);
-
-        $request->save();
-
-        return redirect()->back()->with('success', 'The record was saved!');
-    }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -162,7 +150,11 @@ class TasksController extends Controller
 
         //dd($relatedAppContent);
 
-        return view('task.edit', compact('task', 'relatedAppContent', 'apps', 'users'));
+        if ($task->created_by == Auth::user()->id OR $task->assigned_to == Auth::user()->id) {
+            return view('task.edit', compact('task', 'relatedAppContent', 'apps', 'users'));
+        }else{            
+            return redirect()->back()->with('erroroops', __('Edit record is not allowed if was not created by you or assigned to you!'));
+        }        
     }
 
     /**
@@ -244,5 +236,19 @@ class TasksController extends Controller
         } else {}*/
 
         return response()->json($events);
+    }
+
+        public function changeTaskStatus(Request $request, $id)
+    {
+        $request = Task::findOrFail($id);
+        $request->status = Request::get('status');
+        //dd($request->status);
+        
+        if ($request->created_by == Auth::user()->id OR $request->assigned_to == Auth::user()->id) {
+            $request->save();
+            return redirect()->back()->with('success', 'The record was saved!');
+        }else{            
+            return redirect()->back()->with('erroroops', __('Changing record is not allowed if was not created by you or assigned to you!'));
+        }
     }
 }

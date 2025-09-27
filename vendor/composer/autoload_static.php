@@ -791,7 +791,7 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\View\\Components\\Dashboard\\InvoiceStatCard' => __DIR__ . '/../..' . '/app/View/Components/Dashboard/InvoiceStatCard.php',
         'App\\View\\Components\\Dashboard\\MyAppCard' => __DIR__ . '/../..' . '/app/View/Components/Dashboard/MyAppCard.php',
         'App\\View\\Components\\Dashboard\\ProjectStatCard' => __DIR__ . '/../..' . '/app/View/Components/Dashboard/ProjectStatCard.php',
-        'App\\View\\Components\\Dashboard\\Top' => __DIR__ . '/../..' . '/app/View/Components/Dashboard/Top.php',
+        'App\\View\\Components\\Dashboard\\StatCard' => __DIR__ . '/../..' . '/app/View/Components/Dashboard/StatCard.php',
         'App\\View\\Components\\GuestLayout' => __DIR__ . '/../..' . '/app/View/Components/GuestLayout.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Barryvdh\\DomPDF\\Facade\\Pdf' => __DIR__ . '/..' . '/barryvdh/laravel-dompdf/src/Facade/Pdf.php',

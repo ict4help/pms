@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Team::class))
+@if(Auth::user()->role_id == 1)
 
 <div class="shadow p-3 text-start">
 
@@ -30,7 +30,7 @@
                     
                         <tr data-entry-id="{{ $team->id }}">
                             <td>{{ $team->id }}</td>
-                            <td>{{ $team->teamname }}</td>
+                            <td>{{ $team->name }}</td>
                             <td>{!! $team->teamUserName['name'] ?? ''!!}</td>
                             <td>{!! $team->teamUpdatedUserName['name'] ?? ''!!}</td>
                             <td>

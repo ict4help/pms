@@ -22,10 +22,10 @@ use Carbon\Carbon as Carbon;
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
-                    <th>{{ __('Title') }}</th>
-                    <th>{{ __('Due Date') }}</th>
-                    <th>{{ __('Overdue') }}</th>
                     <th>{{ __('Status') }}</th>
+                    <th>{{ __('Overdue') }}</th>
+                    <th>{{ __('Title') }}</th>
+                    <th>{{ __('Due Date') }}</th>                    
                     <th>{{ __('Description') }}</th>
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated by') }}</th>
@@ -39,26 +39,11 @@ use Carbon\Carbon as Carbon;
                     
                         <tr data-entry-id="{{ $todo->id }}">
                             <td>{{ $todo->id }}</td>
-                            <td>{{ $todo->title }}</td>
-                            <td>{{ $todo->duedate }}</td>
-                            <?php
-                            $todoenddate = Carbon::parse($todo->duedate)->format('Y-m-d');
-                            $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($todoenddate);
-                            ?>
-                            @if ($overdue < 0)
-                                @if ($todo->status == 'Active')
-                                <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
-                                @else
-                                <td>N/A</td>
-                                @endif
-                            @else
-                            <td>{{ $overdue }} days <i class="bi bi-bell text-success"></i></td>
-                            @endif
                             <td>
-                                <form enctype="multipart/form-data" class="row col-12" id="todoForm_{{ $todo->id }}" action="{{ route('todo.changeToDoStatus', $todo->id) }}" method="POST">
+                                <form enctype="multipart/form-data" id="todoForm_{{ $todo->id }}" action="{{ route('todo.changeToDoStatus', $todo->id) }}" method="POST" style="display: inline;">
                                     @csrf
 
-                                <select class="form-select d-inline" name="status" id="todoStatus_{{ $todo->id }}" aria-label="todoStatus" required="true">
+                                <select class="form-select" name="status" id="todoStatus_{{ $todo->id }}" aria-label="todoStatus" required="true">
                                     <option {{ ($todo->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
                                     <option {{ ($todo->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
                                 </select>                                
@@ -72,6 +57,21 @@ use Carbon\Carbon as Carbon;
                                     });
                                 </script>
                             </td>
+                            <?php
+                            $todoenddate = Carbon::parse($todo->duedate)->format('Y-m-d');
+                            $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($todoenddate);
+                            ?>
+                            @if ($overdue < 0)
+                                @if ($todo->status == 'Active')
+                                <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
+                                @else
+                                <td>N/A</td>
+                                @endif
+                            @else
+                            <td>{{ $overdue }} days <i class="bi bi-bell text-success"></i></td>
+                            @endif
+                            <td>{{ $todo->title }}</td>
+                            <td>{{ $todo->duedate }}</td>                            
                             <td>{!! str_limit($todo->description, 35) !!}</td>
                             <td>{!! $todo->todoUserName['name'] ?? ''!!}</td>
                             <td>{!! $todo->todoUpdatedUserName['name'] ?? ''!!}</td>

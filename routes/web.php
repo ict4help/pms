@@ -266,6 +266,7 @@ Route::middleware('auth')->group(function () {
     //Project
     Route::resource('project', 'App\Http\Controllers\ProjectsController');
     Route::get('/projectSelection', [ProjectsController::class, 'indexSelection'])->name('project.indexSelection');
+    Route::post('/changeprojectStatus{id}', [ProjectsController::class, 'changeprojectStatus'])->name('project.changeprojectStatus');
     Route::post('project_mass_destroy', [ProjectsController::class, 'massDestroy'])->name('project.mass_destroy');
 
     //Invoice

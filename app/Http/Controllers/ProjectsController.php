@@ -125,7 +125,11 @@ class ProjectsController extends Controller
         $customers = Customer::orderBy('id', 'desc')->get();
         $users = User::orderBy('id', 'desc')->get();
 
-        return view('project.edit', compact('projects', 'customers', 'users'));
+        if ($projects->created_by == Auth::user()->id OR $projects->assigned_to == Auth::user()->id) {
+            return view('project.edit', compact('projects', 'customers', 'users'));
+        }else{            
+            return redirect()->back()->with('erroroops', __('Edit record is not allowed if was not created by you or assigned to you!'));
+        }
     }
 
     /**
@@ -175,11 +179,25 @@ class ProjectsController extends Controller
 
             }else{
             
-                return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+                return redirect()->back()->with('error', __('Delete record is not allowed if was not created by you!'));
 
             }
 
             return redirect()->route('project.index')->with('success', __('Deleted Successfully'));
         }        
+    }
+
+    public function changeprojectStatus(Request $request, $id)
+    {
+        $project = Project::findOrFail($id);
+        $project->status = Request::get('status');
+        //dd($request->status);
+
+        if ($project->created_by == Auth::user()->id OR $project->assigned_to == Auth::user()->id) {
+            $project->save();
+            return redirect()->back()->with('success', 'The record was saved!');
+        }else{            
+            return redirect()->back()->with('erroroops', __('Changing record is not allowed if was not created by you or assigned to you!'));
+        }
     }
 }

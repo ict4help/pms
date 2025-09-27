@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Team::class))
+@if(Auth::user()->role_id == 1)
 
 <x-blade-header title="Team" />
         
@@ -14,7 +14,7 @@
 
             <div class="col-sm-12 mb-2">
                 <label class="input-team mb-1" for="teamName">{{ __('Name') }}</label>
-                <input type="text" name="teamname" value="{{ $teams->teamname }}" id="teamName" class="form-control" aria-label="teamName" disabled>
+                <input type="text" name="name" value="{{ $teams->name }}" id="teamName" class="form-control" aria-label="teamName" disabled>
             </div>
 
         </div>

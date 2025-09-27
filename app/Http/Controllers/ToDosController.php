@@ -85,9 +85,13 @@ class ToDosController extends Controller
      */
     public function edit($id)
     {
-        $todo = ToDo::findOrFail($id);
+        $todo = ToDo::findOrFail($id);        
 
-        return view('todo.edit', compact('todo'));
+        if ($todo->created_by == Auth::user()->id) {
+            return view('todo.edit', compact('todo'));
+        }else{            
+            return redirect()->back()->with('erroroops', __('Edit record is not allowed if was not created by you!'));
+        }
     }
 
     /**
@@ -102,18 +106,6 @@ class ToDosController extends Controller
         return redirect()->route('todo.index')->with('success', 'The record was updated!');
     }
 
-    public function changeToDoStatus(Request $request, $id)
-    {
-        $request = ToDo::findOrFail($id);
-        $todos = ToDo::orderBy('id', 'asc')->get();
-        $request->status = Request::get('status');
-        //dd($request->status);
-
-        $request->save();
-
-        return redirect()->back()->with('success', 'The record was saved!');
-    }
-
     /**
      * Remove the specified resource from storage.
      */
@@ -122,7 +114,7 @@ class ToDosController extends Controller
         //
         $todos = ToDo::findOrFail($id);
 
-        if ($todos->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($todos->created_by == Auth::user()->id) {
             $todos->delete();
 
         }else{
@@ -132,5 +124,20 @@ class ToDosController extends Controller
         }
 
         return redirect()->route('todo.index')->with('success', __('Deleted Successfully'));
+    }
+
+    public function changeToDoStatus(Request $request, $id)
+    {
+        $request = ToDo::findOrFail($id);
+        $todos = ToDo::orderBy('id', 'asc')->get();
+        $request->status = Request::get('status');
+        //dd($request->status);
+
+        if ($request->created_by == Auth::user()->id) {
+            $request->save();
+            return redirect()->back()->with('success', 'The record was saved!');
+        }else{            
+            return redirect()->back()->with('erroroops', __('Changing record is not allowed if was not created by you or assigned to you!'));
+        }
     }
 }

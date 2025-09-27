@@ -119,7 +119,7 @@ return array(
     'App\\View\\Components\\Dashboard\\InvoiceStatCard' => $baseDir . '/app/View/Components/Dashboard/InvoiceStatCard.php',
     'App\\View\\Components\\Dashboard\\MyAppCard' => $baseDir . '/app/View/Components/Dashboard/MyAppCard.php',
     'App\\View\\Components\\Dashboard\\ProjectStatCard' => $baseDir . '/app/View/Components/Dashboard/ProjectStatCard.php',
-    'App\\View\\Components\\Dashboard\\Top' => $baseDir . '/app/View/Components/Dashboard/Top.php',
+    'App\\View\\Components\\Dashboard\\StatCard' => $baseDir . '/app/View/Components/Dashboard/StatCard.php',
     'App\\View\\Components\\GuestLayout' => $baseDir . '/app/View/Components/GuestLayout.php',
     'Attribute' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
     'Barryvdh\\DomPDF\\Facade\\Pdf' => $vendorDir . '/barryvdh/laravel-dompdf/src/Facade/Pdf.php',

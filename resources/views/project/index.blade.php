@@ -22,6 +22,8 @@ use Carbon\Carbon as Carbon;
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Overdue') }}</th>
                     <th>{{ __('Project Name') }}</th>
                     <th>{{ __('Customer Name') }}</th>
                     <th>{{ __('Assigned To') }}</th>
@@ -30,9 +32,7 @@ use Carbon\Carbon as Carbon;
                     <th>{{ __('Estimated Hours') }}</th>
                     <th>{{ __('Start Date') }}</th>
                     <th>{{ __('End Date') }}</th>
-                    <th>{{ __('Stage') }}</th>
-                    <th>{{ __('Status') }}</th>
-                    <th>{{ __('Overdue') }}</th>
+                    <th>{{ __('Stage') }}</th>                    
                     <th>{{ __('Description') }}</th>
                     <th>{{ __('Terms') }}</th>
                     <th>{{ __('Created By') }}</th>
@@ -47,16 +47,24 @@ use Carbon\Carbon as Carbon;
                     
                         <tr data-entry-id="{{ $project->id }}">
                             <td>{{ $project->id }}</td>
-                            <td>{{ $project->name }}</td>
-                            <td>{!! $project->projectCustomerName['name'] ?? ''!!}</td>
-                            <td>{!! $project->projectUserAssigned['name'] ?? ''!!}</td>
-                            <td>{{ $project->billingtype }}</td>
-                            <td>{{ $project->pvalue }}</td>
-                            <td>{{ $project->ehours }}</td>
-                            <td>{{ $project->start_date }}</td>
-                            <td>{{ $project->end_date }}</td>
-                            <td>{{ $project->stage }}</td>
-                            <td>{{ $project->status }}</td>
+                            <td>
+                                <form enctype="multipart/form-data" id="projectForm_{{ $project->id }}" action="{{ route('project.changeprojectStatus', $project->id) }}" method="POST" style="display: inline;">
+                                    @csrf
+
+                                <select class="form-select" name="status" id="projectStatus_{{ $project->id }}" aria-label="projectStatus" required="true">
+                                    <option {{ ($project->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
+                                    <option {{ ($project->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
+                                </select>                                
+                                    <input type="hidden" name="project_id" value="{{ $project->id }}">
+                                    <button type="submit" id="submitBtn_{{ $project->id }}" hidden></button>
+                                </form>
+
+                                <script>
+                                    document.getElementById("projectStatus_{{ $project->id }}").addEventListener("change", function() {
+                                        document.getElementById("submitBtn_{{ $project->id }}").click();
+                                    });
+                                </script>
+                            </td>
                             <?php
                             $projectenddate = Carbon::parse($project->end_date)->format('Y-m-d');
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($projectenddate);
@@ -66,6 +74,15 @@ use Carbon\Carbon as Carbon;
                             @else
                             <td>N/A <i class="bi bi-bell text-success"></i></td>
                             @endif
+                            <td>{{ $project->name }}</td>
+                            <td>{!! $project->projectCustomerName['name'] ?? ''!!}</td>
+                            <td>{!! $project->projectUserAssigned['name'] ?? ''!!}</td>
+                            <td>{{ $project->billingtype }}</td>
+                            <td>{{ $project->pvalue }}</td>
+                            <td>{{ $project->ehours }}</td>
+                            <td>{{ $project->start_date }}</td>
+                            <td>{{ $project->end_date }}</td>
+                            <td>{{ $project->stage }}</td>                            
                             <td>{!! str_limit($project->description, 25) !!}</td>
                             <td>{!! str_limit($project->project_terms, 25) !!}</td>
                             <td>{!! $project->projectUserName['name'] ?? ''!!}</td>

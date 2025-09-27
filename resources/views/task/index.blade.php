@@ -18,19 +18,19 @@ use Carbon\Carbon as Carbon;
     @include('task.index_top')
 
     <div class="p-3">
-        <table id="exampleTask" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($tasks) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($tasks) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
-                    <th>{{ __('Subject') }}</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Overdue') }}</th>                    
                     <th>{{ __('Start Date') }}</th>
                     <th>{{ __('End Date') }}</th>
-                    <th>{{ __('Overdue') }}</th>
+                    <th>{{ __('Subject') }}</th>                    
                     <th>{{ __('Priority') }}</th>
                     <th>{{ __('Related App') }}</th>
                     <th>{{ __('Assigned To') }}</th>
-                    <th>{{ __('Activity') }}</th>
-                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Activity') }}</th>                    
                     <th>{{ __('Note') }}</th>
                     <th>{{ __('Created By') }}</th>
                     <th>{{ __('Updated by') }}</th>
@@ -44,9 +44,25 @@ use Carbon\Carbon as Carbon;
                     
                         <tr data-entry-id="{{ $task->id }}">
                             <td>{{ $task->id }}</td>
-                            <td>{{ $task->subject }}</td>
-                            <td>{{ $task->start_date }}</td>
-                            <td>{{ $task->end_date }}</td>
+                            <td>
+                                <form enctype="multipart/form-data" id="taskForm_{{ $task->id }}" action="{{ route('task.changeTaskStatus', $task->id) }}" method="POST" style="display: inline;">
+                                    @csrf
+
+                                    <select class="form-select" name="status" id="taskStatus_{{ $task->id }}" aria-label="taskStatus" required="true">
+                                        <option {{ ($task->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
+                                        <option {{ ($task->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
+                                    </select>
+
+                                    <input type="hidden" name="task_id" value="{{ $task->id }}">
+                                    <button type="submit" id="submitBtn_{{ $task->id }}" hidden></button>
+
+                                </form>
+                                <script>
+                                    document.getElementById("taskStatus_{{ $task->id }}").addEventListener("change", function() {
+                                        document.getElementById("submitBtn_{{ $task->id }}").click();
+                                    });
+                                </script>
+                            </td>
                             <?php
                             $taskduedate = Carbon::parse($task->end_date)->format('Y-m-d');
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($taskduedate);
@@ -55,25 +71,14 @@ use Carbon\Carbon as Carbon;
                             <td>{{ $overdue }} days <i class="bi bi-bell text-danger"></i></td>
                             @else
                             <td>N/A <i class="bi bi-bell text-success"></i></td>
-                            @endif
+                            @endif                            
+                            <td>{{ $task->start_date }}</td>
+                            <td>{{ $task->end_date }}</td>
+                            <td>{{ $task->subject }}</td>                                                      
                             <td>{{ $task->priority }}</td>
                             <td>{!! $task->taskAppName['name'] ?? ''!!}</td>
                             <td>{!! $task->taskAssigned['name'] ?? ''!!}</td>
-                            <td>{{ $task->activity }}</td>
-                            <td>
-                                <form enctype="multipart/form-data" class="row col-12" id="{{ $task->id }}" method="POST" action="{{ route('task.changeTaskStatus', $task->id) }}">
-                                @csrf
-                                    <div class="col-10">
-                                        <select class="form-select d-inline" name="status" id="taskStatus" aria-label="taskStatus" required="true">
-                                            <option {{ ($task->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}" onclick="document.getElementById('{{ $task->id }}').submit();">{{ __('Active') }}</option>
-                                            <option {{ ($task->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}" onclick="document.getElementById('{{ $task->id }}').submit();">{{ __('Inactive') }}</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-2">
-                                            <button type="submit" class="bi bi-check2-circle" style="height: 30px; width: 30px" onclick="document.getElementById('{{ $task->id }}').submit();"></button>
-                                    </div>
-                                </form>
-                            </td>
+                            <td>{{ $task->activity }}</td>                            
                             <td>{!! str_limit($task->note, 25) !!}</td>
                             <td>{!! $task->taskUserName['name'] ?? ''!!}</td>
                             <td>{!! $task->taskUpdatedUserName['name'] ?? ''!!}</td>
@@ -101,24 +106,4 @@ use Carbon\Carbon as Carbon;
     {{ __('Forbiden access') }}
     </div>
 @endif
-@stop
-
-@section('javascript')
-
-<script type="text/javascript" >
-
-    $('#exampleTask').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
-    //columnDefs: [{ width: '15%', targets: 0 }, { width: '12%', targets: 8 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
 @stop

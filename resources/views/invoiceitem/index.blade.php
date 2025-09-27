@@ -8,7 +8,7 @@
 
 <div class="shadow p-3 text-start">
 
-    <div class="fs-4"><b>{{ __('InvoiceItem')}}</b><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Here you find all the invoices with the related Items') }}"></i></span></div><hr>
+    <div class="fs-4"><b>{{ __('InvoiceItem')}}</b><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Here you find all the Invoices with the related Items') }}"></i></span></div><hr>
 
     <div class="p-3">
         <table id="exampleInvoiceItem" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($invoiceitems) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
