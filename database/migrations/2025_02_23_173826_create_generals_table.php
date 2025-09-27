@@ -74,7 +74,7 @@ return new class extends Migration
                 'licenseapp' => '0',
                 'cronjobartisancommandstatus' => 'NO',
                 'cronjobupdateclearcommandstatus' => 'NO',               
-                'appversion' => '2.1.0',
+                'appversion' => '2.1.3',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {
                 #sidebar-nav {
