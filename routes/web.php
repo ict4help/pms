@@ -449,7 +449,6 @@ Route::middleware('auth')->group(function () {
     Route::post('creditnote_mass_destroy', [CreditNotesController::class, 'massDestroy'])->name('creditnote.mass_destroy');
     Route::get('/creditnote/{id}/pdf', [CreditNotesController::class, 'generatePDF'])->name('creditnote.generatePDF');
     Route::get('/creditnote/{id}/items', [CreditNotesController::class, 'getItems'])->name('creditnote.items');
-    Route::get('/creditnote/{id}/clone', [CreditNotesController::class, 'cloneCreditNote'])->name('creditnote.cloneCreditNote');
     // For loading invoice data into the modal
     Route::get('/creditnote/{id}/showModal', [CreditNotesController::class, 'showModal'])->name('creditnote.showModal');
     // For applying the credit note to the invoice
