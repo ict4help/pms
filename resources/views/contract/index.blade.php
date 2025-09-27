@@ -39,7 +39,7 @@
                             <td>{!! $contract->customerName['name'] ?? ''!!}</td>
                             <td>{{ $contract->subject }}</td>
                             <td>{{ $contract->cvalue }}</td>
-                            <td>{!! $contract->contractTypeName['ctypename'] ?? ''!!}</td>
+                            <td>{!! $contract->contractTypeName['name'] ?? ''!!}</td>
                             <td>{{ $contract->start_date }}</td>
                             <td>{{ $contract->end_date }}</td>
                             <td>{{ $contract->status }}</td>

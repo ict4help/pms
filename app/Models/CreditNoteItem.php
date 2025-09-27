@@ -22,6 +22,11 @@ class CreditNoteItem extends Model
         CreditNoteItem::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function creditnoteItemCreditNoteID()
+    {
+        return $this->belongsTo(CreditNote::class, 'creditnote_id');
+    }
+
     public function creditnoteItemItemsID()
     {
         return $this->belongsTo(Item::class, 'item_id');

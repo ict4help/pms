@@ -127,6 +127,7 @@ class CreditNotesController extends Controller
                 'totalbrut' => $discount[$key] + (($discount[$key]) * ($tax_id[$key]/100)),
                 'totalvat' => (($discount[$key]) * ($tax_id[$key]/100)),
                 'created_by' => Auth::user()->id,
+                'updated_by' => Auth::user()->id,
             ]);
         }
 
@@ -241,6 +242,7 @@ class CreditNotesController extends Controller
                     'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
                     'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
                     'created_by' => Auth::user()->id,
+                    'updated_by' => Auth::user()->id,
                 ]);
             }
         }else{}

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->string('item_code', 15)->unique();
+            $table->string('item_code', 45)->unique();
             $table->string('item_name', 45)->unique();            
             $table->decimal('tax_id', 5, 2);
             $table->decimal('price', 15, 2);

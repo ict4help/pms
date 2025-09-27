@@ -18,6 +18,13 @@ class CreditNoteItemsController extends Controller
     public function index()
     {
         //
+        $creditnoteitems = CreditNoteItem::orderBy('id', 'desc')->get();
+
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+
+        return view('creditnoteitem.index', compact('creditnoteitems', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**
@@ -42,6 +49,9 @@ class CreditNoteItemsController extends Controller
     public function show(string $id)
     {
         //
+        $creditnoteitem = CreditNoteItem::findOrFail($id);
+
+        return view('creditnoteitem.show', compact('creditnoteitem'));
     }
 
     /**
@@ -65,24 +75,6 @@ class CreditNoteItemsController extends Controller
      */
     public function destroy(string $id)
     {
-        $creditnoteitem = CreditNoteItem::findOrFail($id);
-        $creditnote = CreditNote::findOrFail($creditnoteitem->creditnote_id);
-
-        if ($creditnoteitem->created_by == Auth::user()->id || Auth::user()->role_id == '1') {            
-            $creditnoteitem->delete();
-
-            // Check if other items still exist for this credit note
-            $remainingItems = CreditNoteItem::where('creditnote_id', $creditnote->id)->count();
-
-            if ($remainingItems > 0) {
-                $creditnote->status = 'Open';
-                $creditnote->save();
-            }
-
-            return redirect()->back()->with('success', __('Deleted Successfully!'));
-
-        } else {
-            return redirect()->back()->with('error', __('Delete record is not allowed if it was not created by you!'));
-        }
+        //
     }
 }

@@ -17,7 +17,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="customerContract">{{ __('Customer') }}</label>
-                <select class="form-select" name="customer" id="customerContract" aria-label="customerContract" required="true">
+                <select class="form-select" name="customer_id" id="customerContract" aria-label="customerContract" required="true">
                     <option value="" disabled selected>{{ __('Select an option...') }}</option>
                     @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach
                 </select>
@@ -37,7 +37,7 @@
                 <label class="input-group mb-1" for="ctypeContract">{{ __('Contract Type') }}</label>
                 <select class="form-select" name="ctype" id="ctypeContract" aria-label="ctypeContract" required="true">
                     <option value="" disabled selected>{{ __('Select an option...') }}</option>
-                    @foreach($ctypes as $ctype) <option value="{{ $ctype->id }}">{{ $ctype->ctypename }}</option>@endforeach
+                    @foreach($ctypes as $ctype) <option value="{{ $ctype->id }}">{{ $ctype->name }}</option>@endforeach
                 </select>
             </div>
 

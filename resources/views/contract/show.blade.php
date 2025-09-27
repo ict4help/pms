@@ -14,8 +14,8 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="customerContracts">{{ __('Customer') }}</label>
-                <select class="form-select" name="customer" id="customerContracts" aria-label="customerContracts" disabled>
-                    <option value="{{ $contracts->customer }}" selected>{!! $contracts->customerName['name'] ?? ''!!}</option>
+                <select class="form-select" name="customer_id" id="customerContracts" aria-label="customerContracts" disabled>
+                    <option value="{{ $contracts->customer_id }}" selected>{!! $contracts->customerName['name'] ?? ''!!}</option>
                     @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach
                 </select>
             </div>
@@ -33,8 +33,8 @@
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="ctypeContracts">{{ __('Contract Type') }}</label>
                 <select class="form-select" name="ctype" id="ctypeContracts" aria-label="ctypeContracts" disabled>
-                    <option value="{{ $contracts->ctype }}" selected>{!! $contracts->contractTypeName['ctypename'] ?? ''!!}</option>
-                    @foreach($ctypes as $ctype) <option value="{{ $ctype->id }}">{{ $ctype->ctypename }}</option>@endforeach
+                    <option value="{{ $contracts->ctype }}" selected>{!! $contracts->contractTypeName['name'] ?? ''!!}</option>
+                    @foreach($ctypes as $ctype) <option value="{{ $ctype->id }}">{{ $ctype->name }}</option>@endforeach
                 </select>
             </div>
 

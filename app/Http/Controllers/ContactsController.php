@@ -52,8 +52,7 @@ class ContactsController extends Controller
             $request->customer_id = '0';
         }        
         $request->title = Request::get('title');
-        $request->firstname = Request::get('firstname');
-        $request->lastname = Request::get('lastname');
+        $request->name = Request::get('name');
         $request->email = Request::get('email');
         $request->phonenumber = Request::get('phonenumber');
         $request->status = Request::get('status');
@@ -104,8 +103,7 @@ class ContactsController extends Controller
             $request->customer_id = '0';
         }
         $request->title = Request::get('title');
-        $request->firstname = Request::get('firstname');
-        $request->lastname = Request::get('lastname');
+        $request->name = Request::get('name');
         $request->email = Request::get('email');
         $request->phonenumber = Request::get('phonenumber');
         $request->status = Request::get('status');
