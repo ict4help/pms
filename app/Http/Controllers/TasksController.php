@@ -22,19 +22,12 @@ class TasksController extends Controller
         //
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-        
-        if (Auth::user()->role_id == 1) {
-            $tasks = Task::orderBy('id', 'desc')->get();
-            $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
-        } else {
-            $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
-            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
-        }
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');        
+
+        $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+        $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+        $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }
