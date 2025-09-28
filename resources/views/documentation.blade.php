@@ -25,7 +25,7 @@
           <li>Manage projects, allocate resources, and monitor progress in real time with our intuitive Project Management System [PMS].</li> <li>Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0</li>
           <li>Credentials to log in - superadmin@admin.com/superadmin123456 &  admin@admin.com/admin123456 & user@admin.com/user123456 (Passwords must be changed after installation)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
           <li><a href="https://pmsdemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li>
-          <li><a href="https://youtu.be/gxt4jAbxczo" target="_blank">Video Documentation</a></li>
+          <li><a href="https://youtu.be/Ht9608aT4uY" target="_blank">Video Documentation</a></li>
         </ul>
         <h4 id="list-item-1">Changelog</h4>
         <ul>Release application: 2.1.0</ul>

@@ -7,7 +7,7 @@
 <div class="container">
 
     <strong>Manage projects, allocate resources, and monitor progress in real time with our intuitive Project Management System [PMS]</strong>
-    <ul><li>Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0</li><li>Full Source Code Included</li><li>Credentials to log in - superadmin@admin.com/superadmin123456 | admin@admin.com/admin123456 | user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://pmsdemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/gxt4jAbxczo" target="_blank">Video Documentation</a></li></ul>
+    <ul><li>Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0</li><li>Full Source Code Included</li><li>Credentials to log in - superadmin@admin.com/superadmin123456 | admin@admin.com/admin123456 | user@admin.com/user123456)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://pmsdemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/Ht9608aT4uY" target="_blank">Video Documentation</a></li></ul>
 
     <hr>
 
