@@ -377,4 +377,36 @@ class CreditNotesController extends Controller
         return redirect()->back()->with('success', 'Applied to Invoice successfully!');
     }
 
+    public function generatePDF(string $id)
+    {
+        $creditnote = CreditNote::findOrFail($id); // Fetch the creditnote data from the database
+        if (!$creditnote) {
+            abort(404, 'CreditNote not found');
+        }
+
+        // dd($creditnote->creditnoteInvoice['company_id']);
+
+        $company = Company::where('id', $creditnote->creditnoteInvoice['company_id'])->value('id');
+        $companies = Company::findOrFail($company);
+        $supplier = Supplier::where('id', $creditnote->creditnoteInvoice['supplier_id'])->value('id');
+        $suppliers = Supplier::findOrFail($supplier);
+        $customer = Customer::where('id', $creditnote->creditnoteInvoice['customer_id'])->value('id');
+        $customers = Customer::findOrFail($customer);
+        $project = Project::where('id', $creditnote->creditnoteInvoice['project_id'])->value('id');
+        $projects = Project::findOrFail($project);
+        $items = CreditNoteItem::where('creditnote_id', $id)->get();
+        $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+        $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+        $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $amountdue = $creditnote->paid - $totalbrut;
+
+        // dd($company);
+
+        $pdf = Pdf::loadView('pdf.creditnote', compact('creditnote', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut', 'amountdue'));
+        // dd($pdf);
+
+        // return $pdf->download("$creditnote->creditnote_number.pdf");
+        return $pdf->stream("$creditnote->creditnote_number.pdf");
+    }
+
 }

@@ -105,40 +105,10 @@ class GeneralsController extends Controller
         return view('general.edit', compact('general', 'cronsecretkey', 'cronjobstatus', 'command', 'timezones', 'updatelogs', 'logs', 'appversion'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    /*public function update(Request $request, string $id)
-    {
-        //
-        $request = General::findOrFail($id);
-
-        $request->appname = Request::get('appname'); 
-        $request->license = Request::get('license');
-        $request->cron_secret_key = Request::get('cron_secret_key');
-        $request->cron_job_status = Request::get('cron_job_status');
-        $request->imgheight = Request::get('imgheight'); 
-        $request->imgwidth = Request::get('imgwidth');
-        $request->showregpage = Request::get('showregpage');
-        $request->sitepath = Request::get('sitepath');
-        $request->showdoc = Request::get('showdoc'); 
-        $request->showdescr = Request::get('showdescr');
-        $request->googleanalytic = Request::get('googleanalytic');
-        $request->googleanalyticstatus = Request::get('googleanalyticstatus');
-        $request->menustylesheetshowstatus = Request::get('menustylesheetshowstatus');
-        $request->updated_by = Auth::user()->id;
-
-        //dd($request->license);
-
-        $request->save();
-
-        return redirect()->route('general.index')->with('success', 'The record was updated!');
-    }*/
-
     public function update(Request $request, General $general)
     {
         //
-        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'show_site_logo', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_supplier_term', 'show_project_term', 'show_customer_term', 'menustylesheetshowstatus', 'ordersubmenuby', 'ordersubmenuas', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
+        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'show_site_logo', 'show_invoice_note', 'show_creditnote_note', 'show_company_term', 'show_company_note', 'show_supplier_term', 'show_project_term', 'show_customer_term', 'menustylesheetshowstatus', 'ordersubmenuby', 'ordersubmenuas', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
 
         foreach ($data as $key => $value) {
             if ($general->$key != $value) {

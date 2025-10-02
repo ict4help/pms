@@ -26,6 +26,7 @@ return new class extends Migration
             $table->string('show_site_logo', 3);
             $table->string('show_customer_term', 3);
             $table->string('show_invoice_note', 3);
+            $table->string('show_creditnote_note', 3);
             $table->string('show_company_term', 3);
             $table->string('show_company_note', 3);
             $table->string('show_supplier_term', 3);
@@ -62,6 +63,7 @@ return new class extends Migration
                 'show_site_logo' => 'NO',
                 'show_customer_term' => 'NO',
                 'show_invoice_note' => 'NO',
+                'show_creditnote_note' => 'NO',
                 'show_company_term' => 'NO',
                 'show_company_note' => 'NO',
                 'show_supplier_term' => 'NO',

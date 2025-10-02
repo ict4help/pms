@@ -1,0 +1,185 @@
+@extends('layouts.pdf')
+
+@section('content')
+
+@php
+    use App\Models\General;
+    use App\Models\CreditNote;
+    use Carbon\Carbon;
+@endphp
+
+@php
+    $logoPath = public_path('myfiles/uploads/logo/logo.png');
+@endphp
+
+@php    
+    if(Schema::hasTable('generals')){
+        $appname = General::first()->value('appname');
+        $showsitelogo = General::first()->value('show_site_logo');
+        $showcustomerterm = General::first()->value('show_customer_term');
+        $showCreditNotenote = General::first()->value('show_CreditNote_note');
+        $showcompanyterm = General::first()->value('show_company_term');
+        $showcompanynote = General::first()->value('show_company_note');
+        $showsupplierterm = General::first()->value('show_supplier_term');
+        $showprojectterm = General::first()->value('show_project_term');        
+    }
+@endphp
+
+@if(auth()->user()->isUser(App\Models\CreditNote::class))
+
+<title>{{ __('CreditNote | View') }}</title>
+
+    @if ($showsitelogo == 'YES')
+    <img class="logo-absolute" src="{{ $logoPath }}" alt="PMS">
+    @else
+    @endif
+    <div class="CreditNote-container">
+        <div class="top"><h2>CreditNote</h2></div>
+        @if ($showcustomerterm == 'YES')
+        <div class="toptext">{{ $customers->term }}</div><br><hr>
+        @else
+        @endif
+        <table class="details-table">
+            <thead>
+                <tr>
+                    <th class="table_th_col1"><!-- Supplier Section -->
+                        <div class="section">
+                            <!-- <div class="logo">Your Company Logo</div> -->
+                            <h3>Bill From:</h3>
+                            <p><h2><!-- <strong>Name:</strong> --> <strong>{{ $suppliers->name }}</strong></h2></p>
+                            <p><h3><!-- <strong>Address:</strong> --> {{ $suppliers->address }}</h3></p>
+                            <p><h3><strong>VAT No.:</strong> {{ $suppliers->vatnr }}</h3></p>
+                            <p><h3><!-- <strong>Bank Name:</strong> --> {{ $suppliers->bank_name }}</h3></p>
+                            <p><h3><!-- <strong>IBAN:</strong> --> {{ $suppliers->bank_account }}</h3></p>
+                            <p><h3><!-- <strong>Phone:</strong> --> {{ $suppliers->phone }}</h3></p>
+                            <p><h3><!-- <strong>Email:</strong> --> {{ $suppliers->email }}</h3></p>
+                        </div>
+                    </th>
+                    <th class="table_th_col2"><!-- Header -->
+                        <div class="header">
+                            <div class="CreditNote-details">
+                                <h2>CreditNote</h2>
+                                <p><strong>Number: </strong> {{ $CreditNotes->CreditNote_number }}</p>
+                                <p><strong>Date: </strong> {{ $CreditNotes->CreditNotedate }}</p>
+                            </div>
+                        </div>
+                    </th>
+                    <th class="table_th_col3"><!-- Customer Section -->
+                        <div class="section">
+                            <!-- <div class="logo">Your Company Logo</div> -->
+                            <h3>Bill To:</h3>
+                            <p><h2><!-- <strong>Name:</strong> --> {{ $customers->name }}</h2></p>
+                            <p><h3><!-- <strong>Address:</strong> --> {{ $customers->address }}</h3></p>
+                            <p><h3><!-- <strong>VAT No.:</strong> --> {{ $customers->vatnr }}</h3></p>
+                            <p><h3><!-- <strong>Bank Name:</strong> --> {{ $customers->bank_name }}</h3></p>
+                            <p><h3><!-- <strong>IBAN:</strong> --> {{ $customers->bank_account }}</h3></p>
+                            <p><h3><!-- <strong>Phone:</strong> --> {{ $customers->phone }}</h3></p>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+        
+        <hr>
+
+        <!-- Items Section -->
+        <div class="section">
+            <h2>Item Details</h2>
+            <table class="details-table">
+                <thead>
+                    <tr>
+                        <th style="background-color: black; color: white;">#</th>
+                        <th style="background-color: black; color: white;">Item Name</th>
+                        <th style="background-color: black; color: white;">Item Code</th>
+                        <th style="background-color: black; color: white;">Tax</th>
+                        <th style="background-color: black; color: white;">Unit</th>
+                        <th style="background-color: black; color: white;">QTY</th>
+                        <th style="background-color: black; color: white;">Price</th>
+                        <th style="background-color: black; color: white;">Value</th>
+                        <th style="background-color: black; color: white;">VAT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>(5+6)</td>
+                        <td>8</td>
+                    </tr>
+                    @if (count($items) > 0)
+                    <?php $i = 0; ?>
+                        @foreach ($items as $item)
+                            <?php $ii = ++$i; ?>
+                            <tr>
+                                <td>{{ $ii }}</td>
+                                <td>{!! $item->CreditNoteItem['item_name'] ?? ''!!}</td>
+                                <td>{{ $item->item_code }}</td>
+                                <td>{{ $item->tax_id }}</td>
+                                <td>{!! $item->CreditNoteItemUnitID['unitname'] ?? ''!!}</td>
+                                <td>{{ $item->qty }}</td>
+                                <td>{{ $item->price }}</td>
+                                <td>{{ $item->totalnet }}</td>
+                                <td>{{ $item->totalvat }}</td>
+                            </tr>
+                        @endforeach
+                    @else
+                    @endif
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary">
+            @if($customers->currency_position == 'Before')
+                <p><strong>Subtotal: </strong> {{ $customers->customerCurrency['currencysymbol'] }} {{ number_format($totalnet, 2) }}</p>
+                <p><strong>Tax: </strong> {{ $customers->customerCurrency['currencysymbol'] }} {{ $totalvat }}</p>
+                <p class="total">Total: {{ $customers->customerCurrency['currencysymbol'] }} {{ number_format($totalbrut, 2) }}</p>
+            @else
+                <p><strong>Subtotal: </strong>{{ number_format($totalnet, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                <p><strong>Tax: </strong>{{ $totalvat }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                <p class="total">Total: {{ number_format($totalbrut, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                @php
+                    $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($CreditNotes->duedate);
+                @endphp
+                @if(($CreditNotes->status != 'Paid' && $CreditNotes->status != 'Calcelled' && $CreditNotes->status != 'Overdue') AND $overdue < 0)
+                <p class="total" style="color: red;">Amount Due: {{ number_format($amountdue, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
+                @endif
+            @endif
+        </div>
+        <hr>
+    </div>
+    
+    <div class="footer">
+        @if ($showCreditNotenote == 'YES')
+        CreditNote Notes:<p>{{ $CreditNotes->note }}</p><hr>
+        @else
+        @endif
+        @if ($showcompanynote == 'YES')
+        Company Notes:<p>{{ $companies->note }}</p><hr>
+        @else
+        @endif
+        @if ($showcompanyterm == 'YES')
+        Company Terms:<p>{{ $companies->term }}</p><hr>
+        @else
+        @endif
+        @if ($showsupplierterm == 'YES')
+        Supplier terms:<p>{{ $suppliers->term }}</p><hr>
+        @else
+        @endif
+        @if ($showprojectterm == 'YES')
+        Project terms:<p>{{ $projects->project_terms }}</p><hr>
+        @else
+        @endif
+    </div>
+
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    {{ __('Forbiden access') }}
+    </div>
+@endif
+@stop
