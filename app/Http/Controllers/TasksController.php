@@ -22,12 +22,19 @@ class TasksController extends Controller
         //
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');        
-
-        $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
-        $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-        $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-        $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        
+        if (Auth::user()->role_id == 1) {
+            $tasks = Task::orderBy('id', 'desc')->get();
+            $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        } else {
+            $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+        }
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }
@@ -57,6 +64,18 @@ class TasksController extends Controller
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
+    }
+
+    public function changeTaskStatus(Request $request, $id)
+    {
+        $request = Task::findOrFail($id);
+        $tasks = Task::orderBy('id', 'asc')->get();
+        $request->status = Request::get('status');
+        //dd($request->status);
+
+        $request->save();
+
+        return redirect()->back()->with('success', 'The record was saved!');
     }
 
     /**
@@ -143,11 +162,7 @@ class TasksController extends Controller
 
         //dd($relatedAppContent);
 
-        if ($task->created_by == Auth::user()->id OR $task->assigned_to == Auth::user()->id) {
-            return view('task.edit', compact('task', 'relatedAppContent', 'apps', 'users'));
-        }else{            
-            return redirect()->back()->with('erroroops', __('Edit record is not allowed if was not created by you or assigned to you!'));
-        }        
+        return view('task.edit', compact('task', 'relatedAppContent', 'apps', 'users'));
     }
 
     /**
@@ -229,19 +244,5 @@ class TasksController extends Controller
         } else {}*/
 
         return response()->json($events);
-    }
-
-        public function changeTaskStatus(Request $request, $id)
-    {
-        $request = Task::findOrFail($id);
-        $request->status = Request::get('status');
-        //dd($request->status);
-        
-        if ($request->created_by == Auth::user()->id OR $request->assigned_to == Auth::user()->id) {
-            $request->save();
-            return redirect()->back()->with('success', 'The record was saved!');
-        }else{            
-            return redirect()->back()->with('erroroops', __('Changing record is not allowed if was not created by you or assigned to you!'));
-        }
     }
 }

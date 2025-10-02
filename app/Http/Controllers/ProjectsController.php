@@ -22,10 +22,14 @@ class ProjectsController extends Controller
         //
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');        
-
-        $projects = Project::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
-
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        
+        if (Auth::user()->role_id == 1) {
+            $projects = Project::orderBy('id', 'desc')->get();
+        }else{
+            $projects = Project::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        }
+        
         $projects_Not_Started  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
         $projects_In_Progress  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
         $projects_On_Hold  = Project::where('assigned_to', Auth::user()->id)->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
@@ -121,11 +125,7 @@ class ProjectsController extends Controller
         $customers = Customer::orderBy('id', 'desc')->get();
         $users = User::orderBy('id', 'desc')->get();
 
-        if ($projects->created_by == Auth::user()->id OR $projects->assigned_to == Auth::user()->id) {
-            return view('project.edit', compact('projects', 'customers', 'users'));
-        }else{            
-            return redirect()->back()->with('erroroops', __('Edit record is not allowed if was not created by you or assigned to you!'));
-        }
+        return view('project.edit', compact('projects', 'customers', 'users'));
     }
 
     /**
@@ -175,25 +175,11 @@ class ProjectsController extends Controller
 
             }else{
             
-                return redirect()->back()->with('error', __('Delete record is not allowed if was not created by you!'));
+                return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
             }
 
             return redirect()->route('project.index')->with('success', __('Deleted Successfully'));
         }        
-    }
-
-    public function changeprojectStatus(Request $request, $id)
-    {
-        $project = Project::findOrFail($id);
-        $project->status = Request::get('status');
-        //dd($request->status);
-
-        if ($project->created_by == Auth::user()->id OR $project->assigned_to == Auth::user()->id) {
-            $project->save();
-            return redirect()->back()->with('success', 'The record was saved!');
-        }else{            
-            return redirect()->back()->with('erroroops', __('Changing record is not allowed if was not created by you or assigned to you!'));
-        }
     }
 }

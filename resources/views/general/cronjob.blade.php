@@ -40,7 +40,11 @@
                             </div>
                             <span class="input-group-text" id="generate-key">Generate Random Key &nbsp;<!--  <i class="bi bi-plus-lg"> --></i><input type="text" name="cron_secret_key" value="{{ $general->cron_secret_key }}" maxlength="45" id="cronSecretKeyGen" class="form-control" aria-label="cronSecretKeyGen" readonly required></span>
                             <div class="fs-6 text-danger"><I>The Status is used to Run All Cron Jobs - You find Alert Status in Settings-Email Logs page</I></div>
-                            <div class="fs-6 text-danger"><I>The key is used by All Cron Jobs as token for security reason</I></div>
+                            <div class="fs-6 text-danger"><I>The key is used by All Cron Jobs as token for security reason</I></div><hr>
+                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB') }}"></i></span>
+                            <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\pms\artisan run:allcronjobs >> C:\wamp64\www\pms\storage\logs\allCronJobsLogs.log 2>&1' }}" disabled>
+                            <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
+                            <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:allcronjobs >> /tmp/allCronJobsLogs.log 2>&1' }}" disabled>
                         </div>
                         <hr>
                         <div class="bg-success p-2 text-dark bg-opacity-25 p-4">
@@ -60,7 +64,7 @@
                                 <button type="submit" class="btn btn-outline-success">{{ __('Save') }}</button>
                             </div>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB') }}"></i></span>
-                            <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\pms\artisan run:updatecleanup >> C:\wamp64\www\pms\storage\logs\cron.log 2>&1' }}" disabled>
+                            <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\pms\artisan run:updatecleanup >> C:\wamp64\www\pms\storage\logs\cronUpdateLogs.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
                             <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:updatecleanup >> /tmp/cronUpdateLogs.log 2>&1' }}" disabled>
                         </div>
@@ -82,7 +86,7 @@
                                 <button type="submit" class="btn btn-outline-success">{{ __('Save') }}</button>
                             </div>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB') }}"></i></span>
-                            <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\pms\artisan run:artisancommands >> C:\wamp64\www\pms\storage\logs\cron.log 2>&1' }}" disabled>
+                            <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\pms\artisan run:artisancommands >> C:\wamp64\www\pms\storage\logs\cronArtisanCommands.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
                             <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:artisancommands >> /tmp/cronArtisanCommands.log 2>&1' }}" disabled>
                         </div>

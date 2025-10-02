@@ -23,6 +23,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'install.lock' => \App\Http\Middleware\InstallLockMiddleware::class, //Controls the flow of requests (redirect users depending on whether the app is installed).
         ]);
     })
+    ->withCommands([
+        __DIR__.'/../app/Console/Commands',  // 👈 auto-load everything in Commands folder
+        // App\Console\Commands\RunArtisanCommands::class,
+        // App\Console\Commands\RunUpdateCleanup::class,
+        // add other command classes here...
+    ])
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
