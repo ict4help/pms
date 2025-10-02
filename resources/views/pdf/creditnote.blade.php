@@ -59,8 +59,8 @@
                         <div class="header">
                             <div class="CreditNote-details">
                                 <h2>CreditNote</h2>
-                                <p><strong>Number: </strong> {{ $CreditNotes->CreditNote_number }}</p>
-                                <p><strong>Date: </strong> {{ $CreditNotes->CreditNotedate }}</p>
+                                <p><strong>Number: </strong> {{ $creditnote->CreditNote_number }}</p>
+                                <p><strong>Date: </strong> {{ $creditnote->CreditNotedate }}</p>
                             </div>
                         </div>
                     </th>
@@ -117,10 +117,10 @@
                             <?php $ii = ++$i; ?>
                             <tr>
                                 <td>{{ $ii }}</td>
-                                <td>{!! $item->CreditNoteItem['item_name'] ?? ''!!}</td>
+                                <td>{!! $item->creditnoteItemItemsID['item_name'] ?? ''!!}</td>
                                 <td>{{ $item->item_code }}</td>
                                 <td>{{ $item->tax_id }}</td>
-                                <td>{!! $item->CreditNoteItemUnitID['unitname'] ?? ''!!}</td>
+                                <td>{!! $item->creditnoteItemUnitID['unitname'] ?? ''!!}</td>
                                 <td>{{ $item->qty }}</td>
                                 <td>{{ $item->price }}</td>
                                 <td>{{ $item->totalnet }}</td>
@@ -144,9 +144,9 @@
                 <p><strong>Tax: </strong>{{ $totalvat }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
                 <p class="total">Total: {{ number_format($totalbrut, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
                 @php
-                    $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($CreditNotes->duedate);
+                    $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($creditnote->duedate);
                 @endphp
-                @if(($CreditNotes->status != 'Paid' && $CreditNotes->status != 'Calcelled' && $CreditNotes->status != 'Overdue') AND $overdue < 0)
+                @if(($creditnote->status != 'Paid' && $creditnote->status != 'Calcelled' && $creditnote->status != 'Overdue') AND $overdue < 0)
                 <p class="total" style="color: red;">Amount Due: {{ number_format($amountdue, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
                 @endif
             @endif
@@ -156,7 +156,7 @@
     
     <div class="footer">
         @if ($showCreditNotenote == 'YES')
-        CreditNote Notes:<p>{{ $CreditNotes->note }}</p><hr>
+        CreditNote Notes:<p>{{ $creditnote->note }}</p><hr>
         @else
         @endif
         @if ($showcompanynote == 'YES')
