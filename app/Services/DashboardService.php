@@ -145,10 +145,10 @@ class DashboardService
         // Tasks chart
         $currentYear = date('Y');
         $lastYear = $currentYear - 1; // Filter for last year and current year
-        $tasksChart = Task::where('status', 'Active')->where('assigned_to', auth()->id())->orWhere('created_by', auth()->id())->whereYear('end_date', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(end_date, '%Y-%m-%d') as day"))->groupBy('id')->pluck('count', 'day');
+        $tasksChart = Task::where('status', 'Active')->where('assigned_to', auth()->id())->orWhere('created_by', auth()->id())->whereYear('end_date', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(end_date, '%Y-%m-%d') as day"))->groupBy('id')->limit(6)->pluck('count', 'day');
 
         // ToDo chart
-        $todosChart = ToDo::where('status', 'Active')->where('created_by', auth()->id())->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(duedate, '%Y-%m-%d') as day"))->groupBy('id')->pluck('count', 'day');
+        $todosChart = ToDo::where('status', 'Active')->where('created_by', auth()->id())->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(duedate, '%Y-%m-%d') as day"))->groupBy('id')->limit(6)->pluck('count', 'day');
 
         // Projects chart
         $projectsChart = Project::where('status', 'Active')->where('assigned_to', auth()->id())->orWhere('created_by', auth()->id())->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');

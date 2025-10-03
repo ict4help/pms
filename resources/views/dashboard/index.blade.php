@@ -93,19 +93,77 @@ const chartApps = new Chart(document.getElementById('myChartApps'), {
     }
 });
 
-const chartTasks = new Chart(document.getElementById('myChartTasks'), {
+/*const chartTasks = new Chart(document.getElementById('myChartTasks'), {
     type: 'bar',
     data: {
         labels: @json($charts['tasks']['labels']),
         datasets: [{ label: 'Year-Month (End Date)', data: @json($charts['tasks']['data']), borderWidth: 1 }]
     }
+});*/
+
+const chartTasks = new Chart(document.getElementById('myChartTasks'), {
+    type: 'bar',
+    data: {
+        labels: @json($charts['tasks']['labels']),
+        datasets: [{
+            label: 'Year-Month (End Date)',
+            data: @json($charts['tasks']['data']),
+            borderWidth: 1,
+            backgroundColor: [
+                '#FF6384', // Red
+                '#36A2EB', // Blue
+                '#FFCE56', // Yellow
+                '#4BC0C0', // Teal
+                '#9966FF', // Purple
+                '#FF9F40', // Orange
+                // Add more as needed...
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
 });
+
+/*const chartTodos = new Chart(document.getElementById('myChartToDo'), {
+    type: 'bar',
+    data: {
+        labels: @json($charts['todos']['labels']),
+        datasets: [{ label: 'Year-Month (Due Date)', data: @json($charts['todos']['data']), borderWidth: 1 }]
+    }
+});*/
 
 const chartTodos = new Chart(document.getElementById('myChartToDo'), {
     type: 'bar',
     data: {
         labels: @json($charts['todos']['labels']),
-        datasets: [{ label: 'Year-Month (Due Date)', data: @json($charts['todos']['data']), borderWidth: 1 }]
+        datasets: [{
+            label: 'Year-Month (Due Date)',
+            data: @json($charts['todos']['data']),
+            borderWidth: 1,
+            backgroundColor: [
+                '#FF6384', // Red
+                '#36A2EB', // Blue
+                '#FFCE56', // Yellow
+                '#4BC0C0', // Teal
+                '#9966FF', // Purple
+                '#FF9F40', // Orange
+                // Add more colors depending on number of bars
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
     }
 });
 
