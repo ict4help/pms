@@ -18,7 +18,7 @@ use Carbon\Carbon as Carbon;
     @include('todo.index_top')
 
     <div class="p-3">
-        <table id="exampleToDo" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($todos) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($todos) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('ID') }}</th>
@@ -99,24 +99,4 @@ use Carbon\Carbon as Carbon;
     {{ __('Forbiden access') }}
     </div>
 @endif
-@stop
-
-@section('javascript')
-
-<script type="text/javascript" >
-
-    $('#exampleToDo').DataTable({
-    layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
-    },
-    scrollX: true,
-    responsive: true,
-    order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
-    //columnDefs: [{ width: '15%', targets: 3 }] //the width of an column (e.g. 0 is first one)
-
-});
-</script>
-
 @stop
