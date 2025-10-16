@@ -71,7 +71,7 @@ class ContractsController extends Controller
         $request->cvalue = Request::get('cvalue');        
         $request->ctype = Request::get('ctype');
         $request->start_date = Request::get('start_date') .' ' . '00:00:00'; //we use time for calendar
-        $request->end_date = Request::get('end_date') .' ' . '23:00:00';
+        $request->end_date = Request::get('end_date') .' ' . '23:59:59';
         $request->description = Request::get('description');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
@@ -120,7 +120,7 @@ class ContractsController extends Controller
         $request->cvalue = Request::get('cvalue');        
         $request->ctype = Request::get('ctype');
         $request->start_date = Request::get('start_date') .' ' . '00:00:00';
-        $request->end_date = Request::get('end_date') .' ' . '23:00:00';
+        $request->end_date = Request::get('end_date') .' ' . '23:59:59';
         $request->description = Request::get('description');
         $request->status = Request::get('status');
         $request->updated_by = Auth::user()->id;

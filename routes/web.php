@@ -173,7 +173,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/task_dashboard/events', [App\Http\Controllers\TasksController::class, 'getCalendarEvents'])->name('task.dashboard.events');
 
     //MCV
     Route::resource('mcv', 'App\Http\Controllers\MCVsController');
@@ -253,6 +252,7 @@ Route::middleware('auth')->group(function () {
         //dd($item1);
         return Response::json($item1);
     });
+    Route::get('/task_dashboard/events', [TasksController::class, 'getCalendarEvents'])->name('task.dashboard.events');
 
     //Contract
     Route::resource('contract', 'App\Http\Controllers\ContractsController');

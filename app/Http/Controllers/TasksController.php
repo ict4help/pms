@@ -101,7 +101,7 @@ class TasksController extends Controller
 
         $request->subject = Request::get('subject');        
         $request->start_date = Request::get('start_date') .' ' . '00:00:00'; //we use time for calendar
-        $request->end_date = Request::get('end_date') .' ' . '23:00:00';     
+        $request->end_date = Request::get('end_date') .' ' . '23:59:59';     
         $request->priority = Request::get('priority');
         $request->related_app = Request::get('related_app');
         $request->related_app_content = Request::get('related_app_content');         
@@ -175,7 +175,7 @@ class TasksController extends Controller
 
         $request->subject = Request::get('subject');        
         $request->start_date = Request::get('start_date') .' ' . '00:00:00';
-        $request->end_date = Request::get('end_date') .' ' . '23:00:00';        
+        $request->end_date = Request::get('end_date') .' ' . '23:59:59';        
         $request->priority = Request::get('priority');
         $request->related_app = Request::get('related_app');
         $request->related_app_content = Request::get('related_app_content');        

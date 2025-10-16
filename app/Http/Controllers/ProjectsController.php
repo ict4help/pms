@@ -90,7 +90,7 @@ class ProjectsController extends Controller
         $request->pvalue = Request::get('pvalue');
         $request->ehours = Request::get('ehours');
         $request->start_date = Request::get('start_date') .' ' . '00:00:00'; //we use time for calendar
-        $request->end_date = Request::get('end_date') .' ' . '23:00:00';
+        $request->end_date = Request::get('end_date') .' ' . '23:59:59';
         $request->stage = Request::get('stage');
         $request->status = Request::get('status');
         $request->description = Request::get('description');
@@ -143,7 +143,7 @@ class ProjectsController extends Controller
         $request->pvalue = Request::get('pvalue');
         $request->ehours = Request::get('ehours');
         $request->start_date = Request::get('start_date') .' ' . '00:00:00'; //we use time for calendar
-        $request->end_date = Request::get('end_date') .' ' . '23:00:00';
+        $request->end_date = Request::get('end_date') .' ' . '23:59:59';
         $request->stage = Request::get('stage');
         $request->status = Request::get('status');
         $request->description = Request::get('description');
