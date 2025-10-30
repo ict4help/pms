@@ -100,11 +100,11 @@ class ContractsController extends Controller
     public function edit(string $id)
     {
         //
-        $contracts = Contract::findOrFail($id);
+        $contract = Contract::findOrFail($id);
         $customers = Customer::orderBy('id', 'desc')->get();
         $ctypes = ContractType::orderBy('id', 'desc')->get();
 
-        return view('contract.edit', compact('contracts', 'customers', 'ctypes'));
+        return view('contract.edit', compact('contract', 'customers', 'ctypes'));
     }
 
     /**

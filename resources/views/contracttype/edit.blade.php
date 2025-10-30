@@ -24,9 +24,14 @@
             <div class="col-sm-6 col-md-6 mb-4">
                 <label class="input-group mb-1" for="ctypeStatus">{{ __('Status') }}</label>
                 <select class="form-select" name="status" id="ctypeStatus" aria-label="ctypeStatus" required>
-                    <option value="{{ $contracttypes->status }}" selected>{{ $contracttypes->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $contracttypes->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

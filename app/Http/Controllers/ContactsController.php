@@ -81,10 +81,10 @@ class ContactsController extends Controller
     public function edit(string $id)
     {
         //
-        $contacts = Contact::findOrFail($id);
+        $contact = Contact::findOrFail($id);
         $customers = Customer::orderBy('id', 'desc')->get();
 
-        return view('contact.edit', compact('contacts', 'customers'));
+        return view('contact.edit', compact('contact', 'customers'));
     }
 
     /**

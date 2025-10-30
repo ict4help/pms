@@ -78,8 +78,8 @@
             </div>
 
             <div class="col-sm-6 col-md-2 mb-2">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="taskStatus" aria-label="taskStatus" required="true">
+                <label class="input-group mb-1" for="projectStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="projectStatus" aria-label="projectStatus" required="true">
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

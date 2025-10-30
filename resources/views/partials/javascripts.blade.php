@@ -16,6 +16,9 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
     });
 </script>
 
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<!-- <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha_v3.siteKey') }}"></script> -->
+
 <!-- <script src="{{ url('public/quickadmin/bootstrap-5.2.3-dist/js') }}/bootstrap.js"></script> -->
 <script src="{{ url('public/quickadmin/js') }}/jquery-3.7.1.js"></script>
 <script src="{{ url('public/quickadmin/js') }}/dataTables-2.0.2.js"></script> <!-- show the search in table and iDisplayLength (100/page)-->

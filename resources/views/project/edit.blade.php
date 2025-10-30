@@ -27,17 +27,25 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 col-md-4 mb-2">
                 <label class="input-group mb-1" for="customerId">{{ __('Customer Name') }}</label>
-                <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required="true">
-                    <option value="{{ $projects->customer_id }}" selected>{!! $projects->projectCustomerName['name'] ?? ''!!}</option>
-                    @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach
+                <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required>
+                    @foreach($customers as $customer)
+                        <option value="{{ $customer->id }}"
+                            @if($customer->id == $projects->projectCustomerName['name']) selected @endif>
+                            {{ $customer->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-2 mb-4">
                 <label class="input-group mb-1" for="assignedTo">{{ __('Assigned To') }}</label>
-                <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required="true">
-                    <option value="{{ $projects->assigned_to }}" selected>{!! $projects->projectUserAssigned['name'] ?? ''!!}</option>
-                    @foreach($users as $user) <option value="{{ $user->id }}">{{ $user->name }}</option>@endforeach
+                <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required>
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}"
+                            @if($user->id == $projects->projectUserAssigned['name']) selected @endif>
+                            {{ $user->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
@@ -72,22 +80,29 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 col-md-2 mb-2">
                 <label class="input-group mb-1" for="stageProject">{{ __('Stage') }}</label>
-                <select class="form-select" name="stage" value="{{ $projects->stage }}" v id="stageProject" aria-label="stageProject" required="true">
-                    <option value="{{ $projects->stage }}" selected>{{ $projects->stage }}</option>
-                    <option value="Not Started">{{ __('Not Started') }}</option>
-                    <option value="In Progress">{{ __('In Progress') }}</option>
-                    <option value="On Hold">{{ __('On Hold') }}</option>
-                    <option value="Cancelled">{{ __('Cancelled') }}</option>
-                    <option value="Finished">{{ __('Finished') }}</option>
+                <select class="form-select" name="stage" id="stageProject" aria-label="stageProject" required>
+                    @php
+                        $stages = ['Not Started', 'In Progress', 'On Hold', 'Cancelled', 'Finished'];
+                    @endphp
+                    @foreach ($stages as $stage)
+                        <option value="{{ $stage }}" {{ $projects->stage === $stage ? 'selected' : '' }}>
+                            {{ $stage }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-2 mb-2">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" value="{{ $projects->status }}" id="taskStatus" aria-label="taskStatus" required="true">
-                    <option value="{{ $projects->status }}" selected>{{ $projects->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <label class="input-group mb-1" for="projectStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="projectStatus" aria-label="projectStatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $projects->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

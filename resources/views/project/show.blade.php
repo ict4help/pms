@@ -79,8 +79,8 @@ use Carbon\Carbon as Carbon;
             </div>
 
             <div class="col-sm-6 col-md-2 mb-2">
-                <label class="input-group mb-1" for="taskStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" value="{{ $projects->status }}" id="taskStatus" aria-label="taskStatus" required="true" disabled="true">
+                <label class="input-group mb-1" for="projectStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" value="{{ $projects->status }}" id="projectStatus" aria-label="projectStatus" required="true" disabled="true">
                     <option value="{{ $projects->status }}" selected>{{ $projects->status }}</option>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>

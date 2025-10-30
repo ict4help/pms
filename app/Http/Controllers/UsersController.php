@@ -78,7 +78,11 @@ class UsersController extends Controller
         $roles = Role::orderBy('id', 'desc')->get();
         $teams = Team::orderBy('id', 'desc')->get();
 
-        return view('user.show', compact('users', 'roles', 'teams'));
+        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
+            return redirect()->back()->with('error', __('View SuperAdmin, Admin or User default account is not allowed if you are not one of them!'));
+        }else{
+            return view('user.show', compact('users', 'roles', 'teams'));
+        }
     }
 
     /**
@@ -91,8 +95,8 @@ class UsersController extends Controller
         $roles = Role::orderBy('id', 'desc')->get();
         $teams = Team::orderBy('id', 'desc')->get();
 
-        if (($users->name == 'SuperAdmin' AND $users->role_id == '1') OR ($users->name == 'Admin' AND $users->role_id == '2') OR ($users->name == 'User' AND $users->role_id == '3')) {
-            return redirect()->back()->with('error', __('Change SuperAdmin, Admin or User account is not allowed! Use the Profile Menu instead!'));
+        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
+            return redirect()->back()->with('error', __('Change SuperAdmin, Admin or User default account is not allowed! Use their Profile Menu instead!'));
         }else{
             return view('user.edit', compact('users', 'roles', 'teams'));
         }
@@ -141,8 +145,8 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->name == 'SuperAdmin' AND $user->role_id == '1') OR ($user->name == 'Admin' AND $user->role_id == '2') OR ($user->name == 'User' AND $user->role_id == '3')) {
-            return redirect()->back()->with('error', __('Delete SuperAdmin, Admin or User account is not allowed!'));
+        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
+            return redirect()->back()->with('error', __('Delete SuperAdmin, Admin or User default account is not allowed!'));
 
         }else{
             if (Auth::user()->role_id == '1') {
@@ -154,8 +158,8 @@ class UsersController extends Controller
                 return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
             }
-        }
 
-        return redirect()->route('user.index')->with('success', __('Deleted Successfully'));
+            return redirect()->route('user.index')->with('success', __('Deleted Successfully'));
+        }        
     }
 }

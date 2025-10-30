@@ -75,7 +75,7 @@ class ToDosController extends Controller
      */
     public function show($id)
     {
-        $todo = ToDo::findOrFail($id);
+        $todo = ToDo::where('created_by', Auth::user()->id)->findOrFail($id);
 
         return view('todo.show', compact('todo'));
     }
@@ -85,7 +85,7 @@ class ToDosController extends Controller
      */
     public function edit($id)
     {
-        $todo = ToDo::findOrFail($id);
+        $todo = ToDo::where('created_by', Auth::user()->id)->findOrFail($id);
 
         return view('todo.edit', compact('todo'));
     }
