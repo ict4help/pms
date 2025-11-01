@@ -1,7 +1,7 @@
 <div class="fixed-top">
-<nav class="navbar sticky-top bg-light border shadow">
+<nav class="navbar sticky-top border shadow" style="background-color: #3F4E5E">
   <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-nav" aria-controls="sidebar-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-nav" aria-controls="sidebar-nav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <x-application-logo-navigation/>
@@ -15,7 +15,7 @@
             </div>
         </h3>
       </div> -->
-      <div>
+      <div class="bg-light">
         @php
             $todooverdue = include resource_path('views/todo/variable.php');
         @endphp

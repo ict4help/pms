@@ -8,7 +8,7 @@
 
 <x-blade-header title="User" />
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $users->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $user->id) }}">
     @csrf
     @method('PUT')
         
@@ -18,33 +18,41 @@
 
             <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="nameUser">{{ __('Name') }}</label>
-                <input type="text" name="name" value="{{ $users->name }}" minlength="4" maxlength="45" title="{{ __('4-45 char!') }}" id="nameUser" class="form-control" aria-label="nameUser" placeholder="{{ __('4-45 char!') }}" required>
+                <input type="text" name="name" value="{{ $user->name }}" minlength="4" maxlength="45" title="{{ __('4-45 char!') }}" id="nameUser" class="form-control" aria-label="nameUser" placeholder="{{ __('4-45 char!') }}" required>
             </div>
 
             <div class="col-sm-2 mb-2">
                 <label class="input-group mb-1" for="userName">{{ __('Username') }}</label>
-                <input type="text" name="username" value="{{ $users->username }}" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('One word, no space! 4-10 char!') }}" id="userName" class="form-control" aria-label="userName" placeholder="{{ __('One word, no space! 4-10 char!') }}" required>
+                <input type="text" name="username" value="{{ $user->username }}" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('One word, no space! 4-10 char!') }}" id="userName" class="form-control" aria-label="userName" placeholder="{{ __('One word, no space! 4-10 char!') }}" required>
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="roleId">{{ __('Role') }}</label>
                 <select class="form-select" name="role_id" id="roleId" aria-label="roleId" required>
-                    <option value="{{ $users->role_id }}" selected>{!! $users->userRole['rolename'] ?? ''!!}</option>
-                    @foreach($roles as $role) <option value="{{ $role->id }}">{{ $role->rolename }}</option>@endforeach
+                    @foreach($roles as $role)
+                        <option value="{{ $role->id }}"
+                            @if($role->id == $user->role_id) selected @endif>
+                            {{ $role->rolename }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="teamId">{{ __('Team') }}</label>
                 <select class="form-select" name="team_id" id="teamId" aria-label="teamId" required>
-                    <option value="{{ $users->team_id }}" selected>{!! $users->userTeam['name'] ?? ''!!}</option>
-                    @foreach($teams as $team) <option value="{{ $team->id }}">{{ $team->name }}</option>@endforeach
+                    @foreach($teams as $team)
+                        <option value="{{ $team->id }}"
+                            @if($team->id == $user->team_id) selected @endif>
+                            {{ $team->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-3 mb-2">
                 <label class="input-group mb-1" for="emailUser">{{ __('Email') }}</label>
-                <input type="text" name="email" value="{{ $users->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('One word, no space! 4-45 char!') }}" id="emailUser" class="form-control" aria-label="emailUser" placeholder="{{ __('One word, no space! 4-45 char!') }}" required>
+                <input type="text" name="email" value="{{ $user->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('One word, no space! 4-45 char!') }}" id="emailUser" class="form-control" aria-label="emailUser" placeholder="{{ __('One word, no space! 4-45 char!') }}" required>
             </div>
 
             <div class="col-sm-3 mb-2">
@@ -53,11 +61,16 @@
             </div>
 
             <div class="col-sm-2 mb-4">
-                <label class="input-group mb-1" for="unitStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required>
-                    <option value="{{ $users->status }}" selected>{{ $users->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <label class="input-group mb-1" for="userStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $user->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

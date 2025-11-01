@@ -52,8 +52,8 @@
             </div>
 
             <div class="col-sm-2 mb-4">
-                <label class="input-group mb-1" for="unitStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" required>
+                <label class="input-group mb-1" for="userStatus">{{ __('Status') }}</label>
+                <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

@@ -74,14 +74,14 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
-        $users = User::findOrFail($id);
+        $user = User::findOrFail($id);
         $roles = Role::orderBy('id', 'desc')->get();
         $teams = Team::orderBy('id', 'desc')->get();
 
         if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
             return redirect()->back()->with('error', __('View SuperAdmin, Admin or User default account is not allowed if you are not one of them!'));
         }else{
-            return view('user.show', compact('users', 'roles', 'teams'));
+            return view('user.show', compact('user', 'roles', 'teams'));
         }
     }
 
@@ -91,14 +91,14 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        $users = User::findOrFail($id);
+        $user = User::findOrFail($id);
         $roles = Role::orderBy('id', 'desc')->get();
         $teams = Team::orderBy('id', 'desc')->get();
 
         if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
             return redirect()->back()->with('error', __('Change SuperAdmin, Admin or User default account is not allowed! Use their Profile Menu instead!'));
         }else{
-            return view('user.edit', compact('users', 'roles', 'teams'));
+            return view('user.edit', compact('user', 'roles', 'teams'));
         }
     }
 

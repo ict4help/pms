@@ -1,5 +1,5 @@
 <div class="col-sm-12 col-md-4 col-lg-3">
-    <div class="card shadow p-4 mb-4 rounded" style="border-left: 10px solid darkmagenta;">
+    <div class="card shadow p-4 mb-4 rounded" style="border-top: 10px solid darkmagenta;">
         
         {{-- Title & total --}}
         <div class="fw-bold">

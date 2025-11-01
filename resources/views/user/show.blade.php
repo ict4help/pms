@@ -14,18 +14,18 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="nameUser">{{ __('Name') }}</label>
-                <input type="text" name="name" value="{{ $users->name }}" id="nameUser" class="form-control" aria-label="nameUser" disabled>
+                <input type="text" name="name" value="{{ $user->name }}" id="nameUser" class="form-control" aria-label="nameUser" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="userName">{{ __('Username') }}</label>
-                <input type="text" name="username" value="{{ $users->username }}" id="userName" class="form-control" aria-label="userName" disabled>
+                <input type="text" name="username" value="{{ $user->username }}" id="userName" class="form-control" aria-label="userName" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="roleId">{{ __('Role') }}</label>
                 <select class="form-select" name="role_id" id="roleId" aria-label="roleId" disabled>
-                    <option value="{{ $users->role_id }}" selected>{!! $users->userRole['rolename'] ?? ''!!}</option>
+                    <option value="{{ $user->role_id }}" selected>{!! $user->userRole['rolename'] ?? ''!!}</option>
                     @foreach($roles as $role) <option value="{{ $role->id }}">{{ $role->rolename }}</option>@endforeach
                 </select>
             </div>
@@ -33,14 +33,14 @@
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="teamId">{{ __('Team') }}</label>
                 <select class="form-select" name="team_id" id="teamId" aria-label="teamId" disabled>
-                    <option value="{{ $users->team_id }}" selected>{!! $users->userTeam['name'] ?? ''!!}</option>
+                    <option value="{{ $user->team_id }}" selected>{!! $user->userTeam['name'] ?? ''!!}</option>
                     @foreach($teams as $team) <option value="{{ $team->id }}">{{ $team->name }}</option>@endforeach
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="emailUser">{{ __('Email') }}</label>
-                <input type="text" name="email" value="{{ $users->email }}" id="emailUser" class="form-control" aria-label="emailUser" disabled>
+                <input type="text" name="email" value="{{ $user->email }}" id="emailUser" class="form-control" aria-label="emailUser" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
@@ -51,7 +51,7 @@
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="unitStatus">{{ __('Status') }}</label>
                 <select class="form-select" name="status" id="unitStatus" aria-label="unitStatus" disabled>
-                    <option value="{{ $users->status }}" selected>{{ $users->status }}</option>
+                    <option value="{{ $user->status }}" selected>{{ $user->status }}</option>
                     <option value="Active">{{ __('Active') }}</option>
                     <option value="Inactive">{{ __('Inactive') }}</option>
                 </select>

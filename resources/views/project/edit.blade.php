@@ -51,10 +51,15 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 col-md-2 mb-2">
                 <label class="input-group mb-1" for="billingType">{{ __('Billing Type') }}</label>
-                <select class="form-select" name="billingtype" value="{{ $projects->billingtype }}" id="billingType" aria-label="billingType" required="true">
-                    <option value="Fixed Rate">{{ __('Fixed Rate') }}</option>
-                    <option value="Project Hours">{{ __('Project Hours') }}</option>
-                    <option value="Tax Hours">{{ __('Tax Hours') }}</option>
+                <select class="form-select" name="billingtype" id="billingType" aria-label="billingType" required>
+                    @php
+                        $billingtypes = ['Fixed Rate', 'Project Hours', 'Tax Hours'];
+                    @endphp
+                    @foreach ($billingtypes as $billingtype)
+                        <option value="{{ $billingtype }}" {{ $projects->billingtype === $billingtype ? 'selected' : '' }}>
+                            {{ $billingtype }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

@@ -10,8 +10,8 @@ use Auth;
 
 class Team extends Model
 {
-    use HasTeamScope;
-    //
+    // use HasTeamScope; // We don't use it since Superadmin need to see all teams records for setup user Team
+
     protected $table = 'teams';
     protected $fillable = ['name', 'created_by', 'updated_by'];
 
