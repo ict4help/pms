@@ -35,8 +35,8 @@
     @endif
     <div class="invoice-container">
         <div class="top"><h2>INVOICE</h2></div>
-        @if ($showcustomerterm == 'YES')
-        <div class="toptext">{{ $customers->term }}</div><br><hr>
+        @if ($showinvoicenote == 'YES')
+        <div class="toptext">{{ $invoices->note }}</div><br><hr>
         @else
         @endif
         <table class="details-table">
@@ -155,8 +155,9 @@
     </div>
     
     <div class="footer">
-        @if ($showinvoicenote == 'YES')
-        Invoice Notes:<p>{{ $invoices->note }}</p><hr>
+        
+        @if ($showcustomerterm == 'YES')
+        Customer Notes:<p>{{ $customers->term }}</p><hr>
         @else
         @endif
         @if ($showcompanynote == 'YES')
