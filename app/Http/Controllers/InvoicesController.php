@@ -209,25 +209,40 @@ class InvoicesController extends Controller
     {
         //
         $invoice = Invoice::findOrFail($id);
-        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
-        $customersid = Customer::findOrFail($customer1);
-        $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-        $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-        $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-        $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $currencies = Customer::where('id', $invoice->customer_id)->value('id');
-        $currency = Currency::findOrFail($currencies);
-        $amount_due = $invoice->paid - $totalbrut;
+        $creditnote = CreditNote::where('invoice_id', $id)->value('id');
+        $payment = Payment::where('invoice_id', $id)->value('id');
 
-        return view('invoice.edit', compact('invoice','companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'units', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+        if ($creditnote > 0 OR $payment > 0) {
+            return redirect()->back()->with('erroroops', __('Edit record is not allowed since exist Credit Notes and/or Payments attached to the Invoice! Delete those Credits and Payments using Invoice View or their pages, then you can edit it!'));
+        }else{ 
+
+            $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
+            $customersid = Customer::findOrFail($customer1);
+            $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+            $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+            $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
+            $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
+            $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+            $amount_due = $invoice->paid - $totalbrut;
+
+            $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+            $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+
+            // Get project name if exists
+            $project = Project::where('id', $invoice->project_id)->first();
+            $projectName = $project ? $project->name : '';
+
+            // dd($projectName);
+
+            return view('invoice.edit', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments', 'projectName'));
+
+        }
     }
 
     /**
@@ -346,7 +361,7 @@ class InvoicesController extends Controller
             $number = str_pad($number, 6, '0', STR_PAD_LEFT);
             
             // Combine to form the new Invoice number
-            $newInvoiceNumber = $prefix . '-' . $number;
+            $newInvoiceNumber = $prefix . '-' . $number .'-C';
         } else {
             // If no credit notes exist yet, start with INV-000001
             $newInvoiceNumber = 'INV-000001';
@@ -391,7 +406,7 @@ class InvoicesController extends Controller
         $payment = Payment::where('invoice_id', $id)->value('id');
         // dd($creditnote);
 
-        if ($invoice->created_by != Auth::user()->id OR Auth::user()->role_id != '1') {
+        if ($invoice->created_by != Auth::user()->id) {
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
         }
 

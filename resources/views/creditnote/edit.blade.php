@@ -14,27 +14,36 @@
     @csrf
     @method('PUT')
 
+    <div id="discountWarning" class="text-danger text-center fw-bold mt-2" style="display:none;">
+        ⚠️ Discount too high! Credit total exceeds paid amount wich is {{$remainAmount}}.
+    </div>
+    <!-- ✅ Hidden field that connects Credit Note to its Invoice -->
+    <input type="hidden" id="invoice_id" value="{{ $creditnote->invoice_id ?? $invoice->id ?? '' }}">
+
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>
             <div class="border p-2 align-items-start">
                 <div class="row">
 
                     <div class="col-sm-12 mb-4">
-                        <!-- <label class="input-group mb-1" for="creditnoteNumber">{{ __('Credit Note Number') }}</label> -->
-                        <input type="text" name="creditnote_number" hidden value="{{ $creditnote->creditnote_number }}" id="creditnoteNumber" class="form-control" aria-label="creditnoteNumber" readonly>
+                        <label class="input-group mb-1" for="creditnoteNumber">{{ __('Credit Note Number') }}</label>
+                        <input type="text" name="creditnote_number" value="{{ $creditnote->creditnote_number }}" id="creditnoteNumber" class="form-control" aria-label="creditnoteNumber" readonly>
                     </div>
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="invoiceID">{{ __('Invoice') }}</label>
+                        <input type="text" value="{{ $creditnote->creditnoteInvoice->invoice_number }}" class="form-control" aria-label="invoiceID" readonly>
+                        <!-- Hidden: sends invoice_id in the form -->
+                        <input type="text" name="invoice_id" hidden value="{{ $creditnote->creditnoteInvoice->id }}" id="invoiceID" class="form-control" aria-label="invoiceID">
                         <!-- <select class="form-select" name="invoice_id" value="{{ $creditnote->creditnoteInvoice['invoice_number'] }}" id="invoiceID" aria-label="invoiceID" required></select> -->
-                        <select class="form-select" name="invoice_id" id="invoiceID" aria-label="invoiceID" required>
+                        <!-- <select class="form-select" name="invoice_id" id="invoiceID" aria-label="invoiceID" required>
                             @foreach($invoices as $invoice)
                                 <option value="{{ $invoice->id }}"
                                     @if($invoice->id == $creditnote->creditnoteInvoice['id']) selected @endif>
                                     {{ $invoice->invoice_number }}
                                 </option>
                             @endforeach
-                        </select>
+                        </select> -->
                     </div>
 
                     <div class="col-sm-12 mb-4">
@@ -101,7 +110,7 @@
                 <div class="row">
                     <div class="col-sm-12 p-4 mb-2">
                         <button type="button" name="add" id="add" class="btn btn-success"><i class="bi bi-plus-square"></i></button>
-                        <table id="examplecreditnoteItemAddRow" class="display" style="width:100%">
+                        <table id="exampleCreditNoteItemAddRow" class="display" style="width:100%">
                             <thead>
                                 <tr>
                                     <th></th>
@@ -131,7 +140,7 @@
                                 Subtotal:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency->currencysymbol }} {{ $totalnet }}
+                                {{ $customersid->currencysymbol }} {{ $totalnet }}
                                 <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
                             </div>
                         </div>
@@ -140,7 +149,7 @@
                                 VAT:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency->currencysymbol }} {{ $totalvat }}
+                                {{ $customersid->currencysymbol }} {{ $totalvat }}
                                 <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
                             </div>
                         </div>
@@ -149,7 +158,7 @@
                                 Total:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $currency->currencysymbol }} {{ $totalbrut }}
+                                {{ $customersid->currencysymbol }} {{ $totalbrut }}
                                 <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
                             </div>
                         </div>
@@ -159,7 +168,7 @@
                                 Subtotal:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $totalnet }} {{ $currency->currencysymbol }}
+                                {{ $totalnet }} {{ $customersid->currencysymbol }}
                                 <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
                             </div>
                         </div>
@@ -168,7 +177,7 @@
                                 VAT:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $totalvat }} {{ $currency->currencysymbol }}
+                                {{ $totalvat }} {{ $customersid->currencysymbol }}
                                 <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
                             </div>
                         </div>
@@ -177,7 +186,7 @@
                                 Total:
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                {{ $totalbrut }} {{ $currency->currencysymbol }}
+                                {{ $totalbrut }} {{ $customersid->currencysymbol }}
                                 <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
                             </div>
                         </div>
@@ -216,19 +225,27 @@
                         @if($customersid->currency_position == 'Before')
                         <div class="row">
                             <div class="col-sm-6 p-4 mb-2 text-end">
-                                <b>Amount: {{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                <b>Amount: {{ $customersid->customerCurrency->currencysymbol }} {{ $amount_due }}</b>
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                                <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                <b class="text-success">{{ $customersid->customerCurrency->currencysymbol }} {{ $amount_due }}</b>
                             </div>
                         </div>
                         @else           
                         <div class="row">
                             <div class="col-sm-6 p-4 mb-2 text-end">
-                                <b>Amount Due:</b>
+                                <b>Amount:</b>
                             </div>
                             <div class="col-sm-6 p-4 mb-2 text-start border-bottom"> 
-                                <b style="text-bg-primary"> {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                <b class="text-success"> {{ $amount_due }} {{ $customersid->customerCurrency->currencysymbol }}</b>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 p-4 mb-2 text-end">
+                                <b>Invoice Due Amount:</b>
+                            </div>
+                            <div class="col-sm-6 p-4 mb-2 text-start border-bottom"> 
+                                <b class="text-danger"> {{ $remainAmount }} {{ $customersid->customerCurrency->currencysymbol }}</b>
                             </div>
                         </div>
                         @endif
@@ -264,7 +281,7 @@
 
 <script type="text/javascript" >
 
-    $('#examplecreditnoteItemAddRow').DataTable({
+    $('#exampleCreditNoteItemAddRow').DataTable({
     layout: {
       topStart: {
           //buttons: ['copy', 'csv', 'excel', 'print']
@@ -275,6 +292,10 @@
     columnDefs: [{ width: '4%', targets: 0 }, { width: '10%', targets: 1 }, { width: '10%', targets: 2 }, { width: '8%', targets: 3 }, { width: '10%', targets: 4 }, { width: '10%', targets: 5 }, { width: '8%', targets: 6 }, { width: '8%', targets: 7 }, { width: '8%', targets: 8 }, { width: '6%', targets: 9 }, { width: '8%', targets: 10 }] //the width of an column (e.g. 0 is first one)
 
 });
+</script>
+
+<script>
+    const dueAmount = {{ $remainAmount }};
 </script>
 
 <script type="text/javascript"> 
@@ -370,14 +391,14 @@ $(document).ready(function(){
                     <input type="hidden" name="unit_id[]" class="form-control unit_id">
                     <input type="text" name="unitname[]" class="form-control unitname" readonly>
                 </th>
-                <th><input type="number" step="any" min="0" name="qty[]" class="form-control qty" required></th>
+                <th><input type="text" name="qty[]" class="form-control qty" readonly></th>
                 <th><input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required></th>
                 <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
                 <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
                 <th><input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly></th>
             </tr>
         `);
-        $('#examplecreditnoteItemAddRow tbody').append(newRow);
+        $('#exampleCreditNoteItemAddRow tbody').append(newRow);
 
         // Populate the new row select
         if (currentInvoiceItems.length > 0) {
@@ -396,17 +417,15 @@ $(document).ready(function(){
         calculateTotalBrutUpdated();*/
     });
 
-    // Populate item details dynamically
+    // When item is selected in any row
     $(document).on('change', '[name="item_id[]"]', function(e){
         var item_id1 = $(this).val(); // Selected ID
         var row = $(this).closest('tr'); // Find the current row
+        var invoiceId = $('#invoice_id').val(); // Get invoice id from hidden input or dropdown 
 
         // Perform AJAX call
         $.get('{{ url('itemid-dropdown') }}?item_id=' + item_id1, function(data) {
-            if (data.error) {
-                alert(data.error); // Show error if item is not found
-                return;
-            }
+            if (data.error) { alert(data.error); return; } // Show error if item is not found
 
             // Reset fields before updating
             row.find('[name="item_code[]"]').val('');
@@ -422,18 +441,30 @@ $(document).ready(function(){
             row.find('[name="unit_id[]"]').val(data.unit_id);
             row.find('[name="unitname[]"]').val(data.unitname); // Correctly set unit name
 
-            // Manually trigger calculations after updating fields
-            row.find('.price, .qty, .discount').trigger('input');
-
-            // ✅ set max discount based on price
+            // ✅ Set max discount based on price
             row.find('[name="discount[]"]').attr('max', data.price);
+            
+            // Get qty from invoice based on item selection
+            if (invoiceId && item_id1) {
+                $.get('{{ url('creditnote-invoice-item-qty') }}', { invoice_id: invoiceId, item_id: item_id1 })
+                .done(function(qtyData) {
+                    if (qtyData && qtyData.qty !== undefined) {
+                        row.find('[name="qty[]"]').val(qtyData.qty);
+                    } else {
+                        row.find('[name="qty[]"]').val(0);
+                    }
+                })
+                .fail(function () {
+                    console.error('Error fetching qty for item.');
+                });
+            }
 
         }).fail(function(xhr) {
             alert("Error: " + xhr.responseText); // Display error message
         });
     });
 
-    // Update subtotal, totalnet and totalbrut dynamically
+    // Update subtotal, totalnet and totalbrut dynamically when qty, discount or price change
     $(document).on('input change', '.price, .qty, .discount', function(){
         calculateTotals();
         // calculateSubtotals();
@@ -444,10 +475,10 @@ $(document).ready(function(){
 
     function calculateTotals(){
         let totalNet = 0, totalVAT = 0, totalBrut = 0;
-        $('#examplecreditnoteItemAddRow tr').each(function(){
+        $('#exampleCreditNoteItemAddRow tr').each(function(){
             const row = $(this);
             const price = parseFloat(row.find('.price').val()) || 0;
-            const qty = parseFloat(row.find('.qty').val()) || 0;
+            // const qty = parseFloat(row.find('.qty').val()) || 0;
             const discount = parseFloat(row.find('.discount').val()) || 0;
             const tax = parseFloat(row.find('.tax_id').val()) || 0;
 
@@ -459,27 +490,45 @@ $(document).ready(function(){
             row.find('.subtotalvat').val(subtotalVAT.toFixed(2));
             row.find('.subtotalbrut').val(subtotalBrut.toFixed(2));
 
-            totalNetUpdated = subtotal;
-            totalVATUpdated = subtotalVAT;
-            totalBrutUpdated = subtotalBrut;
-
-            totalNet = subtotal + totalnetDB;
-            totalVAT = subtotalVAT + totalvatDB;
-            totalBrut = subtotalBrut + totalbrutDB;
+            totalNet += subtotal;
+            totalVAT += subtotalVAT;
+            totalBrut += subtotalBrut;
         });
 
-        $('#totalnetupdated').val(totalNetUpdated.toFixed(2));
-        $('#totalvatupdated').val(totalVATUpdated.toFixed(2));
-        $('#totalbrutupdated').val(totalBrutUpdated.toFixed(2));
+        // Add existing totals from DB
+        const totalNetCreditNote = totalNet + totalnetDB;
+        const totalVATCreditNote = totalVAT + totalvatDB;
+        const totalBrutCreditNote = totalBrut + totalbrutDB;
 
-        $('#totalNetCreditNote').val(totalNet.toFixed(2));
-        $('#totalVATCreditNote').val(totalVAT.toFixed(2));
-        $('#totalBrutCreditNote').val(totalBrut.toFixed(2));
+        // ✅ Prevent credit note going beyond paid amount
+        if (totalBrutCreditNote > dueAmount) {
+            // alert("⚠️ Discount too high! The credit note total exceeds the paid amount."); // This block the page
+            $('#discountWarning').show();
+            
+            // Reset the last changed discount
+            const lastDiscountInput = $(':focus');
+            if (lastDiscountInput.hasClass('discount')) {
+                lastDiscountInput.val(0);
+            }
+
+            // Recalculate again safely
+            calculateTotals();
+            return;
+        }
+
+        // ✅ Update totals if valid
+        $('#totalnetupdated').val(totalNet.toFixed(2));
+        $('#totalvatupdated').val(totalVAT.toFixed(2));
+        $('#totalbrutupdated').val(totalBrut.toFixed(2));
+
+        $('#totalNetCreditNote').val(totalNetCreditNote.toFixed(2));
+        $('#totalVATCreditNote').val(totalVATCreditNote.toFixed(2));
+        $('#totalBrutCreditNote').val(totalBrutCreditNote.toFixed(2));
     }
 
     // Function to calculate subtotal for each row
     /*function calculateSubtotals() {
-        $('#examplecreditnoteItemAddRow tr').each(function() {
+        $('#exampleCreditNoteItemAddRow tr').each(function() {
             const row = $(this);
             const tax_id = parseFloat(row.find('.tax_id').val()) || 0;
             const price = parseFloat(row.find('.price').val()) || 0;
@@ -547,7 +596,7 @@ $(document).ready(function(){
     }*/
 
     // When typing discount no more than price value
-    $(document).on('input', '[name="discount[]"]', function() {
+    /*$(document).on('input', '[name="discount[]"]', function() {
         let row = $(this).closest('tr');
         let discount = parseFloat($(this).val()) || 0;
         let price = parseFloat(row.find('[name="price[]"]').val()) || 0;
@@ -556,7 +605,7 @@ $(document).ready(function(){
             discount = price;
             $(this).val(discount.toFixed(2)); // ✅ clamp to price
         }
-    });
+    });*/
     
 });
 </script>

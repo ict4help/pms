@@ -11,6 +11,10 @@
     <form enctype="multipart/form-data" method="POST" action="{{ route('creditnote.store') }}">
     @csrf
 
+    <div id="discountWarning" class="text-danger text-center fw-bold mt-2" style="display:none;">
+        ⚠️ Discount too high! Credit total exceeds the Invoice Due Amount. Check the Credit Notes status. Maybe they are Open and you should Close them (Apply to Invoice)
+    </div>
+
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>
             <div class="border p-2 align-items-start">
@@ -92,6 +96,13 @@
                                 <input type="text" id="totalbrutupdated" class="text-end text-white bg-success totalbrutupdated" readonly>
                             </div>
                         </div>
+
+                        <div class="row">
+                            <div class="col-sm-12 p-4 mb-2 text-end">
+                                <label>Invoice Due Amount:</label>
+                                <input type="text" id="dueAmountInvoice" class="text-end text-white bg-danger dueamountinvoice" readonly>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -132,15 +143,18 @@
 </script>
 
 <script>
+    let totalnetDB = 0;
+    let totalvatDB = 0;
+    let totalbrutDB = 0;
+    let dueAmount = 0;
+    let allowSave = true;
+</script>
+
+<script>
 $(document).ready(function () {
     let itemsCache = {}; // cache for invoice items
     let currentInvoiceItems = []; // store items for the selected invoice
     let i = 1;
-
-    // Laravel old values
-    let oldItems = @json(old('item_id', []));
-    let oldQty = @json(old('qty', []));
-    let oldDiscount = @json(old('discount', []));
 
     // When invoice is selected
     $('#invoiceID').on('change', function () {
@@ -157,6 +171,18 @@ $(document).ready(function () {
                 populateAllRows();
             });
         }
+
+        // === Load invoice due amount (remaining) ===
+        $.get("{{ url('/creditnote-invoiceselection-due') }}/" + invoiceId, function (data) {
+            $('#dueAmountInvoice').val(parseFloat(data.due_amount_invoice).toFixed(2));
+            dueAmount     = parseFloat(data.due_amount_invoice) || 0;
+            totalnetDB    = parseFloat(data.totalnet) || 0; // Fetch service fee from Controller
+            totalvatDB    = parseFloat(data.totalvat) || 0;
+            totalbrutDB   = parseFloat(data.totalbrut) || 0;
+
+            // Recalculate totals now that DB values are available
+            calculateTotals();
+        });
     });
 
     // Add new row
@@ -177,7 +203,7 @@ $(document).ready(function () {
                     <input type="hidden" name="unit_id[]" class="form-control unit_id">
                     <input type="text" name="unitname[]" class="form-control unitname" readonly>
                 </th>
-                <th><input type="number" step="any" min="0" name="qty[]" class="form-control qty" required></th>
+                <th><input type="text" name="qty[]" class="form-control qty" readonly></th>
                 <th><input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required></th>
                 <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
                 <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
@@ -201,33 +227,52 @@ $(document).ready(function () {
 
     // When item is selected in any row
     $(document).on('change', '[name="item_id[]"]', function(e){
-        let itemId = $(this).val();
-        let row = $(this).closest('tr');
-        $.get('{{ url('itemid-dropdown') }}?item_id=' + itemId, function(data){
-            if (data.error) { alert(data.error); return; }
+        var item_id1 = $(this).val(); // Selected ID
+        var row = $(this).closest('tr'); // Find the current row
+        var invoiceId = $('#invoiceID').val(); // Get invoice id from the invoice selection 
+
+        // Perform AJAX call
+        $.get('{{ url('itemid-dropdown') }}?item_id=' + item_id1, function(data) {
+            if (data.error) { alert(data.error); return; } // Show error if item is not found
 
             row.find('[name="item_code[]"]').val(data.item_code);
             row.find('[name="tax_id[]"]').val(data.tax_id);
             row.find('[name="price[]"]').val(data.price).trigger('input');
             row.find('[name="unit_id[]"]').val(data.unit_id);
             row.find('[name="unitname[]"]').val(data.unitname);
-        });
 
-        // ✅ set max discount based on price
-        row.find('[name="discount[]"]').attr('max', data.price);
+            // ✅ Set max discount based on price
+            row.find('[name="discount[]"]').attr('max', data.price);
+
+            // Get qty from invoice based on item selection
+            if (invoiceId && item_id1) {
+                $.get('{{ url('creditnote-invoice-item-qty') }}', { invoice_id: invoiceId, item_id: item_id1 })
+                .done(function(qtyData) {
+                    if (qtyData && qtyData.qty !== undefined) {
+                        row.find('[name="qty[]"]').val(qtyData.qty);
+                    } else {
+                        row.find('[name="qty[]"]').val(0);
+                    }
+                })
+                .fail(function () {
+                    console.error('Error fetching qty for item.');
+                });
+            }
+        }).fail(function(xhr) {
+            alert("Error: " + xhr.responseText); // Display error message
+        });       
     });
 
-    // Recalculate totals when qty, discount or price change
+    // Update subtotal, totalnet and totalbrut dynamically when qty, discount or price change
     $(document).on('input change', '.price, .qty, .discount', function(){
         calculateTotals();
     });
 
-    function calculateTotals(){
+    function calculateTotals() {
         let totalNet = 0, totalVAT = 0, totalBrut = 0;
+
         $('#exampleCreditNoteItemAddRow tr').each(function(){
             const row = $(this);
-            const price = parseFloat(row.find('.price').val()) || 0;
-            const qty = parseFloat(row.find('.qty').val()) || 0;
             const discount = parseFloat(row.find('.discount').val()) || 0;
             const tax = parseFloat(row.find('.tax_id').val()) || 0;
 
@@ -244,22 +289,41 @@ $(document).ready(function () {
             totalBrut += subtotalBrut;
         });
 
+        // ❗ Prevent exceeding remaining due amount
+        if (totalBrut > dueAmount) {
+            $('#discountWarning').show();
+            allowSave = false;   // ❌ Block saving
+        } else {
+            $('#discountWarning').hide();
+            allowSave = true;    // ✅ Allow saving
+        }
+
+        // Update UI totals
         $('#totalnetupdated').val(totalNet.toFixed(2));
         $('#totalvatupdated').val(totalVAT.toFixed(2));
         $('#totalbrutupdated').val(totalBrut.toFixed(2));
     }
 
-    // Populate all item-selects in table and restore old values
+    // Function to populate items into all existing rows
     function populateAllRows() {
-        $('#exampleCreditNoteItemAddRow tbody tr').each(function(index){
-            let $select = $(this).find('.item-select');
-            let oldValue = oldItems[index] ?? null;
+        $('.item-select').each(function () {
+            let $select = $(this);
+            let currentVal = $select.data('selected') || $select.val();
 
-            populateItems($select, oldValue);
+            $select.empty().append('<option value="" disabled>Select...</option>');
 
-            // Restore qty & discount if old values exist
-            $(this).find('[name="qty[]"]').val(oldQty[index] ?? 0);
-            $(this).find('[name="discount[]"]').val(oldDiscount[index] ?? 0);
+            currentInvoiceItems.forEach(function (item) {
+                $select.append(
+                    '<option value="' + item.item_id + '">' + item.item_name + '</option>'
+                );
+            });
+
+            // restore old selection if available
+            if (currentVal && currentInvoiceItems.some(x => x.item_id == currentVal)) {
+                $select.val(currentVal);
+            } else {
+                $select.val('');
+            }
         });
     }
 
@@ -275,25 +339,16 @@ $(document).ready(function () {
 
         if (!currentVal) $select.val(""); // show placeholder
     }
+});
 
-    // Initial population if old invoice was selected
-    if ($('#invoiceID').val()) {
-        $('#invoiceID').trigger('change');
+// ❗ BLOCK SAVE if totalBrut exceeds dueAmount
+$('form').on('submit', function (e) {
+    if (!allowSave) {
+        e.preventDefault();
+        alert("Total Credit Note amount cannot exceed remaining Due Amount!");
+        return false;
     }
-
-    // When typing discount no more than price value
-    $(document).on('input', '[name="discount[]"]', function() {
-        let row = $(this).closest('tr');
-        let discount = parseFloat($(this).val()) || 0;
-        let price = parseFloat(row.find('[name="price[]"]').val()) || 0;
-
-        if (discount > price) {
-            discount = price;
-            $(this).val(discount.toFixed(2)); // ✅ clamp to price
-        }
-    });
 });
 </script>
-
 
 @endsection

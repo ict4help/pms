@@ -40,7 +40,7 @@
                 <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
             </th>
             <th>
-                <input type="number" step="any" min="0" name="qty[]" id="qtyItem" class="form-control qty" aria-label="qtyItem" required>
+                <input type="text" name="qty[]" class="form-control qty" readonly>
             </th>
             <th>
                 <input type="number" step="any" min="0" value="0" name="discount[]" id="discountItem" class="form-control discount" aria-label="discountItem" required>

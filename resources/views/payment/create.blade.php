@@ -14,12 +14,17 @@
     <div class="text-start mb-2">
         <div class="row">
 
-            <div class="col-sm-12 mb-4">
+            <div class="col-sm-6 mb-4">
                 <label class="input-group mb-2" for="invoiceID">{{ __('Invoice') }}</label>
                 <select class="form-select" name="invoice_id" id="invoiceID" aria-label="invoiceID" required>
                     <option value="" disabled selected>{{ __('Select...') }}</option>
                     @foreach($invoices as $invoice) <option value="{{ $invoice->id }}">{{ $invoice->invoice_number }}</option>@endforeach
                 </select>
+            </div>
+
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-2" for="paymentDue">{{ __('Payment Due') }}</label>
+                <input type="text" id="paymentDue" class="form-control text-danger" aria-label="paymentDue" readonly>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -61,3 +66,43 @@
     </div>
 @endif
 @stop
+
+@section('javascripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const invoiceSelect = document.getElementById('invoiceID');
+    const paymentDueInput = document.getElementById('paymentDue');
+    const paymentAmountInput = document.getElementById('paymentAmount');
+
+    // Create a URL template using route(...)
+    const baseUrl = "{{ route('payment.invoiceDue', ['id' => 'INVOICE_ID']) }}";
+
+    invoiceSelect.addEventListener('change', function() {
+        const invoiceId = this.value;
+        if (!invoiceId) return;
+
+        // Replace placeholder with actual ID
+        const url = baseUrl.replace('INVOICE_ID', invoiceId);
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                paymentDueInput.value = data.due.toFixed(2);
+                paymentAmountInput.value = "";
+                // paymentAmountInput.max = data.due; ➡️ This makes typing 1.11 impossible, because 1.11 > 1.1099999999999999
+                paymentAmountInput.max = Number(data.due).toFixed(2); // CLEAN max, not float-expanded, we change to number
+            });
+    });
+
+    paymentAmountInput.addEventListener('input', function() {
+        const maxDue = parseFloat(paymentDueInput.value || 0);
+        const val = parseFloat(this.value);
+        if (val > maxDue) {
+            // this.value = maxDue;
+            // DO NOT auto-correct instantly — just cap softly
+            this.value = maxDue.toFixed(9);
+        }
+    });
+});
+</script>
+@endsection

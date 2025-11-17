@@ -1,20 +1,22 @@
-<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="{{ asset('public') }}/favicon.ico" type="image/x-icon">
 
 <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
 
 <!-- Use version 5.2 because with v5.3 the table header row doesn't get (text-bg-secondary) -->
-<link rel="stylesheet" href="{{ url('public/quickadmin/bootstrap-5.2.3-dist/css') }}/bootstrap.min.css"/>
+<link rel="stylesheet" href="{{ asset('public/quickadmin/bootstrap-5.2.3-dist/css') }}/bootstrap.min.css"/>
 <!-- https://icons.getbootstrap.com/ -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
 
-<link rel="stylesheet" href="{{ url('public/quickadmin/css') }}/bootstrap-datepicker-1.8.0.css"/>
-<link rel="stylesheet" href="{{ url('public/quickadmin/fullcalendar') }}/fullcalendar.css"/>
+<link rel="stylesheet" href="{{ asset('public/quickadmin/css') }}/bootstrap-datepicker-1.8.0.css"/>
+<link rel="stylesheet" href="{{ asset('public/quickadmin/fullcalendar') }}/fullcalendar.css"/>
 
-<link rel="stylesheet" href="{{ url('public/quickadmin/css/reports') }}/2.9.2-semantic.min.css"/>
-<link rel="stylesheet" href="{{ url('public/quickadmin/css/reports') }}/2.0.8-css-dataTables.semanticui.css"/>
-<link rel="stylesheet" href="{{ url('public/quickadmin/css/reports') }}/3.0.2-css-buttons.semanticui.css"/>
+<link rel="stylesheet" href="{{ asset('public/quickadmin/css/reports') }}/2.9.2-semantic.min.css"/>
+<link rel="stylesheet" href="{{ asset('public/quickadmin/css/reports') }}/2.0.8-css-dataTables.semanticui.css"/>
+<link rel="stylesheet" href="{{ asset('public/quickadmin/css/reports') }}/3.0.2-css-buttons.semanticui.css"/>
 
 <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.bootstrap5.css"/>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 
 <style type="text/css">
 

@@ -121,22 +121,5 @@
             });
     });
 
-    // When typing in the credit amount input
-    /*$(document).on('input', '#amount_credit', function () {
-        let amountCredit = parseFloat($(this).val()) || 0;  
-        let amountDue = parseFloat($('#amount_due').val()) || 0;
-
-        // ✅ Set max value for amount_credit input dynamically
-        if (amountCredit > amountDue) {
-            amountCredit = amountDue;
-            $(this).val(amountCredit.toFixed(2)); // clamp the value
-        }
-
-        // remain = invoiceAmount - amountCredit (so it decreases as you apply credit)
-        let remain = amountDue - amountCredit;  
-
-        $('#remain_amount').val(remain.toFixed(2));
-    });*/
-
 </script>
 @endsection

@@ -54,7 +54,6 @@
                 <select class="form-select" name="related_app_content" id="relatedAppContent" aria-label="relatedAppContent" required="true">
                     <option value="">{{ __('Select an option...') }}</option>
                 </select>
-                <!-- <input type="text" name="related_app_content" id="relatedAppContent" class="form-control" aria-label="relatedAppContent" required> -->
             </div>
 
             <div class="col-sm-6 col-md-3 mb-4">

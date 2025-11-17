@@ -25,13 +25,13 @@
                     <th>{{ __('Email') }}</th>
                     <th>{{ __('Country') }}</th>
                     <th>{{ __('City') }}</th>
+                    <th>{{ __('Status') }}</th>
                     <!-- <th>{{ __('ZIP') }}</th>
                     <th>{{ __('County/Area') }}</th>
                     <th>{{ __('Address') }}</th>
                     <th>{{ __('Bank Name') }}</th>
                     <th>{{ __('Bank Account') }}</th>
-                    <th>{{ __('Website') }}</th>
-                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Website') }}</th>                    
                     <th>{{ __('Billing Country') }}</th>
                     <th>{{ __('Billing County/Area') }}</th>
                     <th>{{ __('Billing Address') }}</th>
@@ -59,16 +59,15 @@
                             <td>{{ $customer->cifnr }}</td>
                             <td>{{ $customer->phonenumber }}</td>
                             <td>{{ $customer->email }}</td>
-                            <!-- <td>{{ $customer->country_id }}</td> -->
                             <td>{!! $customer->countryName['countrycodeshort'] ?? ''!!}</td>
                             <td>{{ $customer->city }}</td>
+                            <td>{{ $customer->status }}</td>
                             <!-- <td>{{ $customer->zip }}</td>
                             <td>{{ $customer->county }}</td>
                             <td>{{ $customer->address }}</td>
                             <td>{{ $customer->bank_name }}</td>
                             <td>{{ $customer->bank_account }}</td>
-                            <td>{{ $customer->website }}</td>
-                            <td>{{ $customer->status }}</td>
+                            <td>{{ $customer->website }}</td>                            
                             <td>{{ $customer->billing_country }}</td>
                             <td>{{ $customer->billing_county }}</td>                            
                             <td>{{ $customer->billing_address }}</td>

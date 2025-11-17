@@ -2,7 +2,7 @@
 
 <div class="row">
     <div class="col-sm-12 col-md-6">
-        <div class="shadow rounded p-4 mb-4 bg-success" style="border-top: 20px solid darkolivegreen;">
+        <div class="shadow rounded p-4 mb-4" style="border-top: 20px solid darkolivegreen;">
             <form method="GET" action="{{ route($projects['route']) }}">
                 <input type="hidden" name="selection" value="Active">
                 <input type="submit" class="btn bg-white text-success" value="Active">
@@ -16,7 +16,7 @@
     </div>
 
     <div class="col-sm-12 col-md-6">
-        <div class="shadow rounded p-4 mb-4 bg-warning" style="border-top: 20px solid darkolivegreen;">
+        <div class="shadow rounded p-4 mb-4" style="border-top: 20px solid darkolivegreen;">
             <form method="GET" action="{{ route($projects['route']) }}">
                 <input type="hidden" name="selection" value="Inactive">
                 <input type="submit" class="btn bg-white text-warning" value="Inactive">

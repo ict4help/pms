@@ -44,6 +44,8 @@ use App\Models\General;
 use App\Models\CronTask;
 use App\Models\EmailLog;
 use App\Models\AppModule;
+use App\Models\Project;
+use App\Models\InvoiceItem;
 
 /*Route::get('/', function () {
     return view('mainpage');
@@ -266,8 +268,16 @@ Route::middleware('auth')->group(function () {
     //Project
     Route::resource('project', 'App\Http\Controllers\ProjectsController');
     Route::get('/projectSelection', [ProjectsController::class, 'indexSelection'])->name('project.indexSelection');
-    Route::post('/changeprojectStatus{id}', [ProjectsController::class, 'changeprojectStatus'])->name('project.changeprojectStatus');
+    Route::post('/changeprojectStatus{id}', [ProjectsController::class, 'changeProjectStatus'])->name('project.changeprojectStatus');
     Route::post('project_mass_destroy', [ProjectsController::class, 'massDestroy'])->name('project.mass_destroy');
+    Route::get('customer-dropdown', function(Request $request){
+        $customerid = $request::input('customer_id');
+        $customertable = Project::where('customer_id', $customerid)->where('status', 'Active')->orderBy('name', 'asc')->get();
+        //$item1 = App\Models\Application::where('id', $relatedapp)->where('status', 'Enabled')->orderBy('id', 'asc')->get();
+        // $item1 = DB::table($apptable)->get();
+        //dd($item1);
+        return Response::json($customertable);
+    });
 
     //Invoice
     Route::resource('invoice', 'App\Http\Controllers\InvoicesController');
@@ -454,12 +464,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/creditnote/{id}/showModal', [CreditNotesController::class, 'showModal'])->name('creditnote.showModal');
     // For applying the credit note to the invoice
     Route::post('/creditnote/apply-invoice', [CreditNotesController::class, 'applyInvoice'])->name('creditnote.applyInvoice');
+    Route::get('/creditnote-invoice-item-qty', [CreditNotesController::class, 'getInvoiceItemQty'])->name('creditnote.itemqty');
+    Route::get('/creditnote-invoice-due/{id}', [CreditNotesController::class, 'getCreditNoteInvoiceDue'])->name('creditnote.invoiceDue');
+    Route::get('/creditnote-invoiceselection-due/{id}', [CreditNotesController::class, 'getCreditNoteInvoiceSelectionDue'])->name('creditnote.invoiceSelectionDue');
 
     //CreditNoteItem
     Route::resource('creditnoteitem', 'App\Http\Controllers\CreditNoteItemsController');
 
     //Payment
     Route::resource('payment', 'App\Http\Controllers\PaymentsController');
+    Route::get('/payment-invoice-due/{id}', [PaymentsController::class, 'getInvoiceDue'])->name('payment.invoiceDue');
 
 });
 

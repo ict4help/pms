@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Models\Item;
 use App\Models\Unit;
 use App\Models\Currency;
+use App\Models\Payment;
 use DB;
 use Auth;
 
@@ -45,7 +46,9 @@ class CreditNotesController extends Controller
         //
         $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
 
-        return view('creditnote.create', compact('invoices'));
+        $remainAmount = 0; // We setup 0 since the invoice is not yet selected to check the remained amount.
+
+        return view('creditnote.create', compact('invoices', 'remainAmount'));
     }
 
     /**
@@ -151,13 +154,10 @@ class CreditNotesController extends Controller
         $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $currencies = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
-        // $currencies = $creditnote->creditnoteInvoice->invoiceCustomer->customerCurrency->currencysymbol;
-        $currency = Currency::findOrFail($currencies);
         $amount_due = $totalbrut - $creditnote->paid;
         // dd($customer1);
 
-        return view('creditnote.show', compact('creditnote', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+        return view('creditnote.show', compact('creditnote', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due'));
     }
 
     /**
@@ -167,6 +167,15 @@ class CreditNotesController extends Controller
     {
         //
         $creditnote = CreditNote::findOrFail($id);
+
+        // We get the paid amount to stop adding more discount when the credit note total (totalBrut) exceeds the paid amount from the related Invoice model (to avoid a negative credit situation).
+        $invoice = Invoice::find($creditnote->invoice_id);
+        $invoicetotal = InvoiceItem::where('invoice_id', $invoice->id)->sum('totalbrut');
+        $invoiceRemainAmmount = $invoicetotal - $invoice->paid;
+        $remainAmount = $invoiceRemainAmmount ? $invoiceRemainAmmount : 0;
+
+        // dd($paidAmount);
+
         if ($creditnote->status == 'Closed') {
             return redirect()->back()->with('erroroops', 'Cannot be edited as long as the status is Closed!');
         }
@@ -174,18 +183,15 @@ class CreditNotesController extends Controller
         $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->get();
         $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
         $customer1 = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
-        $customersid = Customer::findOrFail($customer1);        
+        $customersid = Customer::findOrFail($customer1);
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
         $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $currencies = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
-        // $currencies = $creditnote->creditnoteInvoice->invoiceCustomer->customerCurrency->currencysymbol;
-        $currency = Currency::findOrFail($currencies);
         $amount_due = $totalbrut - $creditnote->paid;
         // dd($customer1);
 
-        return view('creditnote.edit', compact('creditnote', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'currency', 'amount_due'));
+        return view('creditnote.edit', compact('creditnote', 'remainAmount', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due'));
     }
 
     /**
@@ -238,9 +244,9 @@ class CreditNotesController extends Controller
                     'price' => $price[$key],
                     'qty' => $qty[$key],
                     'discount' => $discount[$key],
-                    'totalnet' => (($price[$key] * $qty[$key]) - $discount[$key]),
-                    'totalbrut' => (($price[$key] * $qty[$key]) - $discount[$key]) + ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
-                    'totalvat' => ((($price[$key] * $qty[$key]) - $discount[$key]) * ($tax_id[$key]/100)),
+                    'totalnet' => $discount[$key],
+                    'totalbrut' => $discount[$key] + (($discount[$key]) * ($tax_id[$key]/100)),
+                    'totalvat' => (($discount[$key]) * ($tax_id[$key]/100)),
                     'created_by' => Auth::user()->id,
                     'updated_by' => Auth::user()->id,
                 ]);
@@ -260,18 +266,23 @@ class CreditNotesController extends Controller
         $creditnote = CreditNote::findOrFail($id);
         $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->get();
         $creditnoteitemstotal = CreditNoteItem::where('creditnote_id', $id)->sum('totalbrut');
+        $creditnotestatus = $creditnote->status;
         // dd($creditnoteitemstotal);
 
-        if (!$creditnote->created_by == Auth::user()->id OR Auth::user()->role_id != '1') {
-            return redirect()->back()->with('erroroops', __('Delete record is not allowed if is not created by you!'));
-        }else{  
-
+        if ($creditnote->created_by != Auth::user()->id) {
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }else{
             // We decrement/update the paid value from Invoice if we delete the Credit Note
             $invoices = Invoice::where('id', $creditnote->invoice_id)->get();
             foreach ($invoices as $invoice) {
                 $invoice = Invoice::findOrFail($invoice->id);
-                $invoice->decrement('paid', $creditnoteitemstotal);
-                // $invoice->paid -= $invoice->id; // Works too
+                if ($creditnotestatus == 'Open') {
+                    // code...
+                }
+                else{
+                    $invoice->decrement('paid', $creditnoteitemstotal);
+                    // $invoice->paid -= $invoice->id; // Works too
+                }
             }
             
             // We delete the Credit Note Items            
@@ -283,6 +294,20 @@ class CreditNotesController extends Controller
 
             $creditnote->delete();
             // DB::statement("ALTER TABLE creditnotes AUTO_INCREMENT = 1");
+
+            // Update invoice "status" field
+            $invoice = Invoice::findOrFail($creditnote->invoice_id); 
+            $invoiceid = $invoice->id;
+            $invoiceTotal = InvoiceItem::where('invoice_id', $invoiceid)->sum('totalbrut');
+            $paymentTotal = Invoice::where('id', $invoiceid)->value('paid');
+            $dueAmount = $invoiceTotal - $paymentTotal;
+            if ($dueAmount == 0) {
+                $invoice->status = 'Paid';
+                $invoice->save();
+            }else{
+                $invoice->status = 'Unpaid';
+                $invoice->save();
+            }
 
             // return redirect()->route('creditnote.index')->with('success', __('Deleted Successfully'));
             return redirect()->back()->with('success', __('Deleted Successfully'));          
@@ -357,15 +382,23 @@ class CreditNotesController extends Controller
         $invoice = Invoice::with('invoiceItems')->findOrFail(Request::get('invoice_id'));
         $invoiceAmount = $invoice->invoiceItems->sum('totalbrut');
 
-        // dd($invoiceAmount);
-
         // Update invoice "paid" field
         $creditAmount = Request::get('amountcredit');
         $invoicepaid = Request::get('paid');
         if ($creditAmount) {
             $invoice->paid = $invoicepaid + $creditAmount;
             $invoice->save();
-        }else{}                
+        }else{}
+
+        // Update invoice "status" field
+        $invoiceid = $invoice->id;
+        $invoiceTotal = InvoiceItem::where('invoice_id', $invoiceid)->sum('totalbrut');
+        $paymentTotal = Invoice::where('id', $invoiceid)->value('paid');
+        $dueAmount = $invoiceTotal - $paymentTotal;
+        if ($dueAmount == 0) {
+            $invoice->status = 'Paid';
+            $invoice->save();
+        }else{}
 
         // Update credit note status and paid
         $creditnote = CreditNote::findOrFail(Request::get('creditnote_id'));
@@ -407,6 +440,80 @@ class CreditNotesController extends Controller
 
         // return $pdf->download("$creditnote->creditnote_number.pdf");
         return $pdf->stream("$creditnote->creditnote_number.pdf");
+    }
+
+        public function getInvoiceItemQty(Request $request)
+    {
+        $invoiceId = Request::get('invoice_id');
+        $itemId = Request::get('item_id');
+
+        $invoiceItem = InvoiceItem::where('invoice_id', $invoiceId)
+            ->where('item_id', $itemId)
+            ->first();
+
+        if (!$invoiceItem) {
+            return response()->json(['qty' => 0]);
+        }
+
+        return response()->json(['qty' => $invoiceItem->qty]);
+    }
+
+    // We get the invoice data for Edit page
+    public function getCreditNoteInvoiceDue($id)
+    {
+        // Total invoice amount = sum of invoiceitems totalbrut
+        $total = InvoiceItem::where('invoice_id', $id)->sum('totalbrut');
+            
+        // Total paid so far
+        $paid = Payment::where('invoice_id', $id)->sum('payamount');
+
+        $due = $total - $paid;
+
+        return response()->json([
+            'total' => $total,
+            'paid' => $paid,
+            'due' => $due,
+        ]);
+    }
+
+    // We get the invoice data for Create page - is based on the invoice selection
+    public function getCreditNoteInvoiceSelectionDue($invoiceId)
+    {
+        // 1. Get invoice totals
+        $invoice = Invoice::findOrFail($invoiceId);
+
+        // 2. Sum ALL already made for that invoice
+        $invoiceTotal = InvoiceItem::where('invoice_id', $invoice->id)->sum('totalbrut');
+        $creditNotesTotal = CreditNoteItem::whereHas('creditnoteItemCreditNoteID', function ($q) use ($invoiceId) {
+                $q->where('invoice_id', $invoiceId);
+            })
+            ->sum('totalbrut'); // TOTAL brut applied as credit
+        $creditNotesTotalNet = CreditNoteItem::whereHas('creditnoteItemCreditNoteID', function ($q) use ($invoiceId) {
+                $q->where('invoice_id', $invoiceId);
+            })
+            ->sum('totalnet'); // TOTAL net applied as credit
+        $creditNotesTotalVat = CreditNoteItem::whereHas('creditnoteItemCreditNoteID', function ($q) use ($invoiceId) {
+                $q->where('invoice_id', $invoiceId);
+            })
+            ->sum('totalvat'); // TOTAL vat applied as credit
+
+        $paymentTotal = Payment::where('invoice_id', $invoice->id)->sum('payamount');
+
+        // 3. Compute remaining
+        $dueAmount = $invoiceTotal - $creditNotesTotal - $paymentTotal;
+
+        $totalnet = $creditNotesTotalNet;;
+        $totalbrut = $creditNotesTotal;
+        $totalbrut = $creditNotesTotalVat;
+
+        return response()->json([            
+            'invoice_total'      => $invoiceTotal,
+            'credits_total'      => $creditNotesTotal,
+            'due_amount_invoice' => $dueAmount,
+            'totalnet' => $totalnet,
+            'totalbrut' => $totalbrut,
+            'totalbrut' => $totalbrut
+        ]);
     }
 
 }

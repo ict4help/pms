@@ -105,7 +105,6 @@ class ToDosController extends Controller
     public function changeToDoStatus(Request $request, $id)
     {
         $request = ToDo::findOrFail($id);
-        $todos = ToDo::orderBy('id', 'asc')->get();
         $request->status = Request::get('status');
         //dd($request->status);
 

@@ -35,8 +35,8 @@
     @endif
     <div class="CreditNote-container">
         <div class="top"><h2>CreditNote</h2></div>
-        @if ($showcustomerterm == 'YES')
-        <div class="toptext">{{ $customers->term }}</div><br><hr>
+        @if ($showCreditNotenote == 'YES')
+        <div class="toptext">{{ $creditnote->note }}</div><br><hr>
         @else
         @endif
         <table class="details-table">
@@ -155,8 +155,8 @@
     </div>
     
     <div class="footer">
-        @if ($showCreditNotenote == 'YES')
-        CreditNote Notes:<p>{{ $creditnote->note }}</p><hr>
+        @if ($showcustomerterm == 'YES')
+        Customer Notes:<p>{{ $customers->term }}</p><hr>
         @else
         @endif
         @if ($showcompanynote == 'YES')

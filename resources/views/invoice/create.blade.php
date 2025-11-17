@@ -40,11 +40,14 @@
                         </select>
                     </div>
 
-                    <div class="col-sm-12 mb-4">
+                    <div class="col-sm-12 mb-4" id="projectContentDiv">
                         <label class="input-group mb-1" for="projectId">{{ __('Project') }}</label>
-                        <select class="form-select" name="project_id" id="projectId" aria-label="projectId" required="true">
+                        <!-- <select class="form-select" name="project_id" id="projectId" aria-label="projectId" required="true">
                             <option value="" disabled selected>{{ __('Select...') }}</option>
                             @foreach($projects as $project) <option value="{{ $project->id }}">{{ $project->name }}</option>@endforeach
+                        </select> -->
+                        <select class="form-select" name="project_id" id="projectId" aria-label="projectId" required="true">
+                            <option value="">{{ __('Select an option...') }}</option>
                         </select>
                     </div>
 
@@ -87,19 +90,19 @@
 
                     <div class="col-sm-6 mb-4">
                         <label class="input-group mb-1" for="statusInvoice">{{ __('Status') }}</label>
-                        <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required="true">
-                            <!-- <option value="" disabled selected>{{ __('Select an option...') }}</option> -->
+                        <input type="text" name="status" value="Unpaid" id="statusInvoice" class="form-control" aria-label="statusInvoice" readonly>
+                        <!-- <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required="true">
                             <option value="Draft">{{ __('Draft') }}</option>
                             <option value="Overdue">{{ __('Overdue') }}</option>
                             <option value="Unpaid">{{ __('Unpaid') }}</option>
                             <option value="Paid">{{ __('Paid') }}</option>
                             <option value="Cancelled">{{ __('Cancelled') }}</option>
-                        </select>
+                        </select> -->
                     </div>
 
                     <div class="col-sm-6 mb-4">
                         <label class="input-group mb-1" for="paidInvoice">{{ __('Paid Amount') }}</label>
-                        <input type="number" step="any" name="paid" value="0" id="paidInvoice" class="form-control" aria-label="paidInvoice" required>
+                        <input type="number" step="any" name="paid" value="0" id="paidInvoice" class="form-control" aria-label="paidInvoice" readonly>
                     </div>
 
                     <div class="col-sm-12 mb-4">
@@ -354,6 +357,33 @@ $(document).ready(function() {
     }
 });
 
+</script>
+
+<script>
+    window.onload = function() {
+        $("#projectContentDiv").show();
+
+        $('#customerId').on('change', function(e) {
+            $("#projectContentDiv").show();
+            var customer_id1 = e.target.value;
+
+            // Ajax call
+            $.get('{{url('customer-dropdown')}}?customer_id=' + customer_id1, function(data) {
+
+                // Clear the existing options
+                $('#projectId').empty();
+                $('#projectId').append('<option value="">Please choose one</option>'); // Default option
+
+                // Loop through data and append options
+                $.each(data, function(create, pathObj) {
+                    //var optionText = pathObj.name || pathObj.title || pathObj.invoice_number || pathObj.invoice_item; // Use name if available, otherwise fallback to title
+                    // var firstColumnValue = Object.values(pathObj)[1]; // Get the value of the first property
+                    //var optionText = pathObj.firstColumn || 'Fallback Value'; //firstColumn
+                    $('#projectId').append('<option value="' + pathObj.id + '">' + pathObj.name + '</option>');
+                });
+            });
+        });
+    };
 </script>
 
 @stop

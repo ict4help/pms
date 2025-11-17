@@ -182,4 +182,15 @@ class ProjectsController extends Controller
             return redirect()->route('project.index')->with('success', __('Deleted Successfully'));
         }        
     }
+
+    public function changeProjectStatus(Request $request, $id)
+    {
+        $request = Project::findOrFail($id);
+        $request->status = Request::get('status');
+        //dd($request->status);
+
+        $request->save();
+
+        return redirect()->back()->with('success', 'The record was saved!');
+    }
 }

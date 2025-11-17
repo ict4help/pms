@@ -43,7 +43,7 @@
 
           <div class="mb-3">
             <label>Remain Amount:</label>
-            <input type="text" id="remain_amount" class="form-control" readonly>
+            <input type="text" id="remain_amount" value="remainamount" class="form-control" readonly>
           </div>
         </form>
       </div>

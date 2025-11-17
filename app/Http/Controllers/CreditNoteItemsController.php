@@ -76,5 +76,11 @@ class CreditNoteItemsController extends Controller
     public function destroy(string $id)
     {
         //
+        $creditnoteitem = CreditNoteItem::findOrFail($id);
+        $creditnoteid = CreditNote::where('id', $creditnoteitem->creditnote_id)->value('id');
+
+        $creditnoteitem->delete();
+
+        return redirect()->route('creditnote.edit', [$creditnoteid])->with('success', __('Deleted Successfully'));
     }
 }

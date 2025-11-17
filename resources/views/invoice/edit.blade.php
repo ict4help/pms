@@ -54,15 +54,10 @@
                             </select>
                         </div>
 
-                        <div class="col-sm-12 mb-4">
-                            <label class="input-group mb-1" for="projectID">{{ __('Project') }}</label>
-                            <select class="form-select" name="project_id" id="projectID" aria-label="projectID" required>
-                                @foreach($projects as $project)
-                                    <option value="{{ $project->id }}"
-                                        @if($project->id == $invoice->invoiceProject['id']) selected @endif>
-                                        {{ $project->name }}
-                                    </option>
-                                @endforeach
+                        <div class="col-sm-12 mb-4" id="projectContentDiv">
+                            <label class="input-group mb-1" for="projectId">{{ __('Project') }}</label>
+                            <select class="form-select" name="project_id" id="projectId" aria-label="projectId" required="true">
+                                <option value="{{ $invoice->project_id }}">{{ $projectName }}</option>
                             </select>
                         </div>
 
@@ -121,9 +116,10 @@
 
                         <div class="col-sm-6 mb-4">
                             <label class="input-group mb-1" for="statusInvoice">{{ __('Status') }}</label>
+                            <!-- <input type="text" name="status" value="Unpaid" id="statusInvoice" class="form-control" aria-label="statusInvoice" readonly> -->
                             <select class="form-select" name="status" id="statusInvoice" aria-label="statusInvoice" required>
                                 @php
-                                    $status1 = ['Draft', 'Overdue', 'Unpaid', 'Paid', 'Cancelled'];
+                                    $status1 = ['Draft', 'Overdue', 'Unpaid', 'Cancelled'];
                                 @endphp
                                 @foreach ($status1 as $status)
                                     <option value="{{ $status }}" {{ $invoice->status === $status ? 'selected' : '' }}>
@@ -215,7 +211,7 @@
                                     Subtotal:
                                 </div>
                                 <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                    {{ $currency->currencysymbol }} {{ $totalnet }}
+                                    {{ $customersid->currencysymbol }} {{ $totalnet }}
                                     <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
                                 </div>
                             </div>
@@ -224,7 +220,7 @@
                                     VAT:
                                 </div>
                                 <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                    {{ $currency->currencysymbol }} {{ $totalvat }}
+                                    {{ $customersid->currencysymbol }} {{ $totalvat }}
                                     <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
                                 </div>
                             </div>
@@ -233,7 +229,7 @@
                                     Total:
                                 </div>
                                 <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                    {{ $currency->currencysymbol }} {{ $totalbrut }}
+                                    {{ $customersid->currencysymbol }} {{ $totalbrut }}
                                     <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
                                 </div>
                             </div>
@@ -243,7 +239,7 @@
                                     Subtotal:
                                 </div>
                                 <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                    {{ $totalnet }} {{ $currency->currencysymbol }}
+                                    {{ $totalnet }} {{ $customersid->currencysymbol }}
                                     <input type="text" id="totalnetDB" value="{{ $totalnet }}" class="text-end totalnetDB" hidden>
                                 </div>
                             </div>
@@ -252,7 +248,7 @@
                                     VAT:
                                 </div>
                                 <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                    {{ $totalvat }} {{ $currency->currencysymbol }}
+                                    {{ $totalvat }} {{ $customersid->currencysymbol }}
                                     <input type="text" id="totalvatDB" value="{{ $totalvat }}" class="text-end totalvatDB" hidden>
                                 </div>
                             </div>
@@ -261,7 +257,7 @@
                                     Total:
                                 </div>
                                 <div class="col-sm-6 p-4 mb-2 text-start border-bottom">
-                                    {{ $totalbrut }} {{ $currency->currencysymbol }}
+                                    {{ $totalbrut }} {{ $customersid->currencysymbol }}
                                     <input type="text" id="totalbrutDB" value="{{ $totalbrut }}" class="text-end totalbrutDB" hidden>
                                 </div>
                             </div>
@@ -304,15 +300,15 @@
                                 </div>
                                 @if($amount_due > 0)
                                 <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
-                                    <b>You own money ={{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                    <b>You own money ={{ $customersid->currencysymbol }} {{ $amount_due }}</b>
                                 </div>
                                 @elseif($amount_due == 0)
                                 <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
-                                    <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                    <b style="text-bg-primary">{{ $customersid->currencysymbol }} {{ $amount_due }}</b>
                                 </div>
                                 @else
                                 <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                                    <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                                    <b style="text-bg-primary">{{ $customersid->currencysymbol }} {{ $amount_due }}</b>
                                 </div>
                                 @endif
                             </div>
@@ -323,15 +319,15 @@
                                 </div>
                                 @if($amount_due > 0)
                                 <div class="col-sm-6 p-4 mb-2 text-start text-warning border-bottom">                        
-                                    <b>You own money = {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                    <b>You own money = {{ $amount_due }} {{ $customersid->currencysymbol }}</b>
                                 </div>
                                 @elseif($amount_due == 0)
                                 <div class="col-sm-6 p-4 mb-2 text-start text-success border-bottom"> 
-                                    <b style="text-bg-primary">{{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                    <b style="text-bg-primary">{{ $amount_due }} {{ $customersid->currencysymbol }}</b>
                                 </div>
                                 @else
                                 <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                                    <b style="text-bg-primary"> {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                                    <b style="text-bg-primary"> {{ $amount_due }} {{ $customersid->currencysymbol }}</b>
                                 </div>
                                 @endif
                             </div>
@@ -346,8 +342,8 @@
     <div class="col-sm-12 col-md-12 col-lg-12 col-xlg-12 text-center">Item Details<hr>
         <div class="border p-2 align-items-start mb-2">
             <div class="row">
-                <div class="col-sm-12 p-4 mb-2">                    
-                    @include('invoice.invoiceitem')                    
+                <div class="col-sm-12 p-4 mb-2">
+                    @include('invoice.invoiceitem')
                 </div>
             </div>
         </div>
@@ -555,5 +551,42 @@ $(document).ready(function(){
     
 });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    function loadProjects(customer_id, selected_project_id = null) {
+        if (!customer_id) return;
+
+        $.get('{{ url('customer-dropdown') }}', { customer_id: customer_id }, function(data) {
+            const projectSelect = $('#projectId');
+            projectSelect.empty();
+            projectSelect.append('<option value="">Please choose one</option>');
+
+            if (data.length === 0) {
+                projectSelect.append('<option value="">No projects found</option>');
+                return;
+            }
+
+            $.each(data, function(index, project) {
+                const selected = project.id == selected_project_id ? 'selected' : '';
+                projectSelect.append('<option value="' + project.id + '" ' + selected + '>' + project.name + '</option>');
+            });
+        });
+    }
+
+    // Load projects for the current customer when the page loads
+    const currentCustomerId = $('#customerID').val();
+    const currentProjectId = '{{ $invoice->project_id }}';
+    loadProjects(currentCustomerId, currentProjectId);
+
+    // Reload projects when the customer changes
+    $('#customerID').on('change', function() {
+        const newCustomerId = $(this).val();
+        loadProjects(newCustomerId);
+    });
+});
+</script>
+
 
 @stop

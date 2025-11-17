@@ -94,10 +94,10 @@
             @if($customersid->currency_position == 'Before')
             <div class="row">
                 <div class="col-sm-6 p-4 mb-2 text-end">
-                    <b>Amount: {{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                    <b>Amount: {{ $customersid->currencysymbol }} {{ $amount_due }}</b>
                 </div>
                 <div class="col-sm-6 p-4 mb-2 text-start text-danger border-bottom"> 
-                    <b style="text-bg-primary">{{ $currency->currencysymbol }} {{ $amount_due }}</b>
+                    <b style="text-bg-primary">{{ $customersid->currencysymbol }} {{ $amount_due }}</b>
                 </div>
             </div>
             @else           
@@ -106,7 +106,7 @@
                     <b>Total:</b>
                 </div>
                 <div class="col-sm-6 p-4 mb-2 text-start text-success"> 
-                    <b> {{ $amount_due }} {{ $currency->currencysymbol }}</b>
+                    <b> {{ $amount_due }} {{ $customersid->currencysymbol }}</b>
                 </div>
             </div>
             @endif

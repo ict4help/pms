@@ -6,6 +6,8 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Request;
 use App\Models\Payment;
 use App\Models\Invoice;
+use App\Models\InvoiceItem;
+use App\Models\CreditNoteItem;
 use DB;
 use Auth;
 
@@ -85,6 +87,19 @@ class PaymentsController extends Controller
         $invoice->increment('paid', Request::get('payamount')); // increment is cleaner, avoids a race condition (since it runs directly in SQL), and doesn’t require you to manually calculate the sum.
         $invoice->save();
 
+        // Update invoice "status" field
+        // 1. Sum ALL already made for that invoice
+        $invoiceid = $invoice->id;
+        $invoiceTotal = InvoiceItem::where('invoice_id', $invoiceid)->sum('totalbrut');
+        $paymentTotal = Invoice::where('id', $invoiceid)->value('paid');
+
+        // 2. Compute remaining
+        $dueAmount = $invoiceTotal - $paymentTotal;
+        if ($dueAmount == 0) {
+            $invoice->status = 'Paid';
+            $invoice->save();
+        }else{}
+
         return redirect()->route('payment.index')->with('success', 'The record was saved!');
     }
 
@@ -126,7 +141,7 @@ class PaymentsController extends Controller
         //
         $payment = Payment::findOrFail($id);
 
-        if (!$payment->created_by == Auth::user()->id OR Auth::user()->role_id != '1') {
+        if ($payment->created_by != Auth::user()->id) {
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
         }else{            
             $invoices = Invoice::where('id', $payment->invoice_id)->get();
@@ -139,8 +154,44 @@ class PaymentsController extends Controller
             $payment->delete();
             // DB::statement("ALTER TABLE creditnotes AUTO_INCREMENT = 1");
 
+            // Update invoice "status" field
+            $invoice = Invoice::findOrFail($payment->invoice_id); 
+            $invoiceid = $invoice->id;
+            $invoiceTotal = InvoiceItem::where('invoice_id', $invoiceid)->sum('totalbrut');
+            $paymentTotal = Invoice::where('id', $invoiceid)->value('paid');
+            $dueAmount = $invoiceTotal - $paymentTotal;
+            if ($dueAmount == 0) {
+                $invoice->status = 'Paid';
+                $invoice->save();
+            }else{
+                $invoice->status = 'Unpaid';
+                $invoice->save();
+            }
+
             // return redirect()->route('payment.index')->with('success', __('Deleted Successfully'));
             return redirect()->back()->with('success', __('Deleted Successfully'));           
         } 
+    }
+
+    public function getInvoiceDue($id)
+    {
+        // Total invoice amount & sum of invoiceitems totalbrut        
+        $totalInvoiceItem = InvoiceItem::where('invoice_id', $id)->sum('totalbrut');
+        $totalPayment = Payment::where('invoice_id', $id)->sum('payamount');
+        $totalCreditNoteItem = CreditNoteItem::whereHas('creditnoteItemCreditNoteID', function ($q) use ($id) {
+                $q->where('invoice_id', $id);
+            })
+            ->sum('totalbrut'); // TOTAL vat applied as credit
+
+        $paid = $totalPayment + $totalCreditNoteItem;
+            
+        // Remain to pay so far
+        $due = $totalInvoiceItem - $totalPayment - $totalCreditNoteItem;
+
+        return response()->json([
+            'total' => $totalInvoiceItem,
+            'paid' => $paid,
+            'due' => $due,
+        ]);
     }
 }
