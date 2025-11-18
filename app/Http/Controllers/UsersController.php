@@ -153,13 +153,14 @@ class UsersController extends Controller
                 Permission::where('user_id', $id)->delete();
                 $user->delete();
 
+                return redirect()->route('user.index')->with('success', __('Deleted Successfully'));
+
             }else{
             
                 return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
             }
-
-            return redirect()->route('user.index')->with('success', __('Deleted Successfully'));
+            
         }        
     }
 }

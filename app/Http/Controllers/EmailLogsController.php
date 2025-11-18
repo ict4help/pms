@@ -78,6 +78,7 @@ class EmailLogsController extends Controller
             return redirect()->back()->with('success', __('Records Deleted'));
         }else{
             DB::table('email_logs')->where('created_by', Auth()->user()->id)->delete();
+            return redirect()->back()->with('success', __('Records Deleted'));
         }        
     }
 

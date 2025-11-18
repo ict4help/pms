@@ -96,15 +96,16 @@ class CurrenciesController extends Controller
         //
         $currencies = Currency::findOrFail($id);
 
-        if ($currencies->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($currencies->created_by == Auth::user()->id) {
             $currencies->delete();
+
+            return redirect()->route('currency.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
         }
-
-        return redirect()->route('currency.index')->with('success', __('Deleted Successfully'));
+        
     }
 }

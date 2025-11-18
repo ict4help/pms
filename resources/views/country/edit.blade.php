@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Country::class))
+@if(Auth::user()->role_id == 1)
 
 <x-blade-header title="Country" />
 

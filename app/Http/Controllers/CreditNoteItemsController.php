@@ -79,8 +79,15 @@ class CreditNoteItemsController extends Controller
         $creditnoteitem = CreditNoteItem::findOrFail($id);
         $creditnoteid = CreditNote::where('id', $creditnoteitem->creditnote_id)->value('id');
 
-        $creditnoteitem->delete();
+        if ($creditnoteitem->created_by == Auth::user()->id) {
+            $creditnoteitem->delete();
 
-        return redirect()->route('creditnote.edit', [$creditnoteid])->with('success', __('Deleted Successfully'));
+            return redirect()->route('creditnote.edit', [$creditnoteid])->with('success', __('Deleted Successfully'));
+
+        }else{
+        
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+
+        }
     }
 }

@@ -275,6 +275,67 @@
     {{ __('Forbiden access') }}
     </div>
 @endif
+<style>
+    /* MOBILE LAYOUT FOR CREDIT NOTE TABLE */
+@media (max-width: 1080px) {
+
+    /* Entire table becomes block */
+    #exampleCreditNoteItemAddRow {
+        display: block;
+        width: 100%;
+    }
+
+    /* Hide table header */
+    #exampleCreditNoteItemAddRow thead {
+        display: none;
+    }
+
+    /* Each row becomes a card */
+    #exampleCreditNoteItemAddRow tbody,
+    #exampleCreditNoteItemAddRow tr {
+        display: block;
+        width: 100%;
+    }
+
+    #exampleCreditNoteItemAddRow tr {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Each cell becomes a row */
+    #exampleCreditNoteItemAddRow td,
+    #exampleCreditNoteItemAddRow th {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border: none;
+        width: 100%;
+    }
+
+    /* Label comes from data-label="" attribute */
+    #exampleCreditNoteItemAddRow td::before,
+    #exampleCreditNoteItemAddRow th::before {
+        content: attr(data-label);
+        font-weight: bold;
+        margin-right: 10px;
+        min-width: 40%;
+        text-align: left;
+    }
+
+    /* Inputs full width */
+    #exampleCreditNoteItemAddRow input,
+    #exampleCreditNoteItemAddRow select {
+        width: 100% !important;
+        max-width: 100%;
+        margin-left: 10px;
+    }
+
+}
+</style>
 @stop
 
 @section('javascript')
@@ -378,24 +439,54 @@ $(document).ready(function(){
         i++;
         let newRow = $(`
             <tr id="row${i}">
-                <th><button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove"><i class="bi bi-x-square"></i></button></th>
-                <th>
-                    <select class="form-select item-select" name="item_id[]" aria-label="itemId" required>
+                <td data-label="Remove">
+                    <button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove">
+                        <i class="bi bi-x-square"></i>
+                    </button>
+                </td>
+
+                <td data-label="Item">
+                    <select class="form-select item-select" name="item_id[]" required>
                         <option value="" disabled selected>Select...</option>
                     </select>
-                </th>
-                <th><input type="text" name="item_code[]" class="form-control item_code" readonly></th>
-                <th><input type="text" name="tax_id[]" class="form-control tax_id" readonly></th>
-                <th><input type="text" name="price[]" class="form-control price" readonly></th>
-                <th>
-                    <input type="hidden" name="unit_id[]" class="form-control unit_id">
+                </td>
+
+                <td data-label="Code">
+                    <input type="text" name="item_code[]" class="form-control item_code" readonly>
+                </td>
+
+                <td data-label="Tax">
+                    <input type="text" name="tax_id[]" class="form-control tax_id" readonly>
+                </td>
+
+                <td data-label="Price">
+                    <input type="text" name="price[]" class="form-control price" readonly>
+                </td>
+
+                <td data-label="Unit">
+                    <input type="hidden" name="unit_id[]" class="unit_id">
                     <input type="text" name="unitname[]" class="form-control unitname" readonly>
-                </th>
-                <th><input type="text" name="qty[]" class="form-control qty" readonly></th>
-                <th><input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required></th>
-                <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
-                <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
-                <th><input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly></th>
+                </td>
+
+                <td data-label="Qty">
+                    <input type="text" name="qty[]" class="form-control qty" readonly>
+                </td>
+
+                <td data-label="Discount">
+                    <input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required>
+                </td>
+
+                <td data-label="Subtotal">
+                    <input type="text" name="subtotal[]" class="form-control subtotal" readonly>
+                </td>
+
+                <td data-label="Subtotal VAT">
+                    <input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly>
+                </td>
+
+                <td data-label="Subtotal BRUT">
+                    <input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly>
+                </td>
             </tr>
         `);
         $('#exampleCreditNoteItemAddRow tbody').append(newRow);

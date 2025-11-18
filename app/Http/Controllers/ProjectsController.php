@@ -170,16 +170,17 @@ class ProjectsController extends Controller
         if ($invoice != null OR $task != null) {
             return redirect()->back()->with('error', __('The project cannot be deleted because exist a record with it in the Invoice or Task...'));
         }else{
-            if ($projects->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            $projects->delete();
+            if ($projects->created_by == Auth::user()->id) {
+                $projects->delete();
+
+                return redirect()->route('project.index')->with('success', __('Deleted Successfully'));
 
             }else{
             
                 return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
             }
-
-            return redirect()->route('project.index')->with('success', __('Deleted Successfully'));
+            
         }        
     }
 

@@ -96,16 +96,17 @@ class SuppliersController extends Controller
         //
         $suppliers = Supplier::findOrFail($id);
 
-        if ($suppliers->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($suppliers->created_by == Auth::user()->id) {
             $suppliers->delete();
+
+            return redirect()->route('supplier.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
         }
-
-        return redirect()->route('supplier.index')->with('success', __('Deleted Successfully'));
+        
     }
 
     public function cloneSupplier(string $id)

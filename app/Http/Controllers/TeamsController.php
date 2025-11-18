@@ -94,17 +94,18 @@ class TeamsController extends Controller
         if ($teams->id == '1' OR $teams->name == 'IT') {
             return redirect()->back()->with('error', __('Delete the Team IT is not allowed!'));
         }else{
-            if (Auth::user()->role_id == '1' OR Auth::user()->team_id == $id) {
+            if (Auth::user()->role_id == '1') {
                 
                 $teams->delete();
 
+                return redirect()->route('team.index')->with('success', __('Deleted Successfully'));
+
             }else{
             
-                return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin or be Admin of the Team!'));
+                return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
             }
         }
-
-        return redirect()->route('team.index')->with('success', __('Deleted Successfully'));
+        
     }
 }

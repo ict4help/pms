@@ -16,44 +16,56 @@
     </thead>
     <tbody>
         <tr id="row0">
-            <th>
-                <button type="button" name="remove" id="0" class="btn btn-danger btn_remove"><i class="bi bi-x-square"></i>
-            </th>
-            <th>
-                <!-- <input type="text" name="item_id" id="itemId" class="form-control" aria-label="itemId"> -->
-                <select class="form-select item-select" name="item_id[]" data-selected="{{ old('item_id.0') ?? '' }}" id="itemId" aria-label="itemId" required>
+
+            <td data-label="">
+                <button type="button" name="remove" id="0" class="btn btn-danger btn_remove">
+                    <i class="bi bi-x-square"></i>
+                </button>
+            </td>
+
+            <td data-label="Item">
+                <select class="form-select item-select" name="item_id[]" id="itemId" required>
                     <option value="" disabled selected>{{ __('Select...') }}</option>
-                    {{-- Options will be injected dynamically --}}
                 </select>
-            </th>
-            <th>
-                <input type="text" name="item_code[]" id="itemCode" class="form-control item_code" aria-label="itemCode" readonly>
-            </th>
-            <th>
-                <input type="text" name="tax_id[]" id="taxId" class="form-control tax_id" aria-label="taxId" readonly>
-            </th>
-            <th>
-                <input type="text" name="price[]" id="priceItem" class="form-control price" aria-label="priceItem" readonly>
-            </th>
-            <th>
-                <input type="hidden" name="unit_id[]" id="unitItem" class="form-control unit_id" aria-label="unitItem"> <!-- Stores Unit ID -->
-                <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
-            </th>
-            <th>
+            </td>
+
+            <td data-label="Code">
+                <input type="text" name="item_code[]" class="form-control item_code" readonly>
+            </td>
+
+            <td data-label="Tax %">
+                <input type="text" name="tax_id[]" class="form-control tax_id" readonly>
+            </td>
+
+            <td data-label="Price">
+                <input type="text" name="price[]" class="form-control price" readonly>
+            </td>
+
+            <td data-label="Unit">
+                <input type="hidden" name="unit_id[]" class="form-control unit_id">
+                <input type="text" name="unitname[]" class="form-control unitname" readonly>
+            </td>
+
+            <td data-label="Qty">
                 <input type="text" name="qty[]" class="form-control qty" readonly>
-            </th>
-            <th>
-                <input type="number" step="any" min="0" value="0" name="discount[]" id="discountItem" class="form-control discount" aria-label="discountItem" required>
-            </th>
-            <th>
+            </td>
+
+            <td data-label="Discount">
+                <input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required>
+            </td>
+
+            <td data-label="Subtotal">
                 <input type="text" class="form-control subtotal" name="subtotal[]" disabled>
-            </th>
-            <th>
+            </td>
+
+            <td data-label="VAT">
                 <input type="text" class="form-control subtotalvat" name="subtotalvat[]" disabled>
-            </th>
-            <th>
+            </td>
+
+            <td data-label="Total">
                 <input type="text" class="form-control subtotalbrut" name="subtotalbrut[]" disabled>
-            </th>
+            </td>
+
         </tr>
     </tbody>
 </table>

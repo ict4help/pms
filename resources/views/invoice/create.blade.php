@@ -167,6 +167,60 @@
     {{ __('Forbiden access') }}
     </div>
 @endif
+<style>
+    /* MOBILE: turn table into stacked input cards */
+@media (max-width: 1080px) {
+    #exampleInvoiceItemAddRow {
+        display: block;
+    }
+
+    #exampleInvoiceItemAddRow thead {
+        display: none;
+    }
+
+    #exampleInvoiceItemAddRow tbody, 
+    #exampleInvoiceItemAddRow tr {
+        display: block;
+        width: 100%;
+    }
+
+    #exampleInvoiceItemAddRow tr {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    #exampleInvoiceItemAddRow td, 
+    #exampleInvoiceItemAddRow th {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border: none;
+    }
+
+    /* Label for each field */
+    #exampleInvoiceItemAddRow td::before, 
+    #exampleInvoiceItemAddRow th::before {
+        content: attr(data-label);
+        font-weight: bold;
+        margin-right: 10px;
+        min-width: 40%;
+        text-align: left;
+    }
+
+    /* Inputs full width */
+    #exampleInvoiceItemAddRow input,
+    #exampleInvoiceItemAddRow select {
+        width: 100% !important;
+        max-width: 100%;
+        margin-left: 10px;
+    }
+}
+
+</style>
 @stop
 
 @section('javascript')
@@ -195,34 +249,67 @@ $(document).ready(function() {
 
     // Butonul de adăugare a unui nou rând
     $('#add').click(function() {
-        i++;
+    i++;
 
-        $('#exampleInvoiceItemAddRow tbody').append(`
-            <tr id="row${i}">
-                <th><button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove"><i class="bi bi-x-square"></i></button></th>
-                <th>
-                    <select class="form-select item-select" name="item_id[]" aria-label="itemId" required>
-                        <option value="" disabled selected>{{ __("Select...") }}</option>
-                        @foreach($items as $item)
-                            <option value="{{ $item->id }}">{{ $item->item_name }}</option>
-                        @endforeach
-                    </select>
-                </th>
-                <th><input type="text" name="item_code[]" class="form-control item_code" readonly></th>
-                <th><input type="text" name="tax_id[]" class="form-control tax_id" readonly></th>
-                <th><input type="text" name="price[]" class="form-control price" readonly></th>
-                <th>
-                    <input type="hidden" name="unit_id[]" id="unitItem" class="form-control unit_id" aria-label="unitItem"> <!-- Stores Unit ID -->
-                    <input type="text" name="unitname[]"  class="form-control unitname" readonly> <!-- Shows Unit Name -->
-                </th>
-                <th><input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required></th>
-                <th><input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required></th>
-                <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
-                <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
-                <th><input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly></th>
-            </tr>
-        `);
-    });
+    $('#exampleInvoiceItemAddRow tbody').append(`
+        <tr id="row${i}">
+
+            <td data-label="">
+                <button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove">
+                    <i class="bi bi-x-square"></i>
+                </button>
+            </td>
+
+            <td data-label="Item">
+                <select class="form-select item-select" name="item_id[]" required>
+                    <option value="" disabled selected>{{ __("Select...") }}</option>
+                    @foreach($items as $item)
+                        <option value="{{ $item->id }}">{{ $item->item_name }}</option>
+                    @endforeach
+                </select>
+            </td>
+
+            <td data-label="Code">
+                <input type="text" name="item_code[]" class="form-control item_code" readonly>
+            </td>
+
+            <td data-label="Tax %">
+                <input type="text" name="tax_id[]" class="form-control tax_id" readonly>
+            </td>
+
+            <td data-label="Price">
+                <input type="text" name="price[]" class="form-control price" readonly>
+            </td>
+
+            <td data-label="Unit">
+                <input type="hidden" name="unit_id[]" class="form-control unit_id">
+                <input type="text" name="unitname[]" class="form-control unitname" readonly>
+            </td>
+
+            <td data-label="Qty">
+                <input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required>
+            </td>
+
+            <td data-label="Discount">
+                <input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required>
+            </td>
+
+            <td data-label="Subtotal">
+                <input type="text" name="subtotal[]" class="form-control subtotal" readonly>
+            </td>
+
+            <td data-label="VAT">
+                <input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly>
+            </td>
+
+            <td data-label="Total">
+                <input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly>
+            </td>
+
+        </tr>
+    `);
+});
+
 
     // Ștergere rând
     /*$(document).on('click', '.btn_remove', function() {

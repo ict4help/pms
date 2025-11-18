@@ -162,16 +162,17 @@ class CustomersController extends Controller
         //
         $customers = Customer::findOrFail($id);
 
-        if ($customers->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($customers->created_by == Auth::user()->id) {
             $customers->delete();
+
+            return redirect()->route('customer.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
         }
-
-        return redirect()->route('customer.index')->with('success', __('Deleted Successfully'));
+        
     }
 
     public function cloneCustomer(string $id)

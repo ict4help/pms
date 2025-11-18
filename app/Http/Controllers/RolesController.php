@@ -91,16 +91,17 @@ class RolesController extends Controller
         if ($roles->rolename == 'SuperAdmin' OR $roles->rolename == 'Admin' OR $roles->rolename == 'User') {
             return redirect()->back()->with('error', __('Delete the SuperAdmin, Admin or User role is not allowed!'));
         }else{
-            if ($roles->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
-            $roles->delete();
+            if (Auth::user()->role_id == '1') {
+                $roles->delete();
+
+                return redirect()->route('role.index')->with('success', __('Deleted Successfully'));
 
             }else{
             
-                return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+                return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
             }
         }
-
-        return redirect()->route('role.index')->with('success', __('Deleted Successfully'));
+        
     }
 }

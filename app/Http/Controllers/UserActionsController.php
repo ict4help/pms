@@ -86,9 +86,17 @@ class UserActionsController extends Controller
     {
         //
         $user_actions = UserAction::findOrFail($id);
-        $user_actions->delete();
 
-        return redirect()->route('useraction.index')->with('success', __('Record Deleted'));
+        if (Auth::user()->role_id == '1') {
+            $user_actions->delete();
+
+            return redirect()->route('useraction.index')->with('success', __('Record Deleted'));
+            
+        }else{
+            
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));            
+        }
+        
     }
 
     /**
@@ -98,12 +106,12 @@ class UserActionsController extends Controller
      */
     public function massDestroy(Request $request)
     {
-        if ($request->input('ids')) {
+        /*if ($request->input('ids')) {
             $entries = UserAction::whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();
             }
-        }
+        }*/
     }
 }

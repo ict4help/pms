@@ -126,11 +126,16 @@ class ItemsController extends Controller
     public function destroy(string $id)
     {
         //
-        $taxes = Item::findOrFail($id);
+        $item = Item::findOrFail($id);
 
-        $taxes->delete();
+        if ($item->created_by != Auth::user()->id) {
+            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+        }else{
+            $item->delete();
 
-        return redirect()->route('item.index')->with('success', __('Deleted Successfully'));
+            return redirect()->route('item.index')->with('success', __('Deleted Successfully'));
+        }
+        
     }
 
     public function cloneItem(string $id)

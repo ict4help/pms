@@ -108,16 +108,17 @@ class LicensesController extends Controller
         //
         $license = License::findOrFail($id);
 
-        if ($license->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if (Auth::user()->role_id == '1') {
             $license->delete();
+
+            return redirect()->route('license.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
         }
-
-        return redirect()->route('license.index')->with('success', __('Deleted Successfully'));
+        
     }
 
         // We check the license compatibility with the Client app

@@ -200,7 +200,7 @@ class TasksController extends Controller
         //
         $tasks = Task::findOrFail($id);
 
-        if ($tasks->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($tasks->created_by == Auth::user()->id) {
             $tasks->delete();
             return redirect()->route('task.index')->with('success', __('Deleted Successfully'));
 

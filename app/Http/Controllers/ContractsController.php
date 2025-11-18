@@ -138,7 +138,7 @@ class ContractsController extends Controller
         //
         $contracts = Contract::findOrFail($id);
 
-        if ($contracts->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($contracts->created_by == Auth::user()->id) {
             $contracts->delete();
 
             return redirect()->route('contract.index')->with('success', __('Deleted Successfully'));

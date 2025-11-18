@@ -213,15 +213,16 @@ class PermissionsController extends Controller
         //
         $permissions = Permission::findOrFail($id);
 
-        if ($permissions->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if (Auth::user()->role_id == '1') {
             $permissions->delete();
+
+            return redirect()->route('permission.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
         }
-
-        return redirect()->route('permission.index')->with('success', __('Deleted Successfully'));
+        
     }
 }

@@ -100,8 +100,10 @@ class GroupsController extends Controller
         //
         $groups = Group::findOrFail($id);
 
-        if ($groups->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($groups->created_by == Auth::user()->id) {
             $groups->delete();
+
+            return redirect()->route('group.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
@@ -109,6 +111,5 @@ class GroupsController extends Controller
 
         }
 
-        return redirect()->route('group.index')->with('success', __('Deleted Successfully'));
     }
 }

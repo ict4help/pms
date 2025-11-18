@@ -127,16 +127,17 @@ class ApplicationsController extends Controller
         //
         $applications = Application::findOrFail($id);
 
-        if ($applications->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if (Auth::user()->role_id == '1') {
             $applications->delete();
+
+            return redirect()->route('application.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
         }
-
-        return redirect()->route('application.index')->with('success', __('Deleted Successfully'));
+        
     }
 
     /**

@@ -143,7 +143,7 @@ class CompaniesController extends Controller
         //
         $companies = Company::findOrFail($id);
 
-        if ($companies->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($companies->created_by == Auth::user()->id) {
             $companies->delete();
 
             return redirect()->route('company.index')->with('success', __('Deleted Successfully'));

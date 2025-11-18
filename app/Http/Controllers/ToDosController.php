@@ -121,15 +121,16 @@ class ToDosController extends Controller
         //
         $todos = ToDo::findOrFail($id);
 
-        if ($todos->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if ($todos->created_by == Auth::user()->id) {
             $todos->delete();
+
+            return redirect()->route('todo.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
             return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
 
         }
-
-        return redirect()->route('todo.index')->with('success', __('Deleted Successfully'));
+        
     }
 }

@@ -107,15 +107,16 @@ class CountriesController extends Controller
         //
         $countries = Country::findOrFail($id);
 
-        if ($countries->created_by == Auth::user()->id OR Auth::user()->role_id == '1') {
+        if (Auth::user()->role_id == '1') {
             $countries->delete();
+
+            return redirect()->route('country.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
         }
-
-        return redirect()->route('country.index')->with('success', __('Deleted Successfully'));
+        
     }
 }
