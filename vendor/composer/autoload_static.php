@@ -736,6 +736,7 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Http\\Controllers\\UsersController' => __DIR__ . '/../..' . '/app/Http/Controllers/UsersController.php',
         'App\\Http\\Middleware\\CheckInstallationMiddleware' => __DIR__ . '/../..' . '/app/Http/Middleware/CheckInstallationMiddleware.php',
         'App\\Http\\Middleware\\InstallLockMiddleware' => __DIR__ . '/../..' . '/app/Http/Middleware/InstallLockMiddleware.php',
+        'App\\Http\\Middleware\\MaintenanceMode' => __DIR__ . '/../..' . '/app/Http/Middleware/MaintenanceMode.php',
         'App\\Http\\Requests\\Auth\\LoginRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Auth/LoginRequest.php',
         'App\\Http\\Requests\\ProfileUpdateRequest' => __DIR__ . '/../..' . '/app/Http/Requests/ProfileUpdateRequest.php',
         'App\\Models\\AppModule' => __DIR__ . '/../..' . '/app/Models/AppModule.php',

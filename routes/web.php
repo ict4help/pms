@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\DashboardsController;
+use App\Http\Controllers\GeneralsController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\InstallationsController;
@@ -27,7 +28,6 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\ToDosController;
-use App\Http\Controllers\GeneralsController;
 use App\Http\Controllers\EmailLogsController;
 use App\Http\Controllers\LicensesController;
 use App\Http\Controllers\UserActionsController;
@@ -171,6 +171,8 @@ Route::post('keygenerate', function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardsController::class, 'index'])->name('dashboard');
+
+    Route::post('/admin/maintenance-toggle', [GeneralsController::class, 'toggleMaintenance'])->name('admin.maintenance.toggle');
     
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

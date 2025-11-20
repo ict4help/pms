@@ -108,7 +108,7 @@ class GeneralsController extends Controller
     public function update(Request $request, General $general)
     {
         //
-        $data = $request::only(['appname', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'show_site_logo', 'show_invoice_note', 'show_creditnote_note', 'show_company_term', 'show_company_note', 'show_supplier_term', 'show_project_term', 'show_customer_term', 'menustylesheetshowstatus', 'ordersubmenuby', 'ordersubmenuas', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
+        $data = $request::only(['appname', 'appstatus', 'license', 'cron_secret_key', 'cron_job_status', 'imgheight', 'imgwidth', 'showregpage', 'sitepath', 'showdoc', 'showdescr', 'show_site_logo', 'show_invoice_note', 'show_creditnote_note', 'show_company_term', 'show_company_note', 'show_supplier_term', 'show_project_term', 'show_customer_term', 'menustylesheetshowstatus', 'ordersubmenuby', 'ordersubmenuas', 'timezone', 'licenseapp', 'licenseserverpath', 'cronjobartisancommandstatus', 'cronjobupdateclearcommandstatus', 'appversion', 'updated_by' => Auth::user()->id, ]);
 
         foreach ($data as $key => $value) {
             if ($general->$key != $value) {
@@ -136,6 +136,17 @@ class GeneralsController extends Controller
         $command = "* * * * * wget -q -O- \"http://localhost/pms/localhost/run-cron?token={$token}\"";
 
         return view('general.edit', compact('command'));
+    }
+
+    public function toggleMaintenance(Request $request)
+    {
+        $general = General::first();
+
+        // Toggle maintenance mode
+        $general->appstatus = $general->appstatus === 'Enabled' ? 'Disabled' : 'Enabled';
+        $general->save();
+
+        return back()->with('success', 'Maintenance mode updated successfully!');
     }
 
     public function licenseCheck()

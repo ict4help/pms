@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('generals', function (Blueprint $table) {
             $table->id();
-            $table->string('appname', 50)->nullable();
-            $table->string('license', 100)->nullable();
+            $table->string('appname', 50);
+            $table->string('appstatus', 45);
+            $table->string('license', 100);
             $table->string('cron_secret_key', 45);
             $table->string('cron_job_status', 8);
             $table->unsignedInteger('imgheight');
@@ -51,6 +52,7 @@ return new class extends Migration
         DB::table('generals')->insert(
             array(
                 'appname' => 'Project Management System',
+                'appstatus' => 'Disabled',
                 'license' => '0',
                 'cron_secret_key' => Str::random(45),
                 'cron_job_status' => 'Disabled',

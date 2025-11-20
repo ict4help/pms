@@ -60,5 +60,15 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('title', $title);
             }
         });
+
+
+        // Maintenance Mode
+        if (Schema::hasTable('generals')) {
+            $appStatus = General::first()->appstatus ?? 'Disabled';
+        } else {
+            $appStatus = 'Disabled'; // fallback value if migrating
+        }
+
+        View::share('appMaintenanceStatus', $appStatus);
     }
 }

@@ -59,6 +59,20 @@
                 <main class="col px-4 ps-md-4 ms-2" id="content">
                 <!-- <div class="col-sm-12 col-md-9 col-lg-9 col-xl-10 px-0 ps-md-4 pt-2 p-2 mt-2" style="background-color:#f0f3f5;"> -->
 
+                    <!-- Maintenance Mode -->
+                    @if(isset($appMaintenanceStatus) && $appMaintenanceStatus === 'Enabled' && Auth::check() && Auth::user()->role_id == '1')
+                        <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0" style="border-radius:0;">
+                            <span>
+                                ⚠️ The site is currently in maintenance mode. Only Admin can access the site.
+                            </span>
+                            <form method="POST" action="{{ route('admin.maintenance.toggle') }}" class="mb-0 no-change-detection">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-{{ $appMaintenanceStatus === 'Enabled' ? 'danger' : 'success' }}">
+                                    {{ $appMaintenanceStatus === 'Enabled' ? 'Disable Maintenance' : 'Enable Maintenance' }}
+                                </button>
+                            </form>
+                        </div>
+                    @endif
                     @include('partials.messagess')
                     @yield('content')
 

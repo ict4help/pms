@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\General::class) OR Auth::user()->role_id == 1)
+@if(Auth::user()->role_id == 1)
 
 <!-- Popup modal -->
 <div id="cron-popup" style="
@@ -44,9 +44,6 @@
 <div class="col-md-12 mt-4">
     @include('general.accordion')
 </div>
-
-@elseif(General::isUser())
-    @include('general.edit_for_user')
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
     {{ __('Forbiden access') }}

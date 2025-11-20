@@ -1,10 +1,30 @@
 <div class="row p-3">
     <div class="col-md-6">                
         <div class="row">
-            <div class="col-md-12 mb-4">
+            <div class="col-md-6 mb-4">
                 <div class="card text-start p-2">                        
                     <label class="input-group mb-2" for="appName">{{ __('Application Name') }}</label>
                     <input type="text" name="appname" value="{{ $general->appname }}" id="appName" class="form-control" aria-label="appName" required="true">
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card text-start p-2">
+                    <label class="input-group mb-2" for="AppMaintenance">{{ __('App Maintenance Mode') }}</label>
+                    @if(Auth::user()->role_id == '1')
+                    <select class="form-select" name="appstatus" id="AppMaintenance" required>
+                        @php
+                            $status1 = ['Enabled', 'Disabled'];
+                        @endphp
+                        @foreach ($status1 as $status)
+                            <option value="{{ $status }}" {{ $general->appstatus === $status ? 'selected' : '' }}>
+                                {{ $status }}
+                            </option>
+                        @endforeach            
+                    </select>
+                    @else
+                        <input type="text" name="appstatus" id="AppMaintenance" value="{{ $general->appstatus }}" class="form-control" aria-label="AppMaintenance" readonly>
+                    @endif
                 </div>
             </div>
 
