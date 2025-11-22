@@ -24,7 +24,7 @@
         <ul>
           <li>Manage projects, allocate resources, and monitor progress in real time with our intuitive Project Management System [PMS].</li> <li>Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0</li>
           <li>Credentials to log in - superadmin@admin.com/superadmin123456 &  admin@admin.com/admin123456 & user@admin.com/user123456 (Passwords must be changed after installation)</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
-          <li><a href="https://pmsdemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li>
+          <li><a href="https://pmsdemo.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li>
           <li><a href="https://youtu.be/Ht9608aT4uY" target="_blank">Video Documentation</a></li>
         </ul>
         <h4 id="list-item-1">Changelog</h4>
@@ -34,7 +34,7 @@
           <li>Upload the pms_market.zip and unzip it on your server, then download the composer and install it <a href="https://getcomposer.org/download/" target="_blank" rel="noreferrer">Composer Download</a></li>
           <li>Download the DB (WAMP, LAMP, XAMP) on your server and follow the installation process provided by the DB vendor.</li>
           <li>Import the file (pms_market.sql) into DB using the credentials written on .env file (see DB & Email Configuration).</li>
-          <li>Type in the browser your domain name "http://example.com/public" then log in with the provided credentials and you will reach the Dashboard page.</li>
+          <li>Type in the browser your domain name "http://example.com/" and you will get the installation page where fill up the DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD, then after step 3 you will reach the Dashboard page.</li>
           For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
         </ul>
         <h4 id="list-item-3">Server Requirements</h4>
