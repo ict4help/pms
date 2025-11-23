@@ -1,5 +1,4 @@
 {
-    "Report": true,
-    "XMLExport": true,
-    "EFactura": true
+    "EFactura": true,
+    "License": true
 }

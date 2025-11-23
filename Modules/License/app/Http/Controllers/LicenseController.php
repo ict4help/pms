@@ -1,29 +1,26 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\License\Http\Controllers;
 
-/*Illuminate\Http\Request is the actual request object.
-Illuminate\Support\Facades\Request is a facade, which is useful outside controllers (e.g., in views, helpers, or static contexts), but not when you already have $request.*/
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-// use Illuminate\Support\Facades\Request;
-use App\Models\License;
+use Modules\License\Models\License;
 use DB;
 use Auth;
 
-class LicensesController extends Controller
+class LicenseController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
         $licenses = License::orderBy('id', 'desc')->get();
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
-        return view('license.index', compact('licenses', 'iconview', 'iconedit', 'icondelete'));
+        return view('license::index', compact('licenses', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**
@@ -31,17 +28,14 @@ class LicensesController extends Controller
      */
     public function create()
     {
-        //
-
-        return view('license.create');
+        return view('license::create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request) 
     {
-        //
         $license = new License;
 
         $license->license_key = $request->input('license_key');
@@ -58,33 +52,30 @@ class LicensesController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Show the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        //
         $license = License::findOrFail($id);
 
-        return view('license.show', compact('license'));
+        return view('license::show', compact('license'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
         $license = License::findOrFail($id);
 
-        return view('license.edit', compact('license'));
+        return view('license::edit', compact('license'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id) 
     {
-        //
         $license = License::findOrFail($id);
 
         $license->license_key = $request->input('license_key');
@@ -103,9 +94,8 @@ class LicensesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id) 
     {
-        //
         $license = License::findOrFail($id);
 
         if (Auth::user()->role_id == '1') {
@@ -118,7 +108,6 @@ class LicensesController extends Controller
             return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
         }
-        
     }
 
         // We check the license compatibility with the Client app

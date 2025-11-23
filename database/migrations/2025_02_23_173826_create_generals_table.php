@@ -59,7 +59,7 @@ return new class extends Migration
                 'imgheight' => '40',
                 'imgwidth' => '50',
                 'showregpage' => 'NO',
-                'sitepath' => 'https://allinsidemarket.eu',
+                'sitepath' => 'https:/localhost.com',
                 'showdoc' => 'YES',
                 'showdescr' => 'YES',
                 'show_site_logo' => 'NO',
@@ -78,7 +78,7 @@ return new class extends Migration
                 'licenseapp' => '0',
                 'cronjobartisancommandstatus' => 'NO',
                 'cronjobupdateclearcommandstatus' => 'NO',               
-                'appversion' => '2.1.3',
+                'appversion' => '2.1.0',
                 'menustylesheetshow' => '<style type="text/css">
                 @media (min-width: 768px) {
                 #sidebar-nav {

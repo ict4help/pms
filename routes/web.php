@@ -29,7 +29,6 @@ use App\Http\Controllers\RolesController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\ToDosController;
 use App\Http\Controllers\EmailLogsController;
-use App\Http\Controllers\LicensesController;
 use App\Http\Controllers\UserActionsController;
 use App\Http\Controllers\AppModulesController;
 use App\Http\Controllers\CreditNotesController;
@@ -349,11 +348,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/update/logs', [GeneralsController::class, 'showUpdateLogs'])->name('update.logs');
     Route::post('/run-update-cleanup', [GeneralsController::class, 'runCleanup'])->name('update.cleanup');
     Route::get('/update/download', [GeneralsController::class, 'downloadZip'])->name('update.download');
-
-    //License
-    Route::resource('license', 'App\Http\Controllers\LicensesController');
-    Route::post('license_mass_destroy', [LicensesController::class, 'massDestroy'])->name('license.mass_destroy');
-    Route::get('/license/{id}/copy', [LicensesController::class, 'copyLicense'])->name('license.copy');
     
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');

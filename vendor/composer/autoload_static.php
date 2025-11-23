@@ -130,6 +130,10 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'M' => 
         array (
             'Monolog\\' => 8,
+            'Modules\\License\\Tests\\' => 22,
+            'Modules\\License\\Database\\Seeders\\' => 33,
+            'Modules\\License\\Database\\Factories\\' => 35,
+            'Modules\\License\\' => 16,
             'Modules\\EFactura\\Tests\\' => 23,
             'Modules\\EFactura\\Database\\Seeders\\' => 34,
             'Modules\\EFactura\\Database\\Factories\\' => 36,
@@ -448,6 +452,22 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
+        'Modules\\License\\Tests\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/License/tests',
+        ),
+        'Modules\\License\\Database\\Seeders\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/License/database/seeders',
+        ),
+        'Modules\\License\\Database\\Factories\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/License/database/factories',
+        ),
+        'Modules\\License\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Modules/License/app',
+        ),
         'Modules\\EFactura\\Tests\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Modules/EFactura/tests',
@@ -719,7 +739,6 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Http\\Controllers\\InvoicesController' => __DIR__ . '/../..' . '/app/Http/Controllers/InvoicesController.php',
         'App\\Http\\Controllers\\ItemLocationsController' => __DIR__ . '/../..' . '/app/Http/Controllers/ItemLocationsController.php',
         'App\\Http\\Controllers\\ItemsController' => __DIR__ . '/../..' . '/app/Http/Controllers/ItemsController.php',
-        'App\\Http\\Controllers\\LicensesController' => __DIR__ . '/../..' . '/app/Http/Controllers/LicensesController.php',
         'App\\Http\\Controllers\\MCVsController' => __DIR__ . '/../..' . '/app/Http/Controllers/MCVsController.php',
         'App\\Http\\Controllers\\PaymentsController' => __DIR__ . '/../..' . '/app/Http/Controllers/PaymentsController.php',
         'App\\Http\\Controllers\\PermissionsController' => __DIR__ . '/../..' . '/app/Http/Controllers/PermissionsController.php',
@@ -760,7 +779,6 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Models\\InvoiceItem' => __DIR__ . '/../..' . '/app/Models/InvoiceItem.php',
         'App\\Models\\Item' => __DIR__ . '/../..' . '/app/Models/Item.php',
         'App\\Models\\ItemLocation' => __DIR__ . '/../..' . '/app/Models/ItemLocation.php',
-        'App\\Models\\License' => __DIR__ . '/../..' . '/app/Models/License.php',
         'App\\Models\\MCV' => __DIR__ . '/../..' . '/app/Models/MCV.php',
         'App\\Models\\Payment' => __DIR__ . '/../..' . '/app/Models/Payment.php',
         'App\\Models\\Permission' => __DIR__ . '/../..' . '/app/Models/Permission.php',
@@ -4342,6 +4360,12 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Modules\\EFactura\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/EFactura/app/Providers/RouteServiceProvider.php',
         'Modules\\EFactura\\Services\\AnafClient' => __DIR__ . '/../..' . '/Modules/EFactura/app/Services/AnafClient.php',
         'Modules\\EFactura\\Services\\EfacturaValidator' => __DIR__ . '/../..' . '/Modules/EFactura/app/Services/EfacturaValidator.php',
+        'Modules\\License\\Database\\Seeders\\LicenseDatabaseSeeder' => __DIR__ . '/../..' . '/Modules/License/database/seeders/LicenseDatabaseSeeder.php',
+        'Modules\\License\\Http\\Controllers\\LicenseController' => __DIR__ . '/../..' . '/Modules/License/app/Http/Controllers/LicenseController.php',
+        'Modules\\License\\Models\\License' => __DIR__ . '/../..' . '/Modules/License/app/Models/License.php',
+        'Modules\\License\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/Modules/License/app/Providers/EventServiceProvider.php',
+        'Modules\\License\\Providers\\LicenseServiceProvider' => __DIR__ . '/../..' . '/Modules/License/app/Providers/LicenseServiceProvider.php',
+        'Modules\\License\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/License/app/Providers/RouteServiceProvider.php',
         'Monolog\\Attribute\\AsMonologProcessor' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php',
         'Monolog\\Attribute\\WithMonologChannel' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/WithMonologChannel.php',
         'Monolog\\DateTimeImmutable' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/DateTimeImmutable.php',

@@ -1,18 +1,19 @@
 <?php
 
-namespace App\Models;
+namespace Modules\License\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+// use Modules\License\Database\Factories\LicenseFactory;
 use App\Traits\HasTeamScope;
 use App\Models\User;
-use App\Models\Permission;
 use Auth;
 
 class License extends Model
 {
-    use HasTeamScope;
-    //
-    protected $table = 'licenses';
+    use HasFactory, HasTeamScope;
+
+    protected $table = 'mod_licenses';
     protected $fillable = ['license_key', 'app_version', 'domain', 'client', 'status', 'end_date', 'created_by', 'updated_by'];
 
     public static function boot()

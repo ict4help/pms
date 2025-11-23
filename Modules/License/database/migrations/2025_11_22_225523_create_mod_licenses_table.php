@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('licenses', function (Blueprint $table) {
+        Schema::create('mod_licenses', function (Blueprint $table) {
             $table->id();
             $table->string('license_key', 45)->unique();
             $table->string('app_version', 45);
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('licenses');
+        Schema::dropIfExists('mod_licenses');
     }
 };

@@ -82,7 +82,7 @@ class AppModulesController extends Controller
             return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
         }
 
-        // Check if module exists in system
+        // Check if MODULE exists in MODULES folder and delete it
         if (\Module::has($moduleName)) {
             $modulePath = module_path($moduleName);
 
@@ -91,9 +91,22 @@ class AppModulesController extends Controller
             }
         }
 
-        // Remove DB rows
+        // REMOVE MODULE table from the DB and the record from the Application table
         $appmodule->delete();
         Application::where('name', $appmodule->appname)->first()?->delete();
+
+        // REMOVE MODULE FROM modules_statuses.json
+        $statusPath = base_path('modules_statuses.json');
+
+        if (file_exists($statusPath)) {
+            $json = file_get_contents($statusPath);
+            $data = json_decode($json, true);
+
+            if (isset($data[$moduleName])) {
+                unset($data[$moduleName]);
+                file_put_contents($statusPath, json_encode($data, JSON_PRETTY_PRINT));
+            }
+        }
 
         // Clear Laravel caches
         \Artisan::call('config:clear');
@@ -101,7 +114,13 @@ class AppModulesController extends Controller
         \Artisan::call('view:clear');
         \Artisan::call('route:clear');
         \Artisan::call('optimize:clear');
-        exec('composer dump-autoload -o');
+
+        // TRY COMPOSER DUMP (IF AVAILABLE)
+        try {
+            exec('composer dump-autoload -o');
+        } catch (\Throwable $e) {
+            // Ignore errors (common on shared hosting)
+        }
 
         return redirect()->back()->with('success', __('Deleted Successfully'));
     }
@@ -114,6 +133,8 @@ class AppModulesController extends Controller
 
         $modulename = Request::get('modulename');
         $tablename = Str::plural(strtolower($modulename));
+        $moduleroute = strtolower($modulename);
+        $moduleversion = '2.0.1';
         //dd($tablename);
         $lastsition1 = Application::max('appposition');
         $lastsition = ++$lastsition1;
@@ -131,8 +152,8 @@ class AppModulesController extends Controller
         Artisan::call('optimize:clear');
         exec('composer dump-autoload -o');
 
-        AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
-        Application::insert( array('name'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => NULL, 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id, 'created_at'=>Now(), 'updated_at'=>Now()) );
+        AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'moduleversion'=>$moduleversion, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+        Application::insert( array('name'=>$modulename, 'modelname'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => $moduleroute .'.index', 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id, 'created_at'=>Now(), 'updated_at'=>Now()) );
 
         return redirect()->back()->with('success','Completed with success!');
     }
