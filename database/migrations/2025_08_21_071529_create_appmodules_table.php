@@ -21,22 +21,6 @@ return new class extends Migration
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
-
-        // Insert some stuff
-        DB::table('appmodules')->insert(
-            array(
-                [
-                'appname' => 'eFactura',
-                'modulename' => 'eFactura',
-                'status' => 'Enabled',
-                'moduleversion' => '2.2.0',
-                'created_by' => '1',
-                'updated_by' => '1',
-                'created_at' => Now(),
-                'updated_at' => Now(),
-                ],
-            )
-        );
     }
 
     /**
