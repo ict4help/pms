@@ -23,10 +23,15 @@
 
             <div class="col-sm-6 mb-2">
                 <label class="input-itemlocation mb-1" for="statusItemLocation">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="statusItemLocation" aria-label="statusItemLocation" required="true">
-                    <option value="{{ $itemlocations->status }}" selected>{{ $itemlocations->status }}</option>
-                    <option value="Active">{{ __('Active') }}</option>
-                    <option value="Inactive">{{ __('Inactive') }}</option>
+                <select class="form-select" name="status" id="statusItemLocation" aria-label="statusItemLocation" required>
+                    @php
+                        $status1 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status1 as $status)
+                        <option value="{{ $status }}" {{ $itemlocations->status === $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach            
                 </select>
             </div>
 

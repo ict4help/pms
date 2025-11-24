@@ -42,24 +42,36 @@
             <div class="col-sm-6 col-md-4 mb-2">
                 <label class="input-group mb-1" for="unitID">{{ __('Unit') }}</label>
                 <select class="form-select" name="unit_id" id="unitID" aria-label="unitID" required>
-                    <option value="{!! $items->itemUnit['id'] ?? ''!!}" selected>{!! $items->itemUnit['unitname'] ?? ''!!}</option>
-                    @foreach($units as $unit) <option value="{{ $unit->id }}">{{ $unit->unitname }}</option>@endforeach
+                    @foreach($units as $unit)
+                        <option value="{{ $unit->id }}"
+                            @if($unit->id == $items->unit_id) selected @endif>
+                            {{ $unit->unitname }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="groupId">{{ __('Group') }}</label>
                 <select class="form-select" name="group_id" id="groupId" aria-label="groupId" required>
-                    <option value="{{ $items->group_id }}" selected>{!! $items->itemGroup['group_name'] ?? ''!!}</option>
-                    @foreach($groups as $group) <option value="{{ $group->id }}">{{ $group->group_name }}</option>@endforeach
+                    @foreach($groups as $group)
+                        <option value="{{ $group->id }}"
+                            @if($group->id == $items->group_id) selected @endif>
+                            {{ $group->group_name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-2">
                 <label class="input-group mb-1" for="locationId">{{ __('Location') }}</label>
                 <select class="form-select" name="location_id" id="locationId" aria-label="locationId" required>
-                    <option value="{{ $items->location_id }}" selected>{!! $items->itemLocation['itemlocation_name'] ?? ''!!}</option>
-                    @foreach($itemlocations as $itemlocation) <option value="{{ $itemlocation->id }}">{{ $itemlocation->itemlocation_name }}</option>@endforeach
+                    @foreach($itemlocations as $itemlocation)
+                        <option value="{{ $itemlocation->id }}"
+                            @if($itemlocation->id == $items->location_id) selected @endif>
+                            {{ $itemlocation->itemlocation_name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 

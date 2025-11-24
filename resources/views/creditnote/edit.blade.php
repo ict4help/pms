@@ -35,15 +35,6 @@
                         <input type="text" value="{{ $creditnote->creditnoteInvoice->invoice_number }}" class="form-control" aria-label="invoiceID" readonly>
                         <!-- Hidden: sends invoice_id in the form -->
                         <input type="text" name="invoice_id" hidden value="{{ $creditnote->creditnoteInvoice->id }}" id="invoiceID" class="form-control" aria-label="invoiceID">
-                        <!-- <select class="form-select" name="invoice_id" value="{{ $creditnote->creditnoteInvoice['invoice_number'] }}" id="invoiceID" aria-label="invoiceID" required></select> -->
-                        <!-- <select class="form-select" name="invoice_id" id="invoiceID" aria-label="invoiceID" required>
-                            @foreach($invoices as $invoice)
-                                <option value="{{ $invoice->id }}"
-                                    @if($invoice->id == $creditnote->creditnoteInvoice['id']) selected @endif>
-                                    {{ $invoice->invoice_number }}
-                                </option>
-                            @endforeach
-                        </select> -->
                     </div>
 
                     <div class="col-sm-12 mb-4">

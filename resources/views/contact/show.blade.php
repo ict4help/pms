@@ -32,7 +32,7 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="contactName">{{ __('Name') }}</label>
-                <input type="text" name="name" maxlength="45" value="{{ $contacts->name }}" id="contactName" class="form-control" aria-label="contactName" placeholder="" required>
+                <input type="text" name="name" maxlength="45" value="{{ $contacts->name }}" id="contactName" class="form-control" aria-label="contactName" placeholder="" disabled>
             </div>
 
             <div class="col-sm-6 col-md-4 mb-4">

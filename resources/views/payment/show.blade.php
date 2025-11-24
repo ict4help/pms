@@ -13,14 +13,7 @@
 
             <div class="col-sm-12 mb-4">
                 <label class="input-group mb-2" for="invoiceID">{{ __('Invoice') }}</label>
-                <select class="form-select" name="invoice_id" id="invoiceID" aria-label="invoiceID" disabled>
-                    @foreach($invoices as $invoice)
-                        <option value="{{ $invoice->id }}"
-                            @if($invoice->id == $payment->paymentInvoice['id']) selected @endif>
-                            {{ $invoice->invoice_number }}
-                        </option>
-                    @endforeach
-                </select>
+                <input type="text" name="invoiceID" value="{{ $payment->paymentInvoice['invoice_number'] ?? '' }}" id="invoiceID" class="form-control" aria-label="invoiceID" disabled>
             </div>
 
             <div class="col-sm-6 mb-4">

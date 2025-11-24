@@ -30,7 +30,7 @@ use Carbon\Carbon as Carbon;
                 <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required>
                     @foreach($customers as $customer)
                         <option value="{{ $customer->id }}"
-                            @if($customer->id == $projects->projectCustomerName['name']) selected @endif>
+                            @if($customer->id == $projects->customer_id) selected @endif>
                             {{ $customer->name }}
                         </option>
                     @endforeach
@@ -42,7 +42,7 @@ use Carbon\Carbon as Carbon;
                 <select class="form-select" name="assigned_to" id="assignedTo" aria-label="assignedTo" required>
                     @foreach($users as $user)
                         <option value="{{ $user->id }}"
-                            @if($user->id == $projects->projectUserAssigned['name']) selected @endif>
+                            @if($user->id == $projects->assigned_to) selected @endif>
                             {{ $user->name }}
                         </option>
                     @endforeach

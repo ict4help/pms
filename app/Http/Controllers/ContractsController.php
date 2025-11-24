@@ -87,11 +87,11 @@ class ContractsController extends Controller
     public function show(string $id)
     {
         //
-        $contracts = Contract::findOrFail($id);
+        $contract = Contract::findOrFail($id);
         $customers = Customer::orderBy('id', 'desc')->get();
         $ctypes = ContractType::orderBy('id', 'desc')->get();
 
-        return view('contract.show', compact('contracts', 'customers', 'ctypes'));
+        return view('contract.show', compact('contract', 'customers', 'ctypes'));
     }
 
     /**
