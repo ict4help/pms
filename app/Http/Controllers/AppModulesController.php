@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Nwidart\Modules\Facades\Module;
 use App\Models\AppModule;
 use App\Models\Application;
+use App\Models\Permission;
 use DB;
 use Auth;
 use File;
@@ -91,9 +92,11 @@ class AppModulesController extends Controller
             }
         }
 
-        // REMOVE MODULE table from the DB and the record from the Application table
+        // REMOVE MODULE table from the DB and the record from Permission & Application tables
         $appmodule->delete();
-        Application::where('name', $appmodule->appname)->first()?->delete();
+        $appid = Application::where('name', $appmodule->appname)->value('id');
+        Permission::where('app_id', $appid)->first()?->delete();
+        Application::where('name', $appmodule->appname)->first()?->delete();        
 
         // REMOVE MODULE FROM modules_statuses.json
         $statusPath = base_path('modules_statuses.json');
@@ -225,7 +228,7 @@ class AppModulesController extends Controller
             Artisan::call("module:make-view {$modulenamelowercase}/show {$appmodule->modulename}");
             Artisan::call("make:migration create_'$modulenametable'_table --path=Modules/'$appmodule->modulename'/Database/Migrations");
 
-            Application::insert( array('name'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'N/A', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>'mod_' . $modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+            Application::insert( array('name'=>$modulenameinput, 'modelname'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'N/A', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>'mod_' . $modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
 
             return redirect()->back()->with('success','Completed with success!');
     }

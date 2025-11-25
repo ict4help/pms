@@ -17,14 +17,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Modules\\EFactura\\": "app/",
-            "Modules\\EFactura\\Database\\Factories\\": "database/factories/",
-            "Modules\\EFactura\\Database\\Seeders\\": "database/seeders/"
+            "Modules\\Efactura\\": "app/",
+            "Modules\\Efactura\\Database\\Factories\\": "database/factories/",
+            "Modules\\Efactura\\Database\\Seeders\\": "database/seeders/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Modules\\EFactura\\Tests\\": "tests/"
+            "Modules\\Efactura\\Tests\\": "tests/"
         }
     }
 }

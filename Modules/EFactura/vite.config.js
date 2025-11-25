@@ -32,7 +32,7 @@ export default defineConfig({
 //            const filePath = join(currentPath, file);
 //            const stats = statSync(filePath);
 //            if (stats.isFile() && !file.startsWith('.')) {
-//                const relativePath = 'Modules/EFactura/'+relative(__dirname, filePath);
+//                const relativePath = 'Modules/Efactura/'+relative(__dirname, filePath);
 //                filePaths.push(relativePath);
 //            } else if (stats.isDirectory()) {
 //                walkDirectory(filePath);
@@ -52,6 +52,6 @@ export default defineConfig({
 
 
 //export const paths = [
-//    'Modules/EFactura/resources/assets/sass/app.scss',
-//    'Modules/EFactura/resources/assets/js/app.js',
+//    'Modules/Efactura/resources/assets/sass/app.scss',
+//    'Modules/Efactura/resources/assets/js/app.js',
 //];

@@ -1,26 +1,26 @@
 <?php
 
-namespace Modules\EFactura\Models;
+namespace Modules\Efactura\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\HasTeamScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-// use Modules\EFactura\Database\Factories\EFacturaFactory;
+// use Modules\Efactura\Database\Factories\EfacturaFactory;
 use App\Models\Permission;
 use Auth;
 
-class EFactura extends Model
+class Efactura extends Model
 {
     use HasFactory, HasTeamScope;
 
-    protected $table = 'efacturas';
+    protected $table = 'Efacturas';
     protected $fillable = [];
 
     public static function boot()
     {
         parent::boot();
 
-        EFactura::observe(new \App\Observers\UserActionsObserver);
+        Efactura::observe(new \App\Observers\UserActionsObserver);
     }
 
     public static function isAdmin() {

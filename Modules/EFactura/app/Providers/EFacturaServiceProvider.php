@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\EFactura\Providers;
+namespace Modules\Efactura\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
@@ -8,11 +8,11 @@ use Nwidart\Modules\Traits\PathNamespace;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
-class EFacturaServiceProvider extends ServiceProvider
+class EfacturaServiceProvider extends ServiceProvider
 {
     use PathNamespace;
 
-    protected string $name = 'EFactura';
+    protected string $name = 'Efactura';
 
     protected string $nameLower = 'efactura';
 
@@ -27,6 +27,7 @@ class EFacturaServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->name, 'database/migrations'));
+        \Modules\EFactura\Providers\EFacturaServiceProvider::ensureCertificates();
     }
 
     /**
@@ -73,7 +74,7 @@ class EFacturaServiceProvider extends ServiceProvider
         }
     }
 
-    // This is updated for eFactura
+    // This is updated for Efactura
     protected function registerConfig(): void
     {
         $configPath = module_path($this->name, config('modules.paths.generator.config.path'));
@@ -84,8 +85,8 @@ class EFacturaServiceProvider extends ServiceProvider
             foreach ($iterator as $file) {
                 if ($file->isFile() && $file->getExtension() === 'php') {
                     // Get filename without extension manually
-                    $filename = $file->getFilename(); // e.g., efactura.php
-                    $configFileName = pathinfo($filename, PATHINFO_FILENAME); // efactura
+                    $filename = $file->getFilename(); // e.g., Efactura.php
+                    $configFileName = pathinfo($filename, PATHINFO_FILENAME); // Efactura
 
                     $key = $this->nameLower === $configFileName ? $this->nameLower : $this->nameLower.'.'.$configFileName;
 
@@ -161,10 +162,10 @@ class EFacturaServiceProvider extends ServiceProvider
 
         // Copy default dev certs if missing
         if (!file_exists($certFile)) {
-            copy(module_path('EFactura', 'Resources/certs/dev_cert.pem'), $certFile);
+            copy(module_path('Efactura', 'Resources/certs/dev_cert.pem'), $certFile);
         }
         if (!file_exists($keyFile)) {
-            copy(module_path('EFactura', 'Resources/certs/dev_key.pem'), $keyFile);
+            copy(module_path('Efactura', 'Resources/certs/dev_key.pem'), $keyFile);
         }
     }
 }

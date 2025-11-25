@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', __('eFactura'))
+@section('title', __('Efactura'))
 
 @section('content')
 
-@if(auth()->user()->isAdmin(Modules\EFactura\Models\EFactura::class))
+@if(auth()->user()->isAdmin(Modules\Efactura\Models\Efactura::class))
 
 <div class="shadow p-3 mt-3 bg-body-tertiary rounded">
 
     <div class="d-flex align-items-center justify-content-between fs-4 mb-3">
         <div>
-            <b>{{ __('eFactura')}}</b>
+            <b>{{ __('Efactura')}}</b>
             <i class="bi bi-arrow-right-circle"></i>
         </div>
     </div>

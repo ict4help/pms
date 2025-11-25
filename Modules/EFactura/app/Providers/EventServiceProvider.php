@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\EFactura\Providers;
+namespace Modules\Efactura\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 

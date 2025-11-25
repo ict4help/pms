@@ -13,10 +13,10 @@ class AnafClient
 
     public function __construct()
     {
-        $this->testMode = (bool) config('efactura.test_mode');
+        $this->testMode = (bool) config('Efactura.test_mode');
 
         $this->client = new Client([
-            'base_uri' => config('efactura.anaf_base_url'),
+            'base_uri' => config('Efactura.anaf_base_url'),
             'verify'   => true,
         ]);
     }
@@ -29,11 +29,11 @@ class AnafClient
         return Cache::remember('anaf_access_token', 3500, function () {
             Log::info("Requesting new ANAF access token...");
 
-            $response = $this->client->post(config('efactura.token_url'), [
+            $response = $this->client->post(config('Efactura.token_url'), [
                 'form_params' => [
                     'grant_type'    => 'client_credentials',
-                    'client_id'     => config('efactura.client_id'),
-                    'client_secret' => config('efactura.client_secret'),
+                    'client_id'     => config('Efactura.client_id'),
+                    'client_secret' => config('Efactura.client_secret'),
                 ],
             ]);
 

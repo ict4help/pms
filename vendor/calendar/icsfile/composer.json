@@ -22,7 +22,9 @@
     "require-dev": {
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^12.1",
-        "friendsofphp/php-cs-fixer": "^v3.74"
+        "friendsofphp/php-cs-fixer": "^v3.85",
+        "rector/rector": "^2.1",
+        "infection/infection": "^0.31.6"
     },
     "config": {
         "allow-plugins": {

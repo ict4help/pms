@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\EFactura\Services;
+namespace Modules\Efactura\Services;
 
 class EfacturaValidator
 {

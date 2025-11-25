@@ -1,11 +1,11 @@
 <?php
 
 return [
-    'name' => 'EFactura',
+    'name' => 'Efactura',
 
      /*
     |--------------------------------------------------------------------------
-    | eFactura Module Configuration
+    | Efactura Module Configuration
     |--------------------------------------------------------------------------
     */
 

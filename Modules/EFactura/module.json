@@ -1,11 +1,11 @@
 {
-    "name": "EFactura",
+    "name": "Efactura",
     "alias": "efactura",
     "description": "",
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\EFactura\\Providers\\EFacturaServiceProvider"
+        "Modules\\Efactura\\Providers\\EfacturaServiceProvider"
     ],
     "files": []
 }

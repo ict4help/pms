@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\EFactura\Database\Seeders;
+namespace Modules\Efactura\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-class EFacturaDatabaseSeeder extends Seeder
+class EfacturaDatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.

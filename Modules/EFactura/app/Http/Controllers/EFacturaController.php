@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\EFactura\Http\Controllers;
+namespace Modules\Efactura\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 // use Illuminate\Support\Facades\Request;
 use DOMDocument;
-use Modules\EFactura\Services\EfacturaValidator;
-use Modules\EFactura\Services\AnafClient;
+use Modules\Efactura\Services\EfacturaValidator;
+use Modules\Efactura\Services\AnafClient;
 use App\Services\IconService;
 use App\Models\AppModule;
 use App\Models\Invoice;
@@ -16,7 +16,7 @@ use App\Models\Customer;
 use App\Models\InvoiceItem;
 use App\Models\Item;
 
-class EFacturaController extends Controller
+class EfacturaController extends Controller
 {
     protected $anaf;
     protected $validator;
@@ -32,7 +32,7 @@ class EFacturaController extends Controller
      */
     public function index(IconService $iconService)
     {
-        if (AppModule::where('modulename', 'eFactura')->value('status') == 'Enabled') {
+        if (AppModule::where('modulename', 'Efactura')->value('status') == 'Enabled') {
 
             $invoices = Invoice::where('status', 'Paid')->where('efactura_status', 'UNSENT')->orderBy('invoice_number', 'asc')->get();
 
@@ -180,7 +180,9 @@ class EFacturaController extends Controller
         $supplierParty->appendChild($partyTaxScheme);
 
         $legalEntity = $doc->createElement('cac:PartyLegalEntity');
-        $legalEntity->appendChild($doc->createElement('cbc:RegistrationName', $supplier->name));
+        // We avoid non-XML characters such &...
+        // $legalEntity->appendChild($doc->createElement('cbc:RegistrationName', $supplier->name));
+        $legalEntity->appendChild($doc->createElement('cbc:RegistrationName', htmlspecialchars($supplier->name, ENT_XML1 | ENT_COMPAT, 'UTF-8')));
         $supplierParty->appendChild($legalEntity);
 
         $supplierElem->appendChild($supplierParty);
@@ -207,7 +209,9 @@ class EFacturaController extends Controller
         $customerParty->appendChild($partyTaxSchemeCust);
 
         $legalEntityCust = $doc->createElement('cac:PartyLegalEntity');
-        $legalEntityCust->appendChild($doc->createElement('cbc:RegistrationName', $customer->name));
+        // $legalEntityCust->appendChild($doc->createElement('cbc:RegistrationName', $customer->name));
+        // We avoid non-XML characters such &...
+        $legalEntityCust->appendChild($doc->createElement('cbc:RegistrationName', htmlspecialchars($customer->name, ENT_XML1 | ENT_COMPAT, 'UTF-8')));
         $customerParty->appendChild($legalEntityCust);
 
         $customerElem->appendChild($customerParty);

@@ -21,6 +21,8 @@ declare(strict_types=1);
  * MA 02110-1301  USA
  */
 
+use Ical\Enum\CalendarTypeEnum;
+use Ical\Enum\TransparencyEnum;
 use Ical\Exceptions\IcalendarException;
 use Ical\Ical;
 use PHPUnit\Framework\TestCase;
@@ -32,16 +34,19 @@ class IcalTest extends TestCase
     private string $sampleIcal;
 
     /**
-     * @return void
      * @throws IcalendarException
      */
     protected function setUp(): void
     {
+        $utc = new \DateTimeZone('UTC');
         $this->ical = (new Ical())
             ->setName('test')
             ->setAddress('Paris')
-            ->setDateStart(new \DateTimeImmutable('2014-11-21 15:00:00'))
-            ->setDateEnd(new \DateTimeImmutable('2014-11-21 16:00:00'))
+            ->setDateStart(new \DateTimeImmutable('2014-11-21 15:00:00', $utc))
+            ->setDateEnd(new \DateTimeImmutable('2014-11-21 16:00:00', $utc))
+            ->setDateStamp(new \DateTimeImmutable('2014-11-21 15:00:00', $utc))
+            ->setCalendarType(CalendarTypeEnum::GREGORIAN)
+            ->setTransparency(TransparencyEnum::OPAQUE) //optional
             ->setDescription('wonder description')
             ->setSummary('Running')
             ->setOrganizer('foo@bar.fr') //optional
@@ -101,8 +106,22 @@ class IcalTest extends TestCase
         self::assertSame('Description', $this->ical->getDescription());
     }
 
+    /**
+     * @throws IcalendarException
+     */
     public function testGetICAL(): void
     {
+        $this->ical->setVtimezoneTzid('Europe/Paris')
+            ->setVtimezoneStandardTzname('CET')
+            ->setVtimezoneStandardTzoffsetfrom('+0200')
+            ->setVtimezoneStandardTzoffsetto('+0100')
+            ->setVtimezoneStandardRrule('FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU')
+            ->setVtimezoneStandardDtstart('19701025T030000')
+            ->setVtimezoneDaylightTzname('CEST')
+            ->setVtimezoneDaylightTzoffsetfrom('+0100')
+            ->setVtimezoneDaylightTzoffsetto('+0200')
+            ->setVtimezoneDaylightRrule('FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU')
+            ->setVtimezoneDaylightDtstart('19700329T020000');
         self::assertSame($this->sampleIcal, $this->ical->getICAL('myUid'));
     }
 
@@ -122,8 +141,12 @@ class IcalTest extends TestCase
         self::assertSame('20141121T160000Z', $this->ical->getDateEnd());
     }
 
+    public function testSetGetDateStamp(): void
+    {
+        self::assertSame('20141121T150000Z', $this->ical->getDateStamp());
+    }
+
     /**
-     * @return void
      * @throws IcalendarException
      */
     public function testSetGetOrganizerOK(): void
@@ -133,7 +156,6 @@ class IcalTest extends TestCase
     }
 
     /**
-     * @return void
      * @throws IcalendarException
      */
     public function testSetOrganizerKO(): void
@@ -145,6 +167,52 @@ class IcalTest extends TestCase
     public function testSetGetDateStart(): void
     {
         self::assertSame('20141121T150000Z', $this->ical->getDateStart());
+    }
+
+    public function testSetGetCalendarTypeGregorian(): void
+    {
+        $this->ical->setCalendarType(CalendarTypeEnum::GREGORIAN);
+        self::assertSame('GREGORIAN', $this->ical->getCalendarType()->value);
+    }
+
+    public function testSetGetCalendarTypeNull(): void
+    {
+        $ical = (new Ical())->setCalendarType(null);
+
+        $ical->setCalendarType(null);
+        self::assertSame('GREGORIAN', $ical->getCalendarType()->value);
+    }
+
+    public function testVtimezoneIsPresentByDefault(): void
+    {
+        $ical = new Ical();
+        $ical->setName('Test Calendar')
+            ->setDateStart(new \DateTimeImmutable('2025-10-10T10:00:00Z'))
+            ->setDateEnd(new \DateTimeImmutable('2025-10-10T12:00:00Z'))
+            ->setVtimezoneTzid('Europe/Paris')
+            ->setVtimezoneStandardTzname('CET')
+            ->setVtimezoneStandardTzoffsetfrom('+0200')
+            ->setVtimezoneStandardTzoffsetto('+0100')
+            ->setVtimezoneStandardRrule('FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU')
+            ->setVtimezoneStandardDtstart('19701025T030000')
+            ->setVtimezoneDaylightTzname('CEST')
+            ->setVtimezoneDaylightTzoffsetfrom('+0100')
+            ->setVtimezoneDaylightTzoffsetto('+0200')
+            ->setVtimezoneDaylightRrule('FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU')
+            ->setVtimezoneDaylightDtstart('19700329T020000');
+        $icalString = $ical->getICAL();
+        self::assertStringContainsString('BEGIN:VTIMEZONE', $icalString, 'VTIMEZONE should be present by default');
+    }
+
+    public function testVtimezoneCanBeDisabled(): void
+    {
+        $ical = new Ical();
+        $ical->setName('Test Calendar')
+            ->setDateStart(new \DateTimeImmutable('2025-10-10T10:00:00Z'))
+            ->setDateEnd(new \DateTimeImmutable('2025-10-10T12:00:00Z'))
+            ->setIncludeVtimezone(false);
+        $icalString = $ical->getICAL();
+        self::assertStringNotContainsString('BEGIN:VTIMEZONE', $icalString, 'VTIMEZONE should be absent when disabled');
     }
 
     private function getTestIcalStub(): string

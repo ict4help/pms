@@ -17,7 +17,7 @@
                             <form action="{{ route('appmodule.create') }}" method="post" enctype="multipart/form-data" id="tableCheckForm">
                                 @csrf
                                 <label class="input-group mb-2" for="moduleName">Create Module:</label>
-                                <input type="text" name="modulename" id="moduleName" class="form-control" aria-label="moduleName" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" placeholder="one word...">
+                                <input type="text" name="modulename" id="moduleName" class="form-control" aria-label="moduleName" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '').replace(/^(.)/, (m) => m.toUpperCase()).replace(/(.)(.*)/, (m, p1, p2) => p1 + p2.toLowerCase())" placeholder="one word...">
                                 <button type="submit" class="btn btn-sm btn-success form-control">Action</button>
                                 <div id="result" style="margin-top: 10px; font-weight: bold;"></div>
                             </form>

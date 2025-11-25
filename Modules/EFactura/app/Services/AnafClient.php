@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\EFactura\Services;
+namespace Modules\Efactura\Services;
 
 use GuzzleHttp\Client;
 
@@ -12,10 +12,10 @@ class AnafClient
     public function __construct()
     {
         // Read configuration from module config (reads env if needed)
-        $this->testMode = filter_var(config('efactura.test_mode', true), FILTER_VALIDATE_BOOLEAN);
-        $baseUri  = config('efactura.anaf_base_url');
-        $certPath = config('efactura.cert_path', storage_path('certs/cert.pem'));
-        $keyPath  = config('efactura.key_path', storage_path('certs/key.pem'));
+        $this->testMode = filter_var(config('Efactura.test_mode', true), FILTER_VALIDATE_BOOLEAN);
+        $baseUri  = config('Efactura.anaf_base_url');
+        $certPath = config('Efactura.cert_path', storage_path('certs/cert.pem'));
+        $keyPath  = config('Efactura.key_path', storage_path('certs/key.pem'));
 
         if (!$this->testMode) {
             // Ensure cert/key files exist in production mode
