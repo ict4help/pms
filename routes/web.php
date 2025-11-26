@@ -185,6 +185,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardsController::class, 'index'])->name('dashboard');
     Route::resource('dashboard', 'App\Http\Controllers\DashboardsController');
     Route::get('/countdown/', 'App\Http\Controllers\DashboardsController@showCountdown')->name('countdown');
+    Route::post('/dashboard/project/update-stage', [DashboardsController::class, 'updateProjectStage'])
+    ->name('dashboard.project.update-stage');
 
     //Users
     Route::resource('user', 'App\Http\Controllers\UsersController');
@@ -207,6 +209,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/updatePermission', [PermissionsController::class, 'updatePermission'])->name('permission.updatePermission');
     Route::post('/changePermissionwrite{id}', [PermissionsController::class, 'changePermissionWrite'])->name('permission.changePermissionWrite');
     Route::post('/changePermissionread{id}', [PermissionsController::class, 'changePermissionRead'])->name('permission.changePermissionRead');
+    Route::post('/permissions/copy', [PermissionsController::class, 'copyPermissions'])->name('permissions.copy');
 
     //Application
     Route::resource('application', 'App\Http\Controllers\ApplicationsController');

@@ -10,7 +10,7 @@ use Auth;
 
 class Application extends Model
 {
-    use HasTeamScope;
+    // use HasTeamScope;
     //
     protected $table = 'applications';
     protected $fillable = ['name', 'modelname', 'status', 'haschild', 'appparent_id', 'approute', 'apptable', 'appicon', 'appposition', 'task', 'created_by', 'updated_by'];

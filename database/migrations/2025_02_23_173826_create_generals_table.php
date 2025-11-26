@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('appname', 50);
             $table->string('appstatus', 45);
+            $table->string('recaptchastatus', 8);
             $table->string('license', 100);
             $table->string('cron_secret_key', 45);
             $table->string('cron_job_status', 8);
@@ -53,6 +54,7 @@ return new class extends Migration
             array(
                 'appname' => 'Project Management System',
                 'appstatus' => 'Disabled',
+                'recaptchastatus' => 'Disabled',
                 'license' => '0',
                 'cron_secret_key' => Str::random(45),
                 'cron_job_status' => 'Disabled',

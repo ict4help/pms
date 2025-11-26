@@ -111,6 +111,38 @@ class DashboardService
         ];
     }
 
+    public function getProjectsByStage()
+    {
+        // Your FIVE fixed stages
+        $allStages = [
+            'Finished',
+            'Not Started',
+            'In Progress',
+            'On Hold',
+            'Cancelled',            
+        ];
+
+        // Fetch projects (also load assigned user)
+        $projects = Project::get();
+
+        // Initialize all stages even empty
+        $projectsByStage = [];
+        foreach ($allStages as $stage) {
+            $projectsByStage[$stage] = [];
+        }
+
+        // Fill stages with database projects
+        foreach ($projects as $project) {
+            $stage = in_array($project->stage, $allStages)
+                ? $project->stage
+                : 'Not Started'; // fallback if invalid
+
+            $projectsByStage[$stage][] = $project;
+        }
+
+        return $projectsByStage;
+    }
+
     /**
      * Get the current user's apps with permissions.
      */

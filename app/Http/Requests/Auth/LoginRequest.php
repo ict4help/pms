@@ -33,6 +33,15 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    public function messages()
+    {
+        return [
+           'required' => 'The :attribute field is required.',
+           'g-recaptcha-response.recaptcha' => 'Captcha verification failed',
+           'g-recaptcha-response.required' => 'Please complete the captcha'
+       ];
+    }
+
     /**
      * Attempt to authenticate the request's credentials.
      *

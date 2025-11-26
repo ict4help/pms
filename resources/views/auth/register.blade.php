@@ -6,6 +6,7 @@
 use App\Models\General;
     $showregpage = General::value('showregpage');
     $appname = General::value('appname');
+    $recaptchastatus = General::value('recaptchastatus');
 @endphp
 
 <div class="container" style="font-size: 14px;">
@@ -91,6 +92,10 @@ use App\Models\General;
 		            	
 		                <div class="card-footer text-center">
 		                    <div class="row">
+		                    	@if($recaptchastatus == 'Enabled')
+		                    		<div name="'g-recaptcha-response" class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-action="signup"></div><hr>
+		                    	@else
+                        		@endif
 		                        <button type="submit" class="btn btn-md">
 		                            {{ __('Submit') }}
 		                        </button>

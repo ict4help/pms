@@ -14,6 +14,36 @@
         <button class="btn btn-sm btn-success text-white"><a href="{{route('permission.editPermission')}}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EDIT') }}</b></a></button>
     </div><hr>
 
+    <form action="{{ route('permissions.copy') }}" method="POST" class="row g-3 mt-3">
+    @csrf
+
+        <div class="col-md-4">
+            <label class="form-label">Copy From User</label>
+            <select name="from_user_id" class="form-select" required>
+                <option value="">Select user</option>
+                @foreach($users as $u)
+                    <option value="{{ $u->id }}">{{ $u->name }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Copy To User</label>
+            <select name="to_user_id" class="form-select" required>
+                <option value="">Select user</option>
+                @foreach($users as $u)
+                    <option value="{{ $u->id }}">{{ $u->name }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">
+                Copy Permissions
+            </button>
+        </div>
+    </form>
+
     <div class="p-3">
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($permissions) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>

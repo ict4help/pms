@@ -32,6 +32,7 @@
         
     </head>
     <body>
+        @include('partials.messagess')
         @yield('content')
         @include('partials.javascripts')
     </body>

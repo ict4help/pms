@@ -18,7 +18,17 @@
 
   <div class="col">
     <div class="row p-2 fs-4">
-      {{ __('Projects') }}
+      {{ __('Projects by Stage') }}
+    </div><hr>
+  </div>
+
+  <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+    <x-dashboard.projectstage-stat-card :projectsByStage="$projectsByStage" />
+  </div>
+
+  <div class="col">
+    <div class="row p-2 fs-4">
+      {{ __('Projects by Status') }}
     </div><hr>
   </div>
 
@@ -199,4 +209,98 @@ $(document).ready(function() {
     });
 });
 </script>
+
+<!-- Drag/Drop Script for Projects by Stage -->
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script>
+$(function () {
+
+    $(".draggable-item").draggable({
+        revert: "invalid",
+        helper: "clone",
+        start: function (event, ui) {
+            ui.helper.width($(this).width());
+        },
+        stop: function () {
+            $(this).removeClass("dragging-card");
+        },
+        zIndex: 99999
+    });
+
+    $(".project-stage").droppable({
+        accept: ".draggable-item",
+        hoverClass: "drop-hover",
+
+        drop: function (event, ui) {
+            let projectCard = $(ui.draggable);
+            let newStage = $(this).data('stage');
+            let projectId  = projectCard.data('id');
+
+            // Move card visually
+            $(this).append(projectCard);
+
+            // AJAX update
+            $.ajax({
+                url: "{{ route('dashboard.project.update-stage') }}",
+                method: "POST",
+                data: {
+                    project_id: projectId,
+                    stage: newStage,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function () {
+                    console.log("Project moved to stage: " + newStage);
+
+                    // 🔄 Refresh page to update counters
+                    setTimeout(() => {
+                        location.reload();
+                    }, 200);
+                }
+            });
+        }
+    });
+
+});
+</script>
+
+<style>
+    .dragging-card {
+        opacity: 0.5;
+    }
+
+    .drop-hover {
+        background: rgba(0, 150, 255, 0.15) !important;  /* light blue glow */
+        border: 2px dashed #0096ff !important;
+        transition: 0.2s ease-in-out;
+    }
+
+    /* Helper clone styling */
+    .ui-draggable-dragging {
+        background: #f7f7f7 !important;
+        border: 2px solid #ddd;
+        opacity: 0.9 !important;
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        border-radius: 8px;
+        z-index: 99999 !important;
+    }
+
+    .project-stage {
+        min-height: 200px;
+        border: 1px dashed #ccc;
+        border-radius: 8px;
+        padding: 10px;
+        background: #fafafa;
+    }
+
+    .empty-stage {
+        height: 120px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #999;
+        font-style: italic;
+    }
+
+</style>
 @endsection

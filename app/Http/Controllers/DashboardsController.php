@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Services\DashboardService;
 use App\Services\IconService;
-/*use App\Models\Dashboard;
+use App\Models\Dashboard;
 use App\Models\User;
 use App\Models\Application;
 use App\Models\Customer;
@@ -19,7 +19,7 @@ use App\Models\Invoice;
 use App\Models\ToDo;
 use App\Models\Permission;
 use DB;
-use Auth;*/
+use Auth;
 
 class DashboardsController extends Controller
 {
@@ -37,6 +37,7 @@ class DashboardsController extends Controller
     public function index()
     {
         $stats = $this->dashboardService->getAllStats();
+        $projectsByStage = $this->dashboardService->getProjectsByStage();
 
         // Pass charts as a separate variable
         $charts = $stats['charts'];
@@ -44,7 +45,7 @@ class DashboardsController extends Controller
         // dd($stats['applications']['titleapp']);
         // dd($stats);
 
-        return view('dashboard.index', array_merge($stats, compact('charts')));
+        return view('dashboard.index', array_merge($stats, compact('charts', 'projectsByStage')));
     }
     
     /**
@@ -100,6 +101,19 @@ class DashboardsController extends Controller
     {
         $targetDate = '2024-12-25 00:00:00'; // Set your target date here
         return view('countdown', compact('targetDate'));
+    }
+
+    public function updateProjectStage(Request $request)
+    {
+        $request->validate([
+            'project_id' => 'required|integer',
+            'stage' => 'required|string'
+        ]);
+
+        Project::where('id', $request->project_id)
+            ->update(['stage' => $request->stage]);
+
+        return response()->json(['success' => true]);
     }
 
 }

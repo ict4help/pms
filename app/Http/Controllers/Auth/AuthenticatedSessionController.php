@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use App\Models\UserAction;
+use App\Models\General;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -25,6 +26,24 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // Load settings from generals table
+        $general = General::first(); // or ->where('id',1)->first()
+
+        // Base validation rules
+        $rules = [
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string'],
+        ];
+
+        // Add reCAPTCHA rule only if enabled in settings
+        if ($general && $general->recaptchastatus == 'Enabled') {
+            $rules['g-recaptcha-response'] = ['required', 'string'];
+        }
+
+        // Validate
+        $request->validate($rules);
+
+        // Authenticate
         $request->authenticate();
 
         $request->session()->regenerate();

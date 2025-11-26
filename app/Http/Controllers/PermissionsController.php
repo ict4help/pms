@@ -19,11 +19,12 @@ class PermissionsController extends Controller
     {
         //
         $permissions = Permission::orderBy('id', 'asc')->get();
+        $users = User::orderBy('id', 'asc')->get();
         $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
         $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
-        return view('permission.index', compact('permissions', 'iconview', 'iconedit', 'icondelete'));
+        return view('permission.index', compact('permissions', 'users', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**
@@ -65,6 +66,7 @@ class PermissionsController extends Controller
                     'app_write' => '1',
                     'app_read' => '1',
                     'created_by' => Auth::user()->id,
+                    'updated_by' => Auth::user()->id,
                 ]);
             }else{
                 Permission::create([
@@ -73,6 +75,7 @@ class PermissionsController extends Controller
                     'app_write' => '0',
                     'app_read' => '1',
                     'created_by' => Auth::user()->id,
+                    'updated_by' => Auth::user()->id,
                 ]);
             }
             /*Permission::create([
@@ -224,5 +227,56 @@ class PermissionsController extends Controller
 
         }
         
+    }
+
+    public function copyPermissions(Request $request)
+    {
+        Request::validate([
+            'from_user_id' => 'required|exists:users,id',
+            'to_user_id'   => 'required|exists:users,id|different:from_user_id',
+        ]);
+
+        $fromUser = Request::get('from_user_id');
+        $toUser   = Request::get('to_user_id');
+
+        // Get source user permissions
+        $sourcePermissions = Permission::where('user_id', $fromUser)->get();
+
+        if ($sourcePermissions->isEmpty()) {
+            return back()->with('error', 'The selected source user has no permissions to copy.');
+        }
+
+        // Delete old permissions before copy
+        // Permission::where('user_id', $toUser)->delete();
+
+        foreach ($sourcePermissions as $perm) {
+
+            /*Permission::updateOrCreate(
+                [
+                    'user_id' => $toUser,
+                    'app_id'  => $perm->app_id
+                ],
+                [
+                    'app_write'  = > $perm->app_write,
+                    'app_read'   = > $perm->app_read,
+                    'created_by' => auth()->id(),
+                    'updated_by' => auth()->id(),
+                ]
+            );*/
+
+            // Only copy if missing (no overwriting)
+            if (!Permission::where('user_id', $toUser)->where('app_id', $perm->app_id)->exists()) {
+                Permission::create([
+                    'user_id'    => $toUser,
+                    'app_id'     => $perm->app_id,
+                    'app_write'  => $perm->app_write,
+                    'app_read'   => $perm->app_read,
+                    'created_by' => auth()->id(),
+                    'updated_by' => auth()->id(),
+                ]);
+            }
+        }
+
+        return back()->with('success', 'Permissions copied successfully!');
     }
 }

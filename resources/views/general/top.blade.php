@@ -1,7 +1,7 @@
 <div class="row p-3">
     <div class="col-md-6">                
         <div class="row">
-            <div class="col-md-6 mb-4">
+            <div class="col-md-12 mb-4">
                 <div class="card text-start p-2">                        
                     <label class="input-group mb-2" for="appName">{{ __('Application Name') }}</label>
                     <input type="text" name="appname" value="{{ $general->appname }}" id="appName" class="form-control" aria-label="appName" required="true">
@@ -32,6 +32,26 @@
                 <div class="card text-start p-2">                        
                     <label class="input-group mb-2" for="sitePath">{{ __('Site Path') }}</label>
                     <input type="text" name="sitepath" value="{{ $general->sitepath }}" id="sitePath" class="form-control" aria-label="sitePath" required="true">
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card text-start p-2">
+                    <label class="input-group mb-2" for="recaptchaStatus">{{ __('Recaptcha Status') }}</label>
+                    @if(Auth::user()->role_id == '1')
+                    <select class="form-select" name="recaptchastatus" id="recaptchaStatus" required>
+                        @php
+                            $status1 = ['Enabled', 'Disabled'];
+                        @endphp
+                        @foreach ($status1 as $status)
+                            <option value="{{ $status }}" {{ $general->recaptchastatus === $status ? 'selected' : '' }}>
+                                {{ $status }}
+                            </option>
+                        @endforeach            
+                    </select>
+                    @else
+                        <input type="text" name="recaptchastatus" id="recaptchaStatus" value="{{ $general->recaptchastatus }}" class="form-control" aria-label="recaptchaStatus" readonly>
+                    @endif
                 </div>
             </div>
 
@@ -149,9 +169,9 @@
             </div>
             <label class="input-group-text text-success" for="menuStylesheetShow">{{ __('Menu Stylesheet Code') }}</label>
             @if($general->menustylesheetshowstatus == 'Enabled')
-            <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="17" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $general->menustylesheetshow }}</textarea>
+            <textarea type="textarea" name="menustylesheetshow" id="menuStylesheetShow" rows="22" class="form-control" aria-label="menuStylesheetShow" readonly>{{ $general->menustylesheetshow }}</textarea>
             @else
-            <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="17" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $general->menustylesheetnotshow }}</textarea>
+            <textarea type="textarea" name="menustylesheetnotshow" id="menuStylesheetNotShow" rows="22" class="form-control" aria-label="menuStylesheetNotShow" readonly="true">{{ $general->menustylesheetnotshow }}</textarea>
             @endif
         </div>
     </div>

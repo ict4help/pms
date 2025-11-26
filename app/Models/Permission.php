@@ -10,7 +10,7 @@ use Auth;
 
 class Permission extends Model
 {
-    use HasTeamScope;
+    // use HasTeamScope;
     //
     protected $table = 'permissions';
     protected $fillable = ['user_id', 'app_id', 'app_write', 'app_read', 'created_by', 'updated_by'];
