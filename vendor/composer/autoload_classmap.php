@@ -3685,6 +3685,8 @@ return array(
     'Modules\\Efactura\\Providers\\EfacturaServiceProvider' => $baseDir . '/Modules/Efactura/app/Providers/EfacturaServiceProvider.php',
     'Modules\\Efactura\\Providers\\EventServiceProvider' => $baseDir . '/Modules/Efactura/app/Providers/EventServiceProvider.php',
     'Modules\\Efactura\\Providers\\RouteServiceProvider' => $baseDir . '/Modules/Efactura/app/Providers/RouteServiceProvider.php',
+    'Modules\\Efactura\\Services\\AnafClient' => $baseDir . '/Modules/Efactura/app/Services/AnafClient.php',
+    'Modules\\Efactura\\Services\\EfacturaValidator' => $baseDir . '/Modules/Efactura/app/Services/EfacturaValidator.php',
     'Modules\\License\\Database\\Seeders\\LicenseDatabaseSeeder' => $baseDir . '/Modules/License/database/seeders/LicenseDatabaseSeeder.php',
     'Modules\\License\\Http\\Controllers\\LicenseController' => $baseDir . '/Modules/License/app/Http/Controllers/LicenseController.php',
     'Modules\\License\\Models\\License' => $baseDir . '/Modules/License/app/Models/License.php',

@@ -4378,6 +4378,8 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'Modules\\Efactura\\Providers\\EfacturaServiceProvider' => __DIR__ . '/../..' . '/Modules/Efactura/app/Providers/EfacturaServiceProvider.php',
         'Modules\\Efactura\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/Modules/Efactura/app/Providers/EventServiceProvider.php',
         'Modules\\Efactura\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/Modules/Efactura/app/Providers/RouteServiceProvider.php',
+        'Modules\\Efactura\\Services\\AnafClient' => __DIR__ . '/../..' . '/Modules/Efactura/app/Services/AnafClient.php',
+        'Modules\\Efactura\\Services\\EfacturaValidator' => __DIR__ . '/../..' . '/Modules/Efactura/app/Services/EfacturaValidator.php',
         'Modules\\License\\Database\\Seeders\\LicenseDatabaseSeeder' => __DIR__ . '/../..' . '/Modules/License/database/seeders/LicenseDatabaseSeeder.php',
         'Modules\\License\\Http\\Controllers\\LicenseController' => __DIR__ . '/../..' . '/Modules/License/app/Http/Controllers/LicenseController.php',
         'Modules\\License\\Models\\License' => __DIR__ . '/../..' . '/Modules/License/app/Models/License.php',
