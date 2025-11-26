@@ -1,0 +1,1 @@
+<img height="30" width="150" src="{{route('getIcon', 'patreon_logo.png')}}" class="rounded-pill" alt="Patreon">

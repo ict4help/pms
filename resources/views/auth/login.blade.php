@@ -83,7 +83,11 @@ use App\Models\General;
                             @if (Route::has('password.request'))
                                 <a class="btn btn-md float-end text-secondary" href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
                             @endif
-                        </div>                
+                        </div><hr>
+                        <div class="d-inline">
+                            <a href="https://buymeacoffee.com/allinside/e/349272" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 30px !important;width: 150px !important;" ></a>
+                            <a href="https://www.patreon.com/posts/project-system-131584495?source=storefront" class="float-end" target="_blank"><x-patreon-logo/></a>
+                        </div>              
                     </div>
 
                     </form>
