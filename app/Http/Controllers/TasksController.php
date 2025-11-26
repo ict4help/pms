@@ -46,12 +46,12 @@ class TasksController extends Controller
     {
         //
         $tasks_Selection = Request::get('selection');
-        if (Task::isAdmin()) {
+        if (auth()->user()->isAdmin(Task::class)) {
             $tasks = Task::where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
             $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
             $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
             $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
-        } elseif (Task::isUser()) {
+        } elseif (auth()->user()->isUser(Task::class)) {
             $tasks = Task::where('assigned_to', Auth::user()->id)->where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
             $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
             $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
