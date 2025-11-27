@@ -28,7 +28,9 @@
           <li><a href="https://youtu.be/Ht9608aT4uY" target="_blank">Video Documentation</a></li>
         </ul>
         <h4 id="list-item-1">Changelog</h4>
-        <ul>Release application: 2.1.0</ul>
+        <ul>Release application: 2.1.0
+          <li><a href="https://allinsidemarket.eu/pms/" target="_blank">Updates</a></li>
+        </ul>
         <h4 id="list-item-2">Installation</h4>
         <ul>
           <li>Upload the pms_market.zip and unzip it on your server, then download the composer and install it <a href="https://getcomposer.org/download/" target="_blank" rel="noreferrer">Composer Download</a></li>
@@ -50,9 +52,17 @@
         </ul>
         <h4 id="list-item-4">Purchase Code - License</h4>
         <ul>Fill up the code under Settings-General Menu</ul>
-        <ul>
-          <input type="text" class="form-control" value="XXXXXXXXXXXXXXXXXXXXX" disabled>
-          <p>One license is valid for one client/domain. If you intend to use it for multiple clients/domains, you must purchase additional licenses.</p>
+        <ul>There are two types of licenses available:
+          <li><strong>Regular License:</strong></li>
+          <li>For software Updates used in a single end product where end user is charged for an yearly renewal.</li>
+          <li><strong>Support License:</strong></li>
+          <li>For Updates & Support used in a single end product where end user is charged for an yearly renewal.</li>
+          <strong>
+            <div class="warning custom-block">
+              <p class="custom-block-title">Warning</p>
+            </div>
+          </strong>
+          One license is valid for one client or end user (personal or company). If you intend to use it for multiple clients or end users (personal or company), you must purchase additional licenses. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
         </ul>
         <h4 id="list-item-5">Site & DB & Email Configuration</h4>
         <ul>Update the .env file with the App name, Timezone data
