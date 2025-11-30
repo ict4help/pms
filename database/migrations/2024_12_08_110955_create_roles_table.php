@@ -26,16 +26,22 @@ return new class extends Migration
                 'rolename' => 'SuperAdmin',
                 'created_by' => '1',
                 'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'rolename' => 'Admin',
                 'created_by' => '1',
                 'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'rolename' => 'User',
                 'created_by' => '1',
                 'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
             )
         );
