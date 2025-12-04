@@ -1,16 +1,22 @@
 <?php
 
-$version = '2.1.3'; // Set your new version here
+$version = '2.1.0'; // Set your new version here
 
 // Run git command to get modified or staged files
 // To get all changes (staged + unstaged), use: git diff --name-only && git diff --name-only --cached
 // Here we combine both:
+
+// Detect modified & staged files
 $modifiedFiles = [];
 exec('git diff --name-only', $unstaged);
 exec('git diff --name-only --cached', $staged);
 $modifiedFiles = array_unique(array_merge($unstaged, $staged));
 
-if (empty($modifiedFiles)) {
+// Detect deleted files
+$deletedFiles = [];
+exec('git diff --name-only --diff-filter=D', $deletedFiles);
+
+if (empty($modifiedFiles) && empty($deletedFiles)) {
     exit("No modified files detected in Git.\n");
 }
 
@@ -28,17 +34,24 @@ if ($zip->open($outputZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== TRUE)
 // Add version.txt with version number at root
 $zip->addFromString('version.txt', $version);
 
+$self = basename(__FILE__); // Exclude the script itself from being added to the ZIP
+
+// Add modified files
 foreach ($modifiedFiles as $file) {
     // Skip deleted files or files outside the repo (just in case)
-    if (!file_exists($file) || is_dir($file) || realpath($file) === __FILE__) {
-        echo "Skipping $file (not found, directory, or the script itself)\n";
+    if (!file_exists($file) || is_dir($file) || basename($file) === $self) {
+        echo "Skipping (deleted or directory): $file\n";
         continue;
     }
-    $localName = str_replace('\\', '/', $file); // Normalize slashes for ZIP
-    $zip->addFile($file, $localName);
+    $zip->addFile($file, str_replace('\\', '/', $file)); // Normalize slashes for ZIP
     echo "Added: $file\n";
 }
 
-$zip->close();
+// Add deleted files list
+if (!empty($deletedFiles)) {
+    $zip->addFromString('deleted_files.json', json_encode($deletedFiles, JSON_PRETTY_PRINT));
+    echo "Added deleted_files.json\n";
+}
 
-echo "Update ZIP created successfully: $outputZip\n";
+$zip->close();
+echo "Update ZIP created: $outputZip\n";

@@ -240,6 +240,23 @@ class GeneralsController extends Controller
 
                 $zip->extractTo($extractPath);
                 $zip->close();
+
+                // Delete files listed in deleted_files.json
+                $deletedFilesListPath = $extractPath . '/deleted_files.json';
+
+                if (file_exists($deletedFilesListPath)) {
+                    $filesToDelete = json_decode(file_get_contents($deletedFilesListPath), true);
+
+                    if (is_array($filesToDelete)) {
+                        foreach ($filesToDelete as $file) {
+                            $fullPath = base_path($file);
+                            if (file_exists($fullPath)) {
+                                \Illuminate\Support\Facades\File::delete($fullPath);
+                                $this->logUpdate("Deleted old file: $file");
+                            }
+                        }
+                    }
+                }
             } else {
                 throw new \Exception('Failed to open the update ZIP file.');
             }
