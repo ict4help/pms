@@ -27,6 +27,11 @@ class Project extends Model
         return $query->where('created_by', auth()->id());
     }
 
+    public function scopeAssigned($query)
+    {
+        return $query->where('assigned_to', auth()->id());
+    }
+
     public function projectCustomerName()
     {
         return $this->belongsTo(Customer::class, 'customer_id');

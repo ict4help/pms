@@ -16,14 +16,14 @@ class ToDosController extends Controller
      */
     public function index()
     {
-        $todos = ToDo::where('created_by', Auth::user()->id)->orderBy('id', 'asc')->get();
+        $todos = ToDo::mine()->orderBy('id', 'asc')->get();
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
         $icondelete = $icons['bi bi-trash3-fill'];
         
-        $todos_Active  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Active')->orderBy('id', 'asc')->count();
-        $todos_Inactive  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $todos_Active  = ToDo::mine()->where('status', 'Active')->orderBy('id', 'asc')->count();
+        $todos_Inactive  = ToDo::mine()->where('status', 'Inactive')->orderBy('id', 'asc')->count();
 
         return view('todo.index', compact('todos', 'iconview', 'iconedit', 'icondelete', 'todos_Active', 'todos_Inactive'));
     }
@@ -35,13 +35,13 @@ class ToDosController extends Controller
     {
         //
         $todos_Selection = Request::get('selection');
-        $todos = ToDo::where('created_by', Auth::user()->id)->where('status', $todos_Selection)->orderBy('id', 'asc')->get();
+        $todos = ToDo::mine()->where('status', $todos_Selection)->orderBy('id', 'asc')->get();
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
         $icondelete = $icons['bi bi-trash3-fill'];
-        $todos_Active  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Active')->orderBy('id', 'asc')->count();
-        $todos_Inactive  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $todos_Active  = ToDo::mine()->where('status', 'Active')->orderBy('id', 'asc')->count();
+        $todos_Inactive  = ToDo::mine()->where('status', 'Inactive')->orderBy('id', 'asc')->count();
 
         return view('todo.index', compact('todos', 'iconview', 'iconedit', 'icondelete', 'todos_Active', 'todos_Inactive'));
     }
@@ -78,7 +78,7 @@ class ToDosController extends Controller
      */
     public function show($id)
     {
-        $todo = ToDo::where('created_by', Auth::user()->id)->findOrFail($id);
+        $todo = ToDo::mine()->findOrFail($id);
 
         return view('todo.show', compact('todo'));
     }
@@ -88,7 +88,7 @@ class ToDosController extends Controller
      */
     public function edit($id)
     {
-        $todo = ToDo::where('created_by', Auth::user()->id)->findOrFail($id);
+        $todo = ToDo::mine()->findOrFail($id);
 
         return view('todo.edit', compact('todo'));
     }

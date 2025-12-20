@@ -32,10 +32,10 @@ class TasksController extends Controller
             $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
             $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
         } else {
-            $tasks = Task::where('assigned_to', Auth::user()->id)->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
-            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+            $tasks = Task::assigned()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+            $tasks_Not_Started  = Task::assigned()->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::assigned()->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::assigned()->where('activity', 'Complete')->orderBy('id', 'asc')->count();
         }
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
@@ -54,10 +54,10 @@ class TasksController extends Controller
             $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
             $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
         } elseif (auth()->user()->isUser(Task::class)) {
-            $tasks = Task::where('assigned_to', Auth::user()->id)->where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
-            $tasks_Not_Started  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('assigned_to', Auth::user()->id)->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+            $tasks = Task::assigned()->where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
+            $tasks_Not_Started  = Task::assigned()->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
+            $tasks_In_Progress  = Task::assigned()->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
+            $tasks_Complete  = Task::assigned()->where('activity', 'Complete')->orderBy('id', 'asc')->count();
         } else{}
         
         //$tasks = Task::orderBy('id', 'asc')->get();
@@ -233,7 +233,7 @@ class TasksController extends Controller
         });
 
         // Or this way - works too
-        /*$events = Task::where('status', 'Active')->where('assigned_to', Auth::user()->id)->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
+        /*$events = Task::where('status', 'Active')->assigned()->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
 
         foreach($events as $event) //keep event as variable otherwise will not work
         {

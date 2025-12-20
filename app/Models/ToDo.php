@@ -22,6 +22,11 @@ class ToDo extends Model
         ToDo::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
     public function todoUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

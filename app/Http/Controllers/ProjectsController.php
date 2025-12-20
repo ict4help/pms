@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\Project;
-use App\Models\IconIndexPage;
 use App\Models\Task;
 use App\Models\Customer;
 use App\Models\Invoice;
@@ -21,22 +20,21 @@ class ProjectsController extends Controller
     public function index()
     {
         //
-        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
-        $iconview   = $icons['bi bi-binoculars'];
-        $iconedit   = $icons['bi bi-pencil-square'];
-        $icondelete = $icons['bi bi-trash3-fill'];
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
         
         if (Auth::user()->role_id == 1) {
             $projects = Project::orderBy('id', 'desc')->get();
         }else{
-            $projects = Project::mine()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+            $projects = Project::assigned()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
         }
         
-        $projects_Not_Started  = Project::mine()->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
-        $projects_In_Progress  = Project::mine()->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
-        $projects_On_Hold  = Project::mine()->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
-        $projects_Cancelled  = Project::mine()->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
-        $projects_Finished  = Project::mine()->where('stage', 'Finished')->orderBy('id', 'asc')->count();
+        $projects_Not_Started  = Project::assigned()->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
+        $projects_In_Progress  = Project::assigned()->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
+        $projects_On_Hold  = Project::assigned()->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
+        $projects_Cancelled  = Project::assigned()->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
+        $projects_Finished  = Project::assigned()->where('stage', 'Finished')->orderBy('id', 'asc')->count();
 
         return view('project.index', compact('projects', 'projects_Not_Started', 'projects_In_Progress', 'projects_On_Hold', 'projects_Cancelled', 'projects_Finished', 'iconview', 'iconedit', 'icondelete'));
     }
@@ -50,17 +48,16 @@ class ProjectsController extends Controller
         $projects_Selection = Request::get('selection');
 
         // We need orWhere because the Dashboard send the status as Selection
-        $projects = Project::mine()->where('stage', $projects_Selection)->orWhere('status', $projects_Selection)->orderBy('id', 'asc')->get();
-        $projects_Not_Started  = Project::mine()->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
-        $projects_In_Progress  = Project::mine()->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
-        $projects_On_Hold  = Project::mine()->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
-        $projects_Cancelled  = Project::mine()->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
-        $projects_Finished  = Project::mine()->where('stage', 'Finished')->orderBy('id', 'asc')->count();
+        $projects = Project::assigned()->where('stage', $projects_Selection)->orWhere('status', $projects_Selection)->orderBy('id', 'asc')->get();
+        $projects_Not_Started  = Project::assigned()->where('stage', 'Not Started')->orderBy('id', 'asc')->count();
+        $projects_In_Progress  = Project::assigned()->where('stage', 'In Progress')->orderBy('id', 'asc')->count();
+        $projects_On_Hold  = Project::assigned()->where('stage', 'On Hold')->orderBy('id', 'asc')->count();
+        $projects_Cancelled  = Project::assigned()->where('stage', 'Cancelled')->orderBy('id', 'asc')->count();
+        $projects_Finished  = Project::assigned()->where('stage', 'Finished')->orderBy('id', 'asc')->count();
 
-        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
-        $iconview   = $icons['bi bi-binoculars'];
-        $iconedit   = $icons['bi bi-pencil-square'];
-        $icondelete = $icons['bi bi-trash3-fill'];
+        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
+        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('project.index', compact('projects', 'projects_Not_Started', 'projects_In_Progress', 'projects_On_Hold', 'projects_Cancelled', 'projects_Finished', 'iconview', 'iconedit', 'icondelete'));
     }

@@ -22,6 +22,16 @@ class Task extends Model
         Task::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
+    public function scopeAssigned($query)
+    {
+        return $query->where('assigned_to', auth()->id());
+    }
+
     public function taskUserName()
     {
         return $this->belongsTo(User::class, 'created_by');
