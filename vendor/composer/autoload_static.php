@@ -776,6 +776,7 @@ class ComposerStaticInit589cc0f65c3aaa7d4e9024d545bc1974
         'App\\Models\\EmailLog' => __DIR__ . '/../..' . '/app/Models/EmailLog.php',
         'App\\Models\\General' => __DIR__ . '/../..' . '/app/Models/General.php',
         'App\\Models\\Group' => __DIR__ . '/../..' . '/app/Models/Group.php',
+        'App\\Models\\IconIndexPage' => __DIR__ . '/../..' . '/app/Models/IconIndexPage.php',
         'App\\Models\\Invoice' => __DIR__ . '/../..' . '/app/Models/Invoice.php',
         'App\\Models\\InvoiceItem' => __DIR__ . '/../..' . '/app/Models/InvoiceItem.php',
         'App\\Models\\Item' => __DIR__ . '/../..' . '/app/Models/Item.php',

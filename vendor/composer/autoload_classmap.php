@@ -83,6 +83,7 @@ return array(
     'App\\Models\\EmailLog' => $baseDir . '/app/Models/EmailLog.php',
     'App\\Models\\General' => $baseDir . '/app/Models/General.php',
     'App\\Models\\Group' => $baseDir . '/app/Models/Group.php',
+    'App\\Models\\IconIndexPage' => $baseDir . '/app/Models/IconIndexPage.php',
     'App\\Models\\Invoice' => $baseDir . '/app/Models/Invoice.php',
     'App\\Models\\InvoiceItem' => $baseDir . '/app/Models/InvoiceItem.php',
     'App\\Models\\Item' => $baseDir . '/app/Models/Item.php',

@@ -30,7 +30,7 @@ class Project extends Model
     public function scopeAssigned($query)
     {
         return $query->where('assigned_to', auth()->id());
-    }
+    }  
 
     public function projectCustomerName()
     {
