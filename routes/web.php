@@ -108,7 +108,17 @@ Route::get('mcvmigrate', function () {
     }
 })->middleware(['auth', 'verified'])->name('mcvmigrate');
 
-//Commands
+//Artisan Commands Run All
+Route::get('artisancommands', function () {
+    if (Auth::user()->role_id == '1') {
+        Artisan::call('run:artisancommands');
+        return redirect()->back()->with('success', __('Completed With Success!'));
+    }else{
+        return redirect()->back()->with('error', __('This command is prohibited! Only SuperAdmin is allowed!'));
+    }
+})->middleware(['auth', 'verified'])->name('artisancommands');
+
+//Artisan Commands One By One
 Route::resource('command', 'App\Http\Controllers\CommandsController');
 Route::post('cacheclear', function () {
     if (Auth::user()->role_id == 1) {

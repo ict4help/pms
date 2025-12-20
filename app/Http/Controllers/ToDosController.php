@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\ToDo;
+use App\Models\IconIndexPage;
 use DB;
 use Auth;
 
@@ -16,9 +17,10 @@ class ToDosController extends Controller
     public function index()
     {
         $todos = ToDo::where('created_by', Auth::user()->id)->orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
         
         $todos_Active  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Active')->orderBy('id', 'asc')->count();
         $todos_Inactive  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Inactive')->orderBy('id', 'asc')->count();
@@ -34,9 +36,10 @@ class ToDosController extends Controller
         //
         $todos_Selection = Request::get('selection');
         $todos = ToDo::where('created_by', Auth::user()->id)->where('status', $todos_Selection)->orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
         $todos_Active  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Active')->orderBy('id', 'asc')->count();
         $todos_Inactive  = ToDo::where('created_by', Auth::user()->id)->where('status', 'Inactive')->orderBy('id', 'asc')->count();
 

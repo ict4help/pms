@@ -18,8 +18,7 @@
                 </div>
 
                 <div class="card-body project-stage"
-                     data-stage="{{ $stage }}"
-                     style="min-height: 250px; background:#fafafa;">
+                     data-stage="{{ $stage }}">
 
                     @forelse($projects as $project)
 

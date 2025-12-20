@@ -4,87 +4,67 @@
 
 <div class="container-fluid">
 
-  <div class="row p-2">
-    <div class="col">
-      <div class="row p-2 text-center fs-4">
+    <div class="fs-4 mt-2">
         {{ __('Invoices Status') }}
-      </div><hr>
+    </div><hr>
+
+    <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+        <x-dashboard.invoice-stat-card :invoices="$invoices" />
     </div>
-  </div>
 
-  <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-    <x-dashboard.invoice-stat-card :invoices="$invoices" />
-  </div>
-
-  <div class="col">
-    <div class="row p-2 fs-4">
-      {{ __('Projects by Stage') }}
+    <div class="fs-4">
+        {{ __('Projects by Stage') }}
     </div><hr>
-  </div>
 
-  <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-    <x-dashboard.projectstage-stat-card :projectsByStage="$projectsByStage" />
-  </div>
+    <div class="row mb-2 justify-content-center">
+        <x-dashboard.projectstage-stat-card :projectsByStage="$projectsByStage" />
+    </div>
 
-  <div class="col">
-    <div class="row p-2 fs-4">
-      {{ __('Projects by Status') }}
+    <div class="fs-4">
+        {{ __('Projects by Status') }}
     </div><hr>
-  </div>
 
-  <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-    <x-dashboard.project-stat-card :projects="$projects" />
-  </div>
+    <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+        <x-dashboard.project-stat-card :projects="$projects" />
+    </div>
 
-  <div class="row p-2 mt-2 mb-2 py-3">
-    <div class="col">
-      <div class="fs-4">
+    <div class="fs-4">
         {{ __('Apps Status') }}
-      </div><hr>
-    </div>
-  </div>
-
-  <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-    @include('dashboard.dashboard_stat-card')
-  </div>
-
-  <div class="row p-2 mt-2 mb-2 py-3">
-    <div class="col">
-      <div class="fs-4">
-        {{ __('Charts') }}
-      </div><hr>
-    </div>
-  </div>
-
-  <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-    <x-dashboard.chart/>
-  </div>
-
-  <div class="row p-2 mt-2 mb-2 py-3">
-    <div class="col">
-      <div class="fs-4">
-        {{ __('My Apps') }}
-      </div><hr>
-    </div>
-  </div>
-
-  <div class="row p-2 mt-2 mb-2 py-3">
-    @foreach($myapps as $myapp)
-        <x-dashboard.my-app-card :myapp="$myapp" />
-    @endforeach
-  </div>
-
-  <div class="col">
-    <div class="row p-2 fs-4">
-      {{ __('Tasks') }}
     </div><hr>
-  </div>
 
-  <div class="row p-2 mt-2 mb-2 py-3">
-    <div class="col">
-      <div id="calendar"></div>
+    <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+        @include('dashboard.dashboard_stat-card')
     </div>
-  </div>
+
+    <div class="fs-4">
+        {{ __('Charts') }}
+    </div><hr>
+
+    <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+        <x-dashboard.chart/>
+    </div>
+
+    <div class="fs-4">
+        {{ __('My Apps') }}
+    </div><hr>
+
+    <div class="row p-2 mt-2 mb-2 py-3">
+        @foreach($myapps as $myapp)
+            <x-dashboard.my-app-card :myapp="$myapp" />
+        @endforeach
+    </div>
+
+    <div class="fs-4">
+        {{ __('Tasks') }}
+    </div><hr>
+
+    <div class="row p-2 mt-2 mb-2 py-3">
+        <div class="col">
+            <div id="calendar">
+                
+            </div>
+        </div>
+    </div>
 
 </div>
 
@@ -230,6 +210,11 @@ $(function () {
     $(".project-stage").droppable({
         accept: ".draggable-item",
         hoverClass: "drop-hover",
+        placeholder: "sortable-placeholder",
+        tolerance: "pointer",
+        scroll: true,
+        scrollSensitivity: 60,
+        scrollSpeed: 20,
 
         drop: function (event, ui) {
             let projectCard = $(ui.draggable);
@@ -285,12 +270,29 @@ $(function () {
         z-index: 99999 !important;
     }
 
-    .project-stage {
+    /*.project-stage {
         min-height: 200px;
         border: 1px dashed #ccc;
         border-radius: 8px;
         padding: 10px;
         background: #fafafa;
+    }*/
+
+    .project-stage {
+        min-height: 200px;
+        max-height: 360px; /* approx height for 4 cards */
+        overflow-y: auto;
+        padding-right: 12px; /* prevents scrollbar overlap */
+        background: #fafafa;
+    }
+
+    /* Scrollbar (optional polish) */
+    .project-stage::-webkit-scrollbar {
+        width: 6px;
+    }
+    .project-stage::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.25);
+        border-radius: 4px;
     }
 
     .empty-stage {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\Team;
+use App\Models\IconIndexPage;
 use DB;
 use Auth;
 
@@ -17,9 +18,10 @@ class TeamsController extends Controller
     {
         //
         $teams = Team::orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('team.index', compact('teams', 'iconview', 'iconedit', 'icondelete'));
     }

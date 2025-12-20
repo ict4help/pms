@@ -22,6 +22,11 @@ class Project extends Model
         Project::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
     public function projectCustomerName()
     {
         return $this->belongsTo(Customer::class, 'customer_id');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Services\DashboardService;
 use App\Services\IconService;
+use App\Models\IconIndexPage;
 use App\Models\Dashboard;
 use App\Models\User;
 use App\Models\Application;

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\Unit;
+use App\Models\IconIndexPage;
 use DB;
 use Auth;
 
@@ -17,9 +18,10 @@ class UnitsController extends Controller
     {
         //
         $units = Unit::orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('unit.index', compact('units', 'iconview', 'iconedit', 'icondelete'));
     }

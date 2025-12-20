@@ -8,6 +8,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use App\Services\InvoiceService;
 use App\Services\IconService;
 use App\Models\Invoice;
+use App\Models\IconIndexPage;
 use App\Models\InvoiceItem;
 use App\Models\Company;
 use App\Models\Supplier;

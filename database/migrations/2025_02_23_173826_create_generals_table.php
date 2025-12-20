@@ -33,9 +33,7 @@ return new class extends Migration
             $table->string('show_company_note', 3);
             $table->string('show_supplier_term', 3);
             $table->string('show_project_term', 3);            
-            $table->string('menustylesheetshowstatus', 8);
-            $table->longText('menustylesheetshow');
-            $table->longText('menustylesheetnotshow');
+            $table->string('showsidebar', 8);
             $table->string('ordersubmenuby', 45);
             $table->string('ordersubmenuas', 4);
             $table->string('timezone', 45);
@@ -72,7 +70,7 @@ return new class extends Migration
                 'show_company_note' => 'NO',
                 'show_supplier_term' => 'NO',
                 'show_project_term' => 'NO',                
-                'menustylesheetshowstatus' => 'Enabled',
+                'showsidebar' => 'YES',
                 'ordersubmenuby' => 'name',
                 'ordersubmenuas' => 'asc',
                 'timezone' => 'UTC',
@@ -81,34 +79,6 @@ return new class extends Migration
                 'cronjobartisancommandstatus' => 'NO',
                 'cronjobupdateclearcommandstatus' => 'NO',               
                 'appversion' => '2.1.0',
-                'menustylesheetshow' => '<style type="text/css">
-                @media (min-width: 768px) {
-                #sidebar-nav {
-                    width: 240px; /* Wide sidebar */
-                    display: block !important; /* Always visible */
-                    opacity: 1;
-                }
-
-                #sidebar-nav.collapse:not(.show) {
-                    width: 240px; /* Prevent hiding on large screens */
-                    overflow: visible;
-                    opacity: 1;
-                }
-                }</style>',
-                'menustylesheetnotshow' => '<style type="text/css">\n
-                @media (min-width: 768px) {
-                    #sidebar-nav {
-                        width: 240px; /* Wide sidebar */
-                        /*display: block !important;*/ /* Always visible */
-                        opacity: 1;
-                    }
-
-                    #sidebar-nav.collapse:not(.show) {
-                        width: 240px; /* Prevent hiding on large screens */
-                        overflow: visible;
-                        opacity: 1;
-                    }
-                }</style>',
                 'created_by' => '1',
                 'updated_by' => '1',
                 'created_at' => Now(),

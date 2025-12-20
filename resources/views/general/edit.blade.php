@@ -25,24 +25,37 @@
     <button onclick="document.getElementById('cron-popup').style.display='none';" style="margin-top: 10px; background-color: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Close</button>
 </div>
 
-<div class="container-fluid shadow p-2 text-start"> 
+<div class="container-fluid shadow p-2 text-start">
+    <div class="fs-4 p-2">
+        <b>{{ __('GENERAL') }} | {{ __('Edit') }}</b><hr>
+    </div>
 
-    <div class="fs-4"><b>{{ __('GENERAL') }} | {{ __('Edit') }}</b></div><hr>
-
-    <form enctype="multipart/form-data" method="POST" action="{{ route('general.update', $general->id) }}" class="no-change-detection">
-        @csrf
-        @method('PUT')
-
-        @include('general.top')
-        @include('general.invoice_creditnote_pdf')
-
-            <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Update') }}">
-            <a href="{{ route('general.index') }}" class="btn btn-sm btn-danger">Cancel</a>
-    </form>
-</div>
-
-<div class="col-md-12 mt-4">
-    @include('general.accordion')
+    <div class="row p-2">
+        <form enctype="multipart/form-data" method="POST" action="{{ route('general.update', $general->id) }}" class="no-change-detection">
+            @csrf
+            @method('PUT')
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-6 mb-4">
+                    <div class="row">
+                        @include('general.top')
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-6 mb-4">
+                    <div class="row">
+                        @include('general.invoice_creditnote_pdf')
+                    </div>
+                    <div class="mt-2">
+                        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('Update') }}">
+                        <a href="{{ route('general.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+                    </div>
+                </div>
+            </div>
+            
+        </form>
+        <div class="col-md-12 mt-4">
+            @include('general.accordion')
+        </div>
+    </div>
 </div>
 @else
     <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">

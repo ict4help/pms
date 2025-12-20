@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
 use App\Models\Task;
+use App\Models\IconIndexPage;
 use App\Models\Application;
 use App\Models\Item;
 use App\Models\User;
@@ -20,9 +21,10 @@ class TasksController extends Controller
     public function index()
     {
         //
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
         
         if (Auth::user()->role_id == 1) {
             $tasks = Task::orderBy('id', 'desc')->get();
@@ -59,9 +61,10 @@ class TasksController extends Controller
         } else{}
         
         //$tasks = Task::orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }

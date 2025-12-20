@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\Permission;
+use App\Models\IconIndexPage;
 use App\Models\User;
 use App\Models\Application;
 use DB;
@@ -20,9 +21,10 @@ class PermissionsController extends Controller
         //
         $permissions = Permission::orderBy('id', 'asc')->get();
         $users = User::orderBy('id', 'asc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('permission.index', compact('permissions', 'users', 'iconview', 'iconedit', 'icondelete'));
     }

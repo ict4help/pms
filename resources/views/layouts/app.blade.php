@@ -17,10 +17,10 @@
 
         {{-- Menu Stylesheet --}}
         @if ($isInstalled && $settings)
-            @if ($settings->menustylesheetshowstatus === 'Enabled')
-                {!! $settings->menustylesheetshow !!}
+            @if ($settings->showsidebar === 'YES')
+                @include('partials.stylesheets_sidebar_show')
             @else
-                {!! $settings->menustylesheetnotshow !!}
+                @include('partials.stylesheets_sidebar_not_show')
             @endif
         @endif
 
@@ -63,7 +63,7 @@
                     @if(isset($appMaintenanceStatus) && $appMaintenanceStatus === 'Enabled' && Auth::check() && Auth::user()->role_id == '1')
                         <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0" style="border-radius:0;">
                             <span>
-                                ⚠️ The site is currently in maintenance mode. Only Admin can access the site.
+                                ⚠️ The site is currently in maintenance mode. Only SuperAdmin can access the site.
                             </span>
                             <form method="POST" action="{{ route('admin.maintenance.toggle') }}" class="mb-0 no-change-detection">
                                 @csrf

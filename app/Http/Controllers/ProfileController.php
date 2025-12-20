@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
+use App\Models\IconIndexPage;
 use App\Models\Role;
 use App\Models\Team;
 use App\Models\User;

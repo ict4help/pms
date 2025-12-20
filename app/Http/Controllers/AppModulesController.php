@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use Nwidart\Modules\Facades\Module;
 use App\Models\AppModule;
+use App\Models\IconIndexPage;
 use App\Models\Application;
 use App\Models\Permission;
 use DB;
@@ -24,9 +25,10 @@ class AppModulesController extends Controller
     {
         //
         $appmodules = AppModule::orderBy('id', 'desc')->get();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('appmodule.index', compact('appmodules', 'iconview', 'iconedit', 'icondelete'));
     }

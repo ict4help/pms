@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\Contract;
+use App\Models\IconIndexPage;
 use App\Models\ContractType;
 use App\Models\Customer;
 use DB;
@@ -21,9 +22,10 @@ class ContractsController extends Controller
         $contracts = Contract::orderBy('id', 'asc')->get();
         $contracts_Active  = Contract::where('status', 'Active')->orderBy('id', 'asc')->count();
         $contracts_Inactive  = Contract::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('contract.index', compact('contracts', 'contracts_Active', 'contracts_Inactive', 'iconview', 'iconedit', 'icondelete'));
     }
@@ -39,9 +41,10 @@ class ContractsController extends Controller
         //$contracts = Contract::orderBy('id', 'asc')->get();
         $contracts_Active  = Contract::where('status', 'Active')->orderBy('id', 'asc')->count();
         $contracts_Inactive  = Contract::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
+        $iconview   = $icons['bi bi-binoculars'];
+        $iconedit   = $icons['bi bi-pencil-square'];
+        $icondelete = $icons['bi bi-trash3-fill'];
 
         return view('contract.index', compact('contracts', 'contracts_Active', 'contracts_Inactive', 'iconview', 'iconedit', 'icondelete'));
     }
