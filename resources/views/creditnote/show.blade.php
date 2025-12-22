@@ -8,7 +8,7 @@
 
 <div class="container-fluid shadow p-4 text-start"> 
 
-    <div class="fs-4"><b>{{ __('Credit Note') }} | {{ __('View') }}</b><div class="form-group float-end"><a href="#" class="btn btn-sm btn-outline-success apply-invoice-btn" data-id="{{ $creditnote->id }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Apply to Invoice"><i class="bi bi-arrow-repeat fs-6"> Apply to Invoice</i></a><button class="btn btn-sm btn-dark text-white ms-4"><a href="{{ route('creditnote.generatePDF',[$creditnote->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div></div><hr>
+    <div class="fs-4"><b>{{ __('Credit Note') }} | {{ __('View') }}</b><div class="form-group float-end"><a href="#" class="btn btn-sm btn-outline-success apply-invoice-btn" data-id="{{ $creditnote->id }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Apply to Invoice"><i class="bi bi-arrow-repeat fs-6"> Apply to Invoice</i></a><button class="btn btn-sm btn-dark text-white ms-4"><a href="{{ route('creditnote.generatePDF',[$creditnote->id]) }}" target="_blank"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div></div><hr>
 
     <div class="row mt-4">
         <div class="col-sm-12 col-md-12 col-lg-3 col-xlg-3 text-center mb-2">Details<hr>

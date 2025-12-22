@@ -17,14 +17,14 @@ return new class extends Migration
             $table->string('start_date', 19);
             $table->string('end_date', 19);
             $table->string('priority', 8);
-            $table->string('related_app', 4);
-            $table->string('related_app_content', 4);
-            $table->string('assigned_to', 4);
+            $table->unsignedInteger('related_app');
+            $table->unsignedInteger('related_app_content');
+            $table->unsignedInteger('assigned_to');
             $table->string('activity', 19);
             $table->string('status', 8);
             $table->text('note');
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

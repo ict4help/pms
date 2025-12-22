@@ -146,16 +146,16 @@ class CreditNotesController extends Controller
     public function show(string $id)
     {
         //
-        $creditnote = CreditNote::findOrFail($id);
+        $creditnote = CreditNote::with(['creditnoteNoteItem','creditnoteInvoice.invoiceCustomer',])->findOrFail($id);
         $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
-        $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->get();
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customer1 = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
-        $customersid = Customer::findOrFail($customer1);        
+        $items = Item::active()->latest()->get();
+        $customersid = $creditnote->creditnoteInvoice->invoiceCustomer;
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-        $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-        $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-        $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
+        $creditnote = CreditNote::with('creditnoteNoteItem')->findOrFail($id);
+        $creditnoteitems = $creditnote->creditnoteNoteItem->sortByDesc('id');
+        $totalnet   = $creditnoteitems->sum('totalnet');
+        $totalbrut  = $creditnoteitems->sum('totalbrut');
+        $totalvat   = $creditnoteitems->sum('totalvat');
         $amount_due = $totalbrut - $creditnote->paid;
         // dd($customer1);
 
@@ -168,32 +168,33 @@ class CreditNotesController extends Controller
     public function edit(string $id)
     {
         //
-        $creditnote = CreditNote::findOrFail($id);
-
-        // We get the paid amount to stop adding more discount when the credit note total (totalBrut) exceeds the paid amount from the related Invoice model (to avoid a negative credit situation).
-        $invoice = Invoice::find($creditnote->invoice_id);
-        $invoicetotal = InvoiceItem::where('invoice_id', $invoice->id)->sum('totalbrut');
-        $invoiceRemainAmmount = $invoicetotal - $invoice->paid;
-        $remainAmount = $invoiceRemainAmmount ? $invoiceRemainAmmount : 0;
-
-        // dd($paidAmount);
+        $creditnote = CreditNote::with(['creditnoteNoteItem','creditnoteInvoice.invoiceItems','creditnoteInvoice.invoiceCustomer',])->findOrFail($id);
 
         if ($creditnote->status == 'Closed') {
             return redirect()->back()->with('erroroops', 'Cannot be edited as long as the status is Closed!');
         }
-        $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
-        $creditnoteitems = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->get();
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customer1 = Customer::where('id', $creditnote->creditnoteInvoice->invoiceCustomer->id)->value('id');
-        $customersid = Customer::findOrFail($customer1);
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-        $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-        $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-        $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $amount_due = $totalbrut - $creditnote->paid;
-        // dd($customer1);
 
-        return view('creditnote.edit', compact('creditnote', 'remainAmount', 'invoices', 'creditnoteitems', 'items', 'customersid', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due'));
+        // We get the paid amount to stop adding more discount when the credit note total (totalBrut) exceeds the paid amount from the related Invoice model (to avoid a negative credit situation).
+        $invoice = $creditnote->creditnoteInvoice;
+        $invoiceTotal = $invoice->invoiceItems->sum('totalbrut');
+        $invoiceRemainAmmount = max(0, $invoiceTotal - $invoice->paid);
+        $remainAmount = $invoiceRemainAmmount ? $invoiceRemainAmmount : 0;
+
+        // dd($invoice);
+        
+        $invoices = Invoice::where('status', 'Unpaid')->orderBy('id', 'desc')->get();
+        $items = Item::active()->latest()->get();
+        $customersid = Customer::findOrFail($creditnote->creditnoteInvoice->invoiceCustomer->id);
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        $creditnote = CreditNote::with('creditnoteNoteItem')->findOrFail($id);
+        $creditnoteitems = $creditnote->creditnoteNoteItem->sortByDesc('id');
+        $totalnet   = $creditnoteitems->sum('totalnet');
+        $totalbrut  = $creditnoteitems->sum('totalbrut');
+        $totalvat   = $creditnoteitems->sum('totalvat');
+        $amount_due = $totalbrut - $creditnote->paid;
+        // dd($creditnoteitems);
+
+        return view('creditnote.edit', compact('creditnote', 'remainAmount', 'invoices', 'items', 'customersid', 'icondelete', 'creditnoteitems', 'totalnet', 'totalbrut', 'totalvat', 'amount_due'));
     }
 
     /**
@@ -414,28 +415,24 @@ class CreditNotesController extends Controller
 
     public function generatePDF(string $id)
     {
-        $creditnote = CreditNote::findOrFail($id); // Fetch the creditnote data from the database
-        if (!$creditnote) {
-            abort(404, 'CreditNote not found');
-        }
+        // $creditnote = CreditNote::findOrFail($id);
+        $creditnote = CreditNote::with(['creditnoteNoteItem','creditnoteInvoice.invoiceCustomer','creditnoteInvoice.invoiceCompany','creditnoteInvoice.invoiceSupplier','creditnoteInvoice.invoiceProject','creditnoteInvoice.invoiceItems',])->findOrFail($id);
 
-        // dd($creditnote->creditnoteInvoice['company_id']);
+        $invoice  = $creditnote->creditnoteInvoice;
+        $companies  = $invoice->invoiceCompany;
+        $suppliers = $invoice->invoiceSupplier;
+        $customers = $invoice->invoiceCustomer;
+        $projects  = $invoice->invoiceProject;
+        $items = $invoice->invoiceItems;
 
-        $company = Company::where('id', $creditnote->creditnoteInvoice['company_id'])->value('id');
-        $companies = Company::findOrFail($company);
-        $supplier = Supplier::where('id', $creditnote->creditnoteInvoice['supplier_id'])->value('id');
-        $suppliers = Supplier::findOrFail($supplier);
-        $customer = Customer::where('id', $creditnote->creditnoteInvoice['customer_id'])->value('id');
-        $customers = Customer::findOrFail($customer);
-        $project = Project::where('id', $creditnote->creditnoteInvoice['project_id'])->value('id');
-        $projects = Project::findOrFail($project);
-        $items = CreditNoteItem::where('creditnote_id', $id)->get();
-        $totalnet = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-        $totalbrut = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-        $totalvat = CreditNoteItem::where('creditnote_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $amountdue = $creditnote->paid - $totalbrut;
+        $creditnoteitems = $creditnote->creditnoteNoteItem->sortByDesc('id');
 
-        // dd($company);
+        $totalnet   = $creditnoteitems->sum('totalnet');
+        $totalbrut  = $creditnoteitems->sum('totalbrut');
+        $totalvat   = $creditnoteitems->sum('totalvat');
+        $amountdue = $totalbrut - $creditnote->paid;
+
+        // dd($customers);
 
         $pdf = Pdf::loadView('pdf.creditnote', compact('creditnote', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut', 'amountdue'));
         // dd($pdf);

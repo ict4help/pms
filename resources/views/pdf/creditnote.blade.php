@@ -2,26 +2,27 @@
 
 @section('content')
 
-@php
+@php    
+    use Illuminate\Support\Facades\DB;
+    use Illuminate\Support\Facades\Schema;
     use App\Models\General;
     use App\Models\CreditNote;
     use Carbon\Carbon;
-@endphp
 
-@php
     $logoPath = public_path('myfiles/uploads/logo/logo.png');
-@endphp
+    $general = null;
 
-@php    
-    if(Schema::hasTable('generals')){
-        $appname = General::first()->value('appname');
+    if (Schema::hasTable('generals')) {
+        $general = General::orderBy('id', 'asc')->first();
+
+        $appname = $general->appname ?? '';
         $showsitelogo = General::first()->value('show_site_logo');
         $showcustomerterm = General::first()->value('show_customer_term');
         $showCreditNotenote = General::first()->value('show_CreditNote_note');
         $showcompanyterm = General::first()->value('show_company_term');
         $showcompanynote = General::first()->value('show_company_note');
         $showsupplierterm = General::first()->value('show_supplier_term');
-        $showprojectterm = General::first()->value('show_project_term');        
+        $showprojectterm = General::first()->value('show_project_term');
     }
 @endphp
 
@@ -34,7 +35,7 @@
     @else
     @endif
     <div class="CreditNote-container">
-        <div class="top"><h2>CreditNote</h2></div>
+        <div class="top"><h2>Credit Note</h2></div>
         @if ($showCreditNotenote == 'YES')
         <div class="toptext">{{ $creditnote->note }}</div><br><hr>
         @else
@@ -47,7 +48,7 @@
                             <!-- <div class="logo">Your Company Logo</div> -->
                             <h3>Bill From:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> <strong>{{ $suppliers->name }}</strong></h2></p>
-                            <p><h3><!-- <strong>Address:</strong> --> {{ $suppliers->address }}</h3></p>
+                            <div class="fs-3" style="word-wrap: break-word; word-break: break-word;"><!-- <strong>Address:</strong> --> {{ $suppliers->address }}</div>
                             <p><h3><strong>VAT No.:</strong> {{ $suppliers->vatnr }}</h3></p>
                             <p><h3><!-- <strong>Bank Name:</strong> --> {{ $suppliers->bank_name }}</h3></p>
                             <p><h3><!-- <strong>IBAN:</strong> --> {{ $suppliers->bank_account }}</h3></p>
@@ -58,7 +59,7 @@
                     <th class="table_th_col2"><!-- Header -->
                         <div class="header">
                             <div class="CreditNote-details">
-                                <h2>CreditNote</h2>
+                                <h2>Credit Note</h2>
                                 <p><strong>Number: </strong> {{ $creditnote->CreditNote_number }}</p>
                                 <p><strong>Date: </strong> {{ $creditnote->CreditNotedate }}</p>
                             </div>
@@ -69,7 +70,7 @@
                             <!-- <div class="logo">Your Company Logo</div> -->
                             <h3>Bill To:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> {{ $customers->name }}</h2></p>
-                            <p><h3><!-- <strong>Address:</strong> --> {{ $customers->address }}</h3></p>
+                            <div class="fs-3" style="word-wrap: break-word; word-break: break-word;"><!-- <strong>Address:</strong> --> {{ $customers->address }}</div>
                             <p><h3><!-- <strong>VAT No.:</strong> --> {{ $customers->vatnr }}</h3></p>
                             <p><h3><!-- <strong>Bank Name:</strong> --> {{ $customers->bank_name }}</h3></p>
                             <p><h3><!-- <strong>IBAN:</strong> --> {{ $customers->bank_account }}</h3></p>

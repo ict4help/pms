@@ -8,7 +8,7 @@
 
 <div class="shadow p-3 text-start"> 
 
-    <div class="fs-4"><b>{{ __('Invoice') }} | {{ __('Edit') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
+    <div class="fs-4"><b>{{ __('Invoice') }} | {{ __('Edit') }}</b><button class="btn btn-sm btn-dark text-white float-end"><a href="{{ route('invoice.generatePDF',[$invoice->id]) }}" target="_blank"><span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('EXPORT PDF') }}</b></a></button></div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('invoice.update', $invoice->id) }}">
         @csrf
@@ -161,7 +161,7 @@
                         </div>
 
                         <div class="col-sm-6 mb-4">
-                            <label class="input-group mb-1" for="eFacturaAnafID">{{ __('Invoice Number') }}</label>
+                            <label class="input-group mb-1" for="eFacturaAnafID">{{ __('ANAF ID') }}</label>
                             <input type="text" name="efactura_anafid" value="{{ $invoice->efactura_anafid }}" id="eFacturaAnafID" class="form-control" aria-label="eFacturaAnafID" readonly>
                         </div>
 

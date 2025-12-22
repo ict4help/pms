@@ -91,23 +91,21 @@ class TeamsController extends Controller
     public function destroy(string $id)
     {
         //
-        $teams = Team::findOrFail($id);
+        $team = Team::findOrFail($id);
 
-        if ($teams->id == '1' OR $teams->name == 'IT') {
-            return redirect()->back()->with('error', __('Delete the Team IT is not allowed!'));
-        }else{
-            if (Auth::user()->role_id == '1') {
-                
-                $teams->delete();
-
-                return redirect()->route('team.index')->with('success', __('Deleted Successfully'));
-
-            }else{
-            
-                return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
-
-            }
+        // Protect IT team
+        if ($team->id === 1 || $team->name === 'IT') {
+            return back()->with('error', __('Deleting the IT team is not allowed.'));
         }
-        
+
+        // Allow only SuperAdmin (role_id = 1)
+        if (Auth::user()->role_id !== 1) {
+            return back()->with('error', __('You are not allowed to delete this record.'));
+        }
+
+        // Delete team
+        $team->delete();
+
+        return redirect()->route('team.index')->with('success', __('Deleted successfully.'));
     }
 }

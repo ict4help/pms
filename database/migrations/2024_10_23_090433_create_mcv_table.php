@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('view', 45)->unique();
             $table->string('table', 45)->unique();
             $table->string('status', 4)->default('N/A');
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

@@ -63,6 +63,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function userRole()
     {
         return $this->belongsTo(Role::class, 'role_id');

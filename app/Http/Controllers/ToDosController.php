@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use App\Services\IconService;
 use App\Models\ToDo;
-use App\Models\IconIndexPage;
 use DB;
 use Auth;
 
@@ -14,16 +14,18 @@ class ToDosController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(IconService $iconService)
     {
         $todos = ToDo::mine()->orderBy('id', 'asc')->get();
-        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
-        $iconview   = $icons['bi bi-binoculars'];
-        $iconedit   = $icons['bi bi-pencil-square'];
-        $icondelete = $icons['bi bi-trash3-fill'];
         
-        $todos_Active  = ToDo::mine()->where('status', 'Active')->orderBy('id', 'asc')->count();
-        $todos_Inactive  = ToDo::mine()->where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $activities = ['Active', 'Inactive'];
+        $taskCounts = ToDo::mine()->whereIn('status', $activities)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+        $todos_Active = $taskCounts['Active'] ?? 0;
+        $todos_Inactive    = $taskCounts['Inactive'] ?? 0;
+
+        $iconview   = $iconService->get('bi bi-binoculars');
+        $iconedit   = $iconService->get('bi bi-pencil-square');
+        $icondelete = $iconService->get('bi bi-trash3-fill');
 
         return view('todo.index', compact('todos', 'iconview', 'iconedit', 'icondelete', 'todos_Active', 'todos_Inactive'));
     }
@@ -31,17 +33,21 @@ class ToDosController extends Controller
     /**
      * Display a listing of the resource by selection.
      */
-    public function indexSelection(Request $request)
+    public function indexSelection(Request $request, IconService $iconService)
     {
         //
         $todos_Selection = Request::get('selection');
+
         $todos = ToDo::mine()->where('status', $todos_Selection)->orderBy('id', 'asc')->get();
-        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
-        $iconview   = $icons['bi bi-binoculars'];
-        $iconedit   = $icons['bi bi-pencil-square'];
-        $icondelete = $icons['bi bi-trash3-fill'];
-        $todos_Active  = ToDo::mine()->where('status', 'Active')->orderBy('id', 'asc')->count();
-        $todos_Inactive  = ToDo::mine()->where('status', 'Inactive')->orderBy('id', 'asc')->count();
+
+        $activities = ['Active', 'Inactive'];
+        $taskCounts = ToDo::mine()->whereIn('status', $activities)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+        $todos_Active = $taskCounts['Active'] ?? 0;
+        $todos_Inactive    = $taskCounts['Inactive'] ?? 0;
+
+        $iconview   = $iconService->get('bi bi-binoculars');
+        $iconedit   = $iconService->get('bi bi-pencil-square');
+        $icondelete = $iconService->get('bi bi-trash3-fill');
 
         return view('todo.index', compact('todos', 'iconview', 'iconedit', 'icondelete', 'todos_Active', 'todos_Inactive'));
     }

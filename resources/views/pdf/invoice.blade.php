@@ -36,7 +36,7 @@
     <div class="invoice-container">
         <div class="top"><h2>INVOICE</h2></div>
         @if ($showinvoicenote == 'YES')
-        <div class="toptext">{{ $invoices->note }}</div><br><hr>
+        <div class="toptext">{{ $invoice->note }}</div><br><hr>
         @else
         @endif
         <table class="details-table">
@@ -47,7 +47,7 @@
                             <!-- <div class="logo">Your Company Logo</div> -->
                             <h3>Bill From:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> <strong>{{ $suppliers->name }}</strong></h2></p>
-                            <p><h3><!-- <strong>Address:</strong> --> {{ $suppliers->address }}</h3></p>
+                            <div class="fs-3" style="word-wrap: break-word; word-break: break-word;"><!-- <strong>Address:</strong> --> {{ $suppliers->address }}</div>
                             <p><h3><strong>VAT No.:</strong> {{ $suppliers->vatnr }}</h3></p>
                             <p><h3><!-- <strong>Bank Name:</strong> --> {{ $suppliers->bank_name }}</h3></p>
                             <p><h3><!-- <strong>IBAN:</strong> --> {{ $suppliers->bank_account }}</h3></p>
@@ -59,8 +59,8 @@
                         <div class="header">
                             <div class="invoice-details">
                                 <h2>Invoice</h2>
-                                <p><strong>Number: </strong> {{ $invoices->invoice_number }}</p>
-                                <p><strong>Date: </strong> {{ $invoices->invoicedate }}</p>
+                                <p><strong>Number: </strong> {{ $invoice->invoice_number }}</p>
+                                <p><strong>Date: </strong> {{ $invoice->invoicedate }}</p>
                             </div>
                         </div>
                     </th>
@@ -69,7 +69,7 @@
                             <!-- <div class="logo">Your Company Logo</div> -->
                             <h3>Bill To:</h3>
                             <p><h2><!-- <strong>Name:</strong> --> {{ $customers->name }}</h2></p>
-                            <p><h3><!-- <strong>Address:</strong> --> {{ $customers->address }}</h3></p>
+                            <div class="fs-3" style="word-wrap: break-word; word-break: break-word;"><!-- <strong>Address:</strong> --> {{ $customers->address }}</div>
                             <p><h3><!-- <strong>VAT No.:</strong> --> {{ $customers->vatnr }}</h3></p>
                             <p><h3><!-- <strong>Bank Name:</strong> --> {{ $customers->bank_name }}</h3></p>
                             <p><h3><!-- <strong>IBAN:</strong> --> {{ $customers->bank_account }}</h3></p>
@@ -144,9 +144,9 @@
                 <p><strong>Tax: </strong>{{ $totalvat }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
                 <p class="total">Total: {{ number_format($totalbrut, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
                 @php
-                    $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($invoices->duedate);
+                    $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($invoice->duedate);
                 @endphp
-                @if(($invoices->status != 'Paid' && $invoices->status != 'Calcelled' && $invoices->status != 'Overdue') AND $overdue < 0)
+                @if(($invoice->status != 'Paid' && $invoice->status != 'Calcelled' && $invoice->status != 'Overdue') AND $overdue < 0)
                 <p class="total" style="color: red;">Amount Due: {{ number_format($amountdue, 2) }} {{ $customers->customerCurrency['currencysymbol'] }} </p>
                 @endif
             @endif

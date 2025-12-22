@@ -22,6 +22,11 @@ class Unit extends Model
         Unit::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function unitUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
-            $table->string('customer_id', 4)->nullable();
+            $table->unsignedInteger('customer_id');
             $table->string('title', 4);
             $table->string('name', 45);
             $table->string('email', 45);
             $table->string('phonenumber', 19);
             $table->string('status', 7);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

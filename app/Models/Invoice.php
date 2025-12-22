@@ -20,7 +20,17 @@ class Invoice extends Model
         parent::boot();
 
         Invoice::observe(new \App\Observers\UserActionsObserver);
-    }    
+    }
+
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
+    public function scopeAssigned($query)
+    {
+        return $query->where('assigned_to', auth()->id());
+    }
 
     public function invoiceAssigned()
     {
@@ -60,5 +70,15 @@ class Invoice extends Model
     public function invoiceItems()
     {
         return $this->hasMany(InvoiceItem::class, 'invoice_id');
-    }    
+    }
+
+    public function invoiceCreditNote()
+    {
+        return $this->hasMany(CreditNote::class, 'invoice_id');
+    }
+
+    public function invoicePayment()
+    {
+        return $this->hasMany(Payment::class, 'invoice_id');
+    }
 }

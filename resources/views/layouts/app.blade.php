@@ -24,6 +24,24 @@
             @endif
         @endif
 
+        @php
+            use App\Models\General;
+            use Illuminate\Support\Facades\DB;
+            use Illuminate\Support\Facades\Schema;
+
+            $settingapps = DB::table('applications')
+                ->where('status', 'Enabled')
+                ->where('appparent_id', 'N/A')
+                ->orderBy('appposition', 'asc')
+                ->get();
+
+            $general = null;
+
+            if (Schema::hasTable('generals')) {
+                $general = General::orderBy('id', 'asc')->first();
+            }
+        @endphp
+
     </head>
 
     <body id="bodypage" style="background-color:#f0f3f5;">        

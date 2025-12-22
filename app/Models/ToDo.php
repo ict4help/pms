@@ -22,6 +22,11 @@ class ToDo extends Model
         ToDo::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());

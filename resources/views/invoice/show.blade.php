@@ -139,7 +139,7 @@
                         </div>
 
                         <div class="col-sm-6 mb-4">
-                            <label class="input-group mb-1" for="eFacturaAnafID">{{ __('Invoice Number') }}</label>
+                            <label class="input-group mb-1" for="eFacturaAnafID">{{ __('ANAF ID') }}</label>
                             <input type="text" name="efactura_anafid" value="{{ $invoice->efactura_anafid }}" id="eFacturaAnafID" class="form-control" aria-label="eFacturaAnafID" disabled>
                         </div>
 

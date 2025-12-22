@@ -29,7 +29,7 @@
                             <div class="fw-bold">{{ $project->name }}</div>
 
                             <div class="small text-muted">
-                                Assigned: {{ $project->projectUserAssigned?->name ?? 'N/A' }} <br>
+                                Assigned to: {{ $project->projectUserAssigned?->name ?? 'N/A' }} <br>
                                 End: {{ $project->end_date }}
                             </div>
                         </div>

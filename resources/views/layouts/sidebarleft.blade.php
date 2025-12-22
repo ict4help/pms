@@ -1,26 +1,10 @@
-@php
-    use App\Models\General as General;
-    use DB as DB;
-   
-    $settingapps = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', 'N/A')->orderBy('appposition', 'asc')->get();
-    if(Schema::hasTable('generals')){
-        $sitepath = General::orderBy('id', 'asc')->value('sitepath');
-        $appname = General::orderBy('id', 'asc')->value('appname');
-        $showdocstatus = General::orderBy('id', 'asc')->value('showdoc');
-        $showdescrstatus = General::orderBy('id', 'asc')->value('showdescr');
-        $ordersubmenuby = General::orderBy('id', 'asc')->value('ordersubmenuby');
-        $ordersubmenuas = General::orderBy('id', 'asc')->value('ordersubmenuas');
-    }
-
-@endphp
-
 <div id="sidebar-nav" class="collapse">
     <div class="p-3">
         <h3>
             <div class="text-center">
                 <a href="{{ url('/dashboard') }}">
                 @if(Schema::hasTable('generals'))                 
-                    <app_name_text>{{$appname}}</app_name_text>
+                    <app_name_text>{{ $general->appname ?? '' }}</app_name_text>
                 @endif
                 </a>
             </div>
@@ -53,7 +37,7 @@
             <hr>
             <div class="collapse" id="{{ $settingapp->apptable }}">
                 <?php
-                $appchildids = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->orderBy($ordersubmenuby, $ordersubmenuas)->get();
+                $appchildids = DB::table('applications')->where('status', 'Enabled')->where('appparent_id', $settingapp->id)->orderBy($general->ordersubmenuby ?? '', $general->ordersubmenuas ?? '')->get();
                 ?>
                 @foreach ($appchildids as $appchildid)
                 <div class="mb-2" style="margin-left: 30px;">
@@ -69,19 +53,17 @@
                 @endforeach
             </div>
         @endforeach
-        @if(Schema::hasTable('generals') AND $showdocstatus == 'YES' AND $showdescrstatus == 'YES')
+        @if($general?->isEnabled('showdoc') && $general?->isEnabled('showdescr'))
             <a href="{{url('documentation')}}">Documentation</a>        
             <p><a href="{{url('description')}}">Description</a>
-            <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
-        @elseif(Schema::hasTable('generals') AND $showdocstatus == 'YES' AND $showdescrstatus == 'NO')
+        @elseif($general?->isEnabled('showdoc'))
             <a href="{{url('documentation')}}">Documentation</a>
-            <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
-        @elseif(Schema::hasTable('generals') AND $showdocstatus == 'NO' AND $showdescrstatus == 'YES')
+        @eleif($general?->isEnabled('showdescr'))
             <a href="{{url('description')}}">Description</a>
-            <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
-        @else 
-            <hr><div class="text-center"><a href="{{$sitepath}}">Copyright &copy; {{ date('Y') }} <p>{{$appname}}</p></a></div>
+        @else
         @endif
-        <hr><div class="text-center">{{date(NOW())}}</div>
+        <div class="text-center text-secondary" id="weekday"></div>
+        <div class="text-center text-secondary" id="live-clock"></div><hr>
+        <div class="text-center"><a href="{{url('/home')}}">Copyright &copy; {{ date('Y') }} <p>{{ $general->appname ?? '' }}</p></a></div><hr>
     </div>
 </div>

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('vatnr', 45)->unique();
             $table->string('cuinr', 45)->unique();
             $table->string('cifnr', 45)->unique();            
-            $table->string('country_id', 4);
+            $table->unsignedInteger('country_id');
             $table->string('county', 45);
             $table->string('city', 45);
             $table->string('zip', 45);

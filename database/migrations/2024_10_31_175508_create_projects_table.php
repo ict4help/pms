@@ -17,16 +17,16 @@ return new class extends Migration
             $table->unsignedInteger('customer_id');
             $table->unsignedInteger('assigned_to');
             $table->string('billingtype', 45);
-            $table->string('pvalue', 4);
-            $table->string('ehours', 4);
+            $table->unsignedInteger('pvalue');
+            $table->unsignedInteger('ehours');
             $table->string('start_date', 19);
             $table->string('end_date', 19);
             $table->string('stage', 15);
             $table->string('status', 8);
             $table->text('description');
             $table->string('project_terms');
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

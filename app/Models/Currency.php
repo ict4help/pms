@@ -10,7 +10,7 @@ use Auth;
 
 class Currency extends Model
 {
-    use HasTeamScope;
+    // use HasTeamScope;
     //
     protected $table = 'currencies';
     protected $fillable = ['currencysymbol', 'currencyname', 'status', 'created_by', 'updated_by'];

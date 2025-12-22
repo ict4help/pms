@@ -52,20 +52,23 @@ class InvoicesController extends Controller
     /**
      * Display a listing of the resource by selection.
      */
-    public function indexSelection(Request $request)
+    public function indexSelection(InvoiceService $invoiceService, IconService $iconService)
     {
         //
         $invoices_Selection = Request::get('selection');
-        $invoices = Invoice::where('assigned_to', Auth::user()->id)->where('status', $invoices_Selection)->orderBy('id', 'asc')->get();
-        $invoices_Draft  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Draft')->orderBy('id', 'asc')->count();
-        $invoices_Overdue  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Overdue')->orderBy('id', 'asc')->count();
-        $invoices_Unpaid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Unpaid')->orderBy('id', 'asc')->count();
-        $invoices_Paid  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Paid')->orderBy('id', 'asc')->count();
-        $invoices_Cancelled  = Invoice::where('assigned_to', Auth::user()->id)->where('status', 'Cancelled')->orderBy('id', 'asc')->count();
+        $invoices = Invoice::assigned()->where('status', $invoices_Selection)->orderBy('id', 'asc')->get();
+        $invoiceStats = $invoiceService->getStats();
 
-        $iconview = DB::table('icons')->where('iconcode', 'bi bi-binoculars')->value('iconcode');
-        $iconedit = DB::table('icons')->where('iconcode', 'bi bi-pencil-square')->value('iconcode');
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+        // Access counts
+        $invoices_Draft   = $invoiceStats['counts']['Draft'] ?? 0;
+        $invoices_Overdue   = $invoiceStats['counts']['Overdue'] ?? 0;
+        $invoices_Unpaid   = $invoiceStats['counts']['Unpaid'] ?? 0;
+        $invoices_Paid    = $invoiceStats['counts']['Paid'] ?? 0;
+        $invoices_Cancelled    = $invoiceStats['counts']['Cancelled'] ?? 0;
+
+        $iconview   = $iconService->get('bi bi-binoculars');
+        $iconedit   = $iconService->get('bi bi-pencil-square');
+        $icondelete = $iconService->get('bi bi-trash3-fill');
 
         return view('invoice.index', compact('invoices', 'invoices_Draft', 'invoices_Overdue', 'invoices_Unpaid', 'invoices_Paid', 'invoices_Cancelled', 'iconview', 'iconedit', 'icondelete'));
     }
@@ -76,13 +79,13 @@ class InvoicesController extends Controller
     public function create(Request $request)
     {
         //
-        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $companies = Company::active()->latest()->get();
+        $suppliers = Supplier::active()->latest()->get();
+        $customers = Customer::active()->latest()->get();
+        $projects = Project::active()->latest()->get();
+        $items = Item::active()->latest()->get();
+        $units = Unit::active()->latest()->get();
+        $users = User::active()->latest()->get();
 
         return view('invoice.create', compact('companies', 'suppliers', 'customers', 'projects', 'items', 'units', 'users'));
     }
@@ -181,24 +184,51 @@ class InvoicesController extends Controller
     public function show(string $id)
     {
         //
-        $invoice = Invoice::findOrFail($id);
-        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
+        /*$invoice = Invoice::findOrFail($id);
+        $companies = Company::active()->latest()->get();
+        $suppliers = Supplier::active()->latest()->get();
+        $customers = Customer::active()->latest()->get();
         $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
         $customersid = Customer::findOrFail($customer1);
-        $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $projects = Project::active()->latest()->get();
+        $users = User::active()->latest()->get();
+        $items = Item::active()->latest()->get();
+
         $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
         $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
         $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
         $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
         $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $amount_due = $invoice->paid - $totalbrut;
+        $amount_due = $totalbrut - $invoice->paid;
 
         $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-        $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();
+        $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();*/
+
+        $invoice = Invoice::with(['invoiceItems','invoiceCreditNote','invoicePayment','invoiceCustomer'])->findOrFail($id);
+
+        // Related models
+        $customersid = $invoice->invoiceCustomer; // already loaded
+        $companies   = Company::active()->latest()->get();
+        $suppliers   = Supplier::active()->latest()->get();
+        $customers   = Customer::active()->latest()->get();
+        $projects    = Project::active()->latest()->get();
+        $users       = User::active()->latest()->get();
+        $items       = Item::active()->latest()->get();
+
+        // Invoice items
+        $invoiceitems = $invoice->invoiceItems->sortByDesc('id');
+
+        // Totals (using collection sums, no extra queries)
+        $totalnet   = $invoiceitems->sum('totalnet');
+        $totalbrut  = $invoiceitems->sum('totalbrut');
+        $totalvat   = $invoiceitems->sum('totalvat');
+        $amount_due = $totalbrut - $invoice->paid;
+
+        // Other related data
+        $creditnotes = $invoice->invoiceCreditNote->sortByDesc('id');
+        $payments    = $invoice->invoicePayment->sortByDesc('id');
+
+        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
 
         return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments'));
     }
@@ -206,7 +236,7 @@ class InvoicesController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    /*public function edit(string $id)
     {
         //
         $invoice = Invoice::findOrFail($id);
@@ -217,20 +247,20 @@ class InvoicesController extends Controller
             return redirect()->back()->with('erroroops', __('Edit record is not allowed since exist Credit Notes and/or Payments attached to the Invoice! Delete those Credits and Payments using Invoice View or their pages, then you can edit it!'));
         }else{ 
 
-            $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
-            $suppliers = Supplier::where('status', 'Active')->orderBy('id', 'desc')->get();
-            $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $companies = Company::active()->latest()->get();
+            $suppliers = Supplier::active()->latest()->get();
+            $customers = Customer::active()->latest()->get();
             $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
             $customersid = Customer::findOrFail($customer1);
-            $projects = Project::where('status', 'Active')->orderBy('id', 'desc')->get();
-            $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
-            $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+            $projects = Project::active()->latest()->get();
+            $users = User::active()->latest()->get();
+            $items = Item::active()->latest()->get();
             $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
             $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
             $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
             $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
             $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-            $amount_due = $invoice->paid - $totalbrut;
+            $amount_due = $totalbrut - $invoice->paid;
 
             $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
             $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();
@@ -244,6 +274,42 @@ class InvoicesController extends Controller
             return view('invoice.edit', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments', 'projectName'));
 
         }
+    }*/
+
+    public function edit(string $id)
+    {
+        $invoice = Invoice::with(['invoiceItems','invoiceCreditNote','invoicePayment','invoiceCustomer','invoiceProject',])->findOrFail($id);
+
+        // Check if invoice has attached credit notes or payments
+        if ($invoice->invoiceCreditNote()->exists() || $invoice->invoicePayment()->exists()) {
+            return redirect()->back()->with('erroroops', __('Edit record is not allowed since exist Credit Notes and/or Payments attached to the Invoice! Delete those Credits and Payments using Invoice View or their pages, then you can edit it!'));
+        }
+
+        // Related single records
+        $customersid = $invoice->invoiceCustomer;
+        $projectName = $invoice->invoiceProject ? $invoice->invoiceProject->name : '';
+
+        // Active lists for dropdowns
+        $companies = Company::active()->latest()->get();
+        $suppliers = Supplier::active()->latest()->get();
+        $customers = Customer::active()->latest()->get();
+        $projects  = Project::active()->latest()->get();
+        $users     = User::active()->latest()->get();
+        $items     = Item::active()->latest()->get();
+
+        // Invoice items and totals
+        $invoiceitems = $invoice->invoiceItems->sortByDesc('id');
+        $totalnet   = $invoiceitems->sum('totalnet');
+        $totalbrut  = $invoiceitems->sum('totalbrut');
+        $totalvat   = $invoiceitems->sum('totalvat');
+        $amount_due = $totalbrut - $invoice->paid;
+
+        // Other related data (if needed)
+        $creditnotes = $invoice->invoiceCreditNote->sortByDesc('id');
+        $payments    = $invoice->invoicePayment->sortByDesc('id');
+        $icondelete  = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
+
+        return view('invoice.edit', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments', 'projectName'));
     }
 
     /**
@@ -313,29 +379,26 @@ class InvoicesController extends Controller
 
     public function generatePDF(string $id)
     {
-        $invoices = Invoice::findOrFail($id); // Fetch the invoice data from the database
-        if (!$invoices) {
-            abort(404, 'Invoice not found');
-        }
+        $invoice = Invoice::with(['invoiceItems', 'invoiceCompany', 'invoiceSupplier', 'invoiceCustomer', 'invoiceProject'])->findOrFail($id);
 
-        $company = Company::where('id', $invoices->company_id)->value('id');
-        $companies = Company::findOrFail($company);
-        $supplier = Supplier::where('id', $invoices->supplier_id)->value('id');
-        $suppliers = Supplier::findOrFail($supplier);
-        $customer = Customer::where('id', $invoices->customer_id)->value('id');
-        $customers = Customer::findOrFail($customer);
-        $project = Project::where('id', $invoices->project_id)->value('id');
-        $projects = Project::findOrFail($project);
-        $items = InvoiceItem::where('invoice_id', $id)->get();
-        //dd($companies);
-        $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-        $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-        $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $amountdue = $invoices->paid - $totalbrut;
+        // Related models
+        $companies = $invoice->invoiceCompany;
+        $suppliers = $invoice->invoiceSupplier;
+        $customers = $invoice->invoiceCustomer;
+        $projects  = $invoice->invoiceProject;
 
-        $pdf = Pdf::loadView('pdf.invoice', compact('invoices', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut', 'amountdue'));
+        // Invoice items
+        $items = $invoice->invoiceItems;
+
+        // Totals (use collection sums, no extra queries)
+        $totalnet   = $items->sum('totalnet');
+        $totalbrut  = $items->sum('totalbrut');
+        $totalvat   = $items->sum('totalvat');
+        $amountdue = $totalbrut - $invoice->paid;
+
+        $pdf = Pdf::loadView('pdf.invoice', compact('invoice', 'companies', 'suppliers', 'customers', 'projects', 'items', 'totalnet', 'totalvat', 'totalbrut', 'amountdue'));
         // return $pdf->download("$invoices->invoice_number.pdf");
-        return $pdf->stream("$invoices->invoice_number.pdf");
+        return $pdf->stream("$invoice->invoice_number.pdf");
     }
 
     public function cloneInvoice(string $id)

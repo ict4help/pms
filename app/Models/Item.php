@@ -22,6 +22,11 @@ class Item extends Model
         Item::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function itemUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

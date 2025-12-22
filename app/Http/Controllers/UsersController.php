@@ -81,7 +81,7 @@ class UsersController extends Controller
         $teams = Team::orderBy('id', 'desc')->get();
 
         if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
-            return redirect()->back()->with('error', __('View SuperAdmin, Admin or User default account is not allowed if you are not one of them!'));
+            return redirect()->back()->with('error', __('View SuperAdmin, Admin or User default account is not allowed!'));
         }else{
             return view('user.show', compact('user', 'roles', 'teams'));
         }

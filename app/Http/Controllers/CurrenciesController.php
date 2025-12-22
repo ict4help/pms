@@ -98,14 +98,14 @@ class CurrenciesController extends Controller
         //
         $currencies = Currency::findOrFail($id);
 
-        if ($currencies->created_by == Auth::user()->id) {
+        if (Auth::user()->role_id == '1') {
             $currencies->delete();
 
             return redirect()->route('currency.index')->with('success', __('Deleted Successfully'));
 
         }else{
         
-            return redirect()->back()->with('error', __('Delete record is not allowed if is not created by you!'));
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
 
         }
         

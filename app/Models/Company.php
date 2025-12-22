@@ -22,6 +22,11 @@ class Company extends Model
         Company::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function countryName()
     {
         return $this->belongsTo(Country::class, 'country_id');

@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
+use App\Services\IconService;
 use App\Models\Task;
-use App\Models\IconIndexPage;
 use App\Models\Application;
 use App\Models\Item;
 use App\Models\User;
@@ -18,25 +18,22 @@ class TasksController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(IconService $iconService)
     {
-        //
-        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
-        $iconview   = $icons['bi bi-binoculars'];
-        $iconedit   = $icons['bi bi-pencil-square'];
-        $icondelete = $icons['bi bi-trash3-fill'];
-        
-        if (Auth::user()->role_id == 1) {
-            $tasks = Task::orderBy('id', 'desc')->get();
-            $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
-        } else {
-            $tasks = Task::assigned()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
-            $tasks_Not_Started  = Task::assigned()->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::assigned()->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::assigned()->where('activity', 'Complete')->orderBy('id', 'asc')->count();
-        }
+        //    
+        $tasks = Task::assigned()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $activities = ['Not Started', 'In Progress', 'Complete'];
+
+        $taskCounts = Task::assigned()->orWhere('created_by', Auth::user()->id)->whereIn('activity', $activities)->selectRaw('activity, COUNT(*) as total')->groupBy('activity')->pluck('total', 'activity');
+
+        // Access counts safely
+        $tasks_Not_Started = $taskCounts['Not Started'] ?? 0;
+        $tasks_In_Progress = $taskCounts['In Progress'] ?? 0;
+        $tasks_Complete    = $taskCounts['Complete'] ?? 0;
+
+        $iconview   = $iconService->get('bi bi-binoculars');
+        $iconedit   = $iconService->get('bi bi-pencil-square');
+        $icondelete = $iconService->get('bi bi-trash3-fill');
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }
@@ -44,27 +41,28 @@ class TasksController extends Controller
     /**
      * Display a listing of the resource by selection.
      */
-    public function indexSelection(Request $request)
+    public function indexSelection(Request $request, IconService $iconService)
     {
         //
         $tasks_Selection = Request::get('selection');
+
+        $activities = ['Not Started', 'In Progress', 'Complete'];
         if (auth()->user()->isAdmin(Task::class)) {
             $tasks = Task::where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
-            $tasks_Not_Started  = Task::where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::where('activity', 'Complete')->orderBy('id', 'asc')->count();
+            $taskCounts = Task::where('activity', $activities)->selectRaw('activity, COUNT(*) as total')->groupBy('activity')->pluck('total', 'activity');
         } elseif (auth()->user()->isUser(Task::class)) {
             $tasks = Task::assigned()->where('activity', $tasks_Selection)->orderBy('id', 'asc')->get();
-            $tasks_Not_Started  = Task::assigned()->where('activity', 'Not Started')->orderBy('id', 'asc')->count();
-            $tasks_In_Progress  = Task::assigned()->where('activity', 'In Progress')->orderBy('id', 'asc')->count();
-            $tasks_Complete  = Task::assigned()->where('activity', 'Complete')->orderBy('id', 'asc')->count();
+            $taskCounts = Task::assigned()->whereIn('activity', $activities)->selectRaw('activity, COUNT(*) as total')->groupBy('activity')->pluck('total', 'activity');
         } else{}
+
+        // Access counts safely
+        $tasks_Not_Started = $taskCounts['Not Started']  ?? 0;
+        $tasks_In_Progress = $taskCounts['In Progress'] ?? 0;
+        $tasks_Complete    = $taskCounts['Complete']    ?? 0;
         
-        //$tasks = Task::orderBy('id', 'asc')->get();
-        $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
-        $iconview   = $icons['bi bi-binoculars'];
-        $iconedit   = $icons['bi bi-pencil-square'];
-        $icondelete = $icons['bi bi-trash3-fill'];
+        $iconview   = $iconService->get('bi bi-binoculars');
+        $iconedit   = $iconService->get('bi bi-pencil-square');
+        $icondelete = $iconService->get('bi bi-trash3-fill');
 
         return view('task.index', compact('tasks', 'iconview', 'iconedit', 'icondelete', 'tasks_Not_Started', 'tasks_In_Progress', 'tasks_Complete'));
     }
@@ -88,8 +86,8 @@ class TasksController extends Controller
     {
         //
         $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
-        $users = User::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $users = User::active()->orderBy('id', 'desc')->get();
+        $items = Item::active()->orderBy('id', 'desc')->get();
 
         return view('task.create', compact('apps', 'users', 'items'));
     }

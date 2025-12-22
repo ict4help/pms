@@ -22,6 +22,11 @@ class General extends Model
         General::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function isEnabled(string $feature): bool
+    {
+        return $this->{$feature} === true;
+    }
+
     public function generalUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

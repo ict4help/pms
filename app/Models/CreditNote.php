@@ -22,7 +22,7 @@ class CreditNote extends Model
         CreditNote::observe(new \App\Observers\UserActionsObserver);
     }
 
-    public function creditnoteItemID()
+    public function creditnoteNoteItem()
     {
         return $this->hasMany(CreditNoteItem::class, 'creditnote_id');
     }

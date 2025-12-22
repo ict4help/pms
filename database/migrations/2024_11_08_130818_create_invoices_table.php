@@ -22,8 +22,8 @@ return new class extends Migration
             $table->decimal('paid', 15, 2);
             $table->string('invoicedate', 19);
             $table->string('duedate', 19);
-            $table->string('typecode', 4);
-            $table->string('descriptioncode', 4);            
+            $table->unsignedInteger('typecode');
+            $table->unsignedInteger('descriptioncode');            
             $table->unsignedInteger('assigned_to');
             $table->string('efactura_status', 6);// values: SENT | UNSENT
             $table->string('efactura_anafid', 45); // ANAF ID if sent
