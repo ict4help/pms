@@ -3,13 +3,14 @@
 @section('content')
 
 @php
-    use App\Models\General;
-    use App\Models\Invoice;
+    use Illuminate\Support\Facades\Storage;
     use Carbon\Carbon;
+    use App\Models\General;
+    use App\Models\Invoice;    
 @endphp
 
 @php
-    $logoPath = public_path('myfiles/uploads/logo/logo.png');
+    $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
 @endphp
 
 @php    

@@ -3,13 +3,14 @@
 @section('content')
 
 @php    
+use Illuminate\Support\Facades\Storage;
     use Illuminate\Support\Facades\DB;
     use Illuminate\Support\Facades\Schema;
     use App\Models\General;
     use App\Models\CreditNote;
     use Carbon\Carbon;
 
-    $logoPath = public_path('myfiles/uploads/logo/logo.png');
+    $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
     $general = null;
 
     if (Schema::hasTable('generals')) {
