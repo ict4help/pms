@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use App\Models\General;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -12,9 +13,13 @@ class MaintenanceMode
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $appStatus = General::first()->appstatus ?? 'Disabled';
+        // Default to Disabled if table doesn't exist yet
+        $appStatus = 'Disabled';
+        if (Schema::hasTable('generals')) {
+            $appStatus = General::first()->appstatus ?? 'Disabled';
+        }
 
-        $exceptRoutes = ['login', 'logout', 'password/*'];
+        $exceptRoutes = ['login', 'logout', 'password/*', 'install*'];
 
         // Skip maintenance for these routes
         foreach ($exceptRoutes as $route) {

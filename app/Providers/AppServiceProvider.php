@@ -32,6 +32,10 @@ class AppServiceProvider extends ServiceProvider
         $isInstalled = File::exists(storage_path('installed.lock'));
         $settings = null;
 
+        if (!file_exists(storage_path('installed.lock'))) {
+            config(['session.driver' => 'file']); //By default the session is saved on DB, but since the DB has no sessions table created yes, we push the session to be save on file only on install process, then will switch back to DB by itself.
+        }
+
         if ($isInstalled && Schema::hasTable('generals')) {
             $settings = General::orderBy('id', 'desc')->first();
         }

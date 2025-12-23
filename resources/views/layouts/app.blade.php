@@ -25,20 +25,22 @@
         @endif
 
         @php
-            use App\Models\General;
-            use Illuminate\Support\Facades\DB;
-            use Illuminate\Support\Facades\Schema;
-
-            $settingapps = DB::table('applications')
-                ->where('status', 'Enabled')
-                ->where('appparent_id', 'N/A')
-                ->orderBy('appposition', 'asc')
-                ->get();
-
+            $settingapps = collect();
             $general = null;
 
-            if (Schema::hasTable('generals')) {
-                $general = General::orderBy('id', 'asc')->first();
+            if ($isInstalled) {
+                // Use full class names here, no need for 'use'
+                if (Illuminate\Support\Facades\Schema::hasTable('applications')) {
+                    $settingapps = Illuminate\Support\Facades\DB::table('applications')
+                        ->where('status', 'Enabled')
+                        ->where('appparent_id', 'N/A')
+                        ->orderBy('appposition', 'asc')
+                        ->get();
+                }
+
+                if (Illuminate\Support\Facades\Schema::hasTable('generals')) {
+                    $general = App\Models\General::orderBy('id', 'asc')->first();
+                }
             }
         @endphp
 
