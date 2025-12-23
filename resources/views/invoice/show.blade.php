@@ -177,10 +177,10 @@
 
                         <div class="tab-content" id="myTabContent">
                             <div class="tab-pane fade show active" id="creditnote" role="tabpanel">
-                                @include('invoice.payment_creditnote')
+                                @include('invoice.invoice_creditnote')
                             </div>
                             <div class="tab-pane fade" id="invoice" role="tabpanel">
-                                @include('invoice.payment_invoice')
+                                @include('invoice.invoice_payment')
                             </div>
                         </div><hr>
                     </div>

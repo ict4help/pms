@@ -45,8 +45,12 @@ use Carbon\Carbon as Carbon;
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="ctypeContracts">{{ __('Contract Type') }}</label>
                 <select class="form-select" name="ctype" id="ctypeContracts" aria-label="ctypeContracts" required>
-                    <option value="{{ $contract->ctype }}" selected>{!! $contract->contractTypeName['name'] ?? ''!!}</option>
-                    @foreach($ctypes as $ctype) <option value="{{ $ctype->id }}">{{ $ctype->name }}</option>@endforeach
+                    @foreach($ctypes as $ctype)
+                        <option value="{{ $ctype->id }}"
+                            @if($ctype->id == $contract->contractTypeName['name']) selected @endif>
+                            {{ $ctype->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 

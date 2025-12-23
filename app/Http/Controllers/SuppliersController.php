@@ -120,10 +120,13 @@ class SuppliersController extends Controller
         $createdat = Now();
         $updatedat = Now();
         $suppliername = $supplierid->name . '_' .'copy';
+        $suppliervatnr = $supplierid->vatnr . '_' .'copy';
+        $suppliercuinr = $supplierid->cuinr . '_' .'copy';
+        $suppliercifnr = $supplierid->cifnr . '_' .'copy';
 
         //dd($nextId);
 
-        DB::insert('INSERT INTO suppliers (name, vatnr, cuinr, cifnr, phone, email, country_id, city, zip, county, address, bank_name, bank_account, capital_stock, status, term, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($suppliername, $supplierid->vatnr, $supplierid->cuinr, $supplierid->cifnr, $supplierid->phone, $supplierid->email, $supplierid->country_id, $supplierid->city, $supplierid->zip, $supplierid->county, $supplierid->address, $supplierid->bank_name, $supplierid->bank_account, $supplierid->capital_stock, $supplierid->status, $supplierid->term, $createdby, $updatedby, $createdat, $updatedat));
+        DB::insert('INSERT INTO suppliers (name, vatnr, cuinr, cifnr, phone, email, country_id, city, zip, county, address, bank_name, bank_account, capital_stock, status, term, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($suppliername, $suppliervatnr, $suppliercuinr, $suppliercifnr, $supplierid->phone, $supplierid->email, $supplierid->country_id, $supplierid->city, $supplierid->zip, $supplierid->county, $supplierid->address, $supplierid->bank_name, $supplierid->bank_account, $supplierid->capital_stock, $supplierid->status, $supplierid->term, $createdby, $updatedby, $createdat, $updatedat));
 
         return redirect()->back()->with('success', 'Clone executed with success!');
     }

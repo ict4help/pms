@@ -19,7 +19,7 @@
                         <td>{{ $creditnote->id }}</td>
                         <td><a href="{{ route('creditnote.show',[$creditnote->id]) }}" target="_blank">{{ $creditnote->creditnote_number }}</a></td>
                         <td>{{ $creditnote->creditnotedate }}</td>
-                        <td>{{ $creditnote->creditnoteItemID->sum('totalbrut') }}</td>
+                        <td>{{ $creditnote->creditnoteNoteItem->sum('totalbrut') }}</td>
                         @if($creditnote->status == 'Open')
                         <td class="bg-danger text-white" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Apply the Amount to the Invoice to Close the Credit Note!">{{ $creditnote->status }}</td>
                         @else

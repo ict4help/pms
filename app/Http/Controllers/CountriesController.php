@@ -63,9 +63,9 @@ class CountriesController extends Controller
     public function show(string $id)
     {
         //
-        $countries = Country::findOrFail($id);
+        $country = Country::findOrFail($id);
 
-        return view('country.show', compact('countries'));
+        return view('country.show', compact('country'));
     }
 
     /**
@@ -74,9 +74,9 @@ class CountriesController extends Controller
     public function edit(string $id)
     {
         //
-        $countries = Country::findOrFail($id);
+        $country = Country::findOrFail($id);
 
-        return view('country.edit', compact('countries'));
+        return view('country.edit', compact('country'));
     }
 
     /**

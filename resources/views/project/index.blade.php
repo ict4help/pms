@@ -96,6 +96,7 @@ use Carbon\Carbon as Carbon;
                                     @method ('DELETE')
                                     <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
+                                    <a href="{{ route('project.cloneProject',[$project->id]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Clone" onclick="return confirm('{{__('Clone Confirm')}}');"><i class="bi bi-copy"></i></a>
                                 </div>
                             </td>
                         </tr>                                            

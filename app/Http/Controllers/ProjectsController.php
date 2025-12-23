@@ -202,4 +202,21 @@ class ProjectsController extends Controller
 
         return redirect()->back()->with('success', 'The record was saved!');
     }
+
+    public function cloneProject(string $id)
+    {
+        //
+        $project = Project::findOrFail($id);
+        $createdby = Auth::user()->id;
+        $updatedby = Auth::user()->id;
+        $createdat = Now();
+        $updatedat = Now();
+        $projectame = $project->name . '_' .'copy';
+
+        //dd($projectid);
+
+        DB::insert('INSERT INTO projects (name, customer_id, assigned_to, billingtype, pvalue, ehours, start_date, end_date, status, stage, description, project_terms, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', array($projectame, $project->customer_id, $project->assigned_to, $project->billingtype, $project->pvalue, $project->ehours, $project->start_date, $project->end_date, $project->status, $project->stage, $project->description, $project->project_terms, $createdby, $updatedby, $createdat, $updatedat));
+
+        return redirect()->back()->with('success', 'Clone executed with success!');
+    }
 }

@@ -26,26 +26,28 @@
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="roleId">{{ __('Role') }}</label>
-                <select class="form-select" name="role_id" id="roleId" aria-label="roleId" disabled>
+                <select class="form-select" id="roleId" disabled>
                     @foreach($roles as $role)
                         <option value="{{ $role->id }}"
-                            @if($role->id == $profile->role_id) selected @endif>
+                            {{ $role->id == $profile->role_id ? 'selected' : '' }}>
                             {{ $role->rolename }}
                         </option>
                     @endforeach
                 </select>
+                <input type="hidden" name="role_id" value="{{ $profile->role_id }}">
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="teamId">{{ __('Team') }}</label>
-                <select class="form-select" name="team_id" id="teamId" aria-label="teamId" disabled>
+                <select class="form-select" id="teamId" disabled>
                     @foreach($teams as $team)
                         <option value="{{ $team->id }}"
-                            @if($team->id == $profile->team_id) selected @endif>
+                            {{ $team->id == $profile->team_id ? 'selected' : '' }}>
                             {{ $team->name }}
                         </option>
                     @endforeach
                 </select>
+                <input type="hidden" name="team_id" value="{{ $profile->team_id }}">
             </div>
 
             <div class="col-sm-3 mb-2">
@@ -70,6 +72,7 @@
                         </option>
                     @endforeach            
                 </select>
+                <input type="hidden" name="status" value="{{ $profile->status }}">
             </div>
 
         </div>

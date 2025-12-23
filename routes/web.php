@@ -284,6 +284,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/projectSelection', [ProjectsController::class, 'indexSelection'])->name('project.indexSelection');
     Route::post('/changeprojectStatus{id}', [ProjectsController::class, 'changeProjectStatus'])->name('project.changeprojectStatus');
     Route::post('project_mass_destroy', [ProjectsController::class, 'massDestroy'])->name('project.mass_destroy');
+    Route::get('/project/{id}/clone', [ProjectsController::class, 'cloneProject'])->name('project.cloneProject');
     Route::get('customer-dropdown', function(Request $request){
         $customerid = $request::input('customer_id');
         $customertable = Project::where('customer_id', $customerid)->where('status', 'Active')->orderBy('name', 'asc')->get();

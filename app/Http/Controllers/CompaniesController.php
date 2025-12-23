@@ -82,12 +82,12 @@ class CompaniesController extends Controller
     public function show(string $id)
     {
         //
-        $companies = Company::findOrFail($id);
+        $company = Company::findOrFail($id);
         $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
         $curencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('company.show', compact('companies', 'taxes', 'countries', 'curencies'));
+        return view('company.show', compact('company', 'taxes', 'countries', 'curencies'));
     }
 
     /**
@@ -96,12 +96,12 @@ class CompaniesController extends Controller
     public function edit(string $id)
     {
         //
-        $companies = Company::findOrFail($id);
+        $company = Company::findOrFail($id);
         $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
         $curencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('company.edit', compact('companies', 'taxes', 'countries', 'curencies'));
+        return view('company.edit', compact('company', 'taxes', 'countries', 'curencies'));
     }
 
     /**
