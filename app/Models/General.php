@@ -24,7 +24,7 @@ class General extends Model
 
     public function isEnabled(string $feature): bool
     {
-        return $this->{$feature} === true;
+        return $this->{$feature} === 'YES';
     }
 
     public function generalUserName()

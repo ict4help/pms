@@ -55,11 +55,11 @@
         @endforeach
         @if($general?->isEnabled('showdoc') && $general?->isEnabled('showdescr'))
             <a href="{{url('documentation')}}">Documentation</a>        
-            <p><a href="{{url('description')}}">Description</a>
+            <p><a href="{{url('description')}}">Description</a><hr>
         @elseif($general?->isEnabled('showdoc'))
-            <a href="{{url('documentation')}}">Documentation</a>
-        @eleif($general?->isEnabled('showdescr'))
-            <a href="{{url('description')}}">Description</a>
+            <a href="{{url('documentation')}}">Documentation</a><hr>
+        @elseif($general?->isEnabled('showdescr'))
+            <a href="{{url('description')}}">Description</a><hr>
         @else
         @endif
         <div class="text-center text-secondary" id="weekday"></div>
