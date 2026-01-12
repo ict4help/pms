@@ -372,7 +372,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('appmodule', 'App\Http\Controllers\AppModulesController');
     Route::post('appmodule_mass_destroy', [AppModulesController::class, 'massDestroy'])->name('appmodule.mass_destroy');
     Route::post('/check-table', [AppModulesController::class, 'checkModuleName'])->name('check.table');
-    Route::post('/create-module', [AppModulesController::class, 'createNewModule'])->name('appmodule.create');
+    Route::post('/create-module', [AppModulesController::class, 'createNewModule'])->name('appmodule.createNewModule');
     Route::post('/migrate-module{id}', [AppModulesController::class, 'migrateNewModule'])->name('appmodule.migrateModule');
     Route::post('/appmodule-mcv{id}', [AppModulesController::class, 'createModuleMCV'])->name('appmodule.mcv');
     Route::post('/migrate-mcv{id}', [AppModulesController::class, 'migrateMCV'])->name('appmodule.migrateMCV');

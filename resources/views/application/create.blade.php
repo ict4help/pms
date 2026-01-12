@@ -47,7 +47,7 @@
                 <label class="input-group mb-1" for="appparentId">{{ __('Parent App') }}</label>
                     <select class="form-select" name="appparent_id" id="appparentId" aria-label="appparentId" required="true">
                     <option value="" selected>{{ __('Select an option...') }}</option>
-                    <option value="N/A">N/A</option>
+                    <option value="0">N/A</option>
                     @foreach($applications as $application) <option value="{{ $application->id }}">{{ $application->name }}</option>@endforeach
                 </select>
             </div>

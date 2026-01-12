@@ -45,8 +45,8 @@
                                         @method ('DELETE')
                                         <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
-                                </td>
-                            </div>
+                                </div>
+                            </td>
                         </tr>                                            
                     @endforeach
                 @else

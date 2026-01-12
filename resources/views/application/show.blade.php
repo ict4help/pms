@@ -52,14 +52,17 @@
 
             <div class="col-sm-6 col-md-4 mb-4">
                 <label class="input-group mb-1" for="appparentId">{{ __('Parent App') }}</label>
-                    <select class="form-select" name="appparent_id" id="appparentId" aria-label="appparentId" disabled>
-                        @if($application->appparent_id === 'N/A')
-                        <option value="N/A" selected>N/A</option>
-                        @else
-                        <option value="{{ $application->appparent_id }}" selected>{!! $application->appParentName['name'] ?? ''!!}</option>
-                        @endif
-                        <option value="N/A">N/A</option>
-                    @foreach($apps as $app) <option value="{{ $app->id }}">{{ $app->name }}</option>@endforeach
+
+                <select class="form-select"name="appparent_id" id="appparentId" aria-label="appparentId" disabled>
+                    <option value="0" {{ $application->appparent_id === '0' ? 'selected' : '' }}>
+                        N/A
+                    </option>
+                    @foreach($apps as $app)
+                        <option value="{{ $app->id }}"
+                            {{ (string)$application->appparent_id === (string)$app->id ? 'selected' : '' }}>
+                            {{ $app->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 

@@ -38,7 +38,7 @@
                     @foreach ($applications as $application)
                     
                         <tr data-entry-id="{{ $application->id }}">
-                            @if ($application->appparent_id == 'N/A')
+                            @if ($application->appparent_id == 0)
                             <td>
                                 {{ str_pad($application->id, 2, '0', STR_PAD_LEFT) }}<span class="drag-handle" style="cursor: grab; margin-left: 8px;">&#9776;</span>
                             </td> <!-- We add digits in front of 1, 2..9 to order by ID well -->

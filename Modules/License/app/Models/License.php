@@ -14,13 +14,18 @@ class License extends Model
     use HasFactory, HasTeamScope;
 
     protected $table = 'mod_licenses';
-    protected $fillable = ['license_key', 'app_version', 'domain', 'client', 'status', 'end_date', 'created_by', 'updated_by'];
+    protected $fillable = ['created_by', 'updated_by'];
 
     public static function boot()
     {
         parent::boot();
 
         License::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function licenseModule()
+    {
+        return $this->hasMany(LicenseAppModule::class);
     }
 
     public function licenseUserName()

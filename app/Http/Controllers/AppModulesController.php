@@ -11,7 +11,6 @@ use Nwidart\Modules\Facades\Module;
 use App\Models\AppModule;
 use App\Models\IconIndexPage;
 use App\Models\Application;
-use App\Models\Permission;
 use DB;
 use Auth;
 use File;
@@ -81,46 +80,53 @@ class AppModulesController extends Controller
         $appmodule = AppModule::findOrFail($id);
         $moduleName = $appmodule->modulename;
 
+        // Only SuperAdmin allowed
         if (Auth::user()->role_id != 1) {
             return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
         }
 
-        // Check if MODULE exists in MODULES folder and delete it
+        // Delete module folder
         if (\Module::has($moduleName)) {
             $modulePath = module_path($moduleName);
-
             if (\File::exists($modulePath)) {
                 \File::deleteDirectory($modulePath);
             }
         }
 
-        // REMOVE MODULE table from the DB and the record from Permission & Application tables
-        $appmodule->delete();
-        $appid = Application::where('name', $appmodule->appname)->value('id');
-        Permission::where('app_id', $appid)->first()?->delete();
-        Application::where('name', $appmodule->appname)->first()?->delete();        
+        // Delete MCV tables and their Application entries
+        $appid = Application::where('modelname', $moduleName)->value('id');
+        $modulesMCVs = Application::where('appparent_id', $appid)->get();
 
-        // REMOVE MODULE FROM modules_statuses.json
+        foreach ($modulesMCVs as $modulesMCV) {
+            if (!empty($modulesMCV->apptable) && Schema::hasTable($modulesMCV->apptable)) {
+                Schema::drop($modulesMCV->apptable);
+            }
+            Application::where('modelname', $modulesMCV->modelname)->delete();
+        }
+
+        // Delete main module table and Application entry
+        $mainApp = Application::where('modelname', $moduleName)->first();
+        if ($mainApp && !empty($mainApp->apptable) && Schema::hasTable($mainApp->apptable)) {
+            Schema::drop($mainApp->apptable);
+        }
+
+        $appmodule->delete(); // Delete AppModule record
+        $mainApp?->delete();  // Delete Application record
+
+        // Remove module from modules_statuses.json
         $statusPath = base_path('modules_statuses.json');
-
         if (file_exists($statusPath)) {
-            $json = file_get_contents($statusPath);
-            $data = json_decode($json, true);
-
+            $data = json_decode(file_get_contents($statusPath), true) ?: [];
             if (isset($data[$moduleName])) {
                 unset($data[$moduleName]);
                 file_put_contents($statusPath, json_encode($data, JSON_PRETTY_PRINT));
             }
         }
 
-        // Clear Laravel caches
-        \Artisan::call('config:clear');
-        \Artisan::call('cache:clear');
-        \Artisan::call('view:clear');
-        \Artisan::call('route:clear');
+        // Clear caches
         \Artisan::call('optimize:clear');
 
-        // TRY COMPOSER DUMP (IF AVAILABLE)
+        // Try Composer dump (optional)
         try {
             exec('composer dump-autoload -o');
         } catch (\Throwable $e) {
@@ -146,6 +152,7 @@ class AppModulesController extends Controller
         // dd($lastsition);
 
         Artisan::call("module:make '$modulename'"); // create module
+        exec('composer dump-autoload -o');
         Artisan::call("module:make-model '$modulename' '$modulename'"); // create Blog model in Blog module
         Artisan::call("make:migration create_'mod_$tablename'_table --path=Modules/'$modulename'/Database/Migrations");
         
@@ -158,9 +165,9 @@ class AppModulesController extends Controller
         exec('composer dump-autoload -o');
 
         AppModule::insert( array('appname'=>$modulename, 'modulename'=>$modulename, 'moduleversion'=>$moduleversion, 'status'=>'Enabled', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
-        Application::insert( array('name'=>$modulename, 'modelname'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'N/A', 'approute' => $moduleroute .'.index', 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id, 'created_at'=>Now(), 'updated_at'=>Now()) );
+        Application::insert( array('name'=>$modulename, 'modelname'=>$modulename, 'status'=>'Enabled', 'haschild'=>'YES', 'appparent_id'=>'0', 'approute' => $moduleroute .'.index', 'apptable'=>'mod_' . $tablename, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id, 'created_at'=>Now(), 'updated_at'=>Now()));
 
-        return redirect()->back()->with('success','Completed with success!');
+        return redirect()->back()->with('success','Completed with success! DO NOT forget to fill up the database module table (only if you have to), then Migrate it (click on Migrate Blue Button). For more features add MCV under Module you just created.');
     }
 
     public function checkModuleName(Request $request)
@@ -168,7 +175,7 @@ class AppModulesController extends Controller
         $modulename = strtolower(Request::input('modulename')); // normalize lowercase
         // pluralize safely (e.g. "category" → "categories")
         $tableName = Str::plural($modulename);
-        $exists = Schema::hasTable('dev' .'_' .$tableName);
+        $exists = Schema::hasTable('mod' .'_' .$tableName);
 
         return response()->json([
             'exists' => $exists,
@@ -211,6 +218,7 @@ class AppModulesController extends Controller
         }
 
             $appmodule = AppModule::findOrFail($id);
+            $appmodulelowercase = strtolower($appmodule->modulename); // normalize lowercase
             $appmoduletable = Application::where('name', $appmodule->modulename)->value('apptable');
             $modulenameinput = Request::get('createmodulemcv');
             $modulenamelowercase = strtolower($modulenameinput); // normalize lowercase
@@ -220,7 +228,7 @@ class AppModulesController extends Controller
             $lastsition1 = Application::max('appposition');
             $lastsition = ++$lastsition1;
 
-            // dd($moduleid);
+            // dd($appmodulelowercase);
 
             Artisan::call("module:make-controller '$modulenameinput' '$appmodule->modulename'");
             Artisan::call("module:make-model '$modulenameinput' '$appmodule->modulename'"); // create Post model in Blog module
@@ -228,11 +236,12 @@ class AppModulesController extends Controller
             Artisan::call("module:make-view {$modulenamelowercase}/create {$appmodule->modulename}");
             Artisan::call("module:make-view {$modulenamelowercase}/edit {$appmodule->modulename}");
             Artisan::call("module:make-view {$modulenamelowercase}/show {$appmodule->modulename}");
-            Artisan::call("make:migration create_'$modulenametable'_table --path=Modules/'$appmodule->modulename'/Database/Migrations");
+            // Artisan::call("make:migration 'create_mod_' .$appmodulelowercase .'_' .$modulenametable .'_table' --path=Modules/'$appmodule->modulename'/Database/Migrations");
+            Artisan::call('make:migration', ['name' => 'create_mod_' . $appmodulelowercase . '_' . $modulenametable . '_table', '--path' => 'Modules/' . $appmodule->modulename . '/Database/Migrations',]);
 
-            Application::insert( array('name'=>$modulenameinput, 'modelname'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'N/A', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>'mod_' . $modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id) );
+            Application::insert( array('name'=>$modulenameinput, 'modelname'=>$modulenameinput, 'status'=>'Enabled', 'haschild'=>'NO', 'appparent_id'=>$moduleid, 'approute' => $modulenamelowercase . '.index', 'apptable'=>'mod_' . $appmodulelowercase . '_' . $modulenametable, 'appicon'=>'bi bi-arrows-move', 'appposition'=>$lastsition, 'task'=>'YES', 'created_by'=>Auth::user()->id, 'updated_by'=>Auth::user()->id, 'created_at'=>Now(), 'updated_at'=>Now()));
 
-            return redirect()->back()->with('success','Completed with success!');
+            return redirect()->back()->with('success','Completed with success! DO NOT forget to fill up the database MCV table (only if you have to), then Migrate it (click on Migrate Green Button - Migrate MCV).');
     }
 
     public function migrateMCV(Request $request, $id)

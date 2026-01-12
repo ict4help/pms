@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\Application;
 use App\Models\IconIndexPage;
+use App\Models\AppModule;
 use DB;
 use Auth;
 
@@ -18,7 +19,7 @@ class ApplicationsController extends Controller
     public function index()
     {
         //
-        $applications = Application::orderBy('appposition', 'asc')->get();
+        $applications = Application::get();
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
@@ -126,20 +127,35 @@ class ApplicationsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
-        $applications = Application::findOrFail($id);
+        $application = Application::findOrFail($id);
 
-        if (Auth::user()->role_id == '1') {
-            $applications->delete();
-
-            return redirect()->route('application.index')->with('success', __('Deleted Successfully'));
-
-        }else{
-        
-            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
-
+        // Only SuperAdmin allowed
+        if (Auth::user()->role_id != 1) {
+            return back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
         }
-        
+
+        // Check if this Application IS a Module
+        $isModule = AppModule::where('modulename', $application->modelname)->exists();
+        if ($isModule) {
+            return back()->with('error', __("The {$application->modelname} cannot be deleted since it is a Module. Please use the AppModules Menu.")
+            );
+        }
+
+        // Check if this Application belongs to a Module (MCV)
+        if ($application->appparent_id) {
+            $parentModuleName = Application::where('id', $application->appparent_id)->value('modelname');
+
+            $belongsToModule = AppModule::where('modulename', $parentModuleName)->exists();
+            if ($belongsToModule) {
+                return back()->with('error', __("Delete is not allowed because this record belongs to the {$parentModuleName} module. Please use the AppModules Menu.")
+                );
+            }
+        }
+
+        // Safe to delete
+        $application->delete();
+
+        return redirect()->route('application.index')->with('success', __('Deleted Successfully'));
     }
 
     /**

@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('name', 45)->unique();
             $table->string('modelname', 45)->unique();
             $table->string('status', 10);
-            $table->string('haschild', 4);
-            $table->string('appparent_id', 4);
+            $table->string('haschild', 3);
+            $table->unsignedInteger('appparent_id');
             $table->string('approute', 45)->nullable();
             $table->string('apptable', 45);
             $table->string('appicon', 45);
@@ -36,7 +36,7 @@ return new class extends Migration
                 'modelname' => 'Dashboard',
                 'status' => 'Enabled',
                 'haschild' => 'YES',
-                'appparent_id' => 'N/A',
+                'appparent_id' => 0,
                 'approute' => 'dashboard.index',
                 'apptable' => 'dashboards',
                 'appicon' => 'bi bi-house',
@@ -52,7 +52,7 @@ return new class extends Migration
                 'modelname' => 'Application',
                 'status' => 'Enabled',
                 'haschild' => 'YES',
-                'appparent_id' => 'N/A',
+                'appparent_id' => 0,
                 'approute' => 'application.index',
                 'apptable' => 'applications',
                 'appicon' => 'bi bi-app',
@@ -68,7 +68,7 @@ return new class extends Migration
                 'modelname' => 'Setting',
                 'status' => 'Enabled',
                 'haschild' => 'YES',
-                'appparent_id' => 'N/A',
+                'appparent_id' => 0,
                 'approute' => NULL,
                 'apptable' => 'settings',
                 'appicon' => 'bi bi-gear',
@@ -84,7 +84,7 @@ return new class extends Migration
                 'modelname' => 'Permission',
                 'status' => 'Enabled',
                 'haschild' => 'YES',
-                'appparent_id' => '3',
+                'appparent_id' => 3,
                 'approute' => 'permission.index',
                 'apptable' => 'permissions',
                 'appicon' => 'bi bi-person-dash',
