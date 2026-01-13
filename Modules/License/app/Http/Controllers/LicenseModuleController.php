@@ -3,6 +3,7 @@
 namespace Modules\License\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use Modules\License\Models\LicenseModule;
 use Modules\License\Models\LicenseApp;
@@ -128,6 +129,7 @@ class LicenseModuleController extends Controller
 
         // Checking the license on localhost with both sites on the same server will give error (Base table or view not found: 1146 Table 'licenses' doesn't exist) - So, test it on external server
         $licenseKey = $request->input('license_key');
+        $clientIP = $request->ip();
         $licensemodule = LicenseModule::where('license_key', $licenseKey)->first();
 
         if (!$licensemodule) {
@@ -146,6 +148,25 @@ class LicenseModuleController extends Controller
                 'message' => 'License is inactive.',
             ], 200); // 200 because it’s a valid response with inactive license
         }
+
+        \Log::debug('clientAppIP: ' . $clientIP);
+        
+        $response = Http::get("http://ip-api.com/json/{$clientIP}");
+        if ($response->successful()) {
+            $geo = $response->json();
+
+            \Log::debug('IP GEO', [
+                'ip' => $clientIP,
+                'country' => $geo['country'] ?? null,
+                'region' => $geo['regionName'] ?? null,
+                'city' => $geo['city'] ?? null,
+                'isp' => $geo['isp'] ?? null,
+                'org' => $geo['org'] ?? null,
+            ]);
+        }
+        
+        \Log::debug('clientAppLicenseKey: ' . $licenseKey);
+        \Log::debug('______________________________');
 
         return response()->json([
             'status' => 'Active',
