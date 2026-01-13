@@ -118,7 +118,7 @@
                             <?php $ii = ++$i; ?>
                             <tr>
                                 <td>{{ $ii }}</td>
-                                <td>{!! $item->invoiceItem['item_name'] ?? ''!!}</td>
+                                <td>{!! $item->invoiceItemID['item_name'] ?? ''!!}</td>
                                 <td>{{ $item->item_code }}</td>
                                 <td>{{ $item->tax_id }}</td>
                                 <td>{!! $item->invoiceItemUnitID['unitname'] ?? ''!!}</td>

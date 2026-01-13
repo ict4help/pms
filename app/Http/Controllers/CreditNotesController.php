@@ -423,7 +423,8 @@ class CreditNotesController extends Controller
         $suppliers = $invoice->invoiceSupplier;
         $customers = $invoice->invoiceCustomer;
         $projects  = $invoice->invoiceProject;
-        $items = $invoice->invoiceItems;
+        $items = $creditnote->creditnoteNoteItem;
+        // dd($items);
 
         $creditnoteitems = $creditnote->creditnoteNoteItem->sortByDesc('id');
 
