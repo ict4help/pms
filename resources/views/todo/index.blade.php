@@ -77,13 +77,14 @@ use Carbon\Carbon as Carbon;
                             <td>{!! $todo->todoUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('todo.show',[$todo->id]) }}" class="btn btn-sm btn-outline-dark"><div class="{{ $iconview }}"></div></img></a>
-                                    <a href="{{ route('todo.edit',[$todo->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('todo.show',[$todo->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('todo.edit',[$todo->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
                                     <form method="POST" action="{{ route('todo.destroy',[$todo->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
                                     </form>
+                                    <a href="{{ route('todo.cloneToDo',[$todo->id]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Clone" onclick="return confirm('{{__('Clone Confirm')}}');"><i class="bi bi-copy"></i></a>
                                 </div>
                             </td>
                         </tr>                                            

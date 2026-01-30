@@ -8,26 +8,18 @@ use App\Models\General;
 
 class AppVersionHelper
 {
-
-	public static function getAppVersion(): string
+    public static function getAppVersion(): string
     {
         return General::value('appversion') ?? '1.0.0';
     }
 
-    public static function getRemoteVersion (): array
+    public static function getRemoteVersion(): array
     {
         $currentVersion = General::orderBy('id', 'desc')->value('appversion');
         $licenseKey = General::orderBy('id', 'desc')->value('license');
-        $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath');
-
-        $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid trailing slash
-        $apiUrl = $licenseServerPath . '/api/verify-appversion';
-
-        \Log::debug('______________________');
-        \Log::debug('Update Server check URL: ' . $apiUrl);
+        $licenseServerPath = rtrim(General::orderBy('id', 'desc')->value('licenseserverpath'), '/');
 
         if (!$licenseKey) {
-            \Log::debug('No license found.');
             return [
                 'update_available' => false,
                 'licensed' => false,
@@ -38,7 +30,6 @@ class AppVersionHelper
         }
 
         if (!$licenseServerPath) {
-            \Log::debug('License server URL not configured.');
             return [
                 'update_available' => false,
                 'licensed' => false,
@@ -48,25 +39,29 @@ class AppVersionHelper
             ];
         }
 
+        $apiUrl = $licenseServerPath . '/api/verify-appversion';
+
         try {
-            // Send POST request with app_version and license_key
-            $response = Http::post($apiUrl, [
-                'app_version' => $currentVersion,
+            // Send POST request with license key and app version
+            $certFile  = storage_path('certs/cert.pem');
+            $chainFile = storage_path('certs/chain.pem');
+            $fullchain = tempnam(sys_get_temp_dir(), 'ssl_fullchain_');
+            file_put_contents($fullchain, file_get_contents($certFile));
+            file_put_contents($fullchain, file_get_contents($chainFile), FILE_APPEND);
+
+            $response = Http::withOptions([
+                'verify' => $fullchain,
+                'timeout' => 5,
+            ])->post($apiUrl, [
                 'license_key' => $licenseKey,
+                'app_version' => $currentVersion,
             ]);
 
-            \Log::debug('currentVersion: ' . $currentVersion);
-            \Log::debug('licenseKey: ' . $licenseKey);
-            \Log::debug('App version check response status: ' . $response->status());
-            // \Log::debug('App version check response body: ' . $response->body());
-            \Log::debug('______________________');          
-
             if (!$response->ok()) {
-                \Log::debug('License server error.');
                 return [
                     'update_available' => false,
                     'licensed' => false,
-                    'client_version' => null,
+                    'client_version' => $currentVersion,
                     'latest_version' => null,
                     'message' => 'License server error.'
                 ];
@@ -81,34 +76,68 @@ class AppVersionHelper
                 'update_available' => $data['update_available'] ?? false,
                 'message' => $data['message'] ?? '',
             ];
+
         } catch (\Exception $e) {
-            \Log::debug('Connection failed: ' . $e->getMessage());
             return [
                 'update_available' => false,
                 'licensed' => false,
-                'client_version' => null,
+                'client_version' => $currentVersion,
                 'latest_version' => null,
                 'message' => 'Connection failed: ' . $e->getMessage()
             ];
         }
     }
 
-    public static function remoteUpdateFileExists(): bool
-    {
-        $version = self::getRemoteVersion();
-        if (!$version) {
-            return false;
-        }
+    /**
+     * Returns the proxy URL for downloading the update ZIP
+     */
+    // public static function getUpdateZipUrl(): ?string
+    // {
+    //     $version = self::getRemoteVersion();
 
-        // $url = "https://your-server.com/releases/update_v{$version}.zip";
-        $url = "$licenseServerPath . '/public/releases/pms/update_pms_{$version['latest_version']}.zip'";
+    //     if (!$version || !$version['latest_version'] || !$version['licensed'] || !$version['update_available']) {
+    //         return null;
+    //     }
 
-        try {
-            $response = Http::timeout(5)->head($url);
-            return $response->successful();
-        } catch (\Exception $e) {
-            return false;
-        }
-    }
+    //     $licenseServerPath = rtrim(General::orderBy('id', 'desc')->value('licenseserverpath'), '/');
 
+    //     // Server-side proxy handles streaming the ZIP file
+    //     return $licenseServerPath . "/download/pms/update_pms_{$version['latest_version']}.zip";
+    // }
+
+    /**
+     * Checks if the update ZIP exists via server-side proxy
+     */
+    // public static function remoteUpdateFileExists(): bool
+    // {
+    //     $zipUrl = self::getUpdateZipUrl();
+    //     $licenseKey = General::orderBy('id', 'desc')->value('license');
+
+    //     if (!$zipUrl || !$licenseKey) {
+    //         return false;
+    //     }
+
+    //     try {
+    //         $options = ['timeout' => 5];
+
+    //         // SSL for local dev
+    //         if (app()->environment('local')) {
+    //             $certFile  = storage_path('certs/cert.pem');
+    //             $chainFile = storage_path('certs/chain.pem');
+    //             $fullchain = tempnam(sys_get_temp_dir(), 'ssl_fullchain_');
+    //             file_put_contents($fullchain, file_get_contents($certFile));
+    //             file_put_contents($fullchain, file_get_contents($chainFile), FILE_APPEND);
+    //             $options['verify'] = $fullchain;
+    //         }
+
+    //         $response = Http::withHeaders([
+    //             'X-License-Key' => $licenseKey
+    //         ])->withOptions($options)->head($zipUrl);
+
+    //         return $response->successful();
+
+    //     } catch (\Exception $e) {
+    //         return false;
+    //     }
+    // }
 }

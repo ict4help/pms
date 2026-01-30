@@ -24,9 +24,8 @@ class LicenseHelper
     {
         $licenseKey = General::orderBy('id', 'desc')->value('licenseapp');
         $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath');
-
-        $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid SLASH after path
-        $apiUrl = $licenseServerPath . '/api/verify-license';
+        // $licenseServerPath = preg_replace('#^http://#', 'https://', $licenseServerPath1); // Remove https to ignore SSL pe shared hosting
+        $apiUrl = rtrim($licenseServerPath, '/') . '/api/verify-license'; // Avoid SLASH after path        
 
         \Log::debug('______________________');
         \Log::debug('License check URL: ' . $apiUrl);
@@ -51,9 +50,23 @@ class LicenseHelper
 
         try {
             // Send POST request with JSON body
-            $response = Http::post($apiUrl, [
+            /*$response = Http::post($apiUrl, [
                 'license_key' => $licenseKey,
                 // domain could be added later if needed
+            ]);*/
+
+            // Temporar ignore SSL pe shared hosting. Aceasta permite testarea API-ului până ce hostingul rezolvă CA bundle
+            // License check connection failed: cURL error 60: SSL certificate problem: unable to get local issuer certificate (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for https://pms.allinsidemarket.eu/api/verify-license
+            $certFile  = storage_path('certs/cert.pem');
+            $chainFile = storage_path('certs/chain.pem');
+            $fullchain = tempnam(sys_get_temp_dir(), 'ssl_fullchain_');
+            file_put_contents($fullchain, file_get_contents($certFile));
+            file_put_contents($fullchain, file_get_contents($chainFile), FILE_APPEND);
+            $response = Http::withOptions([
+                'verify' => $fullchain, // dynamic fullchain
+                'timeout' => 5,
+            ])->post($apiUrl, [
+                'license_key' => $licenseKey,
             ]);
 
             \Log::debug('License check response status: ' . $response->status());

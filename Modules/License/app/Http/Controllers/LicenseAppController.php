@@ -234,6 +234,7 @@ class LicenseAppController extends Controller
         \Log::debug('Client App Update Version: ' . $clientVersion);
         \Log::debug('Client App License on Server: ' . $licenseapp->license_key);
         \Log::debug('Server Latest App Update Version: ' . $latestVersion);
+        \Log::debug('Received request data:', $request->all());
 
         \Log::debug('Incoming app_version request', [
             'license_key' => $clientLicenseKey,
@@ -248,6 +249,35 @@ class LicenseAppController extends Controller
             'client_version' => $clientVersion,
             'latest_version' => $latestVersion,
             'update_available' => $updateAvailable,
+        ]);
+    }
+
+    public function allowDownloadFile(Request $request, $app, $file)
+    {
+        $licenseKey = $request->header('X-License-Key');
+
+        if (!$licenseKey) {
+            abort(403, 'License key missing.');
+        }
+
+        $licenseapp = LicenseApp::where('license_key', $licenseKey)->first();
+
+        if (!$licenseapp || $licenseapp->status !== 'Active') {
+            abort(403, 'License not valid.');
+        }
+
+        $remoteUrl = "https://allinsidemarket.eu/Releases_Updates_Apps_DO_NOT_TOUCH/releases/$app/$file";
+
+        $remoteResponse = Http::timeout(30)->get($remoteUrl);
+
+        if (!$remoteResponse->successful()) {
+            abort(404, 'File not found.');
+        }
+
+        return response()->streamDownload(function () use ($remoteResponse) {
+            echo $remoteResponse->body();
+        }, $file, [
+            'Content-Type' => 'application/zip',
         ]);
     }
 

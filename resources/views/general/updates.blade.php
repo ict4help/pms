@@ -1,13 +1,14 @@
+@php
+    $currentVersion = \App\Helpers\AppVersionHelper::getAppVersion();
+    $updateCheck  = \App\Helpers\AppVersionHelper::getRemoteVersion();
+@endphp
+
 <div id="general-updates" class="generals-panel">
     <div class="card">
         <div class="card-header">{{ __('Updates') }} | {{ __('Setting') }}
             <label class="form-label float-end">
-                {{ __('App Version') }}: {{ $appversion }}
-            </label><hr>
-            @php
-                $currentVersion = \App\Helpers\AppVersionHelper::getAppVersion();
-                $updateCheck  = \App\Helpers\AppVersionHelper::getRemoteVersion();
-            @endphp
+                {{ __('App Version') }}: {{ $updateCheck['latest_version'] }}
+            </label><hr>            
 
             @if ($updateCheck['latest_version'] > $updateCheck['client_version'])
                 <div class="alert alert-info text-center">

@@ -5,6 +5,8 @@ use Modules\License\Http\Controllers\LicenseController;
 use Modules\License\Http\Controllers\LicenseAppController;
 use Modules\License\Http\Controllers\LicenseModuleController;
 
+Route::get('/download/{app}/{file}', [LicenseAppController::class, 'allowDownloadFile']);
+
 Route::middleware(['auth', 'verified'])->group(function () {
     //License
     Route::resource('license', 'Modules\License\Http\Controllers\LicenseController');
@@ -21,6 +23,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('licensemodule', 'Modules\License\Http\Controllers\LicenseModuleController');
     // Route::resource('licensemodule', LicenseModuleController::class)->names('licensemodule');    
     Route::post('licensemodule_mass_destroy', [LicenseModuleController::class, 'massDestroy'])->name('licensemodule.mass_destroy');
-
     
 });

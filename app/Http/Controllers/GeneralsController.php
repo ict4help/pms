@@ -391,20 +391,40 @@ class GeneralsController extends Controller
             abort(500, 'Could not determine remote version.');
         }
 
-        $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath');
-        $licenseServerPath = rtrim($licenseServerPath, '/');
+        $licenseServerPath = General::orderBy('id', 'desc')->value('licenseserverpath', '/');
+        $licenseKey = General::orderBy('id', 'desc')->value('license');
+        // dd($licenseServerPath);
 
-        // This should point to the ZIP file, e.g., /updates/update_v1.2.3.zip
-        $zipUrl = $licenseServerPath . "/public/releases/pms/update_pms_{$version['latest_version']}.zip";
+        // This should point to the ZIP file
+        $zipUrl = $licenseServerPath . "/download/pms/update_pms_{$version['latest_version']}.zip";
+        // dd($zipUrl);
+
+        // Send POST request with license key and app version
+        $certFile  = storage_path('certs/cert.pem');
+        $chainFile = storage_path('certs/chain.pem');
+        $fullchain = tempnam(sys_get_temp_dir(), 'ssl_fullchain_');
+        file_put_contents($fullchain, file_get_contents($certFile));
+        file_put_contents($fullchain, file_get_contents($chainFile), FILE_APPEND);
 
         try {
-            $response = Http::timeout(15)->get($zipUrl);
+            // $response = Http::timeout(15)->get($zipUrl);
+            /*$response = Http::withOptions([
+                'verify' => $fullchain,
+                'timeout' => 15, // use 0 for unlimited
+            ])->get($zipUrl);*/
+            $response = Http::withOptions([
+                'verify' => $fullchain,
+                'timeout' => 15,
+            ])->withHeaders([
+                'X-License-Key' => $licenseKey,
+            ])->get($zipUrl);
 
             if (!$response->successful()) {
                 abort(404, 'Update ZIP not found.');
             }
 
             $filename = "update_pms_{$version['latest_version']}.zip";
+            // dd(substr($response->body(), 0, 200));
 
             return response($response->body(), 200)
                 ->header('Content-Type', 'application/zip')

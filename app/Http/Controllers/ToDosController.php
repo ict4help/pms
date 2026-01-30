@@ -142,4 +142,19 @@ class ToDosController extends Controller
         }
         
     }
+
+    public function cloneToDo(string $id)
+    {
+        //
+        $todo = ToDo::findOrFail($id);
+        $createdby = Auth::user()->id;
+        $updatedby = Auth::user()->id;
+        $createdat = Now();
+        $updatedat = Now();
+        $todotitle = $todo->title . '_' .'copy';
+
+        DB::insert('INSERT INTO todos (title, duedate, status, description, created_by, updated_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', array($todotitle, $todo->duedate, $todo->status, $todo->description, $createdby, $updatedby, $createdat, $updatedat));
+
+        return redirect()->back()->with('success', 'Clone executed with success!');
+    }
 }

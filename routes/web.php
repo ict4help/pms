@@ -354,6 +354,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('todo', 'App\Http\Controllers\ToDosController');
     Route::get('/todoSelection', [ToDosController::class, 'indexSelection'])->name('todo.indexSelection');
     Route::post('/changeToDoStatus{id}', [ToDosController::class, 'changeToDoStatus'])->name('todo.changeToDoStatus');
+    Route::get('/todo/{id}/clone', [ToDosController::class, 'cloneToDo'])->name('todo.cloneToDo');
 
     //General
     Route::resource('general', 'App\Http\Controllers\GeneralsController');
