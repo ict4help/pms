@@ -43,6 +43,7 @@
                                 <div class="input-group">
                                     <a href="{{ route('licensemodule.show',[$licensemodule->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('View')}}"><div class="{{ $iconview }}"></div></img></a>
                                     <a href="{{ route('licensemodule.edit',[$licensemodule->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('licensemodule.copy', $licensemodule->id) }}" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Copy')}}"><i class="bi bi-copy" onclick="return confirm('{{__('Copy Confirm')}}');"></i></a>
                                     <form method="POST" action="{{ route('licensemodule.destroy',[$licensemodule->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')

@@ -103,7 +103,7 @@ class LicenseModuleController extends Controller
      */
     public function destroy($id)
     {
-        $licensemodule = LicenseApp::findOrFail($id);
+        $licensemodule = LicenseModule::findOrFail($id);
 
         if (Auth::user()->role_id == '1') {
             $licensemodule->delete();
@@ -244,5 +244,37 @@ class LicenseModuleController extends Controller
             'latest_version' => $latestVersion,
             'update_available' => $updateAvailable,
         ]);
+    }
+
+    public function copyLicenseModule($id)
+    {
+        // Find the license
+        $licensemodule = LicenseModule::findOrFail($id);
+
+        // Create a duplicate
+        $maxid = LicenseModule::orderBy('id', 'desc')->max('id');
+        $licensekey = $licensemodule->license_key . '_copied' . $maxid;
+        $modulename = $licensemodule->module_name . '_copied' . $maxid;
+        $moduleversion = $licensemodule->module_version . '_copied' . $maxid;
+        $domain = $licensemodule->domain . '_copied' . $maxid;
+        $client = $licensemodule->client . '_copied' . $maxid;
+        $created_by = auth()->id();
+        $updated_by = auth()->id();
+
+        LicenseModule::create([
+            'license_key' => $licensekey,
+            'module_name' => $modulename,
+            'module_version' => $moduleversion,
+            'domain' => $domain,
+            'client' => $client,            
+            'status' => $licensemodule->status,
+            'end_date' => $licensemodule->end_date,          
+            'created_by' => $created_by,
+            'updated_by' => $updated_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('licensemodule.index')->with('success', __('Record Copied!'));
     }
 }

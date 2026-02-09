@@ -23,5 +23,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('licensemodule', 'Modules\License\Http\Controllers\LicenseModuleController');
     // Route::resource('licensemodule', LicenseModuleController::class)->names('licensemodule');    
     Route::post('licensemodule_mass_destroy', [LicenseModuleController::class, 'massDestroy'])->name('licensemodule.mass_destroy');
+    Route::get('/licensemodule/{id}/copy', [LicenseModuleController::class, 'copyLicenseModule'])->name('licensemodule.copy');
     
 });

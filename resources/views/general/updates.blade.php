@@ -7,7 +7,7 @@
     <div class="card">
         <div class="card-header">{{ __('Updates') }} | {{ __('Setting') }}
             <label class="form-label float-end">
-                {{ __('App Version') }}: {{ $updateCheck['latest_version'] }}
+                {{ __('App Version') }}: {{ $updateCheck['client_version'] }}
             </label><hr>            
 
             @if ($updateCheck['latest_version'] > $updateCheck['client_version'])
