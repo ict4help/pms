@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //
         $middleware->web(append:[
             InstallLockMiddleware::class,
-            MaintenanceMode::class,
+            // MaintenanceMode::class,
             // \App\Http\Middleware\CheckInstallationMiddleware::class, // With Middleware is not working since ask for isInsttalled variable in app.blade.php. So, we use AppServiceProvider to share data/variable with Views Blade
             /*If $isInstalled and $settings are needed across all views/layouts, it’s better to move that logic into AppServiceProvider.
             Middleware should mainly handle request logic (redirects, authentication, etc.), while service providers or view composers are better for sharing data with views.*/

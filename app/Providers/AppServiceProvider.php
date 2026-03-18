@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Shares $isInstalled and $settings with Blade views (so your templates know whether to show installer UI, app UI, etc.).
         $isInstalled = File::exists(storage_path('installed.lock'));
-        $settings = null;
+        // $settings = null;
 
         if (!file_exists(storage_path('installed.lock'))) {
             config(['session.driver' => 'file']); //By default the session is saved on DB, but since the DB has no sessions table created yes, we push the session to be save on file only on install process, then will switch back to DB by itself.
@@ -38,10 +38,16 @@ class AppServiceProvider extends ServiceProvider
 
         if ($isInstalled && Schema::hasTable('generals')) {
             $settings = General::orderBy('id', 'desc')->first();
+            $appStatus = General::first()->appstatus ?? 'Disabled';
+        }else{
+            $isInstalled = null;
+            $settings = null;
+            $appStatus = 'Disabled'; // fallback value if migrating
         }
 
         View::share('isInstalled', $isInstalled);
         View::share('settings', $settings);
+        View::share('appMaintenanceStatus', $appStatus);
 
         // Create Blade directives for User App Permission
         Blade::if('admin', function ($model) {
@@ -67,12 +73,12 @@ class AppServiceProvider extends ServiceProvider
 
 
         // Maintenance Mode
-        if (Schema::hasTable('generals')) {
+        /*if (Schema::hasTable('generals')) {
             $appStatus = General::first()->appstatus ?? 'Disabled';
         } else {
             $appStatus = 'Disabled'; // fallback value if migrating
         }
 
-        View::share('appMaintenanceStatus', $appStatus);
+        View::share('appMaintenanceStatus', $appStatus);*/
     }
 }

@@ -263,9 +263,6 @@ class GeneralsController extends Controller
 
             \Illuminate\Support\Facades\File::copyDirectory($extractPath, base_path());
 
-            // We push the migration in case are new tables in the update package
-            Artisan::call('migrate', ['--force' => true]);
-
             // Composer dump-autoload
             exec('composer dump-autoload');
 
