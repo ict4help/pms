@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Currency::class))
+@if(Auth::user()->role_id == 1)
 
 <div class="shadow p-3 text-start">
 

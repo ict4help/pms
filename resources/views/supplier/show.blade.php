@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Supplier::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="Supplier" />
 

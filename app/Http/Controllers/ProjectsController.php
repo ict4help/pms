@@ -21,11 +21,11 @@ class ProjectsController extends Controller
     public function index(IconService $iconService)
     {
         //
-        $projects = Project::assigned()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $projects = Project::mineOrAssigned()->orderBy('id', 'desc')->get();
         
         $statuses = ['Not Started', 'In Progress', 'On Hold', 'Cancelled', 'Finished'];
 
-        $projectCounts = Project::assigned()->selectRaw('stage, COUNT(*) as total')->whereIn('stage', $statuses)->groupBy('stage')->pluck('total', 'stage');
+        $projectCounts = Project::mineOrAssigned()->selectRaw('stage, COUNT(*) as total')->whereIn('stage', $statuses)->groupBy('stage')->pluck('total', 'stage');
 
         // Access safely
         $projects_Not_Started  = $projectCounts['Not Started']  ?? 0;
@@ -50,11 +50,11 @@ class ProjectsController extends Controller
         $projects_Selection = Request::get('selection');
 
         // We need orWhere because the Dashboard send the status as Selection
-        $projects = Project::assigned()->where('stage', $projects_Selection)->orWhere('status', $projects_Selection)->orderBy('id', 'asc')->get();
+        $projects = Project::mineOrAssigned()->where('stage', $projects_Selection)->orWhere('status', $projects_Selection)->orderBy('id', 'asc')->get();
 
         $statuses = ['Not Started', 'In Progress', 'On Hold', 'Cancelled', 'Finished'];
 
-        $projectCounts = Project::assigned()->selectRaw('stage, COUNT(*) as total')->whereIn('stage', $statuses)->groupBy('stage')->pluck('total', 'stage');
+        $projectCounts = Project::mineOrAssigned()->selectRaw('stage, COUNT(*) as total')->whereIn('stage', $statuses)->groupBy('stage')->pluck('total', 'stage');
 
         // Access safely
         $projects_Not_Started  = $projectCounts['Not Started']  ?? 0;
@@ -78,7 +78,7 @@ class ProjectsController extends Controller
         //
         $projects = Project::active()->orderBy('id', 'desc')->get();
         $customers = Customer::active()->orderBy('id', 'desc')->get();
-        $users = User::active()->orderBy('id', 'desc')->get();
+        $users = User::active()->team()->orderBy('id', 'desc')->get();
 
         return view('project.create', compact('projects', 'customers', 'users'));
     }
@@ -131,7 +131,7 @@ class ProjectsController extends Controller
         //
         $projects = Project::findOrFail($id);
         $customers = Customer::orderBy('id', 'desc')->get();
-        $users = User::orderBy('id', 'desc')->get();
+        $users = User::active()->team()->orderBy('id', 'desc')->get();
 
         return view('project.edit', compact('projects', 'customers', 'users'));
     }

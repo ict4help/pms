@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Customer::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="Customer" />
         

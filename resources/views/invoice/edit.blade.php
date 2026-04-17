@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Invoice::class))
+@if(Auth::user()->canWrite())
 
 <div class="shadow p-3 text-start"> 
 

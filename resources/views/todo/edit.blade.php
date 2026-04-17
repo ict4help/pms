@@ -8,7 +8,7 @@ use Carbon\Carbon as Carbon;
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\ToDo::class))
+@if(Auth::user()->canWrite())
 
 <x-blade-header title="ToDo" />
 

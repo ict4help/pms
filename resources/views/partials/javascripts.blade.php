@@ -80,7 +80,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 </script>
 
 <script>
-    const timezone = @json($general->timezone ?? '');
+    const timezone = @json($settings->timezone ?? '');
 
     function updateClock() {
         const now = new Date();

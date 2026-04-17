@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\ItemGroup::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="ItemGroup" />
         

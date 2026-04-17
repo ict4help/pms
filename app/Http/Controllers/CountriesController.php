@@ -49,6 +49,7 @@ class CountriesController extends Controller
         $request->longname = Request::get('longname');
         $request->codecaen = Request::get('codecaen');        
         $request->phonecode = Request::get('phonecode');
+        $request->urlsuffix = Request::get('urlsuffix');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
 
@@ -93,6 +94,7 @@ class CountriesController extends Controller
         $request->longname = Request::get('longname');
         $request->codecaen = Request::get('codecaen');        
         $request->phonecode = Request::get('phonecode');
+        $request->urlsuffix = Request::get('urlsuffix');
         $request->status = Request::get('status');
         $request->updated_by = Auth::user()->id;
 

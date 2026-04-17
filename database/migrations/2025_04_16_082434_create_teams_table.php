@@ -24,8 +24,15 @@ return new class extends Migration
             array(
                 [
                 'name' => 'IT',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '2',
+                'updated_by' => '2',
+                'created_at' => NOW(),
+                'updated_at' => NOW(),
+                ],
+                [
+                'name' => 'USER',
+                'created_by' => '2',
+                'updated_by' => '2',
                 'created_at' => NOW(),
                 'updated_at' => NOW(),
                 ],

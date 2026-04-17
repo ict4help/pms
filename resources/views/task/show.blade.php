@@ -8,7 +8,7 @@ use Carbon\Carbon as Carbon;
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Task::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="Task" />
         

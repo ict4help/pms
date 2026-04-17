@@ -10,7 +10,8 @@ use Auth;
 
 class Team extends Model
 {
-    // use HasTeamScope; // We don't use it since Superadmin need to see all teams records for setup user Team
+    use HasTeamScope;
+    //
 
     protected $table = 'teams';
     protected $fillable = ['name', 'created_by', 'updated_by'];
@@ -20,6 +21,11 @@ class Team extends Model
         parent::boot();
 
         Team::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function scopeTeam($query)
+    {
+        return $query->where('id', auth()->user()->team_id);
     }
 
     public function teamUserName()

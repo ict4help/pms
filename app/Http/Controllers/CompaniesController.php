@@ -9,7 +9,6 @@ use App\Models\IconIndexPage;
 use App\Models\Contact;
 use App\Models\Country;
 use App\Models\Currency;
-use App\Models\Tax;
 use DB;
 use Auth;
 
@@ -36,9 +35,9 @@ class CompaniesController extends Controller
     public function create()
     {
         //
-        $companies = Company::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $countries = Country::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $curencies = Currency::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $companies = Company::active()->orderBy('id', 'desc')->get();
+        $countries = Country::active()->orderBy('id', 'desc')->get();
+        $curencies = Currency::active()->orderBy('id', 'desc')->get();
 
         return view('company.create', compact('companies', 'countries', 'curencies'));
     }
@@ -83,11 +82,10 @@ class CompaniesController extends Controller
     {
         //
         $company = Company::findOrFail($id);
-        $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
         $curencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('company.show', compact('company', 'taxes', 'countries', 'curencies'));
+        return view('company.show', compact('company', 'countries', 'curencies'));
     }
 
     /**
@@ -97,11 +95,10 @@ class CompaniesController extends Controller
     {
         //
         $company = Company::findOrFail($id);
-        $taxes = Tax::orderBy('id', 'desc')->get();
         $countries = Country::orderBy('id', 'desc')->get();
         $curencies = Currency::orderBy('id', 'desc')->get();
 
-        return view('company.edit', compact('company', 'taxes', 'countries', 'curencies'));
+        return view('company.edit', compact('company', 'countries', 'curencies'));
     }
 
     /**

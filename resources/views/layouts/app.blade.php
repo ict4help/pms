@@ -16,33 +16,14 @@
         @include('partials.stylesheets')
 
         {{-- Menu Stylesheet --}}
-        @if ($isInstalled && $settings)
+
+        @if ($isInstalled)
             @if ($settings->showsidebar === 'YES')
                 @include('partials.stylesheets_sidebar_show')
             @else
                 @include('partials.stylesheets_sidebar_not_show')
             @endif
         @endif
-
-        @php
-            $settingapps = collect();
-            $general = null;
-
-            if ($isInstalled) {
-                // Use full class names here, no need for 'use'
-                if (Illuminate\Support\Facades\Schema::hasTable('applications')) {
-                    $settingapps = Illuminate\Support\Facades\DB::table('applications')
-                        ->where('status', 'Enabled')
-                        ->where('appparent_id', 'N/A')
-                        ->orderBy('appposition', 'asc')
-                        ->get();
-                }
-
-                if (Illuminate\Support\Facades\Schema::hasTable('generals')) {
-                    $general = App\Models\General::orderBy('id', 'asc')->first();
-                }
-            }
-        @endphp
 
     </head>
 
@@ -97,8 +78,22 @@
                     @yield('content')
 
                 </main>
+
+                    <div class="px-4 p-2 sticky-bottom" style="color: #9eaaba; background: #3F4E5E;">
+                    <div class="d-inline">
+                        <div class="float-start menu-text">
+                            <a href="{{ url('/home') }}"> Copyright &copy; {{ date('Y') }}
+                                <span>{{ $settings->appname ?? '' }}</span>
+                            </a>
+                        </div>
+
+                        <div class="float-end menu-text">
+                            <div class="float-end"><span id="weekday"></span> | <span id="live-clock"></span></div>
+                        </div>
+                    </div>
+                </div>
                 
-            </div>
+            </div>            
 
         </div>
 

@@ -19,7 +19,7 @@
                 <input type="text" name="name" value="{{ $profile->name }}" minlength="4" maxlength="45" title="{{ __('4-45 char!') }}" id="nameprofile" class="form-control" aria-label="nameprofile" placeholder="{{ __('4-45 char!') }}" required>
             </div>
 
-            <div class="col-sm-2 mb-2">
+            <div class="col-sm-6 mb-2">
                 <label class="input-group mb-1" for="userName">{{ __('Username') }}</label>
                 <input type="text" name="username" value="{{ $profile->username }}" minlength="4" maxlength="10" pattern="^\S+$" title="{{ __('One word, no space! 4-10 char!') }}" id="userName" class="form-control" aria-label="userName" placeholder="{{ __('One word, no space! 4-10 char!') }}" required>
             </div>
@@ -34,7 +34,7 @@
                         </option>
                     @endforeach
                 </select>
-                <input type="hidden" name="role_id" value="{{ $profile->role_id }}">
+                <!-- <input type="hidden" name="role_id" value="{{ $profile->role_id }}"> -->
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -47,22 +47,12 @@
                         </option>
                     @endforeach
                 </select>
-                <input type="hidden" name="team_id" value="{{ $profile->team_id }}">
-            </div>
-
-            <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="emailprofile">{{ __('Email') }}</label>
-                <input type="text" name="email" value="{{ $profile->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('One word, no space! 4-45 char!') }}" id="emailprofile" class="form-control" aria-label="emailprofile" placeholder="{{ __('One word, no space! 4-45 char!') }}" required>
-            </div>
-
-            <div class="col-sm-3 mb-2">
-                <label class="input-group mb-1" for="passwordprofile">{{ __('Password') }}</label>
-                <input type="password" name="password" minlength="8" maxlength="20" pattern="^\S+$" title="{{ __('One word, no space! 8-20 char!') }}" id="passwordprofile" class="form-control" aria-label="passwordprofile" placeholder="{{ __('Leave blank if you do not change it...') }}">
+                <!-- <input type="hidden" name="team_id" value="{{ $profile->team_id }}"> -->
             </div>
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="profileStatus">{{ __('Status') }}</label>
-                <select class="form-select" name="status" id="profileStatus" aria-label="profileStatus" disabled>
+                <select class="form-select" id="profileStatus" aria-label="profileStatus" disabled>
                     @php
                         $status1 = ['Active', 'Inactive'];
                     @endphp
@@ -72,8 +62,19 @@
                         </option>
                     @endforeach            
                 </select>
-                <input type="hidden" name="status" value="{{ $profile->status }}">
+                <!-- <input type="hidden" name="status" value="{{ $profile->status }}"> -->
             </div>
+
+            <div class="col-sm-3 mb-2">
+                <label class="input-group mb-1" for="emailprofile">{{ __('Email') }}</label>
+                <input type="text" name="email" value="{{ $profile->email }}" minlength="4" maxlength="45" pattern="^\S+$" title="{{ __('One word, no space! 4-45 char!') }}" id="emailprofile" class="form-control" aria-label="emailprofile" placeholder="{{ __('One word, no space! 4-45 char!') }}" required>
+                <div class="text-secondary">{{ __('Should be a valid email to get alert notifications!') }}</div>
+            </div>
+
+            <div class="col-sm-3 mb-2">
+                <label class="input-group mb-1" for="passwordprofile">{{ __('Password') }}</label>
+                <input type="password" name="password" minlength="8" maxlength="20" pattern="^\S+$" title="{{ __('One word, no space! 8-20 char!') }}" id="passwordprofile" class="form-control" aria-label="passwordprofile" placeholder="{{ __('Leave blank if you do not change it...') }}">
+            </div>            
 
         </div>
     </div><!-- <hr> -->

@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(Auth::user()->role_id == 1)
+@if(Auth::user()->canWrite())
 
 <x-blade-header title="Permission" />
 
@@ -27,22 +27,22 @@
             <tbody>
                 <tr>
                     <td>
-                        <select class="form-select" name="user_id" id="userId" aria-label="userId">
+                        <select class="form-select" name="user_id" id="userId" aria-label="userId" required>
                             <option value="" disabled selected>{{ __('Select...') }}</option>
-                            @foreach ($users as $user)<option value="{{ $user->id }}" required>{{ $user->name }}</option>@endforeach
+                            @foreach ($users as $user)<option value="{{ $user->id }}">{{ $user->name }}</option>@endforeach
                         </select>
                     </td>
                     <td>
-                        <select class="form-select" name="app_id[]" id="appId" aria-label="appId" multiple="true" size="20">
-                            <option value="" disabled selected>{{ __('Select...') }}</option>
-                            @foreach ($apps as $app)<option value="{{ $app->id }}" required>{{ $app->name }}</option>@endforeach
+                        <select class="form-select" name="app_id[]" id="appId" aria-label="appId" multiple="true" size="20" required>
+                            <!-- <option value="" disabled selected>{{ __('Select...') }}</option> -->
+                            @foreach ($apps as $app)<option value="{{ $app->id }}">{{ $app->name }}</option>@endforeach
                         </select>
                     </td>
                     <td>
                         <input type="checkbox" name="app_write" id="appWrite" class="form-check-input" aria-label="appWrite">
                     </td>
                     <td>
-                        <input type="checkbox" name="app_read" id="appRead" class="form-check-input" aria-label="appRead">
+                        <input type="checkbox" name="app_read" id="appRead" class="form-check-input" aria-label="appRead" required>
                     </td>
                 </tr>  
             </tbody>

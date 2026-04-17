@@ -27,6 +27,11 @@ class Project extends Model
         return $query->where('status', 'Active');
     }
 
+    public function scopeInactive($query)
+    {
+        return $query->where('status', 'Inactive');
+    }
+
     public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());
@@ -35,7 +40,17 @@ class Project extends Model
     public function scopeAssigned($query)
     {
         return $query->where('assigned_to', auth()->id());
-    }  
+    }
+
+    public function scopeMineOrAssigned($query)
+    {
+        return $query->where(function ($q) {$q->mine()->orWhere->assigned();});
+    }
+
+    public function scopeProgress($query)
+    {
+        return $query->where('stage', 'In Progress');
+    }
 
     public function projectCustomerName()
     {

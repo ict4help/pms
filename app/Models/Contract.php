@@ -22,6 +22,16 @@ class Contract extends Model
         Contract::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
+    public function scopeInactive($query)
+    {
+        return $query->where('status', 'Inactive');
+    }
+
     public function customerName()
     {
         return $this->belongsTo(Customer::class, 'customer_id');

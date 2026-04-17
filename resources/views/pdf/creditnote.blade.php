@@ -3,41 +3,20 @@
 @section('content')
 
 @php    
-use Illuminate\Support\Facades\Storage;
-    use Illuminate\Support\Facades\DB;
-    use Illuminate\Support\Facades\Schema;
-    use App\Models\General;
-    use App\Models\CreditNote;
     use Carbon\Carbon;
-
-    $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
-    $general = null;
-
-    if (Schema::hasTable('generals')) {
-        $general = General::orderBy('id', 'asc')->first();
-
-        $appname = $general->appname ?? '';
-        $showsitelogo = General::first()->value('show_site_logo');
-        $showcustomerterm = General::first()->value('show_customer_term');
-        $showCreditNotenote = General::first()->value('show_CreditNote_note');
-        $showcompanyterm = General::first()->value('show_company_term');
-        $showcompanynote = General::first()->value('show_company_note');
-        $showsupplierterm = General::first()->value('show_supplier_term');
-        $showprojectterm = General::first()->value('show_project_term');
-    }
 @endphp
 
-@if(auth()->user()->isUser(App\Models\CreditNote::class))
+@if(Auth::user()->canRead())
 
 <title>{{ __('CreditNote | View') }}</title>
 
-    @if ($showsitelogo == 'YES')
+    @if ($settings->show_site_logo == 'YES')
     <img class="logo-absolute" src="{{ $logoPath }}" alt="PMS">
     @else
     @endif
     <div class="CreditNote-container">
         <div class="top"><h2>Credit Note</h2></div>
-        @if ($showCreditNotenote == 'YES')
+        @if ($settings->show_creditnote_note == 'YES')
         <div class="toptext">{{ $creditnote->note }}</div><br><hr>
         @else
         @endif
@@ -157,23 +136,23 @@ use Illuminate\Support\Facades\Storage;
     </div>
     
     <div class="footer">
-        @if ($showcustomerterm == 'YES')
+        @if ($settings->show_customer_term == 'YES')
         Customer Notes:<p>{{ $customers->term }}</p><hr>
         @else
         @endif
-        @if ($showcompanynote == 'YES')
+        @if ($settings->show_company_note == 'YES')
         Company Notes:<p>{{ $companies->note }}</p><hr>
         @else
         @endif
-        @if ($showcompanyterm == 'YES')
+        @if ($settings->show_company_term == 'YES')
         Company Terms:<p>{{ $companies->term }}</p><hr>
         @else
         @endif
-        @if ($showsupplierterm == 'YES')
+        @if ($settings->show_supplier_term == 'YES')
         Supplier terms:<p>{{ $suppliers->term }}</p><hr>
         @else
         @endif
-        @if ($showprojectterm == 'YES')
+        @if ($settings->show_project_term == 'YES')
         Project terms:<p>{{ $projects->project_terms }}</p><hr>
         @else
         @endif

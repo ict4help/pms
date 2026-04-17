@@ -13,7 +13,7 @@ class Efactura extends Model
 {
     use HasFactory, HasTeamScope;
 
-    protected $table = 'Efacturas';
+    protected $table = 'efacturas';
     protected $fillable = [];
 
     public static function boot()
@@ -23,7 +23,7 @@ class Efactura extends Model
         Efactura::observe(new \App\Observers\UserActionsObserver);
     }
 
-    public static function isAdmin() {
+    /*public static function isAdmin() {
 
         $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 55)->where('app_write', 1)->value('user_id');
 
@@ -35,5 +35,5 @@ class Efactura extends Model
         $userperm = Permission::where('user_id', Auth::user()->id)->where('app_id', 55)->where('app_read', 1)->value('user_id');
 
         return $userperm == Auth::user()->id;
-    }
+    }*/
 }

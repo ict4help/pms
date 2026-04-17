@@ -20,8 +20,8 @@ class ContractsController extends Controller
     {
         //
         $contracts = Contract::orderBy('id', 'asc')->get();
-        $contracts_Active  = Contract::where('status', 'Active')->orderBy('id', 'asc')->count();
-        $contracts_Inactive  = Contract::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $contracts_Active  = Contract::active()->orderBy('id', 'asc')->count();
+        $contracts_Inactive  = Contract::inactive()->orderBy('id', 'asc')->count();
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
@@ -39,8 +39,8 @@ class ContractsController extends Controller
         $contracts_Selection = Request::get('selection');
         $contracts = Contract::where('status', $contracts_Selection)->orderBy('id', 'asc')->get();
         //$contracts = Contract::orderBy('id', 'asc')->get();
-        $contracts_Active  = Contract::where('status', 'Active')->orderBy('id', 'asc')->count();
-        $contracts_Inactive  = Contract::where('status', 'Inactive')->orderBy('id', 'asc')->count();
+        $contracts_Active  = Contract::active()->orderBy('id', 'asc')->count();
+        $contracts_Inactive  = Contract::inactive()->orderBy('id', 'asc')->count();
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
@@ -55,8 +55,8 @@ class ContractsController extends Controller
     public function create()
     {
         //
-        $customers = Customer::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $ctypes = ContractType::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $customers = Customer::active()->orderBy('id', 'desc')->get();
+        $ctypes = ContractType::active()->orderBy('id', 'desc')->get();
 
         return view('contract.create', compact('customers', 'ctypes'));
     }

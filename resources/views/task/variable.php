@@ -8,7 +8,7 @@ use App\Models\Task;
 use Carbon\Carbon;
 
 //task
-    $taskdate1 = task::where('assigned_to', Auth::user()->id)->where('activity', 'In Progress')->where('status', 'Active')->get();
+    $taskdate1 = Task::assigned()->where('activity', 'In Progress')->active()->get();
     //dd($taskdate1);
     $i = 0;
 

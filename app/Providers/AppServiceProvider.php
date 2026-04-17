@@ -8,7 +8,10 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 use App\Models\General;
+use App\Models\Application;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,15 +42,25 @@ class AppServiceProvider extends ServiceProvider
         if ($isInstalled && Schema::hasTable('generals')) {
             $settings = General::orderBy('id', 'desc')->first();
             $appStatus = General::first()->appstatus ?? 'Disabled';
+            $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
+            $appName = $settings->appname ?? 'PMS';
+            // $sidebarApps = Application::where('status', 'Enabled')->where('appparent_id', 'N/A')->orderBy('appposition', 'asc')->get();
         }else{
             $isInstalled = null;
             $settings = null;
             $appStatus = 'Disabled'; // fallback value if migrating
+            $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
+            $appName = 'PMS';
+            // $sidebarApps = collect();
         }
+        // dd($isInstalled);
 
         View::share('isInstalled', $isInstalled);
         View::share('settings', $settings);
         View::share('appMaintenanceStatus', $appStatus);
+        View::share('logoPath', $logoPath);
+        View::share('appName', $appName);
+        // View::share('sidebarApps', $sidebarApps);
 
         // Create Blade directives for User App Permission
         Blade::if('admin', function ($model) {
@@ -69,6 +82,26 @@ class AppServiceProvider extends ServiceProvider
 
                 $view->with('title', $title);
             }
+
+            $user = Auth::user();
+
+            if ($user && $user->role_id == 1) {
+                $sidebarApps = Application::where('status', 'Enabled')
+                    ->where('appparent_id', 'N/A')
+                    ->orderBy('appposition', 'asc')
+                    ->get();
+            } else {
+                $sidebarApps = Application::where('status', 'Enabled')
+                    ->where('appparent_id', 'N/A')
+                    ->whereHas('permissions', function ($query) use ($user) {
+                        $query->where('app_write', 1)
+                              ->where('user_id', $user?->id);
+                    })
+                    ->orderBy('appposition', 'asc')
+                    ->get();
+            }
+
+            $view->with('sidebarApps', $sidebarApps);
         });
 
 

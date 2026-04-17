@@ -8,7 +8,7 @@ use App\Models\ToDo;
 use Carbon\Carbon;
 
 //ToDo
-    $tododate1 = ToDo::where('created_by', Auth::user()->id)->where('status', 'Active')->get();
+    $tododate1 = ToDo::mine()->active()->get();
     //dd($tododate1);
     $i = 0;
 

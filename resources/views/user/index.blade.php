@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(Auth::user()->role_id == 1)
+@if(Auth::user()->canRead())
 
 <div class="shadow p-3 text-start">
 

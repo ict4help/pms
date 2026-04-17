@@ -10,7 +10,7 @@ use Auth;
 
 class Application extends Model
 {
-    // use HasTeamScope;
+    use HasTeamScope;
     //
     protected $table = 'applications';
     protected $fillable = ['name', 'modelname', 'status', 'haschild', 'appparent_id', 'approute', 'apptable', 'appicon', 'appposition', 'task', 'created_by', 'updated_by'];
@@ -20,6 +20,16 @@ class Application extends Model
         parent::boot();
 
         Application::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function scopeEnabled($query)
+    {
+        return $query->where('status', 'Enabled');
+    }
+
+    public function scopeTask($query)
+    {
+        return $query->where('task', 'YES');
     }
 
     public function appParentName()
@@ -35,5 +45,10 @@ class Application extends Model
     public function applicationUpdatedUserName()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function permissions()
+    {
+        return $this->hasMany(Permission::class, 'app_id');
     }
 }

@@ -37,6 +37,11 @@ class Task extends Model
         return $query->where('assigned_to', auth()->id());
     }
 
+    public function scopeMineOrAssigned($query)
+    {
+        return $query->where(function ($q) {$q->mine()->orWhere->assigned();});
+    }
+
     public function taskUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

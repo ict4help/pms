@@ -3,40 +3,20 @@
 @section('content')
 
 @php
-    use Illuminate\Support\Facades\Storage;
     use Carbon\Carbon;
-    use App\Models\General;
-    use App\Models\Invoice;    
 @endphp
 
-@php
-    $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
-@endphp
-
-@php    
-    if(Schema::hasTable('generals')){
-        $appname = General::first()->value('appname');
-        $showsitelogo = General::first()->value('show_site_logo');
-        $showcustomerterm = General::first()->value('show_customer_term');
-        $showinvoicenote = General::first()->value('show_invoice_note');
-        $showcompanyterm = General::first()->value('show_company_term');
-        $showcompanynote = General::first()->value('show_company_note');
-        $showsupplierterm = General::first()->value('show_supplier_term');
-        $showprojectterm = General::first()->value('show_project_term');        
-    }
-@endphp
-
-@if(auth()->user()->isUser(App\Models\Invoice::class))
+@if(Auth::user()->canRead())
 
 <title>{{ __('Invoice | View') }}</title>
 
-    @if ($showsitelogo == 'YES')
+    @if ($settings->show_site_logo == 'YES')
     <img class="logo-absolute" src="{{ $logoPath }}" alt="PMS">
     @else
     @endif
     <div class="invoice-container">
         <div class="top"><h2>INVOICE</h2></div>
-        @if ($showinvoicenote == 'YES')
+        @if ($settings->show_invoice_note == 'YES')
         <div class="toptext">{{ $invoice->note }}</div><br><hr>
         @else
         @endif
@@ -157,23 +137,23 @@
     
     <div class="footer">
         
-        @if ($showcustomerterm == 'YES')
+        @if ($settings->show_customer_term == 'YES')
         Customer Notes:<p>{{ $customers->term }}</p><hr>
         @else
         @endif
-        @if ($showcompanynote == 'YES')
+        @if ($settings->show_company_note == 'YES')
         Company Notes:<p>{{ $companies->note }}</p><hr>
         @else
         @endif
-        @if ($showcompanyterm == 'YES')
+        @if ($settings->show_company_term == 'YES')
         Company Terms:<p>{{ $companies->term }}</p><hr>
         @else
         @endif
-        @if ($showsupplierterm == 'YES')
+        @if ($settings->show_supplier_term == 'YES')
         Supplier terms:<p>{{ $suppliers->term }}</p><hr>
         @else
         @endif
-        @if ($showprojectterm == 'YES')
+        @if ($settings->show_project_term == 'YES')
         Project terms:<p>{{ $projects->project_terms }}</p><hr>
         @else
         @endif

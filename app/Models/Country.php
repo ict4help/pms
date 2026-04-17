@@ -22,6 +22,11 @@ class Country extends Model
         Country::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function countryUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

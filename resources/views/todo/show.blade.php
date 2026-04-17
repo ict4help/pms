@@ -8,7 +8,7 @@ use Carbon\Carbon as Carbon;
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\ToDo::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="ToDo" />
         

@@ -19,7 +19,7 @@ class CheckTaskOverdueAlerts extends Command
         $today = now()->toDateString();
 
         // Fetch critical Tasks that are overdue
-        $criticalTasks = Task::where('status', 'Active')->where('activity', 'In Progress')->whereDate('end_date', '<', $today)->get();
+        $criticalTasks = Task::active()->where('activity', 'In Progress')->whereDate('end_date', '<', $today)->get();
         
         foreach ($criticalTasks as $criticalTask) {
             // Get the creator of the Task

@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\Contract::class))
+@if(Auth::user()->canWrite())
 
 <x-blade-header title="Contract" />
 

@@ -8,7 +8,7 @@ use Carbon\Carbon as Carbon;
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\ToDo::class))
+@if(Auth::user()->canRead())
 
 <div class="shadow p-3 text-start">
 
@@ -39,24 +39,45 @@ use Carbon\Carbon as Carbon;
                     
                         <tr data-entry-id="{{ $todo->id }}">
                             <td>{{ $todo->id }}</td>
-                            <td>
-                                <form enctype="multipart/form-data" id="todoForm_{{ $todo->id }}" action="{{ route('todo.changeToDoStatus', $todo->id) }}" method="POST" style="display: inline;">
-                                    @csrf
+                            @if($todo->status == 'Inactive')
+                                <td>
+                                    <form enctype="multipart/form-data" id="todoForm_{{ $todo->id }}" action="{{ route('todo.changeToDoStatus', $todo->id) }}" method="POST" style="display: inline;">
+                                        @csrf
 
-                                <select class="form-select" name="status" id="todoStatus_{{ $todo->id }}" aria-label="todoStatus" required="true">
-                                    <option {{ ($todo->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
-                                    <option {{ ($todo->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
-                                </select>                                
-                                    <input type="hidden" name="todo_id" value="{{ $todo->id }}">
-                                    <button type="submit" id="submitBtn_{{ $todo->id }}" hidden></button>
-                                </form>
+                                    <select class="form-select bg-secondary" name="status" id="todoStatus_{{ $todo->id }}" aria-label="todoStatus" required>
+                                        <option {{ ($todo->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
+                                        <option {{ ($todo->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
+                                    </select>                                
+                                        <input type="hidden" name="todo_id" value="{{ $todo->id }}">
+                                        <button type="submit" id="submitBtn_{{ $todo->id }}" hidden></button>
+                                    </form>
 
-                                <script>
-                                    document.getElementById("todoStatus_{{ $todo->id }}").addEventListener("change", function() {
-                                        document.getElementById("submitBtn_{{ $todo->id }}").click();
-                                    });
-                                </script>
-                            </td>
+                                    <script>
+                                        document.getElementById("todoStatus_{{ $todo->id }}").addEventListener("change", function() {
+                                            document.getElementById("submitBtn_{{ $todo->id }}").click();
+                                        });
+                                    </script>
+                                </td>
+                            @else
+                                <td>
+                                    <form enctype="multipart/form-data" id="todoForm_{{ $todo->id }}" action="{{ route('todo.changeToDoStatus', $todo->id) }}" method="POST" style="display: inline;">
+                                        @csrf
+
+                                    <select class="form-select" name="status" id="todoStatus_{{ $todo->id }}" aria-label="todoStatus" required>
+                                        <option {{ ($todo->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
+                                        <option {{ ($todo->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
+                                    </select>                                
+                                        <input type="hidden" name="todo_id" value="{{ $todo->id }}">
+                                        <button type="submit" id="submitBtn_{{ $todo->id }}" hidden></button>
+                                    </form>
+
+                                    <script>
+                                        document.getElementById("todoStatus_{{ $todo->id }}").addEventListener("change", function() {
+                                            document.getElementById("submitBtn_{{ $todo->id }}").click();
+                                        });
+                                    </script>
+                                </td>
+                            @endif
                             <?php
                             $todoenddate = Carbon::parse($todo->duedate)->format('Y-m-d');
                             $overdue = Carbon::parse(Now()->format('Y-m-d'))->diffInDays($todoenddate);

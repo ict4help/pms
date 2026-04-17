@@ -32,7 +32,7 @@ class EfacturaController extends Controller
      */
     public function index(IconService $iconService)
     {
-        if (AppModule::where('modulename', 'Efactura')->value('status') == 'Enabled') {
+        if (AppModule::where('modulename', 'Efactura')->where('status', 'Enabled')) {
 
             $invoices = Invoice::where('status', 'Paid')->where('efactura_status', 'UNSENT')->orderBy('invoice_number', 'asc')->get();
 

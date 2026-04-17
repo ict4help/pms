@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Contact::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="Contact" />
         

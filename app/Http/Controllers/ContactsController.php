@@ -33,7 +33,7 @@ class ContactsController extends Controller
     public function create()
     {
         //
-        $contacts = Contact::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $contacts = Contact::active()->orderBy('id', 'desc')->get();
         $customers = Customer::orderBy('id', 'desc')->get();
 
         return view('contact.create', compact('contacts', 'customers'));

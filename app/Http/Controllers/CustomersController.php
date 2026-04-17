@@ -36,8 +36,8 @@ class CustomersController extends Controller
     public function create()
     {
         //
-        $countries = Country::where('status', 'Active')->orderBy('id', 'asc')->get();
-        $curencies = Currency::where('status', 'Active')->orderBy('id', 'asc')->get();
+        $countries = Country::active()->orderBy('id', 'asc')->get();
+        $curencies = Currency::active()->orderBy('id', 'asc')->get();
 
         return view('customer.create', compact('countries', 'curencies'));
     }

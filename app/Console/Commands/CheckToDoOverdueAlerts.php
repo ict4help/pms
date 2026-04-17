@@ -19,7 +19,7 @@ class CheckToDoOverdueAlerts extends Command
         $today = now()->toDateString();
 
         // Fetch critical ToDos that are overdue
-        $criticalToDos = ToDo::where('status', 'Active')->whereDate('duedate', '<', $today)->get();
+        $criticalToDos = ToDo::active()->whereDate('duedate', '<', $today)->get();
         
         foreach ($criticalToDos as $criticalToDo) {
             // Get the creator of the ToDo

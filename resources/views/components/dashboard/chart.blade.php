@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-sm-12 col-md-4">
         <div class="card shadow">
-            <div class="card-header bg-white">{{ __('All Applications') }}</div>
+            <div class="card-header bg-white">{{ __('My Applications') }}</div>
             <div class="card-body">                    
                 <canvas id="myChartApps"></canvas>
             </div>

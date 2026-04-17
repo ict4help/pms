@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(Auth::user()->role_id == 1)
+@if(Auth::user()->canRead())
 
 <x-blade-header title="User" />
         

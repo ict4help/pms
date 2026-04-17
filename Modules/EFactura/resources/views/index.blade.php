@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(Modules\Efactura\Models\Efactura::class))
+@if(Auth::user()->canWrite())
 
 <div class="shadow p-3 mt-3 bg-body-tertiary rounded">
 

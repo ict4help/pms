@@ -36,10 +36,10 @@ class ItemsController extends Controller
     public function create()
     {
         //
-        $taxes = Tax::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $groups = Group::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $itemlocations = ItemLocation::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $taxes = Tax::active()->orderBy('id', 'desc')->get();
+        $units = Unit::active()->orderBy('id', 'desc')->get();
+        $groups = Group::active()->orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::active()->orderBy('id', 'desc')->get();
 
         return view('item.create', compact('taxes', 'units', 'groups', 'itemlocations'));
     }
@@ -75,10 +75,10 @@ class ItemsController extends Controller
     {
         //
         $items = Item::findOrFail($id);
-        $taxes = Tax::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $groups = Group::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $itemlocations = ItemLocation::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $taxes = Tax::active()->orderBy('id', 'desc')->get();
+        $units = Unit::active()->orderBy('id', 'desc')->get();
+        $groups = Group::active()->orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::active()->orderBy('id', 'desc')->get();
 
         return view('item.show', compact('items', 'taxes', 'units', 'groups', 'itemlocations'));
     }
@@ -90,10 +90,10 @@ class ItemsController extends Controller
     {
         //
         $items = Item::findOrFail($id);
-        $taxes = Tax::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $units = Unit::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $groups = Group::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $itemlocations = ItemLocation::where('status', 'Active')->orderBy('id', 'desc')->get();
+        $taxes = Tax::active()->orderBy('id', 'desc')->get();
+        $units = Unit::active()->orderBy('id', 'desc')->get();
+        $groups = Group::active()->orderBy('id', 'desc')->get();
+        $itemlocations = ItemLocation::active()->orderBy('id', 'desc')->get();
 
         return view('item.edit', compact('items', 'taxes', 'units', 'groups', 'itemlocations'));
     }

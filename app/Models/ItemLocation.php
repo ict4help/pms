@@ -22,6 +22,11 @@ class ItemLocation extends Model
         ItemLocation::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function itemlocationUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

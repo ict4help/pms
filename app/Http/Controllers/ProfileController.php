@@ -69,22 +69,22 @@ class ProfileController extends Controller
             $user = User::where('id', Auth::user()->id)->update([
                 'name' => $request->input('name'),
                 'username' => $request->input('username'),
-                'role_id' => $request->input('role_id'),
-                'team_id' => $request->input('team_id'),                
+                // 'role_id' => $request->input('role_id'),
+                // 'team_id' => $request->input('team_id'),               
                 'email' => $request->input('email'),
                 'password' => Hash::make($request->input('password')),
-                'status' => $request->input('status'),
+                // 'status' => $request->input('status'),
                 'updated_by' => Auth::user()->id,
             ]);
         }else{
             $user = User::where('id', Auth::user()->id)->update([
                 'name' => $request->input('name'),
                 'username' => $request->input('username'),
-                'role_id' => $request->input('role_id'),
-                'team_id' => $request->input('team_id'),                
+                // 'role_id' => $request->input('role_id'),
+                // 'team_id' => $request->input('team_id'),                
                 'email' => $request->input('email'),
                 // 'password' => Hash::make($request->input('password')),
-                'status' => $request->input('status'),
+                // 'status' => $request->input('status'),
                 'updated_by' => Auth::user()->id,
             ]);
         }

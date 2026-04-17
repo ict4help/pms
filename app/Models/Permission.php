@@ -22,6 +22,11 @@ class Permission extends Model
         Permission::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeUserID($query)
+    {
+        return $query->where('user_id', auth()->id());
+    }
+
     public function permissionAppName()
     {
         return $this->belongsTo(Application::class, 'app_id');

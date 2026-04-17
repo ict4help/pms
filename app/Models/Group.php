@@ -22,6 +22,11 @@ class Group extends Model
         Group::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function groupUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

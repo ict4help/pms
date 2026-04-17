@@ -8,7 +8,7 @@ use App\Models\Project;
 use Carbon\Carbon;
 
 //Project
-    $projectdate1 = Project::where('assigned_to', Auth::user()->id)->where('stage', 'In Progress')->where('status', 'Active')->get();
+    $projectdate1 = Project::assigned()->progress()->active()->get();
     //dd($projectdate1);
     $i = 0;
 

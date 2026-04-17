@@ -22,6 +22,11 @@ class Tax extends Model
         Tax::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function taxUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

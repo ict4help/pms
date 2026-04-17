@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\EmailLog::class))
+@if(Auth::user()->canRead())
 
 <div class="shadow p-3 text-start">
     

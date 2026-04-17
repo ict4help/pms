@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\General::class) OR Auth::user()->role_id == 1)
+@if(Auth::user()->role_id == 1)
 
 Hi there
 

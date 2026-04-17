@@ -10,7 +10,7 @@ use Auth;
 
 class Role extends Model
 {
-    use HasTeamScope;
+    // use HasTeamScope;
     //
     protected $table = 'roles';
     protected $fillable = ['rolename', 'created_by', 'updated_by'];
@@ -20,6 +20,11 @@ class Role extends Model
         parent::boot();
 
         Role::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function scopeRole($query)
+    {
+        return $query->where('id', auth()->user()->role_id)->orWhere('id', 3);
     }
 
     public function roleUserName()

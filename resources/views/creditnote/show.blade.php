@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\CreditNote::class))
+@if(Auth::user()->canRead())
 
 <div class="container-fluid shadow p-4 text-start"> 
 

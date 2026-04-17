@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isAdmin(App\Models\CreditNote::class))
+@if(Auth::user()->canWrite())
 
 <x-blade-header title="CreditNote" />
 

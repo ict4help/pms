@@ -21,20 +21,22 @@
     </div>
 
     <div class="fs-4">
-        {{ __('Projects by Status') }}
+        {{ __('Projects Status') }}
     </div><hr>
 
     <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
         <x-dashboard.project-stat-card :projects="$projects" />
     </div>
 
-    <div class="fs-4">
-        {{ __('Apps Status') }}
-    </div><hr>
-
-    <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
-        @include('dashboard.dashboard_stat-card')
-    </div>
+    @if(auth()->id() == 1)
+        <div class="fs-4">
+            {{ __('Apps Status') }}
+        </div><hr>
+    
+        <div class="row p-2 mt-2 mb-2 py-3 justify-content-center">
+            @include('dashboard.dashboard_stat-card')
+        </div>
+    @endif    
 
     <div class="fs-4">
         {{ __('Charts') }}
@@ -45,7 +47,7 @@
     </div>
 
     <div class="fs-4">
-        {{ __('My Apps') }}
+        {{ __('My App Permissions') }}
     </div><hr>
 
     <div class="row p-2 mt-2 mb-2 py-3">

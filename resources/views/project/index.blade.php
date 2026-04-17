@@ -8,7 +8,7 @@ use Carbon\Carbon as Carbon;
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Project::class))
+@if(Auth::user()->canRead())
 
 <div class="shadow p-3 text-start">
 
@@ -54,8 +54,7 @@ use Carbon\Carbon as Carbon;
                                 <select class="form-select" name="status" id="projectStatus_{{ $project->id }}" aria-label="projectStatus" required="true">
                                     <option {{ ($project->status == 'Active') ? 'selected' : '' }} value="{{ __('Active') }}">{{ __('Active') }}</option>
                                     <option {{ ($project->status == 'Inactive') ? 'selected' : '' }} value="{{ __('Inactive') }}">{{ __('Inactive') }}</option>
-                                </select>                                
-                                    <input type="hidden" name="project_id" value="{{ $project->id }}">
+                                </select>
                                     <button type="submit" id="submitBtn_{{ $project->id }}" hidden></button>
                                 </form>
 

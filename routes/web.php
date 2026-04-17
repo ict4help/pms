@@ -220,6 +220,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/changePermissionwrite{id}', [PermissionsController::class, 'changePermissionWrite'])->name('permission.changePermissionWrite');
     Route::post('/changePermissionread{id}', [PermissionsController::class, 'changePermissionRead'])->name('permission.changePermissionRead');
     Route::post('/permissions/copy', [PermissionsController::class, 'copyPermissions'])->name('permissions.copy');
+    Route::post('/permissions/remove', [PermissionsController::class, 'removeUserPermissions'])->name('permissions.remove');
 
     //Application
     Route::resource('application', 'App\Http\Controllers\ApplicationsController');
@@ -262,9 +263,9 @@ Route::middleware('auth')->group(function () {
     Route::post('task_mass_destroy', [TasksController::class, 'massDestroy'])->name('task.mass_destroy');
     Route::get('task-dropdown', function(Request $request){
         $relatedapp = $request::input('related_app');
-        $apptable = App\Models\Application::where('id', $relatedapp)->orderBy('name', 'asc')->value('apptable');
+        $apptable = App\Models\Application::where('id', $relatedapp)->value('apptable');
         //$item1 = App\Models\Application::where('id', $relatedapp)->where('status', 'Enabled')->orderBy('id', 'asc')->get();
-        $item1 = DB::table($apptable)->get();
+        $item1 = DB::table($apptable)->orderBy('id', 'desc')->get(); //We canot use orderBy name because not all app have name as column
         //dd($item1);
         return Response::json($item1);
     });
@@ -287,8 +288,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/project/{id}/clone', [ProjectsController::class, 'cloneProject'])->name('project.cloneProject');
     Route::get('customer-dropdown', function(Request $request){
         $customerid = $request::input('customer_id');
-        $customertable = Project::where('customer_id', $customerid)->where('status', 'Active')->orderBy('name', 'asc')->get();
-        //$item1 = App\Models\Application::where('id', $relatedapp)->where('status', 'Enabled')->orderBy('id', 'asc')->get();
+        $customertable = Project::where('customer_id', $customerid)->active()->orderBy('name', 'asc')->get();
+        //$item1 = App\Models\Application::where('id', $relatedapp)->enabled()->orderBy('id', 'asc')->get();
         // $item1 = DB::table($apptable)->get();
         //dd($item1);
         return Response::json($customertable);
@@ -300,14 +301,14 @@ Route::middleware('auth')->group(function () {
     Route::post('invoice_mass_destroy', [InvoicesController::class, 'massDestroy'])->name('invoice.mass_destroy');
     Route::get('itemid-dropdown', function(Request $request){
         /*$itemid = $request::input(['item_id']);
-        $item1 = App\Models\Item::where('id', $itemid)->where('status', 'Active')->orderBy('id', 'asc')->get();
+        $item1 = App\Models\Item::where('id', $itemid)->active()->orderBy('id', 'asc')->get();
         return Response::json($item1);*/
 
         $itemid = $request::input('item_id');
 
         // Fetch the item with its unit relationship
         $item = Item::where('id', $itemid)
-                    ->where('status', 'Active')
+                    ->active()
                     ->with('itemUnit') // Use Eloquent relationship
                     ->first(); // Fetch a single item
 

@@ -22,6 +22,11 @@ class ContractType extends Model
         ContractType::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function contracttypeUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

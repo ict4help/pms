@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\ContractType::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="ContractType" />
         

@@ -3,9 +3,10 @@
   <div class="container-fluid">
       <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-nav" aria-controls="sidebar-nav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
+        <!-- <h4><a href="#" data-bs-target="#sidebar-nav" data-bs-toggle="collapse" class="p-2 text-decoration-none align-middle"><i class="bi bi-list bi-lg py-2 p-1"></i>Menu</a></h4> -->
       </button>
-      <x-application-logo-navigation/>
-      <!-- <h4><a href="#" data-bs-target="#sidebar-nav" data-bs-toggle="collapse" class="p-2 text-decoration-none align-middle"><i class="bi bi-list bi-lg py-2 p-1"></i>Menu</a></h4> -->
+      <a href="{{ url('/dashboard') }}"><x-application-logo-navigation/></a>
+      
       <!-- <div class="text-light p-3">
         <h3>
             <div class="text-center">
@@ -53,11 +54,11 @@
             <img src="" class="px-2"></img>{{ Auth::user()->username }}
           </button>
           <ul class="dropdown-menu" style="width: 5rem;">
-            <li><a class="dropdown-item text-left text-success" href="{{ route('profile.edit') }}">Profile</a></li>
+            <li><a class="dropdown-item text-left text-secondary" href="{{ route('profile.edit') }}">Profile</a></li>
             <li><hr class="dropdown-divider" style="width: 5rem;"></li>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-              <a class="dropdown-item text-left text-success" href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">Log Out</a>
+              <a class="dropdown-item text-left text-secondary" href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">Log Out</a>
             </form>
           </ul>
         </span>

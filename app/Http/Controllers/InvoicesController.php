@@ -56,7 +56,7 @@ class InvoicesController extends Controller
     {
         //
         $invoices_Selection = Request::get('selection');
-        $invoices = Invoice::assigned()->where('status', $invoices_Selection)->orderBy('id', 'asc')->get();
+        $invoices = Invoice::mineOrAssigned()->where('status', $invoices_Selection)->orderBy('id', 'asc')->get();
         $invoiceStats = $invoiceService->getStats();
 
         // Access counts
@@ -184,26 +184,6 @@ class InvoicesController extends Controller
     public function show(string $id)
     {
         //
-        /*$invoice = Invoice::findOrFail($id);
-        $companies = Company::active()->latest()->get();
-        $suppliers = Supplier::active()->latest()->get();
-        $customers = Customer::active()->latest()->get();
-        $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
-        $customersid = Customer::findOrFail($customer1);
-        $projects = Project::active()->latest()->get();
-        $users = User::active()->latest()->get();
-        $items = Item::active()->latest()->get();
-
-        $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-        $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-        $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-        $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-        $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-        $amount_due = $totalbrut - $invoice->paid;
-
-        $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-        $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();*/
-
         $invoice = Invoice::with(['invoiceItems','invoiceCreditNote','invoicePayment','invoiceCustomer'])->findOrFail($id);
 
         // Related models
@@ -232,49 +212,6 @@ class InvoicesController extends Controller
 
         return view('invoice.show', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments'));
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    /*public function edit(string $id)
-    {
-        //
-        $invoice = Invoice::findOrFail($id);
-        $creditnote = CreditNote::where('invoice_id', $id)->value('id');
-        $payment = Payment::where('invoice_id', $id)->value('id');
-
-        if ($creditnote > 0 OR $payment > 0) {
-            return redirect()->back()->with('erroroops', __('Edit record is not allowed since exist Credit Notes and/or Payments attached to the Invoice! Delete those Credits and Payments using Invoice View or their pages, then you can edit it!'));
-        }else{ 
-
-            $companies = Company::active()->latest()->get();
-            $suppliers = Supplier::active()->latest()->get();
-            $customers = Customer::active()->latest()->get();
-            $customer1 = Customer::where('id', $invoice->customer_id)->value('id');
-            $customersid = Customer::findOrFail($customer1);
-            $projects = Project::active()->latest()->get();
-            $users = User::active()->latest()->get();
-            $items = Item::active()->latest()->get();
-            $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-            $icondelete = DB::table('icons')->where('iconcode', 'bi bi-trash3-fill')->value('iconcode');
-            $totalnet = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalnet');
-            $totalbrut = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalbrut');
-            $totalvat = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->sum('totalvat');
-            $amount_due = $totalbrut - $invoice->paid;
-
-            $creditnotes = CreditNote::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-            $payments = Payment::where('invoice_id', $id)->orderBy('id', 'desc')->get();
-
-            // Get project name if exists
-            $project = Project::where('id', $invoice->project_id)->first();
-            $projectName = $project ? $project->name : '';
-
-            // dd($projectName);
-
-            return view('invoice.edit', compact('invoice', 'companies', 'suppliers', 'customers', 'customersid', 'projects', 'users', 'items', 'invoiceitems', 'icondelete', 'totalnet', 'totalbrut', 'totalvat', 'amount_due', 'creditnotes', 'payments', 'projectName'));
-
-        }
-    }*/
 
     public function edit(string $id)
     {

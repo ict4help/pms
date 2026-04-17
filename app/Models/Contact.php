@@ -22,6 +22,11 @@ class Contact extends Model
         Contact::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'Active');
+    }
+
     public function customerName()
     {
         return $this->belongsTo(Customer::class, 'customer_id');

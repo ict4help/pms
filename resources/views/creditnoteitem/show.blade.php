@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\CreditNoteItem::class))
+@if(Auth::user()->canRead())
 
 <x-blade-header title="CreditNoteItem" />
         

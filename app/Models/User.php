@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 use App\Models\User;
 use App\Models\Permission;
 use Auth;
@@ -68,6 +69,16 @@ class User extends Authenticatable
         return $query->where('status', 'Active');
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->user()->id);
+    }
+
+    public function scopeTeam($query)
+    {
+        return $query->where('team_id', auth()->user()->team_id);
+    }
+
     public function userRole()
     {
         return $this->belongsTo(Role::class, 'role_id');
@@ -93,13 +104,57 @@ class User extends Authenticatable
         return $this->hasMany(Permission::class);
     }
 
-    public function isAdmin($model)
+    public function resolveCurrentModel()
     {
-        // $modelName = is_object($model) ? $model::$modelName : $model; // This return App\Models\ModelName and we want only ModelName
+        $route = request()->route();
+        if (!$route) return null;
+
+        $controllerAction = $route->getAction('controller');
+        if ($controllerAction) {
+            [$controllerClass] = explode('@', $controllerAction);
+
+            $controllerName = class_basename($controllerClass); // e.g., PermissionsController
+            $modelName = str_replace('Controller', '', $controllerName); // Permissions
+
+            // Detect if controller is inside a module
+            if (str_contains($controllerClass, 'Modules\\')) {
+                preg_match('#Modules\\\([^\\\]+)\\\#', $controllerClass, $matches);
+                $moduleName = $matches[1] ?? null;
+
+                return "Modules\\{$moduleName}\\App\\Models\\{$modelName}";
+            }
+
+            // For normal Laravel controllers, convert plural to singular
+            $modelName = Str::singular($modelName);
+
+            return "App\\Models\\{$modelName}";
+        }
+
+        // Fallback if no controller
+        $routeName = $route->getName();
+        if (!$routeName) return null;
+
+        $resource = explode('.', $routeName)[0];
+        $modelName = ucfirst($resource);
+
+        return "App\\Models\\{$modelName}";
+        }
+
+    public function canWrite($model = null)
+    {
+        if (!$model) {
+            $model = $this->resolveCurrentModel();
+        }
+
+        if (!$model) return false;
+
         // If it's an object, use its class name; if it's a string, strip namespace
-        $modelName = is_object($model)
-        ? class_basename($model)
-        : class_basename($model);
+        $modelName = is_object($model) ? class_basename(get_class($model)) : class_basename($model);
+
+         // This return "App\Models\ModelName" and we want only "ModelName"
+        // $modelName = is_object($model) ? $model::$modelName : $model;
+        
+        // dd($modelNameBlade);
 
         // Look up app_id from applications table dynamically
         $appId = \App\Models\Application::where('modelname', $modelName)->value('id');
@@ -116,13 +171,19 @@ class User extends Authenticatable
             ->isNotEmpty();
     }
 
-    public function isUser($model)
+    public function canRead($model = null)
     {
-        // $modelName = is_object($model) ? $model::$modelName : $model; // This return App\Models\ModelName and we want only ModelName
+        if (!$model) {
+            $model = $this->resolveCurrentModel();
+        }
+
+        if (!$model) return false;
+        
         // If it's an object, use its class name; if it's a string, strip namespace
-        $modelName = is_object($model)
-        ? class_basename($model)
-        : class_basename($model);
+        $modelName = is_object($model) ? class_basename(get_class($model)) : class_basename($model);
+
+        // This return App\Models\ModelName and we want only ModelName
+        // $modelName = is_object($model) ? $model::$modelName : $model;
 
         // Look up app_id from applications table dynamically
         $appId = \App\Models\Application::where('modelname', $modelName)->value('id');

@@ -22,7 +22,11 @@ class UsersController extends Controller
     public function index()
     {
         //
-        $users = User::orderBy('id', 'asc')->get();
+        if (auth()->user()->role_id == 1) {
+            $users = User::get();
+        }else{
+            $users = User::team()->orderBy('id', 'asc')->get();
+        }        
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
@@ -76,12 +80,20 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
-        $user = User::findOrFail($id);
-        $roles = Role::orderBy('id', 'desc')->get();
-        $teams = Team::orderBy('id', 'desc')->get();
+        $userAuth = auth()->id();
 
-        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
-            return redirect()->back()->with('error', __('View SuperAdmin, Admin or User default account is not allowed!'));
+        if ($userAuth == '1') {
+            $user = User::findOrFail($id);
+            $roles = Role::orderBy('id', 'desc')->get();
+            $teams = Team::orderBy('id', 'desc')->get();
+        }else{
+            $user = User::team()->findOrFail($id);
+            $roles = Role::role()->orderBy('id', 'desc')->get();
+            $teams = Team::team()->orderBy('id', 'desc')->get();
+        }        
+
+        if ($user->role_id == '1') {
+            return redirect()->back()->with('error', __('View SuperAdmin account is not allowed! Use their Profile Menu instead!'));
         }else{
             return view('user.show', compact('user', 'roles', 'teams'));
         }
@@ -93,12 +105,20 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        $user = User::findOrFail($id);
-        $roles = Role::orderBy('id', 'desc')->get();
-        $teams = Team::orderBy('id', 'desc')->get();
+        $userAuth = auth()->id();
 
-        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
-            return redirect()->back()->with('error', __('Change SuperAdmin, Admin or User default account is not allowed! Use their Profile Menu instead!'));
+        if ($userAuth == '1') {
+            $user = User::findOrFail($id);
+            $roles = Role::orderBy('id', 'desc')->get();
+            $teams = Team::orderBy('id', 'desc')->get();
+        }else{
+            $user = User::team()->findOrFail($id);
+            $roles = Role::role()->orderBy('id', 'desc')->get();
+            $teams = Team::team()->orderBy('id', 'desc')->get();
+        }        
+
+        if ($user->role_id == '1' OR $user->id == '2' OR $user->username == 'system') {
+            return redirect()->back()->with('error', __('Change SuperAdmin or System account is not allowed! Use their Profile Menu instead!'));
         }else{
             return view('user.edit', compact('user', 'roles', 'teams'));
         }
@@ -147,8 +167,8 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'admin' AND $user->role_id == '2') OR ($user->username == 'user' AND $user->role_id == '3')) {
-            return redirect()->back()->with('error', __('Delete SuperAdmin, Admin or User default account is not allowed!'));
+        if (($user->username == 'superadmin' AND $user->role_id == '1') OR ($user->username == 'system' AND $user->role_id == '3')) {
+            return redirect()->back()->with('error', __('Delete the default SuperAdmin or System account is not allowed!'));
 
         }else{
             if (Auth::user()->role_id == '1') {

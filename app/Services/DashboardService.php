@@ -41,10 +41,10 @@ class DashboardService
 
     private function getInvoiceStats()
     {
-        $total = Invoice::count();
-        $unpaid = Invoice::where('status', 'Unpaid')->where('assigned_to', auth()->id())->count();
-        $paid = Invoice::where('status', 'Paid')->where('assigned_to', auth()->id())->count();
-        $overdue = Invoice::where('status', 'Overdue')->where('assigned_to', auth()->id())->count();
+        $total = Invoice::mineOrAssigned()->count();
+        $unpaid = Invoice::where('status', 'Unpaid')->assigned()->count();
+        $paid = Invoice::where('status', 'Paid')->assigned()->count();
+        $overdue = Invoice::where('status', 'Overdue')->assigned()->count();
 
         return [
             'title' => 'Invoices',
@@ -79,9 +79,9 @@ class DashboardService
 
     private function getProjectStats()
     {
-        $total = Project::count();
-        $active = Project::where('status', 'Active')->where('assigned_to', auth()->id())->count();
-        $inactive = Project::where('status', 'Inactive')->where('assigned_to', auth()->id())->count();
+        $total = Project::where(function ($q) {$q->mineOrAssigned();})->count();
+        $active = Project::active()->assigned()->count();
+        $inactive = Project::inactive()->assigned()->count();
 
         return [
             'title' => 'Projects',
@@ -123,7 +123,7 @@ class DashboardService
         ];
 
         // Fetch projects (also load assigned user)
-        $projects = Project::get();
+        $projects = Project::where(function ($q) {$q->mineOrAssigned();})->get();
 
         // Initialize all stages even empty
         $projectsByStage = [];
@@ -148,7 +148,7 @@ class DashboardService
      */
     public function getMyApps()
     {
-        return \App\Models\Permission::where('user_id', Auth::id())
+        return Permission::userID()
             ->join('applications', 'permissions.app_id', '=', 'applications.id')
             ->orderBy('applications.name', 'asc')
             ->get([
@@ -172,18 +172,19 @@ class DashboardService
     public function getChartData()
     {
         // Applications chart
-        $appsChart = Application::where('status', 'Enabled')->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
+        $user = Auth::user();
+        $appsChart = Application::enabled()->whereHas('permissions', function ($query) use ($user) {$query->where('app_write', 1)->where('user_id', $user?->id);})->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
 
         // Tasks chart
         $currentYear = date('Y');
         $lastYear = $currentYear - 1; // Filter for last year and current year
-        $tasksChart = Task::where('status', 'Active')->where(function ($query) {$query->where('assigned_to', auth()->id())->orWhere('created_by', auth()->id());})->whereYear('end_date', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(end_date, '%Y-%m-%d') as day"))->groupBy('id')->limit(6)->pluck('count', 'day');
+        $tasksChart = Task::active()->where(function ($query) {$query->mineOrAssigned();})->whereYear('end_date', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(end_date, '%Y-%m-%d') as day"))->groupBy('id')->limit(6)->pluck('count', 'day');
 
         // ToDo chart
-        $todosChart = ToDo::where('status', 'Active')->where('created_by', auth()->id())->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(duedate, '%Y-%m-%d') as day"))->groupBy('id')->limit(6)->pluck('count', 'day');
+        $todosChart = ToDo::active()->mine()->whereYear('duedate', '>=', $lastYear)->select(DB::raw("COUNT(*) as count"), DB::raw("DATE_FORMAT(duedate, '%Y-%m-%d') as day"))->groupBy('id')->limit(6)->pluck('count', 'day');
 
         // Projects chart
-        $projectsChart = Project::where('status', 'Active')->where(function ($query) {$query->where('assigned_to', auth()->id())->orWhere('created_by', auth()->id());})->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
+        $projectsChart = Project::active()->where(function ($query) {$query->mineOrAssigned();})->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
 
         // dd($appsChart);
         
@@ -209,7 +210,7 @@ class DashboardService
 
     public function getApplicationsChart()
     {
-        $applicationsChart = \App\Models\Application::where('status', 'Enabled')
+        $applicationsChart = Application::enabled()
             ->select(\DB::raw("COUNT(*) as count"), 'name')
             ->groupBy('name')
             ->pluck('count', 'name');

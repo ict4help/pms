@@ -34,9 +34,9 @@ class ApplicationsController extends Controller
     public function create()
     {
         //
-        //$applications = DB::table('applications')->orderBy('id', 'desc')->get();
-        $applications = Application::where('haschild', 'YES')->where('status', 'Enabled')->orderBy('id', 'desc')->get();
-        $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
+        //$applications = Application::orderBy('id', 'desc')->get();
+        $applications = Application::where('haschild', 'YES')->enabled()->orderBy('id', 'desc')->get();
+        $lastposition = Application::orderBy('id', 'desc')->max('appposition');
 
         return view('application.create', compact('applications', 'lastposition'));
     }
@@ -76,7 +76,7 @@ class ApplicationsController extends Controller
         //
         $application = Application::findOrFail($id);
         $apps = Application::where('haschild', 'YES')->orderBy('id', 'desc')->get();
-        $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
+        $lastposition = Application::orderBy('id', 'desc')->max('appposition');
 
         return view('application.show', compact('application', 'apps', 'lastposition'));
     }
@@ -88,8 +88,8 @@ class ApplicationsController extends Controller
     {
         //
         $application = Application::findOrFail($id);
-        $apps = Application::where('haschild', 'YES')->where('status', 'Enabled')->orderBy('id', 'desc')->get();
-        $lastposition = DB::table('applications')->orderBy('id', 'desc')->max('appposition');
+        $apps = Application::where('haschild', 'YES')->enabled()->orderBy('id', 'desc')->get();
+        $lastposition = Application::orderBy('id', 'desc')->max('appposition');
 
         return view('application.edit', compact('application', 'apps', 'lastposition'));
 
@@ -187,7 +187,7 @@ class ApplicationsController extends Controller
                 $tempPosition = (int) $item['appposition'] + $offset;
 
                 // Log::info("Updating id $id to temporary position $tempPosition");
-                $updated = DB::table('applications')->where('id', $id)->update(['appposition' => $tempPosition]);
+                $updated = Application::where('id', $id)->update(['appposition' => $tempPosition]);
 
                 if ($updated === 0) {
                     Log::warning("No rows updated for id $id on temporary position update");
@@ -203,7 +203,7 @@ class ApplicationsController extends Controller
                 $finalPosition = (int) $item['appposition'];
 
                 // Log::info("Updating id $id to final position $finalPosition");
-                $updated = DB::table('applications')->where('id', $id)->update(['appposition' => $finalPosition]);
+                $updated = Application::where('id', $id)->update(['appposition' => $finalPosition]);
 
                 if ($updated === 0) {
                     Log::warning("No rows updated for id $id on final position update");

@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Tax::class))
+@if(Auth::user()->canRead())
 
 <div class="shadow p-3 text-start">
 

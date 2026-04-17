@@ -20,7 +20,12 @@ class PermissionsController extends Controller
     {
         //
         $permissions = Permission::orderBy('id', 'asc')->get();
-        $users = User::orderBy('id', 'asc')->get();
+        if (auth()->id() == 1) {
+            $users = User::orderBy('id', 'asc')->get();
+        }else{
+            $users = User::with('userTeam')->get();
+        }        
+        
         $icons = IconIndexPage::whereIn('iconcode', ['bi bi-binoculars','bi bi-pencil-square','bi bi-trash3-fill',])->pluck('iconcode', 'iconcode');
         $iconview   = $icons['bi bi-binoculars'];
         $iconedit   = $icons['bi bi-pencil-square'];
@@ -35,8 +40,13 @@ class PermissionsController extends Controller
     public function create()
     {
         //
-        $users = User::orderBy('name', 'asc')->get();
-        $apps = Application::orderBy('name', 'asc')->get();
+        if (Auth::user()->role_id == 1) {
+            $users = User::orderBy('name', 'asc')->get();
+        }else{
+            $users = User::where('team_id', auth()->user()->team_id)->orderBy('name', 'asc')->get();
+        }
+        
+        $apps = Application::where('status', 'Enabled')->orderBy('name', 'asc')->get();
 
         return view('permission.create', compact('apps', 'users'));
     }
@@ -55,38 +65,36 @@ class PermissionsController extends Controller
         //dd($read);
 
         //$write1[] = in_array($appRead, $write) ? 1 : 0;
-               
-        foreach ($appid as $key => $value) {
-            //$write1 = in_array($key, $write) ? 0 : 1;
-            //$read1 = in_array($key, $read) ? 0 : 1;
-            //dd($write1);
+        
+        //We use whereIn because appid return array
+        $appExist = Permission::where('user_id', $userid)->whereIn('app_id', $appid)->first();
+        // dd($appExist);
 
-            if ($write != null) {
-                Permission::create([
-                    'user_id' => $userid,
-                    'app_id' => $appid[$key],
-                    'app_write' => '1',
-                    'app_read' => '1',
-                    'created_by' => Auth::user()->id,
-                    'updated_by' => Auth::user()->id,
-                ]);
-            }else{
-                Permission::create([
-                    'user_id' => $userid,
-                    'app_id' => $appid[$key],
-                    'app_write' => '0',
-                    'app_read' => '1',
-                    'created_by' => Auth::user()->id,
-                    'updated_by' => Auth::user()->id,
-                ]);
-            }
-            /*Permission::create([
-                'app_id' => $appid[$key],
-                'app_write' => $write,
-                'app_read' => $read,
-                'created_by' => Auth::user()->id,
-            ]);*/
+        if (!$appExist) {
+            foreach ($appid as $key => $value) {
+
+                if ($write == 'on') {
+                    Permission::create([
+                        'user_id' => $userid,
+                        'app_id' => $appid[$key],
+                        'app_write' => '1',
+                        'app_read' => '1',
+                        'created_by' => Auth::user()->id,
+                    ]);
+                }
+
+                if ($write == null) {
+                    Permission::create([
+                        'user_id' => $userid,
+                        'app_id' => $appid[$key],
+                        'app_write' => '0',
+                        'app_read' => '1',
+                        'created_by' => Auth::user()->id,
+                    ]);
+                }
+           }
         }
+        
             return redirect()->route('permission.index')->with('success', 'The record was saved!');
     }
 
@@ -104,11 +112,20 @@ class PermissionsController extends Controller
     public function edit(string $id)
     {
         //
-        $permissions = Permission::findOrFail($id);
+        $permission = Permission::findOrFail($id);
         $users = User::orderBy('name', 'asc')->get();
-        $apps = Application::orderBy('name', 'asc')->get();
+        /*$apps = Application::where('status', 'Enabled')
+            ->where(function ($query) use ($permission) {
+                $query->where('id', $permission->app_id) // always include current
+                      ->orWhereNotIn('id', Permission::where('user_id', $permission->user_id)
+                          ->where('id', '!=', $permission->id)
+                          ->pluck('app_id'));
+            })
+            ->orderBy('name', 'asc')
+            ->get();*/
+        $apps = Application::where('id', $permission->app_id)->orderBy('name', 'asc')->get();
 
-        return view('permission.edit', compact('permissions', 'apps', 'users'));
+        return view('permission.edit', compact('permission', 'apps', 'users'));
     }
 
     /**
@@ -116,7 +133,37 @@ class PermissionsController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $userid = Request::get('user_id');
+        $appid = Request::get('app_id'); // single value, not array
+        $write = Request::get('app_write');
+        $read = Request::get('app_read');
+
+        // dd($write);
+
+        // Update the permission
+        if ($write == 'on') {
+            $data = [
+                'user_id' => $userid,
+                'app_id' => $appid,
+                'app_write' => '1',
+                'app_read' => '1',
+                'updated_by' => Auth::user()->id,
+            ];
+        }
+
+        if ($write == null) {
+            $data = [
+                'user_id' => $userid,
+                'app_id' => $appid,
+                'app_write' => '0',
+                'app_read' => '1',
+                'updated_by' => Auth::user()->id,
+            ];
+        }
+
+        Permission::where('id', $id)->update($data);
+
+        return redirect()->route('permission.index')->with('success', 'The record was updated!');
     }
 
     /**
@@ -141,24 +188,32 @@ class PermissionsController extends Controller
         $appids = Request::get('app_id');
         $write = Request::get('app_write');
         $read = Request::get('app_read');
-        //dd($appids);
+        // dd($read);
 
-        foreach ($appids as $appid) {
-            if ($write != null) {
-                Permission::where('user_id', $userid)->where('app_id', $appid)->update([
-                    'app_write' => '1',
-                    'app_read' => '1',
-                    'updated_by' => Auth::user()->id,
-                ]);
-            }else{
-                Permission::where('user_id', $userid)->where('app_id', $appid)->update([
-                    'app_write' => '0',
-                    'app_read' => '1',
-                    'updated_by' => Auth::user()->id,
-                ]);
+        if ($appids) {
+            foreach ($appids as $appid) {
+                $data = ['updated_by' => Auth::id()]; // base data
+
+                if ($write !== null || $write === 'on') {
+                    $data['app_write'] = 1;
+                }
+
+                if ($read !== null || $read === 'on') {
+                    $data['app_read'] = 1;
+                }
+
+                if (!empty($data)) {
+                    Permission::where('user_id', $userid)
+                        ->where('app_id', $appid)
+                        ->update($data);
+                }
             }
+        }else{
+            Permission::where('user_id', $userid)
+                ->where('app_id', $appids)
+                ->delete();
         }
-
+        
         return redirect()->route('permission.index')->with('success', 'The record was updated!');
 
     }
@@ -167,8 +222,7 @@ class PermissionsController extends Controller
     {
         $request = Permission::findOrFail($id);
         $write = Request::get('app_write');
-        $read = Request::get('app_read');
-        //dd($write);
+        // dd($write);
 
         if ($write != null) {
             Permission::where('id', $id)->update([
@@ -191,7 +245,7 @@ class PermissionsController extends Controller
     {
         $request = Permission::findOrFail($id);
         $read = Request::get('app_read');
-        //dd($write);
+        // dd($read);
 
         if ($read != null) {
             Permission::where('id', $id)->update([
@@ -253,19 +307,6 @@ class PermissionsController extends Controller
 
         foreach ($sourcePermissions as $perm) {
 
-            /*Permission::updateOrCreate(
-                [
-                    'user_id' => $toUser,
-                    'app_id'  => $perm->app_id
-                ],
-                [
-                    'app_write'  = > $perm->app_write,
-                    'app_read'   = > $perm->app_read,
-                    'created_by' => auth()->id(),
-                    'updated_by' => auth()->id(),
-                ]
-            );*/
-
             // Only copy if missing (no overwriting)
             if (!Permission::where('user_id', $toUser)->where('app_id', $perm->app_id)->exists()) {
                 Permission::create([
@@ -280,5 +321,27 @@ class PermissionsController extends Controller
         }
 
         return back()->with('success', 'Permissions copied successfully!');
+    }
+
+    public function removeUserPermissions(Request $request)
+    {
+        Request::validate([
+            'from_user_id' => 'required|exists:users,id',
+        ]);
+
+        $fromUser = Request::get('from_user_id');
+
+        // Get source user permissions
+        $sourcePermissions = Permission::where('user_id', $fromUser)->get();
+
+        if ($sourcePermissions->isEmpty()) {
+            return back()->with('error', 'The selected source user has no permissions to remove.');
+        }
+
+        // Remove all User permissions
+        // dd(Permission::where('user_id', $fromUser)->count());
+        Permission::where('user_id', $fromUser)->delete();
+
+        return back()->with('success', 'Permissions removed successfully!');
     }
 }

@@ -21,7 +21,7 @@ class TasksController extends Controller
     public function index(IconService $iconService)
     {
         //    
-        $tasks = Task::assigned()->orWhere('created_by', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $tasks = Task::mineOrAssigned()->orderBy('id', 'desc')->get();
         $activities = ['Not Started', 'In Progress', 'Complete'];
 
         $taskCounts = Task::assigned()->orWhere('created_by', Auth::user()->id)->whereIn('activity', $activities)->selectRaw('activity, COUNT(*) as total')->groupBy('activity')->pluck('total', 'activity');
@@ -85,8 +85,9 @@ class TasksController extends Controller
     public function create()
     {
         //
-        $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
-        $users = User::active()->orderBy('id', 'desc')->get();
+        $user = Auth::user();
+        $apps = Application::enabled()->task()->whereHas('permissions', function ($query) use ($user) {$query->where('app_write', 1)->where('user_id', $user?->id);})->orderBy('name', 'asc')->get();
+        $users = User::active()->team()->orderBy('name', 'asc')->get();
         $items = Item::active()->orderBy('id', 'desc')->get();
 
         return view('task.create', compact('apps', 'users', 'items'));
@@ -158,8 +159,9 @@ class TasksController extends Controller
         // Get the value of the first non-id column
         $relatedAppContent = $record ? $record->$firstContentColumn : null;
 
-        $apps = Application::where('status', 'Enabled')->where('task', 'YES')->orderBy('id', 'desc')->get();
-        $users = User::orderBy('id', 'desc')->get();
+        $user = Auth::user();
+        $apps = Application::enabled()->task()->whereHas('permissions', function ($query) use ($user) {$query->where('app_write', 1)->where('user_id', $user?->id);})->orderBy('name', 'asc')->get();
+        $users = User::active()->team()->orderBy('id', 'desc')->get();
 
         //dd($relatedAppContent);
 
@@ -214,7 +216,7 @@ class TasksController extends Controller
 
     public function getCalendarEvents(Request $request)
     {
-        $tasks = Task::where('status', 'Active')
+        $tasks = Task::active()
             ->where(function ($q) {
                 $q->where('assigned_to', auth()->id())
                   ->orWhere('created_by', auth()->id());
@@ -231,7 +233,7 @@ class TasksController extends Controller
         });
 
         // Or this way - works too
-        /*$events = Task::where('status', 'Active')->assigned()->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
+        /*$events = Task::active()->assigned()->orderBy('id', 'desc')->select('id', 'subject', 'related_app', 'assigned_to', 'start_date as start', 'end_date as end')->get();
 
         foreach($events as $event) //keep event as variable otherwise will not work
         {

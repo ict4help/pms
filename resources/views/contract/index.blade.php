@@ -4,7 +4,7 @@
 
 @section('content')
 
-@if(auth()->user()->isUser(App\Models\Contract::class))
+@if(Auth::user()->canRead())
 
 <div class="shadow p-3 text-start">
 
