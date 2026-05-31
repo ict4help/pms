@@ -44,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
             $appStatus = General::first()->appstatus ?? 'Disabled';
             $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
             $appName = $settings->appname ?? 'PMS';
+            $recaptchaStatus = $settings->recaptchastatus;
+            $showregPage = $settings->showregpage;
             // $sidebarApps = Application::where('status', 'Enabled')->where('appparent_id', 'N/A')->orderBy('appposition', 'asc')->get();
         }else{
             $isInstalled = null;
@@ -51,6 +53,8 @@ class AppServiceProvider extends ServiceProvider
             $appStatus = 'Disabled'; // fallback value if migrating
             $logoPath = Storage::disk('storageuploadpath')->path('logo/logo.png');
             $appName = 'PMS';
+            $recaptchaStatus = 'Disabled';
+            $showregPage = 'NO';
             // $sidebarApps = collect();
         }
         // dd($isInstalled);
@@ -60,6 +64,8 @@ class AppServiceProvider extends ServiceProvider
         View::share('appMaintenanceStatus', $appStatus);
         View::share('logoPath', $logoPath);
         View::share('appName', $appName);
+        View::share('recaptchaStatus', $recaptchaStatus);
+        View::share('showregPage', $showregPage);
         // View::share('sidebarApps', $sidebarApps);
 
         // Create Blade directives for User App Permission

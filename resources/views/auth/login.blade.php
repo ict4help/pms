@@ -1,13 +1,8 @@
 @extends('layouts.guest')
 
-@section('content')
+@section('title', __('Login'))
 
-@php
-use App\Models\General;
-    $showregpage = General::value('showregpage');
-    $appname = General::value('appname');
-    $recaptchastatus = General::value('recaptchastatus');
-@endphp
+@section('content')
 
 <div class="container" style="font-size: 14px;">
     <div class="row mt-4">
@@ -19,10 +14,10 @@ use App\Models\General;
                     </a>
                     <div class="card-header text-white" style="background: #3F4E5E;">
                         <div style="margin-left: 90px;">
-                            {{ $appname }}
+                            {{ $appName }}
                         </div>
                         <div class="float-end">
-                            @if($showregpage == 'YES')
+                            @if($showregPage == 'YES')
                             <a href="{{ route('register') }}" class="btn btn-sm text-white-50">{{ __('Register') }}</a>
                             @else
                                 <div class="text-sm text-white-50">Readme<i class="bi bi-exclamation-circle ms-2 text-sm text-gray-600 dark:text-gray-400" data-bs-toggle="popover" data-bs-placement="top" data-bs-html="true" data-bs-title="{{ __('Important') }}" data-bs-content="{{ __('The Register feature is not available. Please LOGIN as Superadmin and allow the button visibility and functionality!') }}"></i></div>           
@@ -79,7 +74,7 @@ use App\Models\General;
                         </div>
 
                         <div class="card-footer">
-                            @if($recaptchastatus == 'Enabled')
+                            @if($recaptchaStatus == 'Enabled')
                                 <div name="'g-recaptcha-response" class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-action="login"></div><hr>
                             @else
                             @endif

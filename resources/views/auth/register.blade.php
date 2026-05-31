@@ -1,13 +1,8 @@
 @extends('layouts.guest')
 
-@section('content')
+@section('title', __('Register'))
 
-@php
-use App\Models\General;
-    $showregpage = General::value('showregpage');
-    $appname = General::value('appname');
-    $recaptchastatus = General::value('recaptchastatus');
-@endphp
+@section('content')
 
 <div class="container" style="font-size: 14px;">
     <div class="row mt-4">
@@ -19,7 +14,7 @@ use App\Models\General;
                     </a>
                     <div class="card-header text-white" style="background: #3F4E5E;">
                         <div style="margin-left: 90px;">
-                            {{ $appname }}
+                            {{ $appName }}
                         </div>
                         <div class="float-end">
                             <a href="{{ route('login') }}" class="btn btn-sm text-white-50">{{ __('Login') }}</a>
@@ -92,7 +87,7 @@ use App\Models\General;
 		            	
 		                <div class="card-footer text-center">
 		                    <div class="row">
-		                    	@if($recaptchastatus == 'Enabled')
+		                    	@if($recaptchaStatus == 'Enabled')
 		                    		<div name="'g-recaptcha-response" class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-action="signup"></div><hr>
 		                    	@else
                         		@endif

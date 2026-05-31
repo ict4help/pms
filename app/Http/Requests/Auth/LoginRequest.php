@@ -55,9 +55,13 @@ class LoginRequest extends FormRequest
         $user = \App\Models\User::where('email', $this->input('email'))->first();
 
         // Check if user exists and has an 'Active' status
-        if (!$user || $user->status !== 'Active') {
+        if (!$user) {
             throw ValidationException::withMessages([
-                'email' => 'Your account is inactive. Please contact support.',
+                'email' => 'Your account is not Registered.',
+            ]);
+        }elseif ($user->status !== 'Active') {
+            throw ValidationException::withMessages([
+                'email' => 'Your account is Inactive. Please contact support.',
             ]);
         }
 
