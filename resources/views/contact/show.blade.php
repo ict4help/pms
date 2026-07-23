@@ -13,7 +13,7 @@
             <!-- <div class="mb-1 form-group"> -->
 
             <div class="col-sm-6 col-md-4 mb-4">
-                <label class="input-group mb-1" for="customerId">{{ __('customer') }}</label>
+                <label class="input-group mb-1" for="customerId">{{ __('Customer') }}</label>
                     <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" disabled>
                     <option value="{{ $contacts->customer_id }}" selected>{!! $contacts->customerName['name'] ?? ''!!}</option>
                     @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach

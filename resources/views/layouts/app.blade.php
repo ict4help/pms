@@ -74,7 +74,7 @@
                             </form>
                         </div>
                     @endif
-                    @include('partials.messagess')
+                    @include('partials.messages')
                     @yield('content')
 
                 </main>
