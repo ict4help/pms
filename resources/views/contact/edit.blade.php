@@ -21,7 +21,7 @@
                 <select class="form-select" name="customer_id" id="customerId" aria-label="customerId" required>
                     @foreach($customers as $customer)
                         <option value="{{ $customer->id }}"
-                            @if($customer->id == $contact->customerName['name']) selected @endif>
+                            @if($customer->id == $contact->customerName['id']) selected @endif>
                             {{ $customer->name }}
                         </option>
                     @endforeach

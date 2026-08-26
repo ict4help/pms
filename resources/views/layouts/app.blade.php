@@ -57,7 +57,7 @@
 
                 </div>
 
-                <main class="col px-4 ps-md-4 ms-2" id="content">
+                <main class="col px-4 ps-md-4 ms-2 mb-4" id="content">
                 <!-- <div class="col-sm-12 col-md-9 col-lg-9 col-xl-10 px-0 ps-md-4 pt-2 p-2 mt-2" style="background-color:#f0f3f5;"> -->
 
                     <!-- Maintenance Mode -->
@@ -79,19 +79,19 @@
 
                 </main>
 
-                    <div class="px-4 p-2 sticky-bottom" style="color: #9eaaba; background: #3F4E5E;">
-                    <div class="d-inline">
-                        <div class="float-start menu-text">
-                            <a href="{{ url('/home') }}"> Copyright &copy; {{ date('Y') }}
+                <footer class="px-4 p-2 fixed-bottom" style="color: #9eaaba; background: #3F4E5E;">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center menu-text">
+                        <div class="text-center text-md-start">
+                            <a href="{{ url('/home') }}" style="color:#9eaaba;"> Copyright &copy; {{ date('Y') }}
                                 <span>{{ $settings->appname ?? '' }}</span>
                             </a>
                         </div>
 
-                        <div class="float-end menu-text">
+                        <div class="mt-2 mt-md-0 text-center text-md-end">
                             <div class="float-end"><span id="weekday"></span> | <span id="live-clock"></span></div>
                         </div>
                     </div>
-                </div>
+                </footer>
                 
             </div>            
 
