@@ -16,6 +16,11 @@ Credentials to log in - superadmin@admin.com/superadmin123456 & admin@admin.com/
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+<p>Please check our video on <a href="https://www.youtube.com/watch?v=Ht9608aT4uY" target="_blank">PMS</a></p>
+<p>Check the demo on <a href="https://pmsdemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
+<p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
+<p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://www.buymeacoffee.com/allinside" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
