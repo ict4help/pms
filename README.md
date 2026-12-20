@@ -1,3 +1,12 @@
+Project Management System [PMS]
+
+Manage projects, allocate resources, and monitor progress in real time with our intuitive Project Management System [PMS].
+
+Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0
+
+Credentials to log in - superadmin@admin.com/superadmin123456 & admin@admin.com/admin123456 & user@admin.com/user123456) (Passwords must be changed after installation
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
