@@ -6,6 +6,10 @@ Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0
 
 Credentials to log in - superadmin@admin.com/superadmin123456 & admin@admin.com/admin123456 & user@admin.com/user123456) (Passwords must be changed after installation
 
+<p>Please check our video on <a href="https://www.youtube.com/watch?v=Ht9608aT4uY" target="_blank">PMS</a></p>
+<p>Check the demo on <a href="https://pmsdemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
+<p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
+<p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://www.buymeacoffee.com/allinside" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
@@ -15,11 +19,6 @@ Credentials to log in - superadmin@admin.com/superadmin123456 & admin@admin.com/
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
-
-<p>Please check our video on <a href="https://www.youtube.com/watch?v=Ht9608aT4uY" target="_blank">PMS</a></p>
-<p>Check the demo on <a href="https://pmsdemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
-<p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
-<p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://www.buymeacoffee.com/allinside" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 ## About Laravel
 
