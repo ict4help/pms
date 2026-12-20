@@ -4,7 +4,7 @@ Manage projects, allocate resources, and monitor progress in real time with our 
 
 Build on Laravel 11 Framework, PHP 8.3.6 and MySQL 8.3.0
 
-Credentials to log in - superadmin@admin.com/superadmin123456 & admin@admin.com/admin123456 & user@admin.com/user123456) (Passwords must be changed after installation
+Credentials to log in - superadmin@admin.com/superadmin123456) (Passwords must be changed after installation
 
 <p>Please check our video on <a href="https://www.youtube.com/watch?v=Ht9608aT4uY" target="_blank">PMS</a></p>
 <p>Check the demo on <a href="https://pmsdemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
