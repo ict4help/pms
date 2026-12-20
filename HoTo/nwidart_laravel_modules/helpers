@@ -1,5 +1,0 @@
-Module path function
-
-Get the path to the given module.
-
-$path = module_path('Blog');
